@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { checkClearing, clearingState } from './mobile-home-clearing-checks.mjs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
-import { chooseLanguage, showHomePage } from '../tests/browser-entry.mjs';
+import { chooseLanguage, leaveBattle, showHomePage } from '../tests/browser-entry.mjs';
 import { capricesForMission } from '../src/caprices.ts';
 import { createCapriceAlbums } from '../src/capriceAlbums.ts';
 import { writeFamilyBackup } from '../src/familyBackup.ts';
@@ -9,7 +9,7 @@ import { MISSIONS } from '../src/missions.ts';
 import { createMissionProgress } from '../src/missionProgress.ts';
 import { createCareer } from '../src/progression.ts';
 import { capriceStickerName } from '../src/ui/capriceIcons.ts';
-import { capriceToPlay, missionStickers } from '../src/ui/stickerGoals.ts';
+import { stickerGoal, missionStickers } from '../src/ui/stickerGoals.ts';
 
 const FAMILY = 'conquete-serpents:family:v1';
 const LANGUAGE = 'conquete-serpents:language:v1';
@@ -262,6 +262,8 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
     return page;
   }
 
+  await checkStarReplay(openAt, check, capture);
+
   // 1. Mission cards: six sticker places under the stars of every mission that can be played.
   for (const [w, h, insets] of grid)
     for (const language of ['fr', 'en'])
@@ -317,7 +319,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
       }
 
   // 2. The home once the six missions are won: one sentence and one action, to a caprice.
-  const goal = capriceToPlay(finished.stars, (id) => finished.stickers.includes(id));
+  const goal = stickerGoal(finished.stars, (id) => finished.stickers.includes(id));
   const goalMission = MISSIONS.find(({ id }) => id === goal.missionId);
   const goalEarned = capricesForMission(goal.missionId).filter((c) =>
     finished.stickers.includes(c.id),
@@ -548,4 +550,70 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
     await rm(FIXTURE, { force: true });
   }
   check(errors.length === 0, JSON.stringify(errors));
+}
+
+/** Once the campaign is won, stars can be the last step before a new sticker. */
+async function checkStarReplay(openAt, check, capture) {
+  const waiting = family(
+    [1, 3, 3, 3, 3, 3],
+    [
+      'refuge-petit',
+      'refuge-createur-petit',
+      ...allStickers.filter((id) => !id.startsWith('refuge-')),
+    ],
+  );
+  for (const [language, button, mission, stars] of [
+    ['fr', 'Rejouer', 'Le refuge', '2 étoiles'],
+    ['en', 'Replay', 'The Refuge', '2 stars'],
+  ]) {
+    const page = await openAt(780, 360, null, language, waiting.raw);
+    try {
+      const primary = page.locator('#home-primary');
+      const label = (await primary.innerText()).trim();
+      const caption = (await page.locator('#home-next-mission').innerText()).trim();
+      const before = await saved(page);
+      assert.deepEqual(before, JSON.parse(waiting.raw), `${language}: home keeps the save`);
+      await capture(page, `replay-stars-${language}-780x360`);
+
+      await primary.click();
+      await page.locator('#start').waitFor({ state: 'visible' });
+      const after = await saved(page);
+      const runs = Object.values(after.missions.lastRuns);
+      check(
+        label === button &&
+          caption.includes(mission) &&
+          caption.includes(stars) &&
+          runs.length === 1 &&
+          runs[0].missionId === 'refuge' &&
+          !runs[0].caprice &&
+          !(await page.locator('#mission-dialog').isVisible()),
+        `${language}: ${JSON.stringify({ label, caption, runs })} should lead to a normal Refuge replay`,
+      );
+      assert.deepEqual(
+        after.missions.bestStars,
+        waiting.stars,
+        `${language}: no stars awarded yet`,
+      );
+      assert.deepEqual(
+        after.albums.children,
+        before.albums.children,
+        `${language}: book unchanged`,
+      );
+      await leaveBattle(page);
+      await primary.waitFor();
+      check(
+        (await primary.innerText()).trim() === (language === 'fr' ? 'Reprendre' : 'Resume'),
+        `${language}: the open camp takes priority over the sticker goal`,
+      );
+      await primary.click();
+      await page.locator('#start').waitFor({ state: 'visible' });
+      assert.deepEqual(
+        (await saved(page)).missions.lastRuns,
+        after.missions.lastRuns,
+        `${language}: resumed the same departure`,
+      );
+    } finally {
+      await page.close();
+    }
+  }
 }

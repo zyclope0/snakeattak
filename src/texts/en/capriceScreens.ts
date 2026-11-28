@@ -4,6 +4,7 @@ export const missionsDuCarnet = 'Sticker book missions';
 export const monCarnetDeCaprices = 'My caprice sticker book';
 export const fermer = 'Close';
 export const reussisUnCapricePourGagnerSon = 'Complete a caprice to earn its sticker.';
+export const viseNEtoilesN = 'Aim for {0} stars · {1}';
 export const carnetChoisi = 'Selected sticker book';
 export const autocollantGagne = '✓ Sticker earned';
 export const aDecouvrir = 'Coming later';

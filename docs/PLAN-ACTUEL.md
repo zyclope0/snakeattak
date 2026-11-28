@@ -20,6 +20,10 @@
 
 ## Feuille de route
 
+Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
+mission et le nombre d’étoiles à viser quand les seuls autocollants restants
+demandent un caprice encore fermé.
+
 | Ordre                                      | Travail et dépendances                                                                                                                                                                                                 | Critère de fin                                                                                                                                                                                                           |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                                                           |

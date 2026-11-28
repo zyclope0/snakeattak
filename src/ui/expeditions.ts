@@ -13,7 +13,7 @@ import { bindDepartureControls } from './departures.ts';
 import { bindMissionOutcome } from './missionOutcome.ts';
 import { missionJourney } from './missionJourney.ts';
 import { missionCard, showJourney } from './missionJourneyView.ts';
-import { capriceToPlay, missionStickers } from './stickerGoals.ts';
+import { missionStickers, stickerGoal } from './stickerGoals.ts';
 import type { StickerEarned } from './stickerGoals.ts';
 import { byId } from './dom.ts';
 import * as TEXT from '../texts/fr/missionScreens.ts';
@@ -62,18 +62,25 @@ export function bindExpeditions(
   const inGameBook: StickerEarned = (id) =>
     albums?.has(id, albums.state.campProfileId ?? undefined) ?? false;
   const cards = missionCards(prepare);
-  const play = () => prepare(nextMission(progress).id);
+  const nextGoal = () => stickerGoal(progress.state.bestStars, inNextBook);
+  const play = () => {
+    const goal = nextGoal();
+    prepare(goal?.starsToOpen ? goal.missionId : nextMission(progress).id);
+  };
   /**
    * The home's main button: no dialog between the first tap and the board. A caprice has to
    * be chosen, so that one opens the preparation on the caprices.
    */
   const playNow = () => {
-    const caprice = nextCaprice(progress, inNextBook);
-    if (caprice) return prepareCaprices(caprice.missionId);
-    const run = freshRun(progress, nextMission(progress).id);
+    const goal = nextGoal();
+    if (goal && !goal.starsToOpen) return prepareCaprices(goal.missionId);
+    const run = freshRun(progress, goal?.missionId ?? nextMission(progress).id);
     if (allowed(run)) actions.launch(run, []);
   };
-  const playLabel = () => (nextCaprice(progress, inNextBook) ? TEXT.jouerUnCaprice : TEXT.jouer);
+  const playLabel = () => {
+    const goal = nextGoal();
+    return goal ? (goal.starsToOpen ? TEXT.rejouer : TEXT.jouerUnCaprice) : TEXT.jouer;
+  };
   byId('home-play').onclick = play;
   byId('mission-continue').onclick = actions.resume;
   const refreshOutcome = bindMissionOutcome(session, {
@@ -86,13 +93,13 @@ export function bindExpeditions(
 
   const refresh = () => {
     departures.refresh();
-    writeJourney(progress, cards, inNextBook);
+    writeJourney(progress, cards, inNextBook, nextGoal());
     byId('mission-continue').hidden = !actions.canResume();
     refreshOutcome();
   };
   // Asked for once the home is drawn, not before: the first screen never waits for it.
   setTimeout(() => void loadDraft().catch(() => undefined), 0);
-  return Object.assign(refresh, { play, playNow, playLabel, resume: actions.resume });
+  return Object.assign(refresh, { playNow, playLabel, resume: actions.resume });
 }
 
 /**
@@ -154,15 +161,12 @@ const nextMission = (progress: Progress) =>
   MISSIONS.find((m) => progress.unlocked(m.id) && !progress.state.bestStars[m.id]) ??
   [...MISSIONS].reverse().find((m) => progress.unlocked(m.id))!;
 
-/** Once the six missions are won, the caprice the home's main button leads to, if any. */
-const nextCaprice = (progress: Progress, inNextBook: StickerEarned) =>
-  capriceToPlay(progress.state.bestStars, inNextBook);
-
 /** The home's next mission, the Missions page's button and its stars. */
 function writeJourney(
   progress: Progress,
   cards: ReturnType<typeof missionCards>,
   inNextBook: StickerEarned,
+  goal: ReturnType<typeof stickerGoal>,
 ) {
   const journey = missionJourney(progress.state.bestStars, progress.unlocked);
   const next = journey.find((step) => step.status === 'next');
@@ -170,8 +174,7 @@ function writeJourney(
     byId('home-next-mission'),
     next
       ? fill(TEXT.prochaineMissionN, nextMission(progress).name)
-      : (nextCaprice(progress, inNextBook)?.sentence ??
-          fill(TEXT.rejouerLaMissionN, nextMission(progress).name)),
+      : (goal?.sentence ?? fill(TEXT.rejouerLaMissionN, nextMission(progress).name)),
   );
   // The Missions page prepares a departure; only the home's main button starts at once.
   setDisplayText(byId('home-play'), next ? TEXT.preparer : TEXT.preparerEncore);

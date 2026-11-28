@@ -1161,6 +1161,7 @@ export const english: Readonly<Record<string, string>> = Object.freeze({
   "Vie des serpents × {0}": "Snake health × {0}",
   "Vie du cristal": "Crystal health",
   "Vif": "Swift Snake",
+  "Vise {0} étoiles · {1}": "Aim for {0} stars · {1}",
   "Vitesse des serpents × {0}": "Snake speed × {0}",
   "Vive": "Speedy",
   "Voici les prochains alliés. Le guide explique leurs rôles avant leur arrivée.": "Here are the next allies. The guide explains their roles before they arrive.",
