@@ -3,6 +3,8 @@ import type Phaser from 'phaser';
 /** The board in world units. Rules, layout and input all speak these coordinates. */
 export const BOARD_WIDTH = 1100;
 export const BOARD_HEIGHT = 620;
+/** The height above each entrance shared by its preview portrait and lane name. */
+export const DEN_SIGN_RISE = 67;
 /** Canvas pixels per board unit never exceed this: four times the pixels of the plain board. */
 export const MAX_BOARD_SCALE = 2;
 /** Nor go below this: a board shown that small is a thumbnail, not a place to play. */

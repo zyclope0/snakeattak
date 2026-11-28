@@ -17,6 +17,7 @@ export type Rim = PreparedFrame & {
   originY: number;
 };
 export type Figurine = { body: PreparedFrame; rim: Rim };
+type Keyline = { color: number; width: number };
 
 /**
  * A small canvas added to a sheet as one more source, the way a multi-file atlas holds
@@ -203,7 +204,7 @@ export class Figurines {
   /**
    * A fighter shown `width` × `height` board units and its rim, `thickness` board units
    * wide, in `color` at `opacity`. `originX`/`originY` are the origin the figure is
-   * displayed with.
+   * displayed with. The optional keyline is drawn into the same rim, outside its colour.
    */
   figurine(
     art: ArtFrame,
@@ -214,32 +215,51 @@ export class Figurines {
     opacity: number,
     originX: number,
     originY: number,
+    keyline?: Keyline,
   ): Figurine {
     const size = this.size(art, width, height);
-    const name = `${art.texture}:${art.frame}:${size.width}x${size.height}:${color}`;
+    const base = `${art.texture}:${art.frame}:${size.width}x${size.height}:${color}`;
+    const name = keyline ? `${base}:${keyline.color}:${keyline.width}` : base;
     const cached = this.figurines.get(name);
     if (cached) return cached;
-    const reach = (thickness * size.width) / width;
-    const layout = rimLayout(size.width, size.height, reach, originX, originY);
+    const pixelsPerUnit = size.width / width;
+    const reach = thickness * pixelsPerUnit;
+    const outerReach = reach + (keyline?.width ?? 0) * pixelsPerUnit;
+    const layout = rimLayout(size.width, size.height, outerReach, originX, originY);
     // One surface for both: the body on the left, its rim on the right.
     const left = size.width + GAP;
     const surface = this.surface(art, left + layout.fullWidth, layout.fullHeight);
     const context = surface.context;
     const body = this.reduced(art, size.width, size.height);
-    // Two rings of copies: the outer one sets the thickness, the inner one closes the gaps.
-    for (const [ring, copies] of [
-      [reach, 16],
-      [reach / 2, 8],
-    ] as const)
-      for (let i = 0; i < copies; i++) {
-        const angle = (i / copies) * Math.PI * 2;
-        context.drawImage(
-          body,
-          left + layout.pad + Math.cos(angle) * ring,
-          layout.pad + Math.sin(angle) * ring,
-        );
-      }
-    this.colour(context, color, opacity, left, 0, layout.fullWidth, layout.fullHeight);
+    const paintRim = (
+      target: CanvasRenderingContext2D,
+      x: number,
+      spread: number,
+      tint: number,
+    ) => {
+      // Two rings of copies: the outer one sets the thickness, the inner one closes the gaps.
+      for (const [ring, copies] of [
+        [spread, 16],
+        [spread / 2, 8],
+      ] as const)
+        for (let i = 0; i < copies; i++) {
+          const angle = (i / copies) * Math.PI * 2;
+          target.drawImage(
+            body,
+            x + layout.pad + Math.cos(angle) * ring,
+            layout.pad + Math.sin(angle) * ring,
+          );
+        }
+      this.colour(target, tint, opacity, x, 0, layout.fullWidth, layout.fullHeight);
+    };
+    if (keyline) {
+      paintRim(context, left, outerReach, keyline.color);
+      const inner = (this.scratch[3] ??= document.createElement('canvas'));
+      inner.width = layout.fullWidth;
+      inner.height = layout.fullHeight;
+      paintRim(inner.getContext('2d')!, 0, reach, color);
+      context.drawImage(inner, left, 0);
+    } else paintRim(context, left, reach, color);
     context.drawImage(body, 0, 0);
     surface.publish();
     const figurine = {

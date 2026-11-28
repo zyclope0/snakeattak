@@ -7,6 +7,8 @@ import {
 
 export const prochaineVague = 'Next wave';
 export const vagueEnCours = 'Wave in progress';
+export const prochaineVagueNN = 'Next wave · {0} · {1}';
+export const vagueEnCoursNN = 'Wave in progress · {0} · {1}';
 export const leCampEstTombe = 'The camp has fallen';
 export const missionReussie2 = 'Mission complete!';
 export const tesAlliesOntTenuRetrouveLaCarte =
@@ -28,6 +30,7 @@ export const pourCommencerEssaieUneMassueOuUn =
 export const n3TonAllieEstPret = '3 · Your ally is ready!';
 export const lanceLaVagueTesAlliesSeDeplaceront =
   'Start the wave. Your allies will move and fight on their own.';
+export const tesAlliesSeBattentSeuls = 'Your allies fight on their own.';
 export const leRoiPrepareSonCrachat = 'The king is getting ready to spit';
 export const leCercleAuSolIndiqueLaZoneQuiSera =
   'The circle on the ground shows where the shot will hit. Watch your allies in that lane.';

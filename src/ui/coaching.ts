@@ -8,6 +8,7 @@ import type { BattleGuide } from './battleNotices.ts';
 import type { Effect, Game } from '../game.ts';
 import { campToolModel, hasFighters, heroTrainingState } from './campToolModel.ts';
 import * as TEXT from '../texts/fr/advice.ts';
+import { choisisUnAllie } from '../texts/fr/battle.ts';
 import { fill } from '../texts/fill.ts';
 /** Session-local observation; retain a real first hit between render frames. */
 export function createCoach(session: Session) {
@@ -71,24 +72,46 @@ function outcomeGuide(game: Game): BattleGuide | null {
   return null;
 }
 
+/** The ordinary Refuge mission for new departures, outside the Expedition and caprices. */
+function isRefugeTutorial(game: Game): boolean {
+  return (
+    game.mission?.missionId === 'refuge' &&
+    game.mission.rules === 2 &&
+    !game.mission.caprice &&
+    !game.stage
+  );
+}
+
 /** Before the very first wave: choose, place, launch. */
 function firstStepsGuide(session: Session): BattleGuide | null {
   // The camp after a king of the endless adventure is no first step.
   if (session.game.wave !== 0 || session.game.kings > 0) return null;
+  const tutorial = isRefugeTutorial(session.game);
   if (!session.hasPlaced)
     return {
       title: TEXT.n1ChoisisTonPremierAllie,
       subtitle: TEXT.pourCommencerEssaieUneMassueOuUn,
+      compact: tutorial ? choisisUnAllie : undefined,
     };
   return {
     title: TEXT.n3TonAllieEstPret,
     subtitle: TEXT.lanceLaVagueTesAlliesSeDeplaceront,
+    compact: tutorial ? TEXT.tesAlliesSeBattentSeuls : undefined,
   };
 }
 
 function fightGuide(game: Game, contactSeen?: boolean): BattleGuide | null {
   if (game.status !== 'fighting') return null;
-  return signalGuide(game) ?? encourageGuide(game, contactSeen) ?? honeyGuide(game);
+  const urgent = signalGuide(game) ?? encourageGuide(game, contactSeen);
+  if (urgent) return urgent;
+  if (game.wave === 1 && contactSeen === false && isRefugeTutorial(game)) {
+    return {
+      title: TEXT.tesAlliesSeBattentSeuls,
+      subtitle: '',
+      compact: TEXT.tesAlliesSeBattentSeuls,
+    };
+  }
+  return honeyGuide(game);
 }
 
 /** What the board is signalling right now; the priority lets it outrank a passing notice. */

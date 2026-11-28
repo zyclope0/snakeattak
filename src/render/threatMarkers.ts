@@ -7,6 +7,7 @@ import { ENEMY_ART, KING_ART } from '../art.ts';
 import { currentWaveThreats } from '../ui/threatPreview.ts';
 import * as DEPTH from './boardLayers.ts';
 import { SHEET } from '../art.ts';
+import { DEN_SIGN_RISE } from './boardResolution.ts';
 /** Representative species at every open den. Never predicts an adaptive lane. */
 export class ThreatMarkers {
   private cards: Phaser.GameObjects.Image[];
@@ -54,7 +55,7 @@ export class ThreatMarkers {
     if (!preview) return;
     for (const lane of preview.lanes) {
       const types = preview.entries.slice(0, 2),
-        y = LANES[lane] - 67,
+        y = LANES[lane] - DEN_SIGN_RISE,
         x = types.length === 1 ? 90 : 65;
       this.ink.fillStyle(0xf8efdc, 0.98).lineStyle(2, 0xb65232, 1);
       this.ink.fillRoundedRect(x - 27, y - 28, types.length * 52 + 2, 56, 12);

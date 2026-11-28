@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
+import { COMPUTER, PHONE, WIDE_PHONE } from './lib/recipe.mjs';
+import { BOARD_HEIGHT, BOARD_WIDTH } from '../src/render/boardResolution.ts';
 const fixture = '.tactical-035-test.html',
   folder = 'artifacts/tactical-035',
   checks = [],
@@ -14,10 +16,42 @@ await writeFile(
     'src="/tests/tactical-035-harness.ts"',
   ),
 );
-const server = await createServer({ server: { host: '127.0.0.1', port: 4407, strictPort: true } });
+const server = await createServer({
+  // Other browser recipes create temporary HTML pages in this workspace.
+  server: { host: '127.0.0.1', port: 4407, strictPort: true, hmr: false },
+});
 await server.listen();
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 try {
+  for (const [viewport, locale, choose, autonomy] of [
+    [PHONE, 'fr-CH', /Choisis un allié/i, /alliés se battent seuls/i],
+    [WIDE_PHONE, 'en-US', /Choose an ally/i, /allies fight on their own/i],
+    [COMPUTER, 'fr-CH', /Choisis un allié/i, /alliés se battent seuls/i],
+  ]) {
+    const page = await browser.newPage({ viewport, locale, hasTouch: viewport !== COMPUTER });
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto('http://127.0.0.1:4407/');
+    await page.locator('#home-primary').click();
+    const canvas = page.locator('#game canvas');
+    await canvas.waitFor();
+    const announcement = page.locator('#battle-announcement');
+    await announcement.filter({ hasText: choose }).waitFor({ timeout: 4500 });
+    if (viewport === PHONE) {
+      await page.locator('[data-dock-kind="archer"]').click();
+      await announcement.filter({ hasText: /Touche.*droite/i }).waitFor();
+      const { x, y, width, height } = await canvas.boundingBox();
+      await page.touchscreen.tap(
+        x + (950 / BOARD_WIDTH) * width,
+        y + (468 / BOARD_HEIGHT) * height,
+      );
+      await announcement.filter({ hasText: autonomy }).waitFor();
+    }
+    // Launch directly from a fresh camp on the other two screens.
+    await page.locator('#start').click();
+    await page.waitForFunction(() => document.querySelector('#wave').textContent === '1');
+    await announcement.filter({ hasText: autonomy }).waitFor();
+    await page.close();
+  }
   for (const [width, height] of [
     [1280, 800],
     [812, 375],

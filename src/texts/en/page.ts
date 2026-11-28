@@ -301,7 +301,7 @@ export const copier = 'Copy';
 export const retrouverMonDernierDepart = 'Restore my last starting setup';
 export const tonCampClassiqueEstConserveCe =
   'Your classic camp is kept. This setup replaces the current expedition. Your stars and favorites stay.';
-export const cEstParti2 = "Let's go!";
+export { cEstParti2 } from './missionLaunch.ts';
 export const autreDepart = 'Another setup';
 export const retour = 'Back';
 export const recommencerLAventure = 'Restart the adventure?';

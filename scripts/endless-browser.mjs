@@ -11,11 +11,12 @@
 // d'Android), les cadeaux tenus au-dessus des cartes, les cinq cartes de « remplacer » dans la
 // fenêtre, le prix barré du marché, les secondes du miel, les pièces de la rente, le récap quand
 // on rentre et quand le camp tombe. Captures du lot dans artifacts/infini-lot-b/.
+// « Lire la bataille » : Dangers annonce la vague 13 après le premier roi, en v1 et v2, en FR et EN.
 import { registerHooks } from 'node:module';
 import { setTimeout } from 'node:timers/promises';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { SCREENS, launchChromium, startPreview } from './lib/recipe.mjs';
+import { PHONE, SCREENS, launchChromium, startPreview } from './lib/recipe.mjs';
 
 registerHooks({
   load(url, context, nextLoad) {
@@ -72,8 +73,9 @@ const FIVE = [
   ['solide', 2],
 ].map(([id, level]) => ({ id, level }));
 /** The camp after `kings` kings, its gifts held, the next round still to start. */
-function campWith(kings, boons, change = () => {}) {
-  const game = new Game(4242, undefined, undefined, rules.balance, undefined, rules);
+function campWith(kings, boons, change = () => {}, version = 1) {
+  const campRules = ENDLESS_RULES[version];
+  const game = new Game(4242, undefined, undefined, campRules.balance, undefined, campRules);
   for (let king = 0; king < kings; king++) clear(game, 12);
   game.rewards.pending = null;
   assert.ok(game.restoreEndless(boons));
@@ -105,8 +107,8 @@ try {
    * `clock`, the page's time jumps only when the recipe says (`page.clock.fastForward`): one
    * frame of the board each time, a wave played in a few seconds.
    */
-  async function open(size, stored, { clock = false } = {}) {
-    const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
+  async function open(size, stored, { clock = false, touch = false } = {}) {
+    const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1, hasTouch: touch });
     if (clock) await page.clock.install();
     await page.addInitScript(
       (entries) => {
@@ -174,6 +176,56 @@ try {
         `${label}: ${selector} wraps on two lines`,
       );
   };
+
+  const forecasts = [];
+  const mismatches = [];
+  for (const version of [1, 2]) {
+    for (const language of ['fr', 'en']) {
+      const label = `v${version} ${language} ${PHONE.width}×${PHONE.height}`;
+      const { page, errors } = await open(
+        PHONE,
+        {
+          [KEYS.CAREER_STORAGE_KEY]: career(true),
+          [KEYS.CAMP_STORAGE_KEY]: campWith(1, [], undefined, version),
+          [KEYS.LANGUAGE_KEY]: language,
+        },
+        { touch: true },
+      );
+      if (await shown(page, 'home-continue')) await page.locator('#home-continue').tap();
+      const threat = page.locator('#wave-threats');
+      await threat.tap();
+      const dialog = page.locator('#threat-dialog');
+      await dialog.waitFor({ state: 'visible' });
+      assert.equal(await text(page, 'wave'), '12', `${label} : dernière vague terminée`);
+      assert.match(
+        await text(page, 'brief-title'),
+        language === 'fr' ? /^Prochaine vague · 13 · / : /^Next wave · 13 · /,
+        `${label} : prochaine vague du camp`,
+      );
+      const expected =
+        language === 'fr' ? 'Vague 13 · Les serpents annoncés' : 'Wave 13 · Incoming snakes';
+      const actual = await text(page, 'threat-title');
+      if (actual !== expected) mismatches.push({ label, title: 'Dangers', actual, expected });
+      await page.locator('#threat-close').tap();
+      await dialog.waitFor({ state: 'hidden' });
+      assert.equal(await threat.evaluate((button) => button === document.activeElement), true);
+      await page.locator('#start').tap();
+      await page.locator('#app[data-status="fighting"]').waitFor();
+      assert.equal(await text(page, 'wave'), '13', `${label} : compteur au lancement`);
+      const briefing = await text(page, 'brief-title');
+      const prefix = language === 'fr' ? 'Vague en cours · 13 · ' : 'Wave in progress · 13 · ';
+      if (!briefing.startsWith(prefix))
+        mismatches.push({ label, title: 'briefing', actual: briefing, expected: `${prefix}…` });
+      assert.deepEqual(errors, []);
+      forecasts.push(label);
+      await page.close();
+    }
+  }
+  assert.deepEqual(
+    mismatches,
+    [],
+    'Dangers et le briefing annoncent la vague dans la bonne langue',
+  );
 
   for (const size of SCREENS) {
     const { width, height } = size;
@@ -509,7 +561,7 @@ try {
     }
     checks.push(name);
   }
-  console.log(JSON.stringify({ endless: checks, screenshots: folder }));
+  console.log(JSON.stringify({ endless: checks, forecasts, screenshots: folder }));
 } finally {
   // A browser that will not close gets ten seconds; once it has closed, the wait is
   // called off so that it does not hold the process.
