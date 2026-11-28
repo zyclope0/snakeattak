@@ -62,6 +62,8 @@ const ENEMY_CAMP: Camp = {
     ringWidth: 1.5,
     ringAlpha: 0.5,
   };
+/** A thin shadow outside the orange rim keeps overlapping snakes distinct. */
+const ENEMY_KEYLINE = { color: 0x4c352d, width: 1.45 };
 /** Where a figure stands in its frame: between its feet. */
 /** How far a swimming spinosaurus sinks into the river. */
 const SWIM_SINK = 12;
@@ -270,6 +272,7 @@ export class Actors {
       camp.rimAlpha,
       FOOT_X,
       FOOT_Y,
+      enemy ? ENEMY_KEYLINE : undefined,
     );
     const stance = this.stanceOf(unit, size, action, game, presentation, reduced);
     // Only a spinosaurus goes into the river: it sinks to the belly, without a shadow.
@@ -278,7 +281,7 @@ export class Actors {
     else if (!stance.flying) this.drawShadow(unit, camp, size, stance.hop);
     // One pale flash per blow, 100 ms, never restarted within 0.3 s: no strobe.
     const flash = !reduced && (presentation.flashes.get(unit.id) ?? 1) < 0.1;
-    this.drawRim(unit.id, figurine.rim, camp.rim, stance);
+    this.drawRim(unit.id, figurine.rim, stance);
     const body = this.drawBody(
       unit.id,
       flash && this.canvas ? this.figurines.fill(art, size, size, FLASH) : figurine.body,
@@ -355,7 +358,7 @@ export class Actors {
    * One thin rim behind the body, with the body's own transform: no ghost, no per-actor
    * effect pass.
    */
-  private drawRim(id: number, rim: Rim, color: number, stance: Stance) {
+  private drawRim(id: number, rim: Rim, stance: Stance) {
     this.piece(`edge:${id}`, rim)
       .setOrigin(rim.originX, rim.originY)
       .setPosition(stance.x, stance.y)
@@ -363,8 +366,6 @@ export class Actors {
       .setAlpha(stance.alpha)
       .setRotation(stance.angle)
       .setFlipX(stance.flip)
-      // Already coloured on its surface; the tint keeps the camp colour readable on the object.
-      .setTintFill(color)
       .setDepth(stance.depth - 0.00002);
   }
   private drawBody(id: number, art: PreparedFrame, stance: Stance) {

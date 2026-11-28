@@ -284,6 +284,21 @@ try {
               edge.depth < actor.depth
             );
           }),
+          enemyEdges: g.enemies.map((u) => {
+            const edge = scene.actors.pieces.get(`edge:${u.id}`);
+            const { source, cutX, cutY, cutWidth, cutHeight } = edge.frame;
+            const { data } = source.image
+              .getContext('2d')
+              .getImageData(cutX, cutY, cutWidth, cutHeight);
+            let colored = 0,
+              inked = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i + 3] < 170) continue;
+              if (data[i] >= 200 && data[i + 1] < 100 && data[i + 2] < 60) colored++;
+              if (data[i] < 95 && data[i + 1] < 95 && data[i + 2] < 95) inked++;
+            }
+            return { colored, inked, isTinted: edge.isTinted };
+          }),
         };
       });
       if (
@@ -299,6 +314,11 @@ try {
         )
       )
         throw Error('Bestiary sprites/status/outline missing: ' + JSON.stringify(state));
+      if (state.enemyEdges.some(({ colored, inked, isTinted }) => !colored || !inked || isTinted))
+        throw Error(
+          'The warm rim and its dark edge must both stay visible: ' +
+            JSON.stringify(state.enemyEdges),
+        );
       // Let the entrance banner clear so the review frame exposes all silhouettes.
       await page.waitForFunction(
         () => !window.strongholdFixture.phaser.scene.getScene('Battle').presentation.notice,

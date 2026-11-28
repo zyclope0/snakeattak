@@ -3,6 +3,7 @@ import type { Game } from '../game.ts';
 import type { Session } from '../session.ts';
 import { LANE_NAMES } from '../ai.ts';
 import { enemyPortraitStyle } from '../art.ts';
+import { endlessWave } from '../endless.ts';
 import { pauseForDialog } from './dialogs.ts';
 import { currentWaveThreats, threatAdvice } from './threatPreview.ts';
 import { renderThreatCards, renderThreatAdvice } from './threatCards.ts';
@@ -52,7 +53,8 @@ export function bindThreatControls(session: Session, refresh: () => void) {
 }
 
 function showThreats(game: Game, preview: WaveThreats) {
-  setDisplayText(byId('threat-title'), fill(TEXT.vagueNLesSerpentsAnnonces, preview.local));
+  const wave = game.endless ? endlessWave(game.kings, preview.local) : preview.local;
+  setDisplayText(byId('threat-title'), fill(TEXT.vagueNLesSerpentsAnnonces, wave));
   setDisplayText(
     byId('threat-lanes'),
     // One sentence with its place for the names: two texts stuck together are a sentence
