@@ -1,5 +1,9 @@
 # Plan actuel — 28 novembre 2026
 
+Le [lot « Premier caprice »](BILAN-PREMIER-CAPRICE-0.41.0.md) rend le choix du
+défi explicite après une victoire et depuis le bouton « Jouer un caprice ».
+La prise en main par les enfants reste à observer sur le S24.
+
 ## État du projet
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                           |

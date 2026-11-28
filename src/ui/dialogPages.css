@@ -209,6 +209,11 @@
   gap: calc(var(--hu) * 0.8);
   padding: calc(var(--hu) * 0.6) calc(var(--hu) * 1.4);
 }
+#mission-dialog #mission-launch:disabled {
+  background: #e3e9d9;
+  color: var(--clearing-ink);
+  box-shadow: none;
+}
 /* Summary: what the mission asks on the left, the three facts of this departure on the right. */
 #mission-dialog #mission-summary:not([hidden]) {
   display: grid;
@@ -311,6 +316,22 @@
 }
 #mission-dialog .caprice-row small {
   font-size: max(10px, calc(var(--hu) * 1));
+}
+/* Keep the child's announcement and the effect in view above the departure. */
+@media (orientation: landscape) {
+  #mission-dialog .caprice-detail:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 12px;
+  }
+  #mission-dialog .caprice-detail > h3 {
+    grid-column: 1 / -1;
+  }
+  #mission-dialog .caprice-detail p {
+    margin: 0;
+  }
 }
 /* Scouting keeps the advice and the map on the left, the snakes of the mission on the right. */
 #mission-dialog #mission-scouting .mission-overview {

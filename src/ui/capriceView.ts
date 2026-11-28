@@ -144,7 +144,7 @@ export function bindCapricePreparation(
 ) {
   const region = make('section', { id: 'mission-caprices', className: 'caprice-rows' });
   const heading = make('h3', { id: 'mission-caprices-title', text: TEXT.caprices });
-  // Kept as the page has always had it; no code moves the focus to this title any more.
+  // The replay shortcut focuses this heading when it opens the caprices.
   heading.tabIndex = -1;
   region.setAttribute('aria-labelledby', heading.id);
   const availability = make('p');
@@ -178,14 +178,17 @@ export function bindCapricePreparation(
   dialog.addEventListener('close', speech.cancel);
   return {
     chosen: friends.chosen,
-    update(run: MissionRun, stars: number) {
+    update(run: MissionRun, stars: number, awaitingCaprice: boolean) {
       speech.cancel();
       setText(entry, TEXT.caprices);
-      availability.hidden = stars > 0;
-      setText(availability, TEXT.capricesGagneUneEtoilePourJouer);
+      availability.hidden = stars > 0 && !awaitingCaprice;
+      setText(
+        availability,
+        stars > 0 ? TEXT.reussisUnCapricePourGagnerSon : TEXT.capricesGagneUneEtoilePourJouer,
+      );
       shown = [run, stars];
       cards.show(run, stars, earned);
-      normal.setAttribute('aria-pressed', String(!run.caprice));
+      normal.setAttribute('aria-pressed', String(!run.caprice && !awaitingCaprice));
       const caprice = capriceDefinitionForRun(run);
       detail.hidden = !caprice;
       friends.show(run, caprice?.rules.kinds ?? 0);
