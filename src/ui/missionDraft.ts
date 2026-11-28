@@ -84,6 +84,7 @@ export function bindMissionDraft(
   albums?: AlbumsController,
 ) {
   const dialog = byId<HTMLDialogElement>('mission-dialog');
+  const body = dialog.querySelector<HTMLElement>('.mission-dialog-body')!;
   const launch = byId<HTMLButtonElement>('mission-launch');
   let draft: MissionRun | null = null;
   let awaitingCaprice = false;
@@ -98,6 +99,14 @@ export function bindMissionDraft(
     if (!draft) return;
     const { caprice: _, ...normal } = draft;
     show(id ? { ...normal, caprice: id } : normal, 'keep');
+    // On a short screen, reveal the choice without scrolling a keyboard focus out of view.
+    if (id) {
+      const detail = byId('caprice-detail').getBoundingClientRect();
+      const frame = body.getBoundingClientRect();
+      const focused = body.querySelector(':focus-visible');
+      const room = focused ? focused.getBoundingClientRect().top - frame.top : Infinity;
+      body.scrollTop += Math.max(0, Math.floor(Math.min(detail.bottom - frame.bottom, room)));
+    }
   }
   function chooseFriends(chosen: readonly Kind[]) {
     if (draft) showMissionScouting(draft, chosen);
@@ -141,7 +150,7 @@ export function bindMissionDraft(
     views.reset();
     if (entry === 'caprices') views.show(entry);
     dialog.scrollTop = 0;
-    dialog.querySelector('.mission-dialog-body')!.scrollTop = 0;
+    body.scrollTop = 0;
     byId(entry === 'caprices' ? 'mission-caprices-title' : 'mission-title').focus({
       preventScroll: true,
     });

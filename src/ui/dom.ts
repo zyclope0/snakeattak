@@ -9,6 +9,19 @@ import { setText } from '../i18n/dom.ts';
 export const byId = <T extends HTMLElement = HTMLElement>(id: string): T =>
   document.getElementById(id) as T;
 
+/** Keep the launch control focusable while the canvas has yet to draw its first frame. */
+export function setBoardLoading(loading: boolean): void {
+  const board = byId('game');
+  const busy = String(loading);
+  if (!board || board.getAttribute('aria-busy') === busy) return;
+  board.setAttribute('aria-busy', busy);
+  const panel = byId('loading-overlay');
+  if (panel) panel.hidden = !loading;
+  const start = byId('start');
+  if (loading) start?.setAttribute('aria-disabled', 'true');
+  else start?.removeAttribute('aria-disabled');
+}
+
 const PORTRAIT_PHONE = '(pointer: coarse) and (orientation: portrait)';
 /**
  * The width under which the page is one column (`src/styles/06-responsive.css`). A media

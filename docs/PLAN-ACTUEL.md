@@ -1,8 +1,10 @@
-# Plan actuel — 28 novembre 2026
+# Plan actuel — 29 novembre 2026
 
-Le [lot « Premier caprice »](BILAN-PREMIER-CAPRICE-0.41.0.md) rend le choix du
-défi explicite après une victoire et depuis le bouton « Jouer un caprice ».
-La prise en main par les enfants reste à observer sur le S24.
+Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
+voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
+La branche de recette réunit les PR 164 à 166 et traite les trois défauts relevés
+dans le [bilan S24](BILAN-RETOURS-S24-0.41.0.md). La reprise du sans-fin après le
+premier roi reste à observer sur le téléphone.
 
 ## État du projet
 

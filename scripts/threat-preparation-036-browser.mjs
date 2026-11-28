@@ -242,6 +242,33 @@ try {
     })),
     before,
   );
+  // The first flying snake in the classic adventure is forecast before it spawns.
+  await page.evaluate(async () => {
+    const { Game } = await import('/src/game.ts');
+    const game = new Game(36, { tacticalRulesEnabled: true });
+    game.wave = 5;
+    window.mobileInterface.session.useGame(game);
+  });
+  await page.waitForFunction(
+    () =>
+      window.mobileInterface.phaser.scene
+        .getScene('Battle')
+        .children.list.filter((c) => c.name === 'threat-marker' && c.visible).length === 6,
+  );
+  const portraits = await page.evaluate(() =>
+    window.mobileInterface.phaser.scene
+      .getScene('Battle')
+      .children.list.filter((c) => c.name === 'threat-marker' && c.visible)
+      .map((c) => c.texture.key),
+  );
+  assert.deepEqual(
+    portraits.filter((key) => key === 'serpents-roi-volant').length,
+    3,
+    `Wave 6 announces the flyer at each den, got ${portraits.join(', ')}`,
+  );
+  assert.ok(!portraits.includes('__MISSING'), 'Every forecast uses its own illustration');
+  await page.waitForFunction(() => document.querySelector('#wave-total')?.textContent === '12');
+  await page.screenshot({ path: 'artifacts/threat-preparation-036/classic-flying-812.png' });
   // Simulate every current mission with the actual UI bindings, no debug API in production.
   await page.evaluate(async () => {
     const { Game } = await import('/src/game.ts');
@@ -297,6 +324,7 @@ try {
         checks: [
           'illustrated routes',
           'honest species',
+          'flying portraits before the classic sixth wave',
           'current-wave refresh',
           'available advice',
           'no RNG/gold change',

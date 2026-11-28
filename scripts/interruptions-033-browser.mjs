@@ -51,6 +51,70 @@ try {
     await delay(100);
   }
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const early = await browser.newPage({
+    locale: 'fr-CH',
+    viewport: { width: 780, height: 360 },
+    hasTouch: true,
+  });
+  early.on('pageerror', (e) => errors.push(e.message));
+  let blockAsset = true;
+  await early.route(
+    (url) => url.pathname.endsWith('/strongholds.webp') && !url.searchParams.has('import'),
+    (route) => (blockAsset ? route.abort() : route.continue()),
+  );
+  await early.goto(origin + '/' + fixture + '?early-departure');
+  await early.waitForFunction(() => window.mobileInterface?.phaser.loop.frame > 4);
+  assert.equal(
+    await early.evaluate(() => window.mobileInterface.phaser.scene.isActive('Battle')),
+    true,
+    'A departure between scene creation and the first Phaser frame must wake the battle',
+  );
+  assert.equal(
+    await early.evaluate(() => window.loadingAtDeparture),
+    true,
+    'The loading panel covers the board as soon as the battle opens',
+  );
+  await early.locator('#loading-retry').waitFor();
+  assert.equal(await early.locator('#game').getAttribute('aria-busy'), 'true');
+  assert.equal(
+    await early.locator('#start').evaluate((start) => {
+      start.click();
+      return window.mobileInterface.session.game.wave;
+    }),
+    0,
+    'Launch must leave the first wave untouched while the board is unavailable',
+  );
+  assert.equal(await early.locator('#start').isDisabled(), true);
+  const renderListeners = await early.evaluate(() => {
+    const scene = window.mobileInterface.phaser.scene.getScene('Battle');
+    scene.sys.setVisible(false);
+    return scene.events.listenerCount('render');
+  });
+  blockAsset = false;
+  await early.locator('#loading-retry').click();
+  await early.waitForFunction(() => window.mobileInterface.phaser.textures.exists('strongholds'));
+  const loadedAt = await early.evaluate(() => window.mobileInterface.phaser.loop.frame);
+  await early.waitForFunction(
+    (frame) => window.mobileInterface.phaser.loop.frame > frame + 6,
+    loadedAt,
+  );
+  assert.equal(await early.locator('#game').getAttribute('aria-busy'), 'true');
+  assert.equal(
+    await early.evaluate(() =>
+      window.mobileInterface.phaser.scene.getScene('Battle').events.listenerCount('render'),
+    ),
+    renderListeners,
+    'Skipped renders do not accumulate listeners',
+  );
+  await early.evaluate(() =>
+    window.mobileInterface.phaser.scene.getScene('Battle').sys.setVisible(true),
+  );
+  await early.locator('#game[aria-busy="false"] canvas').waitFor();
+  assert.equal(await early.locator('#loading-overlay').isHidden(), true);
+  await early.locator('#start').click();
+  assert.equal(await early.evaluate(() => window.mobileInterface.session.game.wave), 1);
+  await early.close();
+  checks.push('first departure before the Phaser loop, loading failure and retry');
   for (const [width, height, touch] of [
     [812, 375, true],
     [1280, 800, false],

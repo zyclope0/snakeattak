@@ -211,6 +211,76 @@ async function chooseHowToPlayRefuge(page, text, check, where) {
   );
 }
 
+/** The longer shell effect from the S24 recording must be readable before departure. */
+async function checkShellDetails(openAt, check, capture) {
+  const save = family([3], []);
+  const screens = [[568, 320, systemBars], ...grid.filter(([width]) => width >= 780)];
+  for (const [w, h, insets] of screens)
+    for (const language of w === 568 ? ['fr'] : ['fr', 'en']) {
+      const page = await openAt(w, h, insets, language, save.raw);
+      try {
+        // Android can have a local French voice, which adds a full-size button to this card.
+        await page.evaluate(() => {
+          speechSynthesis.getVoices = () => [{ localService: true, lang: 'fr-CH' }];
+        });
+        await showHomePage(page, 'missions');
+        await page.locator('[data-mission-card="refuge"]').click();
+        await page.locator('[data-preparation="caprices"]').click();
+        await page.evaluate(() => document.fonts.ready);
+        const card = page.locator('[data-caprice="refuge-createur-moyen"]');
+        const where = `${w}×${h}${insets ? ' with system margins' : ''} ${language}`;
+        if (w === 568) {
+          await page.keyboard.press('Tab');
+          await card.focus();
+          await page.keyboard.press('Enter');
+          const kept = await card.evaluate((button) => {
+            const frame = button.closest('.mission-dialog-body').getBoundingClientRect();
+            const box = button.getBoundingClientRect();
+            return (
+              button === document.activeElement &&
+              button.matches(':focus-visible') &&
+              button.getAttribute('aria-pressed') === 'true' &&
+              box.top >= frame.top - 0.5 &&
+              box.bottom <= frame.bottom + 0.5
+            );
+          });
+          check(kept, `selecting with Enter keeps keyboard focus visible at ${where}`);
+          continue;
+        }
+        await card.tap();
+        const fit = await page.locator('#mission-dialog').evaluate((dialog) => {
+          const body = dialog.querySelector('.mission-dialog-body').getBoundingClientRect();
+          const footer = dialog.querySelector('.mission-dialog-actions').getBoundingClientRect();
+          const inside = (r) =>
+            r.top >= body.top - 0.5 && r.bottom <= Math.min(body.bottom, footer.top) + 0.5;
+          const title = dialog.querySelector('#caprice-detail h3');
+          const quote = dialog.querySelector('#caprice-announce');
+          const effect = dialog.querySelector('#caprice-detail > p');
+          const listen = dialog.querySelector('#caprice-listen').getBoundingClientRect();
+          const launch = dialog.querySelector('#mission-launch').getBoundingClientRect();
+          return {
+            title: [title.lang, title.textContent],
+            quote: [quote.lang, quote.textContent],
+            effect: effect.textContent,
+            whole: [title, quote, effect].every((node) => inside(node.getBoundingClientRect())),
+            listen: inside(listen) && listen.height >= 48,
+            launch: launch.top >= footer.top && launch.bottom <= innerHeight && launch.height >= 48,
+          };
+        });
+        assert.deepEqual(fit.title, ['fr', 'Les carapaces']);
+        assert.deepEqual(fit.quote, ['fr', 'Lents, mais durs comme des pierres !']);
+        assert.match(fit.effect, language === 'fr' ? /font plus mal\.$/ : /hurt more\.$/);
+        check(
+          fit.whole && fit.listen && fit.launch,
+          `complete shell effect and full-size departure before scrolling by hand: ${where} ${JSON.stringify(fit)}`,
+        );
+        if (language === 'fr' && insets) await capture(page, 'caprices-carapaces-s24');
+      } finally {
+        await page.close();
+      }
+    }
+}
+
 /** Every mission card, as a child sees it: its row of stickers, where it sits, what it says. */
 const cardStates = (page) =>
   page.locator('#mission-cards .mission-card').evaluateAll((cards) =>
@@ -320,6 +390,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
   }
 
   await checkStarReplay(openAt, check, capture);
+  await checkShellDetails(openAt, check, capture);
 
   // 1. Mission cards: six sticker places under the stars of every mission that can be played.
   for (const [w, h, insets] of grid)
