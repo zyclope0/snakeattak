@@ -90,6 +90,16 @@ comparés. La mesure reste limitée à ces versions et à cet échantillon.
 
 Cinq répétitions par version, 1 800 pas mesurés par scène, mêmes empreintes
 finales. Ces mesures ne représentent ni le rendu ni les performances sur S24.
-La recette physique reste à faire dans « Serpents (test) » avec le camp d’essai
-après le premier roi. Choisir le cadeau, fermer complètement l’application,
-revenir au camp et vérifier le cadeau et la vague 13 avant de la lancer.
+
+`npm run verify` passe avec 1 119 tests. Les recettes navigateur, missions et
+sans-fin passent aussi. `npm run test:locale` valide 529 contrôles bilingues et
+`npm run test:mobile-menus` en valide 7 620 sur les menus mobiles et le Voyage.
+`npm run test:saves:update` vérifie la reprise d’une sauvegarde du build 63.
+
+L’APK de test est signé avec la clé de débogage et utilise l’identifiant
+`com.conqueteserpents.famille.test`. Sur les fichiers extraits de cet APK,
+un essai hors ligne a retrouvé les 12 alliés et les 452 pièces du camp importé,
+conservé le cadeau Longue-vue après relance de la page et lancé la vague 13.
+L’installation et le tactile restent à essayer sur le S24 dans « Serpents
+(test) ». Importer le camp d’essai après le premier roi, choisir le cadeau,
+fermer complètement l’application, puis revenir au camp et lancer la vague 13.
