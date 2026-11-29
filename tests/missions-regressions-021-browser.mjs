@@ -75,6 +75,7 @@ try {
     'Reprendre après défaite retrouve le dernier camp préparé',
   );
   assert.equal(await page.locator('#wave').innerText(), '2');
+  await page.locator('#game[aria-busy="false"] canvas').waitFor();
   assert.ok(await page.locator('#start').isEnabled());
   console.log('Régressions: import rafraîchi et camp retrouvé après défaite OK.');
 } finally {
