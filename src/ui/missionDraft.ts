@@ -14,6 +14,7 @@ import { portraitStyle } from '../art.ts';
 import { byId } from './dom.ts';
 import { originalRulesLabel, portrait } from './gameParts.ts';
 import * as TEXT from '../texts/fr/missionScreens.ts';
+import { cEstParti2, choisisUnCaprice, jouerCeCaprice } from '../texts/fr/missionLaunch.ts';
 import { fill } from '../texts/fill.ts';
 import { assaults, freshSeed, lands, nests } from './missionWords.ts';
 
@@ -83,7 +84,10 @@ export function bindMissionDraft(
   albums?: AlbumsController,
 ) {
   const dialog = byId<HTMLDialogElement>('mission-dialog');
+  const body = dialog.querySelector<HTMLElement>('.mission-dialog-body')!;
+  const launch = byId<HTMLButtonElement>('mission-launch');
   let draft: MissionRun | null = null;
+  let awaitingCaprice = false;
   const legacyLabel = originalRulesLabel('mission-original-rules', byId('mission-title'));
   const stars = (run: MissionRun) => progress.state.bestStars[run.missionId] ?? 0;
   const allowed = (run: MissionRun) =>
@@ -94,7 +98,15 @@ export function bindMissionDraft(
   function chooseCaprice(id?: string) {
     if (!draft) return;
     const { caprice: _, ...normal } = draft;
-    show(id ? { ...normal, caprice: id } : normal, false);
+    show(id ? { ...normal, caprice: id } : normal, 'keep');
+    // On a short screen, reveal the choice without scrolling a keyboard focus out of view.
+    if (id) {
+      const detail = byId('caprice-detail').getBoundingClientRect();
+      const frame = body.getBoundingClientRect();
+      const focused = body.querySelector(':focus-visible');
+      const room = focused ? focused.getBoundingClientRect().top - frame.top : Infinity;
+      body.scrollTop += Math.max(0, Math.floor(Math.min(detail.bottom - frame.bottom, room)));
+    }
   }
   function chooseFriends(chosen: readonly Kind[]) {
     if (draft) showMissionScouting(draft, chosen);
@@ -111,11 +123,17 @@ export function bindMissionDraft(
   const views = bindMissionPreparation(dialog, helpPoint);
 
   /** Opens the preparation on this departure, or refreshes it in place. */
-  function show(run: MissionRun, resetScroll = true) {
+  function show(run: MissionRun, entry: 'summary' | 'caprices' | 'keep' = 'summary') {
     if (!allowed(run)) return;
     draft = run;
+    awaitingCaprice = entry === 'caprices' && !run.caprice;
+    launch.disabled = awaitingCaprice;
+    setDisplayText(
+      launch,
+      awaitingCaprice ? choisisUnCaprice : run.caprice ? jouerCeCaprice : cEstParti2,
+    );
     legacyLabel.hidden = run.balance === 2;
-    preparation.update(run, stars(run));
+    preparation.update(run, stars(run), awaitingCaprice);
     views.offerFriends(friendsViewHasContent(run, albums?.state.children.length ?? 0));
     showCode(run);
     describeRun(run, actions.canResume(), !!progress.lastRun(run.missionId));
@@ -125,31 +143,33 @@ export function bindMissionDraft(
     dialog.dataset.run = JSON.stringify(run);
     if (!dialog.open) dialog.showModal();
     changed();
-    if (resetScroll) rewind();
+    if (entry !== 'keep') rewind(entry);
   }
-  /** A new departure starts on the first view, at the top, the title in focus. */
-  function rewind() {
+  /** A new departure starts at the top of the requested view, with its title in focus. */
+  function rewind(entry: 'summary' | 'caprices') {
     views.reset();
+    if (entry === 'caprices') views.show(entry);
     dialog.scrollTop = 0;
-    dialog.querySelector('.mission-dialog-body')!.scrollTop = 0;
-    byId('mission-title').focus({ preventScroll: true });
+    body.scrollTop = 0;
+    byId(entry === 'caprices' ? 'mission-caprices-title' : 'mission-title').focus({
+      preventScroll: true,
+    });
   }
   /** Opens the preparation straight on the caprices of this departure, for who comes for one. */
   function showCaprices(run: MissionRun) {
-    show(run);
-    if (draft === run) views.show('caprices');
+    show(run, 'caprices');
   }
 
   byId('mission-close').onclick = () => dialog.close();
   byId('mission-reroll').onclick = () => {
-    if (draft) show(drawAgain(draft));
+    if (draft) show(drawAgain(draft), awaitingCaprice ? 'caprices' : 'summary');
   };
   byId('mission-retry').onclick = () => {
     const previous = draft && progress.lastRun(draft.missionId);
     if (previous) show(previous);
   };
-  byId('mission-launch').onclick = () => {
-    if (!draft || !allowed(draft)) return;
+  launch.onclick = () => {
+    if (!draft || awaitingCaprice || !allowed(draft)) return;
     if (actions.launch(draft, preparation.chosen()) !== false) dialog.close();
   };
   return { show, showCaprices, allowed };

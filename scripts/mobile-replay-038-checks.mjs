@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { checkClearing, clearingState } from './mobile-home-clearing-checks.mjs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
-import { chooseLanguage, showHomePage } from '../tests/browser-entry.mjs';
+import { chooseLanguage, leaveBattle, showHomePage } from '../tests/browser-entry.mjs';
 import { capricesForMission } from '../src/caprices.ts';
 import { createCapriceAlbums } from '../src/capriceAlbums.ts';
 import { writeFamilyBackup } from '../src/familyBackup.ts';
@@ -9,7 +9,7 @@ import { MISSIONS } from '../src/missions.ts';
 import { createMissionProgress } from '../src/missionProgress.ts';
 import { createCareer } from '../src/progression.ts';
 import { capriceStickerName } from '../src/ui/capriceIcons.ts';
-import { capriceToPlay, missionStickers } from '../src/ui/stickerGoals.ts';
+import { stickerGoal, missionStickers } from '../src/ui/stickerGoals.ts';
 
 const FAMILY = 'conquete-serpents:family:v1';
 const LANGUAGE = 'conquete-serpents:language:v1';
@@ -57,6 +57,9 @@ const TEXT = {
     another: 'Un autre caprice',
     play: 'Jouer',
     playCaprice: 'Jouer un caprice',
+    chooseCaprice: 'Choisis un caprice',
+    launchCaprice: 'Jouer ce caprice',
+    launchNormal: 'C’est parti !',
     homeLeft: (n) => `Il te reste ${n} autocollants à gagner.`,
     replayMission: (name) => `Rejouer la mission : ${name}`,
     nextMission: (name) => `Prochaine mission : ${name}`,
@@ -71,6 +74,9 @@ const TEXT = {
     another: 'Another caprice',
     play: 'Play',
     playCaprice: 'Play a caprice',
+    chooseCaprice: 'Choose a caprice',
+    launchCaprice: 'Play this caprice',
+    launchNormal: "Let's go!",
     homeLeft: (n) => `You have ${n} stickers left to earn.`,
     earned: '✓ Earned',
   },
@@ -153,6 +159,127 @@ const setMargins = (page, insets) =>
       );
   }, insets);
 const saved = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), FAMILY);
+
+/** An unset choice and an explicit choice of the normal mission have the same run, not the same button. */
+async function pendingCaprice(page, text, check, where) {
+  const launch = page.locator('#mission-launch');
+  const label = (await launch.innerText()).trim();
+  const disabled = await launch.isDisabled();
+  const normal = await page.locator('#mission-normal').getAttribute('aria-pressed');
+  const selected = await page.locator('[data-caprice][aria-pressed="true"]').count();
+  check(
+    disabled && label === text.chooseCaprice && normal === 'false' && selected === 0,
+    `${where}: waits for a choice (${JSON.stringify({ disabled, label, normal, selected })})`,
+  );
+}
+
+async function chooseHowToPlayRefuge(page, text, check, where) {
+  const dialog = page.locator('#mission-dialog');
+  const run = async () => JSON.parse(await dialog.getAttribute('data-run'));
+  const launch = page.locator('#mission-launch');
+  const normal = page.locator('#mission-normal');
+  const caprice = page.locator('[data-caprice="refuge-petit"]');
+  await caprice.click();
+  check(
+    (await run()).caprice === 'refuge-petit' &&
+      (await caprice.getAttribute('aria-pressed')) === 'true' &&
+      (await normal.getAttribute('aria-pressed')) === 'false' &&
+      (await dialog.locator('#caprice-detail h3').innerText()) === 'Serpents pressés' &&
+      (await dialog.locator('#caprice-announce').innerText()) ===
+        'On arrive tous en même temps !' &&
+      (await launch.isEnabled()) &&
+      (await launch.innerText()).trim() === text.launchCaprice,
+    `${where}: selecting Serpents pressés opens the caprice departure in the child's words`,
+  );
+  check(
+    await dialog.locator('#caprice-detail > p').evaluate((explanation) => {
+      const body = explanation.closest('.mission-dialog-body');
+      const textBounds = explanation.getBoundingClientRect();
+      const bodyBounds = body.getBoundingClientRect();
+      return textBounds.top >= bodyBounds.top && textBounds.bottom <= bodyBounds.bottom;
+    }),
+    `${where}: the explanation is visible before launch at 780 × 360`,
+  );
+  await normal.click();
+  check(
+    !(await run()).caprice &&
+      (await normal.getAttribute('aria-pressed')) === 'true' &&
+      (await caprice.getAttribute('aria-pressed')) === 'false' &&
+      (await launch.isEnabled()) &&
+      (await launch.innerText()).trim() === text.launchNormal,
+    `${where}: a normal departure starts only after that is chosen`,
+  );
+}
+
+/** The longer shell effect from the S24 recording must be readable before departure. */
+async function checkShellDetails(openAt, check, capture) {
+  const save = family([3], []);
+  const screens = [[568, 320, systemBars], ...grid.filter(([width]) => width >= 780)];
+  for (const [w, h, insets] of screens)
+    for (const language of w === 568 ? ['fr'] : ['fr', 'en']) {
+      const page = await openAt(w, h, insets, language, save.raw);
+      try {
+        // Android can have a local French voice, which adds a full-size button to this card.
+        await page.evaluate(() => {
+          speechSynthesis.getVoices = () => [{ localService: true, lang: 'fr-CH' }];
+        });
+        await showHomePage(page, 'missions');
+        await page.locator('[data-mission-card="refuge"]').click();
+        await page.locator('[data-preparation="caprices"]').click();
+        await page.evaluate(() => document.fonts.ready);
+        const card = page.locator('[data-caprice="refuge-createur-moyen"]');
+        const where = `${w}×${h}${insets ? ' with system margins' : ''} ${language}`;
+        if (w === 568) {
+          await page.keyboard.press('Tab');
+          await card.focus();
+          await page.keyboard.press('Enter');
+          const kept = await card.evaluate((button) => {
+            const frame = button.closest('.mission-dialog-body').getBoundingClientRect();
+            const box = button.getBoundingClientRect();
+            return (
+              button === document.activeElement &&
+              button.matches(':focus-visible') &&
+              button.getAttribute('aria-pressed') === 'true' &&
+              box.top >= frame.top - 0.5 &&
+              box.bottom <= frame.bottom + 0.5
+            );
+          });
+          check(kept, `selecting with Enter keeps keyboard focus visible at ${where}`);
+          continue;
+        }
+        await card.tap();
+        const fit = await page.locator('#mission-dialog').evaluate((dialog) => {
+          const body = dialog.querySelector('.mission-dialog-body').getBoundingClientRect();
+          const footer = dialog.querySelector('.mission-dialog-actions').getBoundingClientRect();
+          const inside = (r) =>
+            r.top >= body.top - 0.5 && r.bottom <= Math.min(body.bottom, footer.top) + 0.5;
+          const title = dialog.querySelector('#caprice-detail h3');
+          const quote = dialog.querySelector('#caprice-announce');
+          const effect = dialog.querySelector('#caprice-detail > p');
+          const listen = dialog.querySelector('#caprice-listen').getBoundingClientRect();
+          const launch = dialog.querySelector('#mission-launch').getBoundingClientRect();
+          return {
+            title: [title.lang, title.textContent],
+            quote: [quote.lang, quote.textContent],
+            effect: effect.textContent,
+            whole: [title, quote, effect].every((node) => inside(node.getBoundingClientRect())),
+            listen: inside(listen) && listen.height >= 48,
+            launch: launch.top >= footer.top && launch.bottom <= innerHeight && launch.height >= 48,
+          };
+        });
+        assert.deepEqual(fit.title, ['fr', 'Les carapaces']);
+        assert.deepEqual(fit.quote, ['fr', 'Lents, mais durs comme des pierres !']);
+        assert.match(fit.effect, language === 'fr' ? /font plus mal\.$/ : /hurt more\.$/);
+        check(
+          fit.whole && fit.listen && fit.launch,
+          `complete shell effect and full-size departure before scrolling by hand: ${where} ${JSON.stringify(fit)}`,
+        );
+        if (language === 'fr' && insets) await capture(page, 'caprices-carapaces-s24');
+      } finally {
+        await page.close();
+      }
+    }
+}
 
 /** Every mission card, as a child sees it: its row of stickers, where it sits, what it says. */
 const cardStates = (page) =>
@@ -262,6 +389,9 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
     return page;
   }
 
+  await checkStarReplay(openAt, check, capture);
+  await checkShellDetails(openAt, check, capture);
+
   // 1. Mission cards: six sticker places under the stars of every mission that can be played.
   for (const [w, h, insets] of grid)
     for (const language of ['fr', 'en'])
@@ -317,7 +447,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
       }
 
   // 2. The home once the six missions are won: one sentence and one action, to a caprice.
-  const goal = capriceToPlay(finished.stars, (id) => finished.stickers.includes(id));
+  const goal = stickerGoal(finished.stars, (id) => finished.stickers.includes(id));
   const goalMission = MISSIONS.find(({ id }) => id === goal.missionId);
   const goalEarned = capricesForMission(goal.missionId).filter((c) =>
     finished.stickers.includes(c.id),
@@ -369,6 +499,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
       if (language === 'fr' && !insets) await capture(page, `replay-home-${w}x${h}`);
       await page.locator('#home-primary').click();
       const dialog = page.locator('#mission-dialog');
+      await dialog.waitFor();
       check(
         (await dialog.evaluate((d) => d.open)) &&
           (await dialog.getAttribute('data-preparation-view')) === 'caprices',
@@ -379,6 +510,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
         run.missionId === goal.missionId && !run.caprice,
         `preparation is the first mission with a sticker to earn, no caprice chosen: ${where}`,
       );
+      await pendingCaprice(page, text, check, `home ${where}`);
       if (language === 'fr')
         check(
           (await page.locator('#mission-title').innerText()) === goalMission.name,
@@ -517,6 +649,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
           );
           await page.locator('#mission-caprice-replay').click();
           const dialog = page.locator('#mission-dialog');
+          await dialog.waitFor();
           const run = JSON.parse(await dialog.getAttribute('data-run'));
           check(
             (await dialog.evaluate((d) => d.open)) &&
@@ -528,6 +661,22 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
             run.missionId === new URLSearchParams(result.query).get('mission') && !run.caprice,
             `${result.name} ${language}: same mission, the caprice still to choose`,
           );
+          const entry = `${result.name} ${language}`;
+          await pendingCaprice(page, text, check, entry);
+          if (result.name === 'mission won') {
+            await dialog.locator('[data-preparation="options"]').click();
+            await page.locator('#mission-reroll').click();
+            const next = JSON.parse(await dialog.getAttribute('data-run'));
+            check(
+              next.missionId === run.missionId && next.layout !== run.layout && !next.caprice,
+              `${entry}: a new draw changes the terrain, without deciding how to play`,
+            );
+            await pendingCaprice(page, text, check, `${entry} after a new draw`);
+            await dialog.locator('[data-preparation="caprices"]').click();
+            await chooseHowToPlayRefuge(page, text, check, entry);
+            await page.locator('#mission-close').click();
+            check(await dialog.isHidden(), `${entry}: return closes the preparation`);
+          }
           check(
             (await page.locator('[data-caprice][data-earned="true"]').count()) === result.earned,
             `${result.name} ${language}: the caprices already won are marked`,
@@ -548,4 +697,70 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
     await rm(FIXTURE, { force: true });
   }
   check(errors.length === 0, JSON.stringify(errors));
+}
+
+/** Once the campaign is won, stars can be the last step before a new sticker. */
+async function checkStarReplay(openAt, check, capture) {
+  const waiting = family(
+    [1, 3, 3, 3, 3, 3],
+    [
+      'refuge-petit',
+      'refuge-createur-petit',
+      ...allStickers.filter((id) => !id.startsWith('refuge-')),
+    ],
+  );
+  for (const [language, button, mission, stars] of [
+    ['fr', 'Rejouer', 'Le refuge', '2 étoiles'],
+    ['en', 'Replay', 'The Refuge', '2 stars'],
+  ]) {
+    const page = await openAt(780, 360, null, language, waiting.raw);
+    try {
+      const primary = page.locator('#home-primary');
+      const label = (await primary.innerText()).trim();
+      const caption = (await page.locator('#home-next-mission').innerText()).trim();
+      const before = await saved(page);
+      assert.deepEqual(before, JSON.parse(waiting.raw), `${language}: home keeps the save`);
+      await capture(page, `replay-stars-${language}-780x360`);
+
+      await primary.click();
+      await page.locator('#start').waitFor({ state: 'visible' });
+      const after = await saved(page);
+      const runs = Object.values(after.missions.lastRuns);
+      check(
+        label === button &&
+          caption.includes(mission) &&
+          caption.includes(stars) &&
+          runs.length === 1 &&
+          runs[0].missionId === 'refuge' &&
+          !runs[0].caprice &&
+          !(await page.locator('#mission-dialog').isVisible()),
+        `${language}: ${JSON.stringify({ label, caption, runs })} should lead to a normal Refuge replay`,
+      );
+      assert.deepEqual(
+        after.missions.bestStars,
+        waiting.stars,
+        `${language}: no stars awarded yet`,
+      );
+      assert.deepEqual(
+        after.albums.children,
+        before.albums.children,
+        `${language}: book unchanged`,
+      );
+      await leaveBattle(page);
+      await primary.waitFor();
+      check(
+        (await primary.innerText()).trim() === (language === 'fr' ? 'Reprendre' : 'Resume'),
+        `${language}: the open camp takes priority over the sticker goal`,
+      );
+      await primary.click();
+      await page.locator('#start').waitFor({ state: 'visible' });
+      assert.deepEqual(
+        (await saved(page)).missions.lastRuns,
+        after.missions.lastRuns,
+        `${language}: resumed the same departure`,
+      );
+    } finally {
+      await page.close();
+    }
+  }
 }

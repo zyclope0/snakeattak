@@ -7,6 +7,8 @@ import {
 
 export const prochaineVague = 'Prochaine vague';
 export const vagueEnCours = 'Vague en cours';
+export const prochaineVagueNN = 'Prochaine vague · {0} · {1}';
+export const vagueEnCoursNN = 'Vague en cours · {0} · {1}';
 export const leCampEstTombe = 'Le camp est tombé';
 export const missionReussie2 = 'Mission réussie !';
 export const tesAlliesOntTenuRetrouveLaCarte =
@@ -29,6 +31,7 @@ export const pourCommencerEssaieUneMassueOuUn =
 export const n3TonAllieEstPret = '3 · Ton allié est prêt !';
 export const lanceLaVagueTesAlliesSeDeplaceront =
   'Lance la vague. Tes alliés se déplaceront et combattront tout seuls.';
+export const tesAlliesSeBattentSeuls = 'Tes alliés se battent seuls.';
 export const leRoiPrepareSonCrachat = 'Le roi prépare son crachat';
 export const leCercleAuSolIndiqueLaZoneQuiSera =
   'Le cercle au sol indique la zone qui sera touchée. Surveille tes alliés sur cette voie.';

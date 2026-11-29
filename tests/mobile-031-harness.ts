@@ -6,12 +6,14 @@ import { createMissionRun } from '../src/missions.ts';
 import { BattleScene } from '../src/render/BattleScene.ts';
 import { bindControls } from '../src/ui/controls.ts';
 import { bindBoardResize } from '../src/render/boardResize.ts';
+import { createScreens } from '../src/boot/screens.ts';
 import '../src/style.css';
 import '../src/ui/mobileMenus.css';
-// This fixture enters battle directly, without main.ts and its screen switch.
-document.getElementById('app')!.hidden = false;
+const earlyDeparture = new URLSearchParams(location.search).has('early-departure');
+document.getElementById('app')!.hidden = earlyDeparture;
 const session = new Session(2026);
 session.useGame(new Game(2026, undefined, createMissionRun('refuge', 2026)));
+if (earlyDeparture) session.screen = 'home';
 const refresh = bindControls(session);
 refresh();
 const phaser = new Phaser.Game({
@@ -25,3 +27,15 @@ const phaser = new Phaser.Game({
 });
 bindBoardResize(phaser, document.getElementById('game')!);
 Object.assign(window, { mobileInterface: { session, phaser } });
+if (earlyDeparture) {
+  const screens = createScreens(() => {});
+  screens.attach(phaser);
+  // Select a departure after the scene has been created at home, before the first Phaser frame.
+  phaser.events.once('ready', () => {
+    session.screen = 'battle';
+    screens.show(false);
+    Object.assign(window, {
+      loadingAtDeparture: !document.getElementById('loading-overlay')!.hidden,
+    });
+  });
+}

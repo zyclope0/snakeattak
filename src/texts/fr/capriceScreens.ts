@@ -4,6 +4,7 @@ export const missionsDuCarnet = 'Missions du carnet';
 export const monCarnetDeCaprices = 'Mon carnet de caprices';
 export const fermer = 'Fermer';
 export const reussisUnCapricePourGagnerSon = 'Réussis un caprice pour gagner son autocollant.';
+export const viseNEtoilesN = 'Vise {0} étoiles · {1}';
 export const carnetChoisi = 'Carnet choisi';
 export const autocollantGagne = '✓ Autocollant gagné';
 export const aDecouvrir = 'À découvrir';

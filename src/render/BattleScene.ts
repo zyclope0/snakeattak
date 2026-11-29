@@ -113,8 +113,11 @@ export class BattleScene extends Phaser.Scene {
     if (this.session.screen !== 'home') this.assets.preload(this.session.game);
   }
   create() {
-    if (this.session.screen === 'home') this.scene.sleep();
-    else if (this.assets.ready(this.session.game)) this.createBattle();
+    this.events.once(Phaser.Scenes.Events.CREATE, () => {
+      // Phaser marks the scene running after create(). Sleep now, so an early departure
+      // can wake it immediately instead of racing a queued sleep on the first frame.
+      if (this.session.screen === 'home') this.sys.sleep();
+    });
   }
   /** Phaser shows objects of equal depth in the order they are created here. */
   private createBattle() {
@@ -156,7 +159,6 @@ export class BattleScene extends Phaser.Scene {
     this.createResultOverlay();
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.pressBoard(pointer));
     this.onChange();
-    if (this.session.screen === 'home') this.scene.sleep();
   }
   /** A layer that arrived after the game: drawn now, and again on every board made later. */
   addLayer(make: MakeLayer) {
@@ -309,6 +311,7 @@ export class BattleScene extends Phaser.Scene {
     this.juice.draw(this.presentation, reduced);
     if (this.session.selected) this.drawPlacement(game, this.session.selected);
     this.drawResult(game, reduced);
+    this.assets.afterDraw();
     this.refreshHud(delta);
     this.meter?.frame(
       performance.now(),

@@ -303,7 +303,7 @@ export const copier = 'Copier';
 export const retrouverMonDernierDepart = 'Retrouver mon dernier départ';
 export const tonCampClassiqueEstConserveCe =
   'Ton camp classique est conservé. Ce départ remplace l’expédition en cours ; les étoiles et tes favoris restent.';
-export const cEstParti2 = 'C’est parti !';
+export { cEstParti2 } from './missionLaunch.ts';
 export const autreDepart = 'Autre départ';
 export const retour = 'Retour';
 export const recommencerLAventure = 'Recommencer l’aventure ?';

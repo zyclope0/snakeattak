@@ -1,14 +1,28 @@
-# Plan actuel — 28 novembre 2026
+# Plan actuel — 29 novembre 2026
+
+Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
+voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
+La branche de recette réunit les PR 164 à 166 et traite les trois défauts relevés
+dans le [bilan S24](BILAN-RETOURS-S24-0.41.0.md). La reprise du sans-fin après le
+premier roi reste à observer sur le téléphone.
 
 ## État du projet
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                           |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` audité à `9652233` (PR 162). [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46125045295). La PR consigne 1 104 tests unitaires, 44 recettes et 120 simulations reproductibles.                                       |
+| Code et CI               | `main` à `041940e` (PR 163), avec 1 109 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46139989255).                                                                                                  |
 | Site public              | **0.41.0**, commit `9652233`, vérifié dans [version.json](https://snakeattacktd.com/version.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46127029232). Le site est sans publicité.                      |
 | Android                  | **0.41.0 / build 65** construit et signé le 28 novembre depuis `077eb7a`. Recette native en attente. D'après le parent, le build **64** était installé sur le S24 le 22 novembre. Des essais ultérieurs ont été réalisés sur des APK de test isolés. |
 | Google Play              | La piste fermée **Alpha** existe. La dernière promotion documentée est celle du build **63** le 20 novembre. Le statut actuel de la piste et la disponibilité du code 65 restent à relire dans la Console.                                           |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                                |
+
+## Lot « Lire la bataille »
+
+Le lot met la première consigne du Refuge sur le plateau, rapproche les repères
+de voie de leurs antres et ajuste le panneau « Dangers » en paysage. Le sans-fin
+affiche le même numéro de vague dans le briefing et dans « Dangers ». Un filet
+sombre sépare mieux les serpents qui se croisent. Le compte rendu et la recette
+du S24 figurent dans le [bilan du lot](BILAN-LISIBILITE-0.41.0.md).
 
 ## Passation depuis le build 64
 
@@ -20,13 +34,17 @@
 
 ## Feuille de route
 
+Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
+mission et le nombre d’étoiles à viser quand les seuls autocollants restants
+demandent un caprice encore fermé.
+
 | Ordre                                      | Travail et dépendances                                                                                                                                                                                                 | Critère de fin                                                                                                                                                                                                           |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                                                           |
 | **P0 — Qualifier le build 65**             | AAB et APK signés contrôlés au commit `077eb7a`. Terminer la [recette native](ANDROID-BUILD-65.md) sur appareil ou émulateur accéléré.                                                                                 | AAB, APK dérivé, manifeste et empreintes traçables. Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes préservées lors d'une mise à jour à signature identique. |
 | **P1 — Mettre à jour Alpha**               | Relire la piste, les pays, le groupe et le dernier code utilisé dans Play Console. Après qualification, importer l'AAB correspondant et les [notes FR/EN](BILAN-0.41.0.md#notes-de-version-google-play).               | Le nouveau code est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes. L'état de la piste est consigné.                                                                            |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact.                 | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)                                                |
-| **P2 — Jouer sur le S24 avec les enfants** | Après validation de l'APK, suivre une mission, trouver une pomme, revenir d'un combat spécial, puis reprendre une partie sans fin v1 et en démarrer une v2.                                                            | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent.                                   |
+| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1 et v2.                                            | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent.                                   |
 | **P3 — Réduire la dette restante**         | Mesurer les décisions d'IA liées à `Math.exp` sous Chromium et WebKit. Raccourcir les fonctions d'interface à partir de régressions reproductibles. Réexaminer Phaser à part après résolution du démarrage du plateau. | Pour chaque lot, résultat mesuré avant/après, empreintes moteur préservées, budgets web et Android respectés et plateau jouable en développement comme en production.                                                    |
 
 ## Mode d'emploi

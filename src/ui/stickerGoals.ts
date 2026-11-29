@@ -1,47 +1,11 @@
-import { CAPRICE_UNLOCK_STARS, capricesForMission, capriceUnlocked } from '../caprices.ts';
-import type { CapriceDefinition } from '../caprices.ts';
-import { MISSIONS } from '../missions.ts';
+import { capriceProgressGoal } from '../capriceProgress.ts';
+import type { StickerEarned, StickerTally } from '../capriceProgress.ts';
 import type { MissionId } from '../missions.ts';
 import * as TEXT from '../texts/fr/capriceScreens.ts';
 import { fill } from '../texts/fill.ts';
 
-/** Tells whether the sticker of a caprice is already in the book that is looked at. */
-export type StickerEarned = (capriceId: string) => boolean;
-
-/**
- * Presentation only: what a mission still has to offer once it is won. It reads the stars
- * and the sticker book; the caprices, their unlocking and the book stay where they are.
- */
-export type StickerTally = {
-  /** The six caprices of the mission, in the order of the book's page. */
-  slots: readonly { caprice: CapriceDefinition; earned: boolean }[];
-  earned: number;
-  left: number;
-  /** Stickers still to earn whose caprice is open with the stars won. */
-  playable: number;
-  /** Stars that open the first caprice still closed among those to earn; 0 when none is. */
-  starsToOpen: number;
-};
-
-export function missionStickers(
-  missionId: MissionId,
-  stars: number,
-  earned: StickerEarned,
-): StickerTally {
-  const slots = capricesForMission(missionId).map((caprice) => ({
-    caprice,
-    earned: earned(caprice.id),
-  }));
-  const waiting = slots.filter((slot) => !slot.earned).map((slot) => slot.caprice.tier);
-  const closed = waiting.filter((tier) => !capriceUnlocked(tier, stars));
-  return {
-    slots,
-    earned: slots.length - waiting.length,
-    left: waiting.length,
-    playable: waiting.length - closed.length,
-    starsToOpen: closed.length ? Math.min(...closed.map((tier) => CAPRICE_UNLOCK_STARS[tier])) : 0,
-  };
-}
+export { missionStickers } from '../capriceProgress.ts';
+export type { StickerEarned, StickerTally } from '../capriceProgress.ts';
 
 /** What a mission card says of its stickers to someone who cannot see the six slots. */
 export const stickerCountLabel = (tally: StickerTally): string =>
@@ -71,26 +35,15 @@ export function replayOffer(
   };
 }
 
-/**
- * Once the six missions are won, where the home's main button leads: the first mission of
- * the map with an open caprice whose sticker is still to earn, and the sentence that counts
- * the stickers left in the whole book. Nothing when no such caprice is open.
- */
-export function capriceToPlay(
-  bestStars: Readonly<Record<MissionId, number>>,
-  earned: StickerEarned,
-): { missionId: MissionId; sentence: string } | null {
-  if (MISSIONS.some(({ id }) => !bestStars[id])) return null;
-  const tallies = MISSIONS.map(({ id }) => ({
-    id,
-    tally: missionStickers(id, bestStars[id], earned),
-  }));
-  const open = tallies.find(({ tally }) => tally.playable > 0);
-  if (!open) return null;
-  const left = tallies.reduce((sum, { tally }) => sum + tally.left, 0);
-  return {
-    missionId: open.id,
-    sentence:
-      left > 1 ? fill(TEXT.ilTeResteNAutocollantsAGagner, left) : TEXT.ilTeReste1AutocollantAGagner,
-  };
+/** The next sticker goal, worded for the home screen. */
+export function stickerGoal(bestStars: Readonly<Record<MissionId, number>>, earned: StickerEarned) {
+  const goal = capriceProgressGoal(bestStars, earned);
+  if (!goal) return null;
+  const { mission, starsToOpen, left } = goal;
+  const sentence = starsToOpen
+    ? fill(TEXT.viseNEtoilesN, starsToOpen, mission.name)
+    : left > 1
+      ? fill(TEXT.ilTeResteNAutocollantsAGagner, left)
+      : TEXT.ilTeReste1AutocollantAGagner;
+  return { missionId: mission.id, starsToOpen, sentence };
 }

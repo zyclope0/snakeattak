@@ -209,6 +209,11 @@
   gap: calc(var(--hu) * 0.8);
   padding: calc(var(--hu) * 0.6) calc(var(--hu) * 1.4);
 }
+#mission-dialog #mission-launch:disabled {
+  background: #e3e9d9;
+  color: var(--clearing-ink);
+  box-shadow: none;
+}
 /* Summary: what the mission asks on the left, the three facts of this departure on the right. */
 #mission-dialog #mission-summary:not([hidden]) {
   display: grid;
@@ -311,6 +316,45 @@
 }
 #mission-dialog .caprice-row small {
   font-size: max(10px, calc(var(--hu) * 1));
+}
+/* Keep the child's announcement and the effect in view above the departure. */
+@media (orientation: landscape) {
+  #mission-dialog .caprice-detail:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 12px;
+  }
+  #mission-dialog .caprice-detail > h3 {
+    grid-column: 1 / -1;
+  }
+  #mission-dialog .caprice-detail p {
+    margin: 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #mission-dialog .caprice-detail:not([hidden]) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+    grid-template-areas:
+      'title effect listen'
+      'quote effect listen';
+    gap: 2px 10px;
+  }
+  #mission-dialog .caprice-detail > h3 {
+    grid-area: title;
+  }
+  #mission-dialog .caprice-announcement {
+    grid-area: quote;
+    text-wrap: balance;
+  }
+  #mission-dialog .caprice-detail > p {
+    grid-area: effect;
+    line-height: 1.35;
+  }
+  #mission-dialog #caprice-listen {
+    grid-area: listen;
+  }
 }
 /* Scouting keeps the advice and the map on the left, the snakes of the mission on the right. */
 #mission-dialog #mission-scouting .mission-overview {
@@ -464,11 +508,39 @@ dialog .visual-setting {
 }
 #threat-dialog .threat-dialog-body > #wave-threat-list {
   grid-column: 1;
-  grid-row: 3 / span 4;
+  grid-row: 3 / span 3;
   align-self: start;
 }
 #threat-dialog .threat-dialog-actions {
   padding: calc(var(--hu) * 0.6) calc(var(--hu) * 1.4);
+}
+@media (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
+  #threat-dialog[open] {
+    width: min(
+      620px,
+      calc(100vw - max(12px, var(--app-safe-left)) - max(12px, var(--app-safe-right)))
+    );
+  }
+  #threat-dialog .threat-dialog-body {
+    gap: 6px 12px;
+    padding: 8px 12px 10px;
+  }
+  #threat-dialog .threat-dialog-body > #wave-threat-list {
+    grid-row: 3;
+  }
+  #threat-dialog .threat-dialog-body > #threat-route-note {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  #threat-dialog .scout-advice {
+    padding: 4px 6px;
+  }
+  #threat-dialog #threat-lanes {
+    font-weight: 800;
+  }
+  #wave-threat-list > :only-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (orientation: portrait) {
   #threat-dialog .threat-dialog-body {

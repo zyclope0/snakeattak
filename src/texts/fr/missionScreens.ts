@@ -15,6 +15,7 @@ export const jouerUnCaprice = 'Jouer un caprice';
 export const jouer = 'Jouer';
 export const prochaineMissionN = 'Prochaine mission : {0}';
 export const rejouerLaMissionN = 'Rejouer la mission : {0}';
+export const rejouer = 'Rejouer';
 export const preparer = 'Préparer';
 export const preparerEncore = 'Préparer encore';
 export const n18Etoiles = `{0} / ${MISSION_COUNT * STAR_MAX} étoiles`;

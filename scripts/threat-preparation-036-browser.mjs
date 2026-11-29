@@ -64,6 +64,7 @@ try {
   await showHomePage(first, 'missions');
   await first.locator('#home-play').click();
   await first.locator('#mission-launch').click();
+  await first.locator('#game[aria-busy="false"] canvas').waitFor();
   assert.equal(
     await first.locator('#wave-threats').count(),
     1,
@@ -71,6 +72,19 @@ try {
   );
   await first.locator('#wave-threats').click();
   await first.locator('#threat-dialog').waitFor({ state: 'visible' });
+  const firstBoard = await first.locator('#game canvas').boundingBox();
+  const laneLabels = await first.locator('#tutorial-lanes .tutorial-lane').all();
+  assert.equal(laneLabels.length, 3, 'Each entrance has a lane label');
+  let previousY = 0;
+  for (const label of laneLabels) {
+    const bounds = await label.boundingBox();
+    assert.ok(bounds.x < firstBoard.x + firstBoard.width / 4, 'The sign is next to a den');
+    assert.ok(bounds.y - previousY > bounds.height, 'Signs follow the lanes down the board');
+    previousY = bounds.y;
+  }
+  const dangerBounds = await first.locator('#threat-dialog').boundingBox();
+  assert.ok(dangerBounds.width <= 812 * 0.8, 'The first forecast stays compact on a phone');
+  assert.ok(dangerBounds.height <= 375 * 0.74, 'The first forecast leaves room above and below');
   assert.ok((await first.locator('#wave-threat-list [data-threat]').count()) > 0);
   assert.match(await first.locator('#threat-route-note').innerText(), /peuvent changer de voie/i);
   await onScreen(first.locator('#threat-close'), first, 'Close threats');
@@ -228,6 +242,33 @@ try {
     })),
     before,
   );
+  // The first flying snake in the classic adventure is forecast before it spawns.
+  await page.evaluate(async () => {
+    const { Game } = await import('/src/game.ts');
+    const game = new Game(36, { tacticalRulesEnabled: true });
+    game.wave = 5;
+    window.mobileInterface.session.useGame(game);
+  });
+  await page.waitForFunction(
+    () =>
+      window.mobileInterface.phaser.scene
+        .getScene('Battle')
+        .children.list.filter((c) => c.name === 'threat-marker' && c.visible).length === 6,
+  );
+  const portraits = await page.evaluate(() =>
+    window.mobileInterface.phaser.scene
+      .getScene('Battle')
+      .children.list.filter((c) => c.name === 'threat-marker' && c.visible)
+      .map((c) => c.texture.key),
+  );
+  assert.deepEqual(
+    portraits.filter((key) => key === 'serpents-roi-volant').length,
+    3,
+    `Wave 6 announces the flyer at each den, got ${portraits.join(', ')}`,
+  );
+  assert.ok(!portraits.includes('__MISSING'), 'Every forecast uses its own illustration');
+  await page.waitForFunction(() => document.querySelector('#wave-total')?.textContent === '12');
+  await page.screenshot({ path: 'artifacts/threat-preparation-036/classic-flying-812.png' });
   // Simulate every current mission with the actual UI bindings, no debug API in production.
   await page.evaluate(async () => {
     const { Game } = await import('/src/game.ts');
@@ -283,6 +324,7 @@ try {
         checks: [
           'illustrated routes',
           'honest species',
+          'flying portraits before the classic sixth wave',
           'current-wave refresh',
           'available advice',
           'no RNG/gold change',

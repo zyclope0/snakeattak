@@ -72,8 +72,9 @@ export function showBriefing(game: Game) {
 
 function waveBriefing(game: Game) {
   const briefing = game.briefing;
+  const label = game.status === 'preparing' ? TEXT.prochaineVagueNN : TEXT.vagueEnCoursNN;
   return {
-    title: `${game.status === 'preparing' ? TEXT.prochaineVague : TEXT.vagueEnCours} · ${waveNumber(game)} · ${briefing.title}`,
+    title: fill(label, waveNumber(game), briefing.title),
     tip: briefing.tip,
   };
 }

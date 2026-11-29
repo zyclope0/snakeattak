@@ -181,8 +181,7 @@ body #home-screen:not([data-page='home']) .home-header .home-brand {
    à plat. */
 body #home-screen:not([data-page='home']) .primary:not(:disabled),
 body #mission-dialog #mission-launch:not(:disabled),
-body .controls #start:not(:disabled),
-body .controls #encourage-quick:not(:disabled, [aria-disabled='true']),
+body .controls :is(#start, #encourage-quick):not(:disabled, [aria-disabled='true']),
 body :is(#battle-result, #pause-overlay) .primary[data-clay]:not(:disabled) {
   border-radius: 0;
   background: url('../assets/home/clairiere-bouton.webp') center / 100% 100% no-repeat;
@@ -202,8 +201,7 @@ body :is(#battle-result, #pause-overlay) .primary[data-clay]:not(:disabled) {
 /* Sous la souris, la pâte s'éclaire un peu : le bouton répond encore. */
 body #home-screen:not([data-page='home']) .primary:not(:disabled):hover,
 body #mission-dialog #mission-launch:not(:disabled):hover,
-body .controls #start:not(:disabled):hover,
-body .controls #encourage-quick:not(:disabled, [aria-disabled='true']):hover,
+body .controls :is(#start, #encourage-quick):not(:disabled, [aria-disabled='true']):hover,
 body :is(#battle-result, #pause-overlay) .primary[data-clay]:not(:disabled):hover {
   filter: brightness(1.07);
 }

@@ -2,9 +2,7 @@ import { setText as setDisplayText } from '../i18n/dom.ts';
 import type Phaser from 'phaser';
 import type { Game } from '../game.ts';
 import type { Kind } from '../data.ts';
-import { kinds, waveStats } from '../data.ts';
-import { variantFor } from '../waves.ts';
-import { missionWave } from '../missions.ts';
+import { kinds } from '../data.ts';
 import {
   ALLY_ART,
   ART_SHEETS,
@@ -20,7 +18,8 @@ import { onSceneExit } from './sceneExit.ts';
 import { attackSheetsFor } from './attackPose.ts';
 import * as TEXT from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
-import { TOTAL_WAVES } from '../gameConstants.ts';
+import { waveThreats } from '../ui/threatPreview.ts';
+import { setBoardLoading } from '../ui/dom.ts';
 /** Select from the rules without advancing them or consuming their random stream. */
 function texturesForGame(game: Game): Set<string> {
   const textures = new Set([
@@ -45,17 +44,14 @@ function fightingTextures(game: Game): Set<string> {
   for (const unit of game.units) textures.add(ALLY_ART[unit.kind as Kind].texture);
   for (const enemy of game.enemies)
     textures.add(enemy.boss ? KING_ART.texture : ENEMY_ART[enemy.variant].texture);
+  if (!game.foretold) return textures;
   const local = Math.max(
     1,
     Math.min(game.totalWaves, game.wave + (game.status === 'preparing' ? 1 : 0)),
   );
-  const variants = game.mission
-    ? missionWave(game.mission, local, game.tuning.tacticalRulesEnabled).composition
-    : Array.from({ length: waveStats(game.difficultyWave).count }, (_, i) =>
-        variantFor(game.difficultyWave, i + 1, game.balanceRevision),
-      );
-  for (const variant of variants) textures.add(ENEMY_ART[variant].texture);
-  if (!game.mission && game.difficultyWave === TOTAL_WAVES) textures.add(KING_ART.texture);
+  // The den signs use this same projection, including flyers and the king's court.
+  for (const { kind } of waveThreats(game, local).entries)
+    textures.add(kind === 'king' ? KING_ART.texture : ENEMY_ART[kind].texture);
   return textures;
 }
 const IMAGE_MISSING = TEXT.uneImageNAPasPuArriverReessaie;
@@ -63,7 +59,6 @@ const OPTIONAL = new Set(ATTACK_SHEETS.map((sheet) => sheet.key));
 /** One Phaser loader, no speculative downloads, and a retryable HTML progress panel. */
 export class MissionAssets {
   private failed = new Set<string>();
-  private panel = document.getElementById('loading-overlay');
   private label = document.getElementById('loading-status');
   private retry = document.getElementById('loading-retry');
   private board = document.getElementById('game');
@@ -71,6 +66,7 @@ export class MissionAssets {
   private loadStarted: number | null = null;
   /** False while only an optional attack sheet is still arriving: no panel for it. */
   private waiting = false;
+  private drawn = false;
   /** Attack sheets on their way, two at most: the most urgent ones are not slowed by the rest. */
   private posesArriving = new Set<string>();
   /** Per sheet: how many times it was asked, and not before when it may be asked again. */
@@ -87,8 +83,14 @@ export class MissionAssets {
       this.failed.add(file.key);
       this.show(IMAGE_MISSING, true);
     };
+    const render = (renderer: Phaser.Game['renderer']) => {
+      if (!this.drawn) return;
+      this.drawn = false;
+      if (!('contextLost' in renderer && renderer.contextLost)) this.hide();
+    };
     scene.load.on('progress', progress);
     scene.load.on('loaderror', error);
+    scene.events.on('render', render);
     if (this.retry)
       this.retry.onclick = () => {
         this.failed.clear();
@@ -98,6 +100,7 @@ export class MissionAssets {
       this.closed = true;
       scene.load.off('progress', progress);
       scene.load.off('loaderror', error);
+      scene.events.off('render', render);
       if (this.retry) this.retry.onclick = null;
       this.hide();
     });
@@ -109,12 +112,12 @@ export class MissionAssets {
     this.show(TEXT.preparationDuTerrain);
   }
   ready(game: Game): boolean {
+    this.drawn = false;
     this.current = game;
     const wanted = texturesForGame(game);
     const missing = new Set([...wanted].filter((key) => !this.scene.textures.exists(key)));
     if (!missing.size) {
       this.waiting = false;
-      this.hide();
       // Only now: an optional pose never takes bandwidth from an image the mission waits for.
       this.poses(game, wanted);
       return true;
@@ -131,6 +134,10 @@ export class MissionAssets {
       this.scene.load.start();
     }
     return false;
+  }
+  /** The first full board takes the place of the loading panel on the same frame. */
+  afterDraw() {
+    this.drawn = this.board?.getAttribute('aria-busy') !== 'false';
   }
   private queue(keys: Set<string>) {
     for (const sheet of ART_SHEETS)
@@ -181,17 +188,15 @@ export class MissionAssets {
   }
   private show(text: string, failed = false) {
     if (this.loadStarted === null) this.loadStarted = performance.now();
-    if (this.panel) this.panel.hidden = false;
+    setBoardLoading(true);
     if (this.label) setDisplayText(this.label, text);
     if (this.retry) this.retry.hidden = !failed;
-    this.board?.setAttribute('aria-busy', 'true');
   }
   private hide() {
     if (this.loadStarted !== null && this.board) {
       this.board.dataset.loadDurationMs = String(performance.now() - this.loadStarted);
       this.loadStarted = null;
     }
-    if (this.panel) this.panel.hidden = true;
-    this.board?.setAttribute('aria-busy', 'false');
+    setBoardLoading(false);
   }
 }

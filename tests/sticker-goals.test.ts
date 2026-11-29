@@ -7,7 +7,7 @@ import { createCapriceAlbumsController } from '../src/capriceAlbums.ts';
 import { copy } from '../src/i18n/copy.ts';
 import { setLanguage } from '../src/i18n/language.ts';
 import {
-  capriceToPlay,
+  stickerGoal,
   missionStickers,
   replayOffer,
   stickerCountLabel,
@@ -130,29 +130,43 @@ test('for a mission that is won, the stars asked for are always two or three', (
 test('the home leads to a caprice only once the six missions are won', () => {
   const journey = stars(1);
   journey.carrefour = 0;
-  assert.equal(capriceToPlay(journey, none), null, 'five missions won: the next mission first');
-  assert.equal(capriceToPlay(stars(0), none), null);
-  assert.deepEqual(capriceToPlay(stars(1), none), {
+  assert.equal(stickerGoal(journey, none), null, 'five missions won: the next mission first');
+  assert.equal(stickerGoal(stars(0), none), null);
+  assert.deepEqual(stickerGoal(stars(1), none), {
     missionId: 'refuge',
+    starsToOpen: 0,
     sentence: 'Il te reste 36 autocollants à gagner.',
   });
 });
 
 test('the home names the first mission of the map with an open sticker to earn', () => {
   const refugeDone = book('refuge-petit', 'refuge-createur-petit');
-  assert.deepEqual(capriceToPlay(stars(1), refugeDone), {
+  assert.deepEqual(stickerGoal(stars(1), refugeDone), {
     missionId: 'trois-ponts',
+    starsToOpen: 0,
     sentence: 'Il te reste 34 autocollants à gagner.',
   });
   const everything = MISSIONS.flatMap(({ id }) => allStickers(id));
-  assert.deepEqual(capriceToPlay(stars(3), book(...everything.slice(0, -1))), {
+  assert.deepEqual(stickerGoal(stars(3), book(...everything.slice(0, -1))), {
     missionId: 'carrefour',
+    starsToOpen: 0,
     sentence: 'Il te reste 1 autocollant à gagner.',
   });
-  assert.equal(capriceToPlay(stars(3), book(...everything)), null, 'a full book has no caprice');
-  // Every open sticker is earned: nothing to propose until more stars are won.
+  assert.equal(stickerGoal(stars(3), book(...everything)), null, 'a full book has no caprice');
+  // Only locked stickers remain: the first mission that can help comes back.
   const small = MISSIONS.flatMap(({ id }) => [`${id}-petit`, `${id}-createur-petit`]);
-  assert.equal(capriceToPlay(stars(1), book(...small)), null);
+  assert.deepEqual(stickerGoal(stars(1), book(...small)), {
+    missionId: 'refuge',
+    starsToOpen: 2,
+    sentence: 'Vise 2 étoiles · Le refuge',
+  });
+  const beforeLastSticker = stars(3);
+  beforeLastSticker.carrefour = 2;
+  assert.deepEqual(stickerGoal(beforeLastSticker, book(...everything.slice(0, -1))), {
+    missionId: 'carrefour',
+    starsToOpen: 3,
+    sentence: 'Vise 3 étoiles · Le carrefour des fougères',
+  });
 });
 
 test('every new sentence has its English, with its number', async () => {
@@ -173,6 +187,7 @@ test('every new sentence has its English, with its number', async () => {
     ['Jouer un caprice', 'Play a caprice'],
     ['Il te reste 30 autocollants à gagner.', 'You have 30 stickers left to earn.'],
     ['Il te reste 1 autocollant à gagner.', 'You have 1 sticker left to earn.'],
+    ['Vise 2 étoiles · Le refuge', 'Aim for 2 stars · The Refuge'],
   ];
   await setLanguage('en');
   try {

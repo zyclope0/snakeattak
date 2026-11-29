@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { byId } from '../ui/dom.ts';
+import { byId, setBoardLoading } from '../ui/dom.ts';
 
 /**
  * The home and the board share the page: one of them is shown. The battle scene sleeps at
@@ -17,6 +17,7 @@ export function createScreens(watchKeeping: () => void) {
       // Going home saves nothing: what could not be kept is told here too (a child who leaves the
       // gifts of a wave unchosen is never told on the board).
       if (home) watchKeeping();
+      else setBoardLoading(true);
       byId('app').hidden = home;
       // Both screens share a document: never inherit the map/menu scroll in battle.
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

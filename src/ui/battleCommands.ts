@@ -20,6 +20,7 @@ type Ports = {
 /** The commands of a battle: launch, pause, speed, repair, cancel. Returns their refresh. */
 export function bindBattleCommands(session: Session, refresh: () => void, ports: Ports) {
   byId('start').onclick = () => {
+    if (byId('game').getAttribute('aria-busy') === 'true') return;
     ports.beforeWave();
     session.game.startWave();
     refresh();

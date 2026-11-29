@@ -55,13 +55,13 @@ export function bindBattleNotices(
       placing = forceGuide();
     const { content, tone } = chooseBattleMessage(notice, guide, placing);
     // The former Phaser flash was independent of the separate placement coach.
-    // Keep short events visible during placement; restore the compact gesture
-    // as soon as the event clears. Both share one non-interactive bottom line.
+    // Keep events visible during guidance. Placement, the first steps and the
+    // recruitment reminder share one non-interactive bottom line.
     const hint = reminder?.update(deltaMs, {
       visible: !document.hidden && !dialogOpen(),
-      blocked: !!notice || placing || (guide.priority ?? 0) > 0,
+      blocked: !!notice || placing || !!guide.compact || (guide.priority ?? 0) > 0,
     });
-    const title = notice?.title ?? (placing ? (guide.compact ?? guide.title) : (hint ?? ''));
+    const title = notice?.title ?? guide.compact ?? (placing ? guide.title : (hint ?? ''));
     announcement.classList.toggle('placement-instruction', placing && !notice);
     const next = placeAnnouncement(place, {
       changed: title !== previousAnnouncement,
