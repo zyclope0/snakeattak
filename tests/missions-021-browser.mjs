@@ -148,11 +148,10 @@ try {
   await inject(page, raw);
   await showHomePage(page, 'missions');
   await page.locator('#mission-continue').click();
+  await page.locator('#game[aria-busy="false"]').waitFor();
   await page.locator('#speed').click();
   await page.locator('#start').click();
-  await page.waitForFunction(() => document.getElementById('app').dataset.status === 'won', {
-    timeout: 90000,
-  });
+  await page.locator('#app[data-status="won"]').waitFor({ timeout: 90_000 });
   await revealControl(page, '#mission-result');
   assert.ok(await page.locator('#mission-result').isVisible());
   assert.ok(await page.locator('#end-restart').isHidden(), 'Pas de restart classique en mission');
