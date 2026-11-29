@@ -82,7 +82,8 @@ function teleportBehind(game: Game, snake: Entity, ally: Entity) {
       const x = ally.x + back * rule.behind * share;
       const y = ally.y + lift;
       // Never in front of an ally standing by the crystal: such a place is refused, not moved.
-      if (x > CRYSTAL_X - TELEPORT_CRYSTAL_GAP || !standable(x, y, game.level)) continue;
+      if (x > CRYSTAL_X - TELEPORT_CRYSTAL_GAP || !standable(x, y, game.level, game.hypot))
+        continue;
       addEffect(game, snake, { x, y }, 'blink');
       landAt(game, snake, x, y);
       return;
@@ -104,7 +105,7 @@ export function damageAlly(
   damage: number,
   projectile: boolean,
 ) {
-  const guard = projectile ? coveringShield(game.units, target) : undefined;
+  const guard = projectile ? coveringShield(game.units, target, game.hypot) : undefined;
   target.hp -=
     incomingDamage(
       target.kind as Kind,

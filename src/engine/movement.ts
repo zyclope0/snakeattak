@@ -5,7 +5,7 @@ import { LANES, laneDefense } from '../ai.ts';
 import { findPath, blocked, nearestCampPoint, CELL } from '../navigation.ts';
 import type { Point } from '../navigation.ts';
 import type { Entity } from './state.ts';
-import { distance, nextRandom, addEffect, forgetPath } from './state.ts';
+import { nextRandom, addEffect, forgetPath } from './state.ts';
 import { routeStages } from './field.ts';
 import type { Game } from '../game.ts';
 
@@ -58,9 +58,9 @@ export function moveUnit(
     // An enemy can stand beside a rock in a cell whose centre is blocked.
     // All allied goals (including emergency relief) need a legal grid endpoint.
     const goal = campGoal
-      ? nearestCampPoint(target, game.level)
+      ? nearestCampPoint(target, game.level, undefined, game.hypot)
       : (nearestFreeCell(game, target) ?? e);
-    e.path = findPath(e, goal, game.level, game.pathRules);
+    e.path = findPath(e, goal, game.level, game.pathRules, game.hypot);
     e.nav = REPLAN_INTERVAL;
   }
   const p = e.path[0];
@@ -68,7 +68,7 @@ export function moveUnit(
     e.state = 'idle';
     return;
   }
-  const d = distance(e, p);
+  const d = game.distance(e, p);
   if (d < WAYPOINT_REACH) {
     e.path.shift();
     return;
@@ -76,7 +76,7 @@ export function moveUnit(
   const step = Math.min(d, speed * dt);
   const x = e.x + ((p.x - e.x) / d) * step,
     y = e.y + ((p.y - e.y) / d) * step;
-  if (blocked(x, y, game.level)) return;
+  if (blocked(x, y, game.level, game.hypot)) return;
   e.facing = x > e.x ? 1 : x < e.x ? -1 : e.facing;
   e.x = x;
   e.y = y;
@@ -92,10 +92,10 @@ function nearestFreeCell(game: Game, target: Point): Point | undefined {
   for (let dx = -3; dx <= 3; dx++)
     for (let dy = -3; dy <= 3; dy++) {
       const p = { x: (cx + dx) * CELL + CELL / 2, y: (cy + dy) * CELL + CELL / 2 };
-      if (!blocked(p.x, p.y, game.level)) candidates.push(p);
+      if (!blocked(p.x, p.y, game.level, game.hypot)) candidates.push(p);
     }
   return candidates.sort(
-    (a, b) => distance(a, target) - distance(b, target) || a.y - b.y || a.x - b.x,
+    (a, b) => game.distance(a, target) - game.distance(b, target) || a.y - b.y || a.x - b.x,
   )[0];
 }
 export function returnHome(game: Game, u: Entity, speed: number, dt: number) {
@@ -104,7 +104,7 @@ export function returnHome(game: Game, u: Entity, speed: number, dt: number) {
     forgetPath(u);
   }
   const home = { x: u.homeX, y: u.homeY };
-  if (distance(u, home) > 20) moveUnit(game, u, home, speed, dt);
+  if (game.distance(u, home) > 20) moveUnit(game, u, home, speed, dt);
 }
 function walkRoad(
   game: Game,
@@ -118,14 +118,14 @@ function walkRoad(
   if (e.nav <= 0 || !e.path.length) {
     e.path =
       junctionX === undefined
-        ? roadLeg(e, goal.x, e.lane, game.level, trailOffset(e), game.pathRules)
+        ? roadLeg(e, goal.x, e.lane, game.level, trailOffset(e), game.pathRules, game.hypot)
         : junctionLeg(e, goal.y, junctionX, game.level);
     e.nav = REPLAN_INTERVAL;
   }
   let remaining = speed * dt;
   while (remaining > 0 && e.path.length) {
     const p = e.path[0],
-      d = distance(e, p);
+      d = game.distance(e, p);
     if (d < 0.01) {
       e.path.shift();
       continue;
@@ -133,9 +133,9 @@ function walkRoad(
     const step = Math.min(d, remaining, 2);
     const x = e.x + ((p.x - e.x) / d) * step,
       y = e.y + ((p.y - e.y) / d) * step;
-    if (blocked(x, y, game.level)) {
+    if (blocked(x, y, game.level, game.hypot)) {
       // Recovery from an old/off-trail position still respects real obstacles.
-      e.path = findPath(e, goal, game.level, game.pathRules);
+      e.path = findPath(e, goal, game.level, game.pathRules, game.hypot);
       e.nav = REPLAN_INTERVAL;
       return;
     }
@@ -158,7 +158,7 @@ function crossJunction(game: Game, e: Entity, turnY: number, speed: number, dt: 
   // `stage` was already advanced when the snake decided to turn: 1 is the first junction.
   const x = e.stage === 1 ? junctions[0] : junctions[1];
   const junction = junctionPoint(x, turnY, game.level);
-  if (distance(e, junction) < ARRIVAL_REACH) {
+  if (game.distance(e, junction) < ARRIVAL_REACH) {
     e.turnY = null;
     forgetPath(e);
   } else walkRoad(game, e, junction, speed, dt, x);

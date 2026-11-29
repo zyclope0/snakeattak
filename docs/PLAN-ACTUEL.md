@@ -34,10 +34,11 @@ du S24 figurent dans le [bilan du lot](BILAN-LISIBILITE-0.41.0.md).
 
 ## Feuille de route
 
-La [mesure Chromium/WebKit](AUDIT-2026-11-28.md#choix-des-voies-et-distance--29-novembre)
-trouve 316 800 choix de voie isolés identiques. Le calcul de distance explique
-les divergences observées dans le banc des parties complètes. Le moteur du jeu
-reste inchangé pendant l’analyse de compatibilité.
+Le [lot « Distances stables »](BILAN-0.41.0.md#candidat--distances-stables)
+introduit un calcul commun aux nouveaux départs. Les 41 scénarios du banc
+concordent entre Chromium et WebKit pour les résultats et les voies. Le build
+66 publié garde ses règles. La recette physique du sans-fin v3 se fait dans
+l’APK de test, après le premier roi.
 
 Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
 mission et le nombre d’étoiles à viser quand les seuls autocollants restants
@@ -49,8 +50,8 @@ demandent un caprice encore fermé.
 | **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
 | **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |
-| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1 et v2.                            | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
-| **P3 — Réduire la dette restante**         | Étudier la compatibilité d’un calcul de distance stable entre moteurs, puis les régressions reproductibles d’interface. Réexaminer Phaser séparément.                                                  | Pour chaque lot, résultat mesuré avant/après, empreintes moteur préservées, budgets web et Android respectés et plateau jouable en développement comme en production.                  |
+| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1, v2 et v3.                        | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
+| **P3 — Réduire la dette restante**         | Suivre le candidat avec distances stables, puis les régressions reproductibles d’interface. Réexaminer Phaser séparément.                                                                              | Pour chaque lot, résultat mesuré avant/après, empreintes moteur préservées, budgets web et Android respectés et plateau jouable en développement comme en production.                  |
 
 ## Mode d'emploi
 

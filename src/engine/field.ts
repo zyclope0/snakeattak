@@ -1,6 +1,7 @@
 import { blocked, CELL } from '../navigation.ts';
 import { routeJunctions } from '../routes.ts';
 import type { Level } from '../levels.ts';
+import type { Hypot } from '../geometry.ts';
 
 // The landmarks of the board live in `boardLandmarks.ts`; the rules of a step read them here.
 export * from '../boardLandmarks.ts';
@@ -13,6 +14,6 @@ export function routeStages(level: Level): number[] {
 
 const cellCentre = (v: number) => Math.floor(v / CELL) * CELL + CELL / 2;
 /** An ally may stand here: the point is free, and so is the grid cell A* would start from. */
-export function standable(x: number, y: number, level: Level): boolean {
-  return !blocked(x, y, level) && !blocked(cellCentre(x), cellCentre(y), level);
+export function standable(x: number, y: number, level: Level, hypot: Hypot = Math.hypot): boolean {
+  return !blocked(x, y, level, hypot) && !blocked(cellCentre(x), cellCentre(y), level, hypot);
 }

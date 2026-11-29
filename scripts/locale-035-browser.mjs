@@ -2,6 +2,7 @@ import { revealControl } from '../tests/reveal-controls.mjs';
 import { closeSettings, openSettings, showHomePage } from '../tests/browser-entry.mjs';
 import assert from 'node:assert/strict';
 import { decodeDeparture, encodeDeparture } from '../src/departures.ts';
+import { CURRENT_MISSION_PATHS } from '../src/missions.ts';
 import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
@@ -300,7 +301,7 @@ try {
                 decoded.departure.kind === 'mission' &&
                 decoded.departure.run.missionId === 'refuge' &&
                 decoded.departure.run.balance === 2 &&
-                decoded.departure.run.paths === 2 &&
+                decoded.departure.run.paths === CURRENT_MISSION_PATHS &&
                 decoded.departure.run.rules === 2 &&
                 !decoded.departure.run.caprice &&
                 encodeDeparture(decoded.departure) === code,

@@ -33,7 +33,8 @@ export function leapOverLine(game: Game, snake: Entity): boolean {
     for (const lift of [0, -12, 12]) {
       const x = line + rule.behind * share;
       const y = snake.y + lift;
-      if (x > CRYSTAL_X - TELEPORT_CRYSTAL_GAP || !standable(x, y, game.level)) continue;
+      if (x > CRYSTAL_X - TELEPORT_CRYSTAL_GAP || !standable(x, y, game.level, game.hypot))
+        continue;
       addEffect(game, snake, { x, y }, 'leap');
       landAt(game, snake, x, y);
       snake.leaps = 0;

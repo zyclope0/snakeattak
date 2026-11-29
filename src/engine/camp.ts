@@ -2,7 +2,7 @@ import { denseCampHomes } from '../campLayout.ts';
 import { nearestCampPoint } from '../navigation.ts';
 import type { Point } from '../navigation.ts';
 import type { Level } from '../levels.ts';
-import { distance, forgetPath } from './state.ts';
+import { forgetPath } from './state.ts';
 import { CAMP_BOTTOM, CAMP_LEFT, CAMP_RIGHT, CAMP_TOP, standable } from './field.ts';
 import type { Game } from '../game.ts';
 
@@ -38,36 +38,39 @@ function planHomes(game: Game, level: Level): Map<number, Point> {
       p.x <= CAMP_RIGHT &&
       p.y >= CAMP_TOP &&
       p.y <= CAMP_BOTTOM &&
-      standable(p.x, p.y, level) &&
-      ![...homes.values()].some((h) => distance(h, p) < HOME_SPACING)
+      standable(p.x, p.y, level, game.hypot) &&
+      ![...homes.values()].some((h) => game.distance(h, p) < HOME_SPACING)
     )
       homes.set(u.id, p);
   }
   try {
     for (const u of game.units)
       if (!homes.has(u.id))
-        homes.set(u.id, nearestCampPoint({ x: u.homeX, y: u.homeY }, level, [...homes.values()]));
+        homes.set(
+          u.id,
+          nearestCampPoint({ x: u.homeX, y: u.homeY }, level, [...homes.values()], game.hypot),
+        );
   } catch (error) {
     if (error instanceof RangeError) throw error;
     // No room left for separate homes: lay the whole camp out again, densely.
-    return denseCampHomes(game.units, level);
+    return denseCampHomes(game.units, level, game.hypot);
   }
   return homes;
 }
 /** New positions, by id, for the allies standing where this map has an obstacle. */
 function planPositions(game: Game, level: Level, homes: Map<number, Point>): Map<number, Point> {
   const positions = game.units
-    .filter((u) => standable(u.x, u.y, level))
+    .filter((u) => standable(u.x, u.y, level, game.hypot))
     .map((u) => ({ x: u.x, y: u.y }));
   const relocated = new Map<number, Point>();
   try {
     for (const u of game.units) {
-      if (standable(u.x, u.y, level)) continue;
+      if (standable(u.x, u.y, level, game.hypot)) continue;
       const reserved = [
         ...positions,
         ...game.units.filter((v) => v.id !== u.id).map((v) => homes.get(v.id)!),
       ];
-      const p = nearestCampPoint(u, level, reserved);
+      const p = nearestCampPoint(u, level, reserved, game.hypot);
       relocated.set(u.id, p);
       positions.push(p);
     }

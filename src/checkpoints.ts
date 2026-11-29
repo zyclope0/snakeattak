@@ -53,15 +53,19 @@ export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
  *  14  the seventh balance revision, in the great adventure only: the spinosaurus
  *  15  the endless adventure: its rules, the kings beaten, the gifts
  *  16  an expedition with the second path rules (second balance revision)
+ *  17  the eighth balance revision, in the great adventure only
+ *  18  an expedition with the third path rules (second balance revision)
  */
 const savesHomes = (version: number) => version !== 1;
 const savesRewards = (version: number) => version >= 3;
 const savesCampaign = (version: number) => version >= 4;
 const isModern = (version: number) => version >= 6;
-/** An expedition begun with the second path rules: version 9 could not say it. */
-const PATHS_VERSION = 16;
-/** The second balance revision, with the first path rules or the second ones. */
-const isSecondRevision = (version: number) => version === 9 || version === PATHS_VERSION;
+/** Camp formats for expeditions that name their path rules. */
+const VERSION_BY_PATHS = { 2: 16, 3: 18 } as const;
+const pathsOf = (version: number) =>
+  version === VERSION_BY_PATHS[2] ? 2 : version === VERSION_BY_PATHS[3] ? 3 : undefined;
+/** The second balance revision with any of the path rules. */
+const isSecondRevision = (version: number) => version === 9 || pathsOf(version) !== undefined;
 /** The allies chosen for a « copains » challenge are saved with the challenge only. */
 const savesCapriceKinds = (version: number, mission: MissionRun | null) =>
   version === 8 || (isSecondRevision(version) && !!mission?.caprice);
@@ -89,10 +93,11 @@ const CLASSIC_VERSION: Readonly<Record<ClassicRevision, number>> = {
   5: 12,
   6: 13,
   7: 14,
+  8: 17,
 };
 /** The endless adventure, whatever revision its rules name. */
 const ENDLESS_VERSION = 15;
-const LATEST_VERSION = PATHS_VERSION;
+const LATEST_VERSION = VERSION_BY_PATHS[3];
 /** The revision a version 10 or later was written for; null for an older version. */
 const classicRevisionOf = (version: number): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_VERSION).find(([, written]) => written === version);
@@ -102,7 +107,7 @@ const classicRevisionOf = (version: number): ClassicRevision | null => {
 function saveVersion(game: Game): number {
   if (game.endless) return ENDLESS_VERSION;
   if (isClassicRevision(game.balanceRevision)) return CLASSIC_VERSION[game.balanceRevision];
-  if (game.mission?.paths === 2) return PATHS_VERSION;
+  if (game.mission?.paths !== undefined) return VERSION_BY_PATHS[game.mission.paths];
   if (game.balanceRevision === 2) return 9;
   if (game.mission?.caprice) return 8;
   if (game.mission?.rules === 2) return 7;
@@ -235,9 +240,10 @@ function revisionMatchesVersion(
     );
   const classic = classicRevisionOf(save.version);
   if (classic) return save.balance === classic && isUint32(save.initialSeed) && !hasMission;
-  // Each of the two versions holds the path rules it was made for, and only those.
-  if (save.version === PATHS_VERSION)
-    return save.balance === 2 && isUint32(save.initialSeed) && mission?.paths === 2;
+  // Each version holds the path rules it was made for, and only those.
+  const paths = pathsOf(save.version);
+  if (paths !== undefined)
+    return save.balance === 2 && isUint32(save.initialSeed) && mission?.paths === paths;
   if (save.version === 9)
     return (
       save.balance === 2 &&
@@ -253,7 +259,8 @@ function revisionMatchesVersion(
 /** Versions 7 and 8 each exist for one kind of expedition; the older ones know neither. */
 function missionMatchesVersion(version: number, mission: MissionRun | null): boolean {
   if (classicRevisionOf(version) || version === ENDLESS_VERSION) return mission === null;
-  if (version === PATHS_VERSION) return mission?.paths === 2;
+  const paths = pathsOf(version);
+  if (paths !== undefined) return mission?.paths === paths;
   if (version === 9) return true;
   if (version === 8) return !!mission?.caprice;
   if (version === 7) return mission?.rules === 2;

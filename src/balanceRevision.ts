@@ -11,10 +11,11 @@ import * as TEXT from './texts/fr/battle.ts';
  *   5  the ninja snake teleports behind the ally that strikes it first (18 November 2026)
  *   6  the grasshopper snake leaps over the line of allies once (18 November 2026)
  *   7  the spinosaurus, a new ally of the great adventure (19 November 2026)
+ *   8  the seventh revision with fixed distance arithmetic for new departures
  */
-export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7] as const;
+export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export type BalanceRevision = (typeof BALANCE_REVISIONS)[number];
-export const CURRENT_BALANCE_REVISION: BalanceRevision = 7;
+export const CURRENT_BALANCE_REVISION: BalanceRevision = 8;
 export const isBalanceRevision = (value: unknown): value is BalanceRevision =>
   (BALANCE_REVISIONS as readonly unknown[]).includes(value);
 /** From the third on, a revision exists in the great adventure only: no expedition has it. */

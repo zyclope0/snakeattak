@@ -12,7 +12,6 @@ registerHooks({
 const { Game } = await import('../src/game.ts');
 const { closerTo } = await import('../src/engine/state.ts');
 const { ENDLESS_RULES, endlessStats } = await import('../src/endless.ts');
-const { CURRENT_BALANCE_REVISION } = await import('../src/balanceRevision.ts');
 const { CRYSTAL_WARD, REWARD_COINS } = await import('../src/gameConstants.ts');
 const X = await import('../src/expedition.ts');
 
@@ -94,7 +93,7 @@ test('the snakes of La Grande Expédition grow with each battle won', () => {
 });
 
 const endless = (seed: number) =>
-  new Game(seed, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, ENDLESS_RULES[1]);
+  new Game(seed, undefined, undefined, ENDLESS_RULES[1].balance, undefined, ENDLESS_RULES[1]);
 /** Closes the wave as if every snake had fallen: the gift of that wave waits. */
 function clearWave(game: InstanceType<typeof Game>, wave: number) {
   game.wave = wave - 1;

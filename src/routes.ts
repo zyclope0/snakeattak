@@ -3,6 +3,7 @@ import type { Level } from './levels.ts';
 import type { Point } from './navigation.ts';
 import { blocked, findPath } from './navigation.ts';
 import type { PathRules } from './navigation.ts';
+import type { Hypot } from './geometry.ts';
 
 const CLASSIC_JUNCTIONS = Object.freeze([372, 684] as const);
 export function routeJunctions(level: Level): readonly [number, number] {
@@ -83,6 +84,7 @@ export function roadLeg(
   level: Level,
   track: number,
   rules: PathRules = 1,
+  hypot: Hypot = Math.hypot,
 ): Point[] {
   const points: Point[] = [];
   const direction = toX >= from.x ? 1 : -1;
@@ -92,15 +94,20 @@ export function roadLeg(
   // An off-trail fighter may be on the far side of a boulder. Joining the
   // next x sample blindly would walk into it before grid recovery can work.
   const join = points.findIndex((p) => {
-    const steps = Math.max(1, Math.ceil(Math.hypot(p.x - from.x, p.y - from.y)));
+    const steps = Math.max(1, Math.ceil(hypot(p.x - from.x, p.y - from.y)));
     for (let i = 1; i <= steps; i++)
       if (
-        blocked(from.x + ((p.x - from.x) * i) / steps, from.y + ((p.y - from.y) * i) / steps, level)
+        blocked(
+          from.x + ((p.x - from.x) * i) / steps,
+          from.y + ((p.y - from.y) * i) / steps,
+          level,
+          hypot,
+        )
       )
         return false;
     return true;
   });
-  return join >= 0 ? points.slice(join) : findPath(from, points.at(-1)!, level, rules);
+  return join >= 0 ? points.slice(join) : findPath(from, points.at(-1)!, level, rules, hypot);
 }
 export function junctionLeg(from: Point, toY: number, x: number, level?: Level): Point[] {
   const points: Point[] = [];

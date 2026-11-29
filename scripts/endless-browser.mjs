@@ -11,7 +11,8 @@
 // d'Android), les cadeaux tenus au-dessus des cartes, les cinq cartes de « remplacer » dans la
 // fenêtre, le prix barré du marché, les secondes du miel, les pièces de la rente, le récap quand
 // on rentre et quand le camp tombe. Captures du lot dans artifacts/infini-lot-b/.
-// « Lire la bataille » : Dangers annonce la vague 13 après le premier roi, en v1 et v2, en FR et EN.
+// Dangers annonce la vague 13 dans les anciennes et nouvelles versions (FR et EN). Le cadeau
+// de la version actuelle est choisi, conservé après rechargement et suivi de la vague 13.
 import { registerHooks } from 'node:module';
 import { setTimeout } from 'node:timers/promises';
 import { mkdir } from 'node:fs/promises';
@@ -26,7 +27,7 @@ registerHooks({
   },
 });
 const { Game } = await import('../src/game.ts');
-const { ENDLESS_RULES } = await import('../src/endless.ts');
+const { CURRENT_ENDLESS_VERSION, ENDLESS_RULES } = await import('../src/endless.ts');
 const { encodeCheckpoint } = await import('../src/checkpoints.ts');
 const { freshRosters } = await import('../src/roster.ts');
 const KEYS = await import('../src/storageKeys.ts');
@@ -47,8 +48,9 @@ function clear(game, wave) {
 /** Just past the time a control that changed meaning takes no touch (`src/ui/tapHold.ts`). */
 const HOLD = TAP_HOLD_MS + 50;
 /** The camp right after the first king, its gift still to choose. */
-function afterKing() {
-  const game = new Game(4242, undefined, undefined, rules.balance, undefined, rules);
+function afterKing(version = 1) {
+  const campRules = ENDLESS_RULES[version];
+  const game = new Game(4242, undefined, undefined, campRules.balance, undefined, campRules);
   clear(game, 12);
   return encodeCheckpoint(game);
 }
@@ -179,19 +181,40 @@ try {
 
   const forecasts = [];
   const mismatches = [];
-  for (const version of [1, 2]) {
+  for (const version of [1, 2, CURRENT_ENDLESS_VERSION]) {
     for (const language of ['fr', 'en']) {
       const label = `v${version} ${language} ${PHONE.width}×${PHONE.height}`;
+      const chooseAndResume = version === CURRENT_ENDLESS_VERSION;
       const { page, errors } = await open(
         PHONE,
         {
           [KEYS.CAREER_STORAGE_KEY]: career(true),
-          [KEYS.CAMP_STORAGE_KEY]: campWith(1, [], undefined, version),
+          [KEYS.CAMP_STORAGE_KEY]: chooseAndResume
+            ? afterKing(version)
+            : campWith(1, [], undefined, version),
           [KEYS.LANGUAGE_KEY]: language,
         },
         { touch: true },
       );
       if (await shown(page, 'home-continue')) await page.locator('#home-continue').tap();
+      if (chooseAndResume) {
+        const gift = page.locator('#reward-cards button[data-reward="miel"]');
+        await gift.tap();
+        await page.waitForFunction(
+          ({ key, revision }) => {
+            const camp = JSON.parse(localStorage.getItem(key));
+            return camp?.endless === revision && camp.boons.some((boon) => boon.id === 'miel');
+          },
+          { key: KEYS.CAMP_STORAGE_KEY, revision: version },
+        );
+        await page.reload();
+        await page.locator('#home-primary:visible, #start:visible').first().waitFor();
+        if (await shown(page, 'home-primary')) {
+          await page.locator('[data-home-target="classic"]').click();
+          await page.locator('#home-continue').tap();
+        }
+        await page.locator('#boon-shelf .boon-case[data-boon="miel"]').waitFor();
+      }
       const threat = page.locator('#wave-threats');
       await threat.tap();
       const dialog = page.locator('#threat-dialog');

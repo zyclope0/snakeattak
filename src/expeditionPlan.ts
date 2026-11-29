@@ -78,7 +78,7 @@ function drawBattle(
     missionId,
     balance: 2,
     ...(missionId === 'refuge' ? { rules: 2 } : {}),
-    ...(tuning.paths === 2 ? { paths: 2 } : {}),
+    ...(tuning.paths !== undefined ? { paths: tuning.paths } : {}),
     seed: fightSeed,
     ...setup,
     ...(caprice ? { caprice: caprice.id } : {}),

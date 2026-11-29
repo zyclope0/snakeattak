@@ -1,4 +1,5 @@
 import { BOSS_HEAD_IDS, type BossState } from './boss.ts';
+import type { Hypot } from './geometry.ts';
 
 export type CourtState = {
   bossId: number;
@@ -53,6 +54,7 @@ export function tickCourtHeal<T extends CourtHealTarget>(
   dt: number,
   origin: { x: number; y: number },
   targets: readonly T[],
+  hypot: Hypot = Math.hypot,
 ): { target: T; amount: number } | undefined {
   if (court.role !== 'healer') return;
   if (!Number.isFinite(dt) || dt < 0) return;
@@ -61,7 +63,7 @@ export function tickCourtHeal<T extends CourtHealTarget>(
   const eligible = targets
     .filter(
       (target) =>
-        Math.hypot(target.x - origin.x, target.y - origin.y) <= COURT_HEAL.range &&
+        hypot(target.x - origin.x, target.y - origin.y) <= COURT_HEAL.range &&
         missingHealth(target, court) > 0,
     )
     .sort(

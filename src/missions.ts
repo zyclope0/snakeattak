@@ -23,11 +23,10 @@ export type MissionRun = Readonly<{
   rules?: 2;
   balance?: 2;
   /**
-   * The second path rules (`navigation.ts`): a walker never plans across a rock. Only with the
-   * second balance revision; a run without it keeps the first rules, so that its departure
-   * code plays the game it always played.
+   * Starting with 2, a walker never plans across a rock. Version 3 also fixes the arithmetic
+   * of distances. A mission keeps the path rules named by its departure code.
    */
-  paths?: 2;
+  paths?: MissionPathRevision;
   seed: number;
   layout: 0 | 1 | 2;
   assault: 'balanced' | 'rush' | 'escort';
@@ -103,8 +102,11 @@ export function missionById(id: unknown): MissionDefinition | null {
  * eggs. Their order is written in the departure codes: never reorder them.
  */
 export const MISSION_SETUPS = 18;
-/** The path rules of every new departure: a game begun before keeps its own. */
-export const CURRENT_MISSION_PATHS = 2;
+/** Version 3 keeps paths 2 and fixes the arithmetic of distances. */
+export type MissionPathRevision = 2 | 3;
+export const CURRENT_MISSION_PATHS: MissionPathRevision = 3;
+const isMissionPathRevision = (value: unknown): value is MissionPathRevision =>
+  value === 2 || value === 3;
 const layouts = [0, 1, 2] as const;
 const assaults = ['balanced', 'rush', 'escort'] as const;
 const nests = ['spread', 'clustered'] as const;
@@ -130,17 +132,18 @@ export function readMissionRun(raw: unknown): MissionRun | null {
     !isOneOf(raw.nest, nests)
   )
     return null;
-  // The three optional fields are either absent or exactly what their rule allows.
+  // Optional fields are either absent or exactly what their rule allows.
   if (Object.hasOwn(raw, 'balance') && raw.balance !== 2) return null;
   if (Object.hasOwn(raw, 'rules') && (raw.rules !== 2 || raw.missionId !== 'refuge')) return null;
-  if (Object.hasOwn(raw, 'paths') && (raw.paths !== 2 || raw.balance !== 2)) return null;
+  if (Object.hasOwn(raw, 'paths') && (!isMissionPathRevision(raw.paths) || raw.balance !== 2))
+    return null;
   if (Object.hasOwn(raw, 'caprice') && capriceById(raw.caprice)?.missionId !== raw.missionId)
     return null;
   return Object.freeze({
     missionId: raw.missionId as MissionId,
     ...(raw.balance === 2 ? { balance: 2 as const } : {}),
     ...(raw.rules === 2 ? { rules: 2 as const } : {}),
-    ...(raw.paths === 2 ? { paths: 2 as const } : {}),
+    ...(isMissionPathRevision(raw.paths) ? { paths: raw.paths } : {}),
     seed: raw.seed,
     layout: raw.layout,
     assault: raw.assault,
@@ -162,11 +165,11 @@ export function createMissionRun(
   seed: number,
   previous?: MissionRun | null,
   balance?: 2,
-  paths?: 2,
+  paths?: MissionPathRevision,
 ): MissionRun {
   if (balance !== undefined && balance !== 2) throw new RangeError(TEXT.revisionInvalide);
-  // The second path rules came after the second balance revision, and only with it.
-  if (paths !== undefined && (paths !== 2 || balance !== 2))
+  // Versioned paths first appeared with the second balance revision.
+  if (paths !== undefined && (!isMissionPathRevision(paths) || balance !== 2))
     throw new RangeError(TEXT.revisionInvalide);
   if (!missionById(id) || !isUint32(seed)) throw new RangeError(TEXT.expeditionInvalide);
   // Eighteen bounded configurations. Incrementing the slot does not change the retry seed.
@@ -177,7 +180,7 @@ export function createMissionRun(
     missionId: id,
     ...(balance === 2 ? { balance: 2 as const } : {}),
     ...(id === 'refuge' ? { rules: 2 as const } : {}),
-    ...(paths === 2 ? { paths: 2 as const } : {}),
+    ...(paths === undefined ? {} : { paths }),
     seed,
     ...missionSetup(index),
   });

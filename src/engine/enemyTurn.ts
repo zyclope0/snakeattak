@@ -16,7 +16,7 @@ import { notCloserThan } from '../navigation.ts';
 import { waveStats } from '../data.ts';
 import type { Kind } from '../data.ts';
 import type { Entity } from './state.ts';
-import { distance, nearestTo, nextRandom, faceToward, forgetPath } from './state.ts';
+import { nearestTo, nextRandom, faceToward, forgetPath } from './state.ts';
 import { BRIDGE_END_X, CAMP_FRONT_X, CONTACT_RANGE, CRYSTAL_X } from './field.ts';
 import { followRoute } from './movement.ts';
 import { leapOverLine } from './leap.ts';
@@ -60,7 +60,7 @@ function rattle(game: Game, snake: Entity): boolean {
       u.hp > 0 &&
       u.kind !== 'wall' &&
       u.confusionImmunity <= 0 &&
-      distance(u, snake) <= RATTLE_RADIUS
+      game.distance(u, snake) <= RATTLE_RADIUS
     ) {
       u.confusedFor = CONFUSION_DURATION;
       u.confusionImmunity = CONFUSION_IMMUNITY;
@@ -121,9 +121,10 @@ function biteTarget(game: Game, e: Entity): Entity | undefined {
     (u) =>
       u.hp > 0 &&
       !notCloserThan(u.x - e.x, u.y - e.y, reach) &&
-      distance(u, e) < reach &&
+      game.distance(u, e) < reach &&
       (!onlyAhead || u.x >= e.x),
     e.variant === 'spitter' ? shooterRank : undefined,
+    game.hypot,
   );
 }
 function bite(game: Game, e: Entity, target: Entity, dt: number, stats: WaveNumbers) {

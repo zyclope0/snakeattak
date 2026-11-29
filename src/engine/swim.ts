@@ -7,7 +7,7 @@ import type { Point } from '../navigation.ts';
 import { LANES } from '../ai.ts';
 import { BRIDGE_END_X, BRIDGE_HALF_WIDTH, CAMP_LEFT, RIVER_LEFT_X } from '../boardLandmarks.ts';
 import type { Entity } from './state.ts';
-import { addEffect, closerTo, distance, faceToward, forgetPath } from './state.ts';
+import { addEffect, closerTo, faceToward, forgetPath } from './state.ts';
 import type { Game } from '../game.ts';
 
 /** Beside a bridge, the swimmer keeps this far from the middle of its lane: in the water. */
@@ -20,10 +20,11 @@ const SWIM_STEP = 4;
 const BANK_REACH = 3;
 
 /** Water or open ground: where a swimmer may be. The rocks and the board's edges are not. */
-const swimmable = (game: Game, p: Point) => inRiver(p.x, p.y) || !blocked(p.x, p.y, game.level);
+const swimmable = (game: Game, p: Point) =>
+  inRiver(p.x, p.y) || !blocked(p.x, p.y, game.level, game.hypot);
 /** True when every point of the straight line from `a` to `b` is swimmable. */
 function clearLine(game: Game, a: Point, b: Point): boolean {
-  const steps = Math.max(1, Math.ceil(distance(a, b) / SWIM_STEP));
+  const steps = Math.max(1, Math.ceil(game.distance(a, b) / SWIM_STEP));
   for (let i = 0; i <= steps; i++)
     if (
       !swimmable(game, { x: a.x + ((b.x - a.x) * i) / steps, y: a.y + ((b.y - a.y) * i) / steps })
@@ -45,18 +46,18 @@ function besideBridge(prey: Entity, from: Point): Point {
 }
 /** The point of the bank in front of the swimmer, inside the camp. */
 const bankOf = (game: Game, u: Point, others: readonly Point[] = []): Point =>
-  nearestCampPoint({ x: CAMP_LEFT, y: u.y }, game.level, others);
+  nearestCampPoint({ x: CAMP_LEFT, y: u.y }, game.level, others, game.hypot);
 
 /** The point `step` board units from `from` towards `goal`, or `goal` itself if nearer. */
-function stepToward(from: Point, goal: Point, step: number): Point {
-  const d = distance(from, goal);
+function stepToward(game: Game, from: Point, goal: Point, step: number): Point {
+  const d = game.distance(from, goal);
   if (d <= step) return goal;
   return { x: from.x + ((goal.x - from.x) / d) * step, y: from.y + ((goal.y - from.y) / d) * step };
 }
 
 /** Moves `u` straight towards `goal` at `speed`; true once there. */
-function swimTo(u: Entity, goal: Point, speed: number, dt: number): boolean {
-  const d = distance(u, goal);
+function swimTo(game: Game, u: Entity, goal: Point, speed: number, dt: number): boolean {
+  const d = game.distance(u, goal);
   const step = Math.min(d, speed * dt);
   if (d > 0) {
     u.facing = goal.x > u.x ? 1 : goal.x < u.x ? -1 : u.facing;
@@ -68,16 +69,16 @@ function swimTo(u: Entity, goal: Point, speed: number, dt: number): boolean {
 }
 
 /** From the water beside its bridge, the spinosaurus's bite reaches this snake. */
-const biteable = (prey: Entity, from: Point) =>
-  distance(besideBridge(prey, from), prey) <= kinds.spinosaurus.range;
+const biteable = (game: Game, prey: Entity, from: Point) =>
+  game.distance(besideBridge(prey, from), prey) <= kinds.spinosaurus.range;
 /**
  * The snake on a bridge the spinosaurus dives for: in reach, that its bite reaches from the
  * water beside the bridge, and with clear water on the way.
  */
 function preyFor(game: Game, u: Entity, rule: SpinosaurusRule): Entity | undefined {
   return game.enemies
-    .filter((e) => onBridge(e) && distance(u, e) <= rule.swimReach && biteable(e, u))
-    .sort((a, b) => closerTo(u, a, b))
+    .filter((e) => onBridge(e) && game.distance(u, e) <= rule.swimReach && biteable(game, e, u))
+    .sort((a, b) => closerTo(u, a, b, game.hypot))
     .find((e) => clearLine(game, u, besideBridge(e, u)));
 }
 /** True while a spinosaurus is on its way to a bridge or back: it fights nowhere else. */
@@ -115,7 +116,7 @@ export function swimTurn(
   }
   if (!swim.back) {
     const prey = game.enemies.find((e) => e.id === swim.prey);
-    if (!prey || !onBridge(prey) || !biteable(prey, u)) {
+    if (!prey || !onBridge(prey) || !biteable(game, prey, u)) {
       // Its snake is gone before it reached the water: it stays on land, where it walks
       // around the rocks like any ally, and may dive again at once.
       if (!inRiver(u.x, u.y) && u.x >= CAMP_LEFT) {
@@ -125,11 +126,14 @@ export function swimTurn(
       swim.back = true;
     } else {
       faceToward(u, prey);
-      if (distance(u, prey) > kinds.spinosaurus.range) {
+      if (game.distance(u, prey) > kinds.spinosaurus.range) {
         const spot = besideBridge(prey, u);
         // Only through water or open ground: a rock on the way calls the dive off.
-        if (!swimmable(game, stepToward(u, spot, rule.swimSpeed * dt))) swim.back = true;
-        else if (swimTo(u, spot, rule.swimSpeed, dt) && distance(u, prey) > kinds.spinosaurus.range)
+        if (!swimmable(game, stepToward(game, u, spot, rule.swimSpeed * dt))) swim.back = true;
+        else if (
+          swimTo(game, u, spot, rule.swimSpeed, dt) &&
+          game.distance(u, prey) > kinds.spinosaurus.range
+        )
           // There, and its snake still out of reach: it gives up and swims back.
           swim.back = true;
         return true;
@@ -142,10 +146,10 @@ export function swimTurn(
   }
   // Back to the bank, straight across the water; once on it, the next dive waits.
   const bank = bankOf(game, u);
-  if (distance(u, bank) > BANK_REACH) {
+  if (game.distance(u, bank) > BANK_REACH) {
     // A rock between it and the bank (never seen on the three maps): it climbs out at once.
-    if (!swimmable(game, stepToward(u, bank, rule.swimSpeed * dt))) Object.assign(u, bank);
-    else if (!swimTo(u, bank, rule.swimSpeed, dt)) return true;
+    if (!swimmable(game, stepToward(game, u, bank, rule.swimSpeed * dt))) Object.assign(u, bank);
+    else if (!swimTo(game, u, bank, rule.swimSpeed, dt)) return true;
   }
   if (inRiver(u.x, u.y)) return true;
   addEffect(game, u, u, 'splash');

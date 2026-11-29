@@ -63,3 +63,33 @@ Un nouvel accueil et des menus plus lisibles. Exporte ton aventure depuis Androi
 ```text
 A refreshed home screen and easier-to-read menus. Export your adventure from Android and restore it on another device. The game keeps backup copies and tells you if it can’t save your progress. Look for new surprises on the battlefield, and enjoy a revised pace after each king in new endless adventures.
 ```
+
+## Candidat — distances stables
+
+L’[audit Chromium/WebKit](AUDIT-2026-11-28.md#choix-des-voies-et-distance--29-novembre)
+a isolé les écarts du calcul de distance à deux coordonnées. Le nouveau calcul
+s’applique au classique r8, aux missions et caprices chemins 3, au sans-fin v3
+et à la Grande Expédition v4. Ce sont les mêmes terrains, tirs, règles
+et coûts que dans les versions précédentes de ces modes. Les nouveaux codes
+classiques portent `A`, ceux des missions `B`. Les anciens codes, camps,
+records et Voyages gardent leur propre révision. La navigation conserve un
+cache par calcul de distance, pour qu’un nouveau camp ne modifie pas un ancien.
+
+Les 41 scénarios historiques reproduisent leurs anciens résultats et empreintes
+sur chacun des deux moteurs. Les 41 scénarios des nouvelles révisions aboutissent
+aux mêmes résultats avec les mêmes 10 290 choix de voie et les mêmes 19 reprises
+sur Chromium 156 et WebKit 27.2. La reprise après le premier roi est couverte
+avec le camp, ses pièces, son cristal et ses cadeaux. Les écarts bruts d’état
+subsistent dans 27 scénarios sur 41, en dehors des décisions et résultats
+comparés. La mesure reste limitée à ces versions et à cet échantillon.
+
+| Camp Node 24 x64, 63 alliés  | 20 serpents      | 30 serpents      | 40 serpents      |
+| ---------------------------- | ---------------- | ---------------- | ---------------- |
+| Temps médian par pas v2 → v3 | 0,087 → 0,081 ms | 0,132 → 0,116 ms | 0,145 → 0,137 ms |
+| P95 par pas v2 → v3          | 0,231 → 0,197 ms | 0,328 → 0,279 ms | 0,263 → 0,271 ms |
+
+Cinq répétitions par version, 1 800 pas mesurés par scène, mêmes empreintes
+finales. Ces mesures ne représentent ni le rendu ni les performances sur S24.
+La recette physique reste à faire dans « Serpents (test) » avec le camp d’essai
+après le premier roi. Choisir le cadeau, fermer complètement l’application,
+revenir au camp et vérifier le cadeau et la vague 13 avant de la lancer.

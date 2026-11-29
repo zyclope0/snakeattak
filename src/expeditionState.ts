@@ -95,7 +95,9 @@ export function startExpedition(seed: number): ExpeditionState | null {
 /** The settings an expedition is played with: those of its version, for good. */
 export const tuningOf = (state: ExpeditionState) => EXPEDITION_TUNINGS[state.version];
 const stepOf = (plan: ExpeditionPlan, state: ExpeditionState): Step | undefined =>
-  plan.tableaux[state.tableau]?.[state.step];
+  plan.version === state.version && plan.seed === state.seed
+    ? plan.tableaux[state.tableau]?.[state.step]
+    : undefined;
 
 /** The battle the child plays now; `path` chooses at a fork. Null where no battle waits. */
 export function nextBattle(
@@ -193,7 +195,13 @@ export function winBattle(
   path?: Path,
 ): ExpeditionState | null {
   const battle = nextBattle(plan, state, path);
-  if (!battle || game.status !== 'won') return null;
+  if (
+    !battle ||
+    game.status !== 'won' ||
+    game.stage?.version !== EXPEDITION_STAGE_VERSION ||
+    JSON.stringify(game.mission) !== JSON.stringify(battle.run)
+  )
+    return null;
   const step = stepOf(plan, state)!;
   const picks = step.kind === 'fork' ? [...state.picks, path === 'brave' ? 1 : 0] : state.picks;
   const lastStep = state.step === STEPS_PER_TABLEAU - 1;

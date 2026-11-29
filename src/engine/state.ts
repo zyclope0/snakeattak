@@ -6,6 +6,7 @@ import type { EnemyKind } from '../enemies.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
 import type { Point } from '../navigation.ts';
+import type { Hypot } from '../geometry.ts';
 import type { Game } from '../game.ts';
 import { nextSeed, seedShare } from '../seededRandom.ts';
 
@@ -80,10 +81,11 @@ export type Effect = Point & {
     | 'sail';
   life: number;
 };
-export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+export const distance = (a: Point, b: Point, hypot: Hypot = Math.hypot) =>
+  hypot(a.x - b.x, a.y - b.y);
 /** Sort order: the nearest to `origin` first, the oldest fighter on a tie. */
-export const closerTo = (origin: Point, a: Entity, b: Entity) =>
-  distance(a, origin) - distance(b, origin) || a.id - b.id;
+export const closerTo = (origin: Point, a: Entity, b: Entity, hypot: Hypot = Math.hypot) =>
+  distance(a, origin, hypot) - distance(b, origin, hypot) || a.id - b.id;
 /**
  * The first of the `fighters` that `keep` accepts in `closerTo` order, behind `rank` when
  * given (the lower rank first): what sorting the accepted ones and taking the first gave,
@@ -95,6 +97,7 @@ export function nearestTo(
   fighters: readonly Entity[],
   keep: (fighter: Entity) => boolean,
   rank?: (fighter: Entity) => number,
+  hypot: Hypot = Math.hypot,
 ): Entity | undefined {
   let best: Entity | undefined;
   let bestRank = 0;
@@ -102,7 +105,7 @@ export function nearestTo(
   for (const fighter of fighters) {
     if (!keep(fighter)) continue;
     const r = rank ? rank(fighter) : 0;
-    const d = distance(fighter, origin);
+    const d = distance(fighter, origin, hypot);
     if (
       !best ||
       r < bestRank ||

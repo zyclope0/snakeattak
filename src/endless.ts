@@ -13,8 +13,6 @@ import { TOTAL_WAVES } from './gameConstants.ts';
  * new values make a new version next to it.
  */
 type EndlessSteps = {
-  /** The balance revision of the great adventure that is played on. */
-  balance: 7;
   /**
    * Each king beaten multiplies the life of the snakes by 1 + this share (0.25: ×1.25, then
    * ×1.56…): the growth speeds up, so even a full camp falls one day.
@@ -25,25 +23,23 @@ type EndlessSteps = {
   /** Each king beaten multiplies the coins of a wave by 1 + this share (may be negative). */
   coinStep: number;
 };
+type LaterRoundRules = {
+  /**
+   * From the second round on, wave w of a round is played as wave
+   * min(TOTAL_WAVES - 1, roundStart + ⌈w / 2⌉): with 6, the waves 7, 7, 8, 8, 9, 9,
+   * 10, 10, 11, 11, 11, then King Snake. A round no longer starts again from the
+   * first wave (`playedWave`).
+   */
+  roundStart: number;
+  /** The crystal takes the same growth in damage as the allies (`crystalDamage`). */
+  crystalBite: boolean;
+};
 export type EndlessRules = Readonly<
   EndlessSteps &
     (
-      | { version: 1 }
-      | {
-          version: 2;
-          /**
-           * From the second round on, wave w of a round is played as wave
-           * min(TOTAL_WAVES - 1, roundStart + ⌈w / 2⌉): with 6, the waves 7, 7, 8, 8, 9, 9,
-           * 10, 10, 11, 11, 11, then King Snake. A round no longer starts again from the
-           * first wave (`playedWave`).
-           */
-          roundStart: number;
-          /**
-           * True: a snake that enters the crystal hurts it as much more as the bite grew
-           * with the kings (`crystalDamage`), as the snakes' bite grows against the allies.
-           */
-          crystalBite: boolean;
-        }
+      | { version: 1; balance: 7 }
+      | (LaterRoundRules & { version: 2; balance: 7 })
+      | (LaterRoundRules & { version: 3; balance: 8 })
     )
 >;
 
@@ -73,16 +69,18 @@ const VERSION_2 = Object.freeze({
   roundStart: 4,
   crystalBite: true,
 } as const);
+/** Version 3 keeps the waves and gifts of version 2 with fixed distance arithmetic. */
+const VERSION_3 = Object.freeze({ ...VERSION_2, version: 3, balance: 8 } as const);
 export const ENDLESS_RULES: Readonly<Record<EndlessRules['version'], EndlessRules>> = {
   1: VERSION_1,
   2: VERSION_2,
+  3: VERSION_3,
 };
 
 /**
- * The rules a new endless adventure is played by (version 2 from 28 November 2026). A game
- * begun with version 1 keeps version 1.
+ * The rules a new endless adventure is played by. A game keeps the version it began with.
  */
-export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 2;
+export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 3;
 /** True for a version of the endless adventure this game knows. */
 export const isEndlessVersion = (value: unknown): value is EndlessRules['version'] =>
   typeof value === 'number' && Object.hasOwn(ENDLESS_RULES, value);
@@ -105,17 +103,20 @@ export function readEndlessRules(raw: unknown): EndlessRules | null {
   )
     return null;
   const steps = {
-    balance: ENDLESS_RULES[raw.version].balance,
     hpStep: raw.hpStep,
     biteStep: raw.biteStep,
     coinStep: raw.coinStep,
   };
-  if (raw.version === 1) return Object.freeze({ version: 1, ...steps });
+  if (raw.version === 1) return Object.freeze({ version: 1, balance: VERSION_1.balance, ...steps });
   // The seventh wave at most for the first wave of a round: never the king's.
   if (!isIntegerIn(raw.roundStart, 0, TOTAL_WAVES - 2) || typeof raw.crystalBite !== 'boolean')
     return null;
+  const identity =
+    raw.version === 2
+      ? ({ version: 2, balance: VERSION_2.balance } as const)
+      : ({ version: 3, balance: VERSION_3.balance } as const);
   return Object.freeze({
-    version: 2,
+    ...identity,
     ...steps,
     roundStart: raw.roundStart,
     crystalBite: raw.crystalBite,
@@ -129,7 +130,7 @@ export function readEndlessRules(raw: unknown): EndlessRules | null {
  * follow it: the map, the gifts and the count of the waves keep the wave of the round.
  */
 export function playedWave(rules: EndlessRules | null, kings: number, wave: number): number {
-  if (rules?.version !== 2 || kings <= 0 || wave < 1 || wave >= TOTAL_WAVES) return wave;
+  if (!rules || rules.version === 1 || kings <= 0 || wave < 1 || wave >= TOTAL_WAVES) return wave;
   return Math.min(TOTAL_WAVES - 1, rules.roundStart + Math.ceil(wave / 2));
 }
 
@@ -138,7 +139,7 @@ export function playedWave(rules: EndlessRules | null, kings: number, wave: numb
  * beaten as the bite is, in a version whose crystal feels the kings.
  */
 export function crystalDamage(rules: EndlessRules | null, kings: number, damage: number): number {
-  if (rules?.version !== 2 || !rules.crystalBite || kings <= 0) return damage;
+  if (!rules || rules.version === 1 || !rules.crystalBite || kings <= 0) return damage;
   return damage * grown(rules.biteStep, kings);
 }
 

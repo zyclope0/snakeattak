@@ -1,13 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
-import {
-  BALANCE_REVISIONS,
-  CURRENT_BALANCE_REVISION,
-  balanceRecruitPrice,
-  lateEggRule,
-  ninjaTeleport,
-} from '../src/balanceRevision.ts';
+import { balanceRecruitPrice, lateEggRule, ninjaTeleport } from '../src/balanceRevision.ts';
 import { decodeCheckpoint, encodeCheckpoint } from '../src/checkpoints.ts';
 import { kinds } from '../src/data.ts';
 import type { Kind } from '../src/data.ts';
@@ -60,9 +54,6 @@ function meet(revision: 4 | 5, kind: EnemyKind, wave: number) {
 }
 
 test('la révision 5 ne change que le ninja', () => {
-  // The seventh (the spinosaurus) is the current one since 19 November 2026.
-  assert.deepEqual([...BALANCE_REVISIONS], [1, 2, 3, 4, 5, 6, 7]);
-  assert.equal(CURRENT_BALANCE_REVISION, 7);
   for (const kind of Object.keys(kinds) as Kind[])
     assert.equal(balanceRecruitPrice(kind, 5), balanceRecruitPrice(kind, 4), kind);
   assert.deepEqual(lateEggRule(5), lateEggRule(4));
