@@ -60,7 +60,7 @@ async function pageFor(g, viewport = { width: 1440, height: 1050 }, earlyDialog 
   );
   await boot;
   await enterBattle(p);
-  await p.locator('canvas').waitFor();
+  await p.locator('#game[aria-busy="false"] canvas').waitFor();
   return { p, context };
 }
 const save = (p) => p.evaluate((key) => JSON.parse(localStorage.getItem(key)), CAMP_STORAGE_KEY);
@@ -81,7 +81,7 @@ try {
   assert.ok(await p.locator('#start').isDisabled());
   await p.reload();
   await enterBattle(p);
-  await p.locator('canvas').waitFor();
+  await p.locator('#game[aria-busy="false"] canvas').waitFor();
   assert.deepEqual(
     await p.locator('[data-reward]').evaluateAll((nodes) => nodes.map((n) => n.dataset.reward)),
     ids,
@@ -124,7 +124,7 @@ try {
   await p.evaluate(() => sessionStorage.removeItem('chapter-fixture'));
   await p.reload();
   await enterBattle(p);
-  await p.locator('canvas').waitFor();
+  await p.locator('#game[aria-busy="false"] canvas').waitFor();
   const loaded = await save(p);
   if (loaded.units.length !== after.units.length)
     console.error(
@@ -148,7 +148,7 @@ try {
     await p.evaluate((key) => localStorage.removeItem(key), CAMP_STORAGE_KEY);
     await p.reload();
     await enterBattle(p);
-    await p.locator('canvas').waitFor();
+    await p.locator('#game[aria-busy="false"] canvas').waitFor();
     assert.equal(
       await p.evaluate(() => sessionStorage.getItem('chapter-fixture')),
       null,
@@ -194,7 +194,7 @@ try {
       );
     await p.reload();
     await enterBattle(p);
-    await p.locator('canvas').waitFor();
+    await p.locator('#game[aria-busy="false"] canvas').waitFor();
     assert.deepEqual((await save(p)).rewards, chosen.rewards);
     assert.equal((await save(p)).gold, chosen.gold);
     await context.close();
