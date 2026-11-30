@@ -166,7 +166,13 @@ Le fichier `bootstrap` du site passe de 199 639 à 190 574 octets, sous un
 plafond de 200 000. Le bloc des effets est compté séparément et demandé à la
 première bataille. `npm run verify` est vert avec 1 120 tests, dont les parties
 de référence et les anciens codes de départ. Les douze scénarios d’interruption
-passent aussi.
+passent aussi. La recette navigateur passe sur ordinateur et en paysage tactile,
+et la recette de langue passe ses 529 contrôles. Le fichier familial passe ses
+16 contrôles d’export, d’import et de restauration. Le fichier portable démarre
+hors ligne, lance la première vague et se met en pause.
 
-L’APK de test s’installe à côté de la version Play. La recette physique sur
-S24 et les essais avec les enfants restent à faire.
+L’APK « Serpents (test) » est construit depuis `f97e1938` et signé en debug. Son
+identifiant `com.conqueteserpents.famille.test` permet de l’installer à côté de
+la version Play. Le paquet Web embarqué passe 15 contrôles hors ligne. Le camp
+après le premier roi reprend jusqu’à la vague 13 avec le cadeau choisi. La
+recette physique sur S24 et les essais avec les enfants restent à faire.
