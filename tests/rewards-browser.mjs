@@ -87,11 +87,12 @@ try {
     ids,
   );
   await p.locator('#pause').click();
-  assert.ok(await p.locator('[data-reward]').first().isDisabled());
+  assert.ok(await p.locator('#reward-panel').isHidden());
   await p.locator('#help').click();
   assert.ok(await p.locator('#help-dialog').isVisible());
   await p.keyboard.press('Escape');
-  assert.ok(await p.locator('[data-reward]').first().isDisabled());
+  assert.ok(await p.locator('#pause-overlay').isVisible());
+  assert.ok(await p.locator('#reward-panel').isHidden());
   await p.locator('#pause').click();
   await p.locator('[data-reward]').first().focus();
   await p.keyboard.press('Tab');

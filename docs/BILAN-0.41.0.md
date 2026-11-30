@@ -121,3 +121,9 @@ distances stables.
 La recette du sans-fin exerce les choix en français et en anglais à 780 × 360,
 812 × 375 et 568 × 320 avec les marges simulées, et le remplacement sur le plus
 petit écran. L’essai avec le toucher et les barres système du S24 reste à faire.
+
+La première CI complète s’est arrêtée sur la prévisualisation publicitaire.
+La reproduction locale mesure 200 014 octets dans son bloc de démarrage, pour
+un plafond de 200 000. Le panneau caché bloque directement les actions pendant
+la pause, ce qui évite de désactiver chaque bouton séparément. Le bloc redescend
+à 199 964 octets. La publicité reste désactivée sur le site public.
