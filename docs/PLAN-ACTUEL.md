@@ -10,25 +10,31 @@ observer sur le téléphone.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `bf9d60b` (PR 171), avec 1 120 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46503697064).                                                                                             |
-| Site public              | **0.41.0**, commit `bf9d60b` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46508101509). Le site est sans publicité.            |
+| Code et CI               | `main` à `2f96ac4d` (PR 172), avec 1 125 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46530810468).                                                                                            |
+| Site public              | **0.41.0**, commit `2f96ac4d` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46533037920). Le site est sans publicité.           |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
 
 ## Lot « Lire, poser, lancer »
 
-La branche `codex/lire-poser-lancer` réunit la pause à position fixe, le retour après une
-pose refusée, les voies annoncées au camp et un dock plus étroit en petit paysage.
+La [PR 172](https://github.com/zyclope0/snakeattak/pull/172) publie la pause à position fixe,
+le retour après une pose refusée, les voies annoncées au camp et un dock plus étroit en petit paysage.
 Le [bilan du lot](BILAN-0.41.0.md#candidat--lire-poser-lancer) donne les mesures et
 la recette du S24.
 
-Le prochain travail graphique porte sur les **Carapaces** de la capture du parent.
-La protection est dessinée par [capriceShell.ts](../src/render/capriceShell.ts).
-Chercher une coquille modelée qui se lit depuis le dos du serpent, avec un contour
-visible quand plusieurs figurines se croisent. Essayer les matières de l’icône
-Magnific sur une seule figurine, puis comparer l’ennemi avec et sans carapace
-à la taille du plateau. L’effet du caprice et ses textes servent de référence.
+## Prototype « Carapaces »
+
+La branche `codex/prototype-carapaces` essaie une coquille bombée en terre cuite sur
+le serpent jaune à lunettes du caprice **Carapaces**. C’est un WebP transparent
+de 196 × 112 px et 7 256 octets, préparé dans Blender à partir de la direction de
+l’icône Magnific. Il se charge pour les parties avec carapaces et suit la rotation,
+le côté et l’apparition du serpent. Le repère habituel sert de repli et reste utilisé
+pour les autres serpents pendant l’essai.
+
+Le comparatif rejoue les mêmes ennemis en paysage, seuls et quand ils se croisent.
+La recette sur S24 doit confirmer la lisibilité avant de décliner la pose sur les
+autres silhouettes. Le bilan décrit les cas d’essai et la [provenance](../public/assets/illustrated/PROVENANCE.md).
 
 ## Lot « Lire la bataille »
 

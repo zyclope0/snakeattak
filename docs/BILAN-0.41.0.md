@@ -223,3 +223,23 @@ retrouve ses étoiles, puis reprend le Voyage et la grande aventure.
 Le S24 doit confirmer la lecture à distance, le toucher, les deux sens du
 paysage et la réaction des enfants après une pose refusée. La carapace du caprice
 est le prochain sujet graphique relevé par le parent.
+
+## Prototype — Les carapaces
+
+Une coquille bombée en terre cuite est posée sur l’arrière des anneaux du
+serpent jaune à lunettes. Ses plaques irrégulières et son rebord clair restent
+visibles à la taille du plateau. Le contour orange du serpent et ses lunettes
+restent des repères. Le WebP transparent pèse 7 256 octets. Il est chargé
+lorsqu’un caprice peut créer une carapace, indépendamment des images du terrain.
+
+Les prises avant et après reprennent la graine 42 avec le même état du moteur.
+La première isole le serpent jaune dans « Dragon et sonnette ». Une autre
+montre trois serpents jaunes protégés dans « La course des vifs ». La troisième
+rejoue le croisement du Refuge à la vague 3, avec deux serpents jaunes protégés
+à environ 22 pixels CSS de distance. Les comparaisons couvrent 812 × 375 en
+WebGL et 780 × 360 en Canvas.
+
+Le prototype porte sur une seule silhouette. Sur le S24, ouvrir « Les carapaces »
+dans « Défi du créateur » au Refuge, après deux étoiles sur la mission, puis
+jouer jusqu’à la troisième vague. La lecture en mouvement et l’avis des
+enfants restent à vérifier avant de décliner la pose sur d’autres serpents.
