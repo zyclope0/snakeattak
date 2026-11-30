@@ -41,10 +41,10 @@ export function bindRewardControls(session: Session, refresh: () => void) {
    * tap neither replaces a gift the child did not choose nor skips the whole offer.
    */
   let heldUntil = 0;
-  const held = () => performance.now() < heldUntil;
+  const acceptsChoice = () => !panel.hidden && performance.now() >= heldUntil;
   const hold = () => (heldUntil = performance.now() + TAP_HOLD_MS);
   const choose = (id: string) => {
-    if (held()) return;
+    if (!acceptsChoice()) return;
     const game = session.game;
     if (!replacing && game.boonNeedsPlace(id)) {
       replacing = id as LastingBoon;
@@ -67,7 +67,7 @@ export function bindRewardControls(session: Session, refresh: () => void) {
   };
   const cards = Array.from({ length: BOON_PLACES }, () => rewardCard(choose));
   skip.onclick = () => {
-    if (held()) return;
+    if (!acceptsChoice()) return;
     if (replacing) {
       replacing = null;
       hold();
@@ -84,7 +84,7 @@ export function bindRewardControls(session: Session, refresh: () => void) {
   /** Each new offer takes the focus once, so that it is announced and reachable. */
   const announceOffer = (game: Game) => {
     const key = `${game.rewards.seed}:${game.kings}:${game.rewards.pending}`;
-    const reachable = !panel.hidden && !game.paused && session.screen === 'battle' && !dialogOpen();
+    const reachable = !panel.hidden && session.screen === 'battle' && !dialogOpen();
     if (!reachable || focused === key) return;
     focused = key;
     focusOffer();
@@ -123,10 +123,9 @@ export function bindRewardControls(session: Session, refresh: () => void) {
     );
     // The five gifts held, to give one's place: the styles lay them on one row.
     panel.dataset.replacing = String(!!replacing);
-    skip.disabled = game.paused;
     for (const [i, card] of cards.entries()) {
       card.button.hidden = !shown[i];
-      if (shown[i]) showReward(card, game, shown[i], game.paused, !!replacing);
+      if (shown[i]) showReward(card, game, shown[i], !!replacing);
     }
     showChosenRewards(game);
     announceOffer(game);
@@ -160,8 +159,7 @@ function rewardCard(choose: (id: string) => void) {
 }
 
 /** A card is rewritten only when what it says changes: the same offer is refreshed often. */
-function showReward(card: RewardCard, game: Game, id: string, paused: boolean, place: boolean) {
-  card.button.disabled = paused;
+function showReward(card: RewardCard, game: Game, id: string, place: boolean) {
   const copy = giftCopy(game, id);
   // A gift held is shown as it stands when the child picks one to replace.
   const detail = place && isLastingBoon(id) ? boonNow(game, id) : copy.detail;
