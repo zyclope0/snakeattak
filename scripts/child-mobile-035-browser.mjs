@@ -109,6 +109,18 @@ try {
       'Dock needs no scroll',
     );
     await page.screenshot({ path: `${artifact}/dock-${width}x${height}-${insets.join('_')}.png` });
+    if (width === 568 && insets[1] === 48 && insets[3] === 48) {
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const nurse = page.locator('[data-dock-kind="nurse"]');
+      await nurse.tap();
+      assert.equal(await nurse.getAttribute('aria-pressed'), 'true');
+      assert.equal(
+        await nurse.locator('.dock-name').evaluate((name) => name.offsetHeight),
+        11,
+        'Infirmier stays on one line even when selected with wide system insets',
+      );
+      await nurse.tap();
+    }
     const catalogue = (await page.locator('#dock-catalogue').isVisible())
       ? '#dock-catalogue'
       : '#reinforcements-toggle';

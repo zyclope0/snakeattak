@@ -217,6 +217,8 @@ CSS au moins sur les formats de la recette.
 refus affiché en même temps qu’une éclosion et le briefing bilingue. La recette
 de pause rejoue six configurations sous Chromium et WebKit, dont quatre tailles
 et deux jeux de marges. Les douze cas d’interruption passent sous Chromium.
+La recette Android hors ligne couvre quinze contrôles. Une sauvegarde du build 63
+retrouve ses étoiles, puis reprend le Voyage et la grande aventure.
 
 Le S24 doit confirmer la lecture à distance, le toucher, les deux sens du
 paysage et la réaction des enfants après une pose refusée. La carapace du caprice

@@ -209,7 +209,7 @@
   .battle-dock .dock-card {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(16px, 1fr) auto;
-    padding: 2px 1px;
+    padding: 2px 0;
   }
   .dock-name {
     min-width: 0;
@@ -217,6 +217,7 @@
     overflow-wrap: anywhere;
     font-size: 11px;
     line-height: 11px;
+    letter-spacing: -0.015em;
   }
   .dock-price {
     padding-inline: 2px;
