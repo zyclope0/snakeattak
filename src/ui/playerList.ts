@@ -3,6 +3,7 @@ import {
   addPlayer,
   clearPlayerData,
   editPlayer,
+  loadPlayers,
   playerStars,
   removePlayer,
   savePlayers,
@@ -12,6 +13,7 @@ import {
 import type { PlayerCharacter, PlayerId, Players } from '../players.ts';
 import { reloadPage } from './reload.ts';
 
+export type Removal = 'removed' | 'leaving' | 'failed' | 'busy';
 export type PlayerListOptions = {
   /** The device's storage, undefined when the browser refuses it. */
   device: Storage | undefined;
@@ -20,6 +22,9 @@ export type PlayerListOptions = {
   save: () => void;
   /** Stop every later write of this page: its player is being deleted. */
   silence: () => void;
+  rememberPlayer?: (id: PlayerId) => void;
+  /** Erasing another profile shares its exclusive web lock, when the browser offers one. */
+  runRemoval?: (id: PlayerId, remove: () => Removal) => Promise<Removal>;
 };
 
 /** Whether someone said who plays since the game was opened; kept for the session only. */
@@ -44,12 +49,20 @@ function rememberChoice(value: boolean) {
  * player writes the choice and reloads the page: every controller is then rebuilt on that
  * player's keys.
  */
-export function createPlayerList({ device, players, save, silence }: PlayerListOptions) {
+export function createPlayerList({
+  device,
+  players,
+  save,
+  silence,
+  rememberPlayer,
+  runRemoval,
+}: PlayerListOptions) {
   let state = players;
   const written = (next: Players | null): next is Players => !!next && savePlayers(device, next);
 
   /** The new choice is written: rebuild the whole page on that player's keys. */
-  function leave() {
+  function leave(id: PlayerId) {
+    rememberPlayer?.(id);
     rememberChoice(true);
     save();
     reloadPage();
@@ -73,7 +86,7 @@ export function createPlayerList({ device, players, save, silence }: PlayerListO
    * Deletes a player and that player's adventure. `'leaving'`: it was this page's own
    * player, the page is already reloading and nothing more is to be drawn.
    */
-  function remove(id: PlayerId): 'removed' | 'leaving' | 'failed' {
+  function remove(id: PlayerId): Removal {
     const next = removePlayer(state, id);
     if (!next || !device) return 'failed';
     if (id === state.activeId) {
@@ -86,6 +99,11 @@ export function createPlayerList({ device, players, save, silence }: PlayerListO
     if (!clearPlayerData(device, id) || !savePlayers(device, next)) return 'failed';
     state = next;
     return 'removed';
+  }
+
+  /** Reload the player list again after acquiring the lock, before deleting any data. */
+  function removeSafely(id: PlayerId): Removal | Promise<Removal> {
+    return runRemoval ? runRemoval(id, () => (sync() ? remove(id) : 'leaving')) : remove(id);
   }
 
   return {
@@ -103,22 +121,26 @@ export function createPlayerList({ device, players, save, silence }: PlayerListO
     /** Another player plays: false when nothing could be written, else the page reloads. */
     switchTo(id: PlayerId): boolean {
       if (!written(selectPlayer(state, id))) return false;
-      leave();
+      leave(id);
       return true;
     },
     /** A new player, who plays at once: false when nothing could be written. */
     join(character: PlayerCharacter, name: string | null): boolean {
-      if (!written(addPlayer(state, character, name))) return false;
-      leave();
+      const next = addPlayer(state, character, name);
+      if (!written(next)) return false;
+      leave(next.activeId);
       return true;
     },
     /** A character or a nickname changes; the page stays. */
     edit(id: PlayerId, character: PlayerCharacter, name: string | null): boolean {
       const next = editPlayer(state, id, character, name);
-      if (!written(next)) return false;
+      if (!next) return false;
+      const activeId = rememberPlayer ? loadPlayers(device).activeId : next.activeId;
+      if (!written({ ...next, activeId })) return false;
       state = next;
       return true;
     },
     remove,
+    removeSafely,
   };
 }

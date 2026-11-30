@@ -42,6 +42,8 @@ export const APPLES_STORAGE_KEY = key('apples');
 export const PLAYERS_KEY = key('players');
 /** `sessionStorage` only: the player was chosen since the application was opened. */
 export const PLAYER_CHOSEN_KEY = key('player-chosen');
+/** `sessionStorage` only: the profile this tab opens again when it reloads. */
+export const PLAYER_REOPEN_KEY = key('player-reopen');
 export const LANGUAGE_KEY = key('language');
 export const SOUND_SETTINGS_KEY = key('sound');
 export const VISUAL_SETTINGS_KEY = key('visual');

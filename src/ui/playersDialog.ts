@@ -81,6 +81,6 @@ export function createPlayersDialog(askAgain: () => void, fallback: HTMLElement)
     require(answer: boolean) {
       required = answer;
     },
-    fail: () => setText(status, TEXT.impossibleDEnregistrerCeJoueurSur),
+    fail: (message = TEXT.impossibleDEnregistrerCeJoueurSur) => setText(status, message),
   };
 }

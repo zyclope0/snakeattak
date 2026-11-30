@@ -127,3 +127,46 @@ La reproduction locale mesure 200 014 octets dans son bloc de démarrage, pour
 un plafond de 200 000. Le panneau caché bloque directement les actions pendant
 la pause, ce qui évite de désactiver chaque bouton séparément. Le bloc redescend
 à 199 964 octets. La publicité reste désactivée sur le site public.
+
+## Candidat — sauvegardes à deux onglets
+
+Deux onglets ouvraient le même camp, puis chacun recrutait une Massue. Après
+réouverture, le camp avait toujours quatre alliés et 245 pièces, mais seule la
+seconde Massue subsistait. Le changement silencieux pouvait aussi être écrit
+par une voie de sauvegarde différente du fichier familial.
+
+Sur le Web, un verrou par profil est demandé avant la lecture du camp. Un
+onglet qui ne l’obtient pas affiche « Reprendre mon camp » et « Choisir un autre
+joueur ». La reprise relit le profil d’origine, même si un autre onglet a choisi
+un autre joueur. Une suppression prend le verrou du profil visé avant de retirer
+ses données. Les deux profils gardent leurs propres clés et les anciens fichiers
+familiaux se lisent sans migration.
+
+Le jeu compare aussi les douze clés du profil avant une écriture. Un changement
+externe bloque la copie devenue ancienne et propose de reprendre le camp
+enregistré. Ce contrôle couvre les écritures successives d’un navigateur qui ne
+propose pas Web Locks ou d’un onglet encore ouvert sur l’ancien jeu. L’exclusion
+d’écritures exactement simultanées repose sur le verrou entre onglets du nouveau
+jeu. Cette protection ne demande ni réseau ni nouveau format de fichier familial.
+
+La recette `npm run test:saves:multiple-tabs` est ajoutée à la CI complète. Elle
+rejoue le recrutement, la reprise, le changement de joueur et les écritures
+externes. Ses six scénarios passent sur le build Web. L’ancienne distribution
+échoue sur le recrutement concurrent et la reprise du bon profil après
+rechargement. WebKit a vérifié le verrou et la reprise depuis le dialogue anglais.
+La recette des menus couvre aussi le refus de supprimer un joueur encore ouvert
+et la suppression après la fermeture de son onglet, avec 41 vérifications ciblées.
+
+Les traînées, impacts et effets de fin de partie se chargent à la première
+bataille. Le HUD, le plateau et le résultat HTML restent prêts pendant le
+chargement. Une recette a retardé puis bloqué ce fichier pour vérifier la
+reprise de scène et la disponibilité des commandes de résultat.
+
+Le fichier `bootstrap` du site passe de 199 639 à 190 574 octets, sous un
+plafond de 200 000. Le bloc des effets est compté séparément et demandé à la
+première bataille. `npm run verify` est vert avec 1 120 tests, dont les parties
+de référence et les anciens codes de départ. Les douze scénarios d’interruption
+passent aussi.
+
+L’APK de test s’installe à côté de la version Play. La recette physique sur
+S24 et les essais avec les enfants restent à faire.

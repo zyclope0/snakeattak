@@ -25,7 +25,8 @@ import { createRecruitmentReminder, createReminderMarkers } from './ui/recruitme
 import { bindSounds } from './audio/sounds.ts';
 import { bindSettingsDialog } from './ui/settingsDialog.ts';
 import { bindHelpBubble } from './ui/helpBubble.ts';
-import { loadPlayers, playerStorage } from './players.ts';
+import { showProfileConflict, type ProfileAccess } from './boot/profileAccess.ts';
+import { pauseStateFor } from './ui/pauseState.ts';
 import { bindPlayers } from './ui/players.ts';
 import { bindVoyageDoor } from './ui/voyageDoor.ts';
 import { bindPrivacyDoor } from './ui/privacyDoor.ts';
@@ -56,176 +57,188 @@ import { bindHomePrimary } from './boot/homePrimary.ts';
 // part of the interface in its binding order. Each part lives in its own module; the few
 // steps named below are function declarations, written after the list that calls them.
 
-// --- What is stored. Every save goes through the active player's keys; player 1 keeps the
-// historical ones.
-const device = deviceStorage();
-const players = loadPlayers(device);
-const storage = device && playerStorage(device, players.activeId);
-const persistence = createPersistence(storage);
-const family = createFamilyPersistence(storage);
-const familySaved = family.load();
-const missions = createMissionProgressController(
-  familySaved && 'missions' in familySaved ? familySaved.missions : undefined,
-);
-const albums = createCapriceAlbumsController(
-  familySaved && hasAlbums(familySaved) ? familySaved.albums : undefined,
-);
-const records = createRecordBook(storage);
-const apples = createAppleBook(storage);
-
-// --- The game on screen, and where the classic adventure and the mission wait meanwhile.
-const session = new Session();
-session.screen = 'home';
-const career = createCareer(storage, familySaved?.career);
-const missionDone = createMissionDone(storage);
-// A family file is the whole adventure, its camp included, even when one of its camps did
-// not read and was left out: the camp kept under its own key could be another adventure's.
-const saved = familySaved
-  ? familySaved.camp === null
-    ? null
-    : decodeCheckpoint(familySaved.camp)
-  : persistence.load();
-if (saved) session.useGame(saved);
-const stickers = createStickers(albums);
-stickers.openForCaprice(saved, missions.state.retryCamp);
-const campMemory = createCampMemory(saved ?? undefined);
-
-// --- The parts of the interface bound later. A refresh may run before they exist: they stay
-// undefined until they are bound.
-let albumUI: ReturnType<typeof bindCapriceAlbums> | undefined;
-let expeditions: ReturnType<typeof bindExpeditions> | undefined;
-let refreshPrimary: (() => void) | undefined;
-let menu: ReturnType<typeof bindMenu> | undefined;
-let report: (() => void) | undefined;
-let voyage: ReturnType<typeof bindVoyageDoor> | undefined;
-let appleDoor: (() => void) | undefined;
-let boons: (() => void) | undefined;
-
-// --- What is told and written after a step, which screen is shown, which game is on the board.
-const watchKeeping = createWatchKeeping(session, family, records, apples);
-const screens = createScreens(watchKeeping);
-const adventure = {
-  session,
+export function startGame({
+  device,
+  players,
   storage,
-  persistence,
-  family,
-  records,
-  apples,
-  career,
-  missions,
-  albums,
-  missionDone,
-  campMemory,
-  stickers,
-};
-const games = createGames(adventure, saved, showBattle, () => voyage);
-const saving = createSaving(adventure, games);
+  runRemoval,
+  rememberPlayer,
+  watchConflict,
+}: ProfileAccess) {
+  // --- What is stored. Every save goes through the active player's keys; player 1 keeps the
+  // historical ones.
+  const persistence = createPersistence(storage);
+  const family = createFamilyPersistence(storage);
+  const familySaved = family.load();
+  const missions = createMissionProgressController(
+    familySaved && 'missions' in familySaved ? familySaved.missions : undefined,
+  );
+  const albums = createCapriceAlbumsController(
+    familySaved && hasAlbums(familySaved) ? familySaved.albums : undefined,
+  );
+  const records = createRecordBook(storage);
+  const apples = createAppleBook(storage);
 
-// --- The interface, in its binding order.
-const navigation = bindHomeNavigation();
-const refresh = bindControls(session, saveAndRedraw, career, { restart: games.restartGame });
-// Render restored counters before waiting for image decoding.
-report = bindChapterReport(session);
-refresh();
-// Avant les sons : ils donnent leur état aux interrupteurs de cette fenêtre.
-bindSettingsDialog(() => refresh());
-bindHelpBubble(() => refresh());
-const soundFrame = bindSounds();
-const coach = createCoach(session);
-const battleNotices = bindBattleNotices(
-  coach,
-  () => !!session.selected || !!session.selectedFeast,
-  createRecruitmentReminder(session, createReminderMarkers(storage)),
-);
-const battle = new BattleScene(session, refresh, soundFrame, battleNotices, {
-  has: apples.has,
-  collect: apples.add,
-  sound: soundFrame.apple,
-});
-screens.attach(createPhaser(battle));
-boons = bindBoonDoor(session, battle, refresh);
-menu = bindMenu(session, career, {
-  hasCamp: () => (session.game.mission ? !!missions.state.classicCamp : games.hasCamp),
-  restore: games.restoreClassic,
-  started: games.gameStarted,
-  // Every way home goes through here: the den counts the apples found during the battle.
-  view: (home) => {
-    screens.show(home);
-    if (home) appleDoor?.();
-  },
-  navigate: (page) => navigation.show(page),
-  refresh,
-  progressStatus: () => family.status,
-  campIsEndless: games.campIsEndless,
-  records: records.read,
-  leave: games.leaveAside,
-});
-albumUI = bindCapriceAlbums(session, albums, refresh, () => family.status, stickers.result);
-expeditions = bindExpeditions(
-  session,
-  missions,
-  {
-    launch: games.launchMission,
-    profileChanged: refresh,
-    launchClassic: (seed, revision) => menu!.startFromSeed(seed, revision),
-    home: () => menu!.showHome(),
-    showMissions: () => navigation.show('missions'),
-    canResume: games.missionCanResume,
-    resume: games.resumeMission,
-  },
-  albums,
-);
-refreshPrimary = bindHomePrimary(session, missions, games.missionWaits, expeditions, menu);
-voyage = bindVoyageDoor({
-  session,
-  storage,
-  play: games.playStage,
-  home: () => menu!.showHome(),
-  navigate: (page) => navigation.show(page),
-});
-bindPrivacyDoor();
-appleDoor = bindClassicSnakeDoor(() => apples.read().length, {
-  session,
-  scene: battle,
-  play: games.playAside,
-});
-appleDoor();
-bindFamilyFile(adventure, games, saving.recordGame, { home: () => menu!.showHome(), refresh });
-screens.show(true);
-menu.refresh();
-expeditions();
-refreshPrimary();
-bindPlayers({ device, players, save: refresh, silence: () => storage?.close() });
+  // --- The game on screen, and where the classic adventure and the mission wait meanwhile.
+  const session = new Session();
+  session.screen = 'home';
+  const career = createCareer(storage, familySaved?.career);
+  const missionDone = createMissionDone(storage);
+  // A family file is the whole adventure, its camp included, even when one of its camps did
+  // not read and was left out: the camp kept under its own key could be another adventure's.
+  const saved = familySaved
+    ? familySaved.camp === null
+      ? null
+      : decodeCheckpoint(familySaved.camp)
+    : persistence.load();
+  if (saved) session.useGame(saved);
+  const stickers = createStickers(albums);
+  stickers.openForCaprice(saved, missions.state.retryCamp);
+  const campMemory = createCampMemory(saved ?? undefined);
 
-/** The device's storage; some private or file contexts block it. */
-function deviceStorage(): Storage | undefined {
-  try {
-    return window.localStorage;
-  } catch {
-    return undefined;
-  }
-}
+  // --- The parts of the interface bound later. A refresh may run before they exist: they stay
+  // undefined until they are bound.
+  let albumUI: ReturnType<typeof bindCapriceAlbums> | undefined;
+  let expeditions: ReturnType<typeof bindExpeditions> | undefined;
+  let refreshPrimary: (() => void) | undefined;
+  let menu: ReturnType<typeof bindMenu> | undefined;
+  let report: (() => void) | undefined;
+  let voyage: ReturnType<typeof bindVoyageDoor> | undefined;
+  let appleDoor: (() => void) | undefined;
+  let boons: (() => void) | undefined;
 
-/** After every command and every step that matters: save, then redraw what depends on it. */
-function saveAndRedraw() {
-  saving.save();
-  albumUI?.refresh();
-  menu?.refresh();
-  report?.();
-  boons?.();
-  expeditions?.();
-  refreshPrimary?.();
-  // The apples of the den are counted for the home only: one is found during a battle.
-  if (session.screen === 'home') appleDoor?.();
-  setDisplayText(byId('save-status'), family.status);
-  // Last: on a voyage stage, the voyage has the final word on what the board says.
-  voyage?.refresh();
-  watchKeeping();
-}
+  // --- What is told and written after a step, which screen is shown, which game is on the board.
+  const watchKeeping = createWatchKeeping(session, family, records, apples);
+  const screens = createScreens(watchKeeping);
+  const adventure = {
+    session,
+    storage,
+    persistence,
+    family,
+    records,
+    apples,
+    career,
+    missions,
+    albums,
+    missionDone,
+    campMemory,
+    stickers,
+  };
+  const games = createGames(adventure, saved, showBattle, () => voyage);
+  const saving = createSaving(adventure, games);
 
-/** The board, with the game just put on it. */
-function showBattle() {
-  session.screen = 'battle';
-  screens.show(false);
+  // --- The interface, in its binding order.
+  const navigation = bindHomeNavigation();
+  const refresh = bindControls(session, saveAndRedraw, career, { restart: games.restartGame });
+  // Render restored counters before waiting for image decoding.
+  report = bindChapterReport(session);
   refresh();
+  // Avant les sons : ils donnent leur état aux interrupteurs de cette fenêtre.
+  bindSettingsDialog(() => refresh());
+  bindHelpBubble(() => refresh());
+  const soundFrame = bindSounds();
+  const coach = createCoach(session);
+  const battleNotices = bindBattleNotices(
+    coach,
+    () => !!session.selected || !!session.selectedFeast,
+    createRecruitmentReminder(session, createReminderMarkers(storage)),
+  );
+  const battle = new BattleScene(session, refresh, soundFrame, battleNotices, {
+    has: apples.has,
+    collect: apples.add,
+    sound: soundFrame.apple,
+  });
+  screens.attach(createPhaser(battle));
+  boons = bindBoonDoor(session, battle, refresh);
+  menu = bindMenu(session, career, {
+    hasCamp: () => (session.game.mission ? !!missions.state.classicCamp : games.hasCamp),
+    restore: games.restoreClassic,
+    started: games.gameStarted,
+    // Every way home goes through here: the den counts the apples found during the battle.
+    view: (home) => {
+      screens.show(home);
+      if (home) appleDoor?.();
+    },
+    navigate: (page) => navigation.show(page),
+    refresh,
+    progressStatus: () => family.status,
+    campIsEndless: games.campIsEndless,
+    records: records.read,
+    leave: games.leaveAside,
+  });
+  albumUI = bindCapriceAlbums(session, albums, refresh, () => family.status, stickers.result);
+  expeditions = bindExpeditions(
+    session,
+    missions,
+    {
+      launch: games.launchMission,
+      profileChanged: refresh,
+      launchClassic: (seed, revision) => menu!.startFromSeed(seed, revision),
+      home: () => menu!.showHome(),
+      showMissions: () => navigation.show('missions'),
+      canResume: games.missionCanResume,
+      resume: games.resumeMission,
+    },
+    albums,
+  );
+  refreshPrimary = bindHomePrimary(session, missions, games.missionWaits, expeditions, menu);
+  voyage = bindVoyageDoor({
+    session,
+    storage,
+    play: games.playStage,
+    home: () => menu!.showHome(),
+    navigate: (page) => navigation.show(page),
+  });
+  bindPrivacyDoor();
+  appleDoor = bindClassicSnakeDoor(() => apples.read().length, {
+    session,
+    scene: battle,
+    play: games.playAside,
+  });
+  appleDoor();
+  bindFamilyFile(adventure, games, saving.recordGame, { home: () => menu!.showHome(), refresh });
+  screens.show(true);
+  menu.refresh();
+  expeditions();
+  refreshPrimary();
+  const openPlayers = bindPlayers({
+    device,
+    players,
+    save: refresh,
+    silence: () => storage?.close(),
+    runRemoval,
+    rememberPlayer,
+  });
+  if (!__APP_BUILD__)
+    watchConflict?.(() => {
+      pauseStateFor(session).interrupt();
+      showProfileConflict(players.activeId, openPlayers, true);
+      refresh();
+    });
+
+  /** After every command and every step that matters: save, then redraw what depends on it. */
+  function saveAndRedraw() {
+    if (storage?.conflicted) return;
+    saving.save();
+    if (storage?.conflicted) return;
+    albumUI?.refresh();
+    menu?.refresh();
+    report?.();
+    boons?.();
+    expeditions?.();
+    refreshPrimary?.();
+    // The apples of the den are counted for the home only: one is found during a battle.
+    if (session.screen === 'home') appleDoor?.();
+    setDisplayText(byId('save-status'), family.status);
+    // Last: on a voyage stage, the voyage has the final word on what the board says.
+    voyage?.refresh();
+    watchKeeping();
+  }
+
+  /** The board, with the game just put on it. */
+  function showBattle() {
+    session.screen = 'battle';
+    screens.show(false);
+    refresh();
+  }
 }

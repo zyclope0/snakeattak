@@ -969,13 +969,16 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
     (await page.locator('dialog[open]').count()) === 0,
     'the question is not asked again in the same session',
   );
-  // A new tab is a new session of the application, on the same saved players.
+  // A new tab starts on the same saved players, but player 1's camp is already open.
   const again = await page.context().newPage();
   again.on('pageerror', (e) => errors.push(e.message));
   await again.goto(url);
-  await ready(again);
+  await again.locator('#profile-conflict:modal').waitFor();
+  check(true, 'a new tab cannot open the profile already in use');
+  await again.locator('#profile-conflict-players').click();
+  await again.locator('#players-dialog:modal').waitFor();
   state = await dialogState(again);
-  check(state.open && state.view === 'who', 'a new session asks who plays again');
+  check(state.view === 'who', 'a blocked tab can still ask who plays');
   await reloaded(again, () => again.locator('[data-player="p2"] .player-face').click());
   check(
     (await again.locator('dialog[open]').count()) === 0 &&
@@ -1021,6 +1024,7 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
   assert.deepEqual(await stored(page), before, 'nothing changes before the confirmation');
   await capture(page, 'players-confirm');
   await page.locator('#player-delete').click();
+  await page.locator('#players-dialog[data-view="manage"]').waitFor();
   state = await dialogState(page);
   after = await stored(page);
   check(
@@ -1139,19 +1143,19 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
   );
   await context.close();
 
-  // ---- Two tabs of the game: each one starts from the stored players, not from its own. ----
+  // ---- Two tabs use the latest players and leave each other's saved adventures alone. ----
   page = await open(812, 375, { seed: { [FAMILY]: adventure() } });
   const otherTab = await page.context().newPage();
   otherTab.on('pageerror', (e) => errors.push(e.message));
   await otherTab.goto(url);
-  await ready(otherTab);
-  // Both tabs loaded a single player. The first tab creates Alice.
+  await otherTab.locator('#profile-conflict:modal').waitFor();
+  // The first tab creates Alice and leaves player 1's camp free.
   await page.locator('#player-chip').click();
   await page.locator('#player-new').click();
   await page.locator('.player-character[data-character="dragon"]').click();
   await page.locator('#player-nickname').fill('Alice');
   await reloaded(page, () => page.locator('#player-save').click());
-  // The otherTab tab follows the change without being touched.
+  // Even the blocked tab follows the player list while it waits.
   await otherTab.waitForFunction(
     () => document.querySelector('#player-chip')?.dataset.players === 'several',
   );
@@ -1159,9 +1163,15 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
     (await chipState(otherTab)).action === 'Changer de joueur',
     'a tab follows the players created in another tab',
   );
-  // Alice earns a star in her own adventure.
+  await reloaded(otherTab, () => otherTab.locator('#profile-conflict-retry').click());
+  check(
+    (await otherTab.locator('#profile-conflict').isHidden()) &&
+      (await chipState(otherTab)).name === 'Héros' &&
+      (await otherTab.locator('#mission-total').textContent()) === '5 / 18 étoiles',
+    'retry opens the original profile and camp, even though Alice was selected elsewhere',
+  );
   const aliceKeys = await stored(page);
-  // The otherTab tab now creates Bob: he must not take Alice's place.
+  // The second tab now creates Bob: he must not take Alice's place.
   await otherTab.locator('#player-chip').click();
   check(
     (await dialogState(otherTab)).cards.length === 2,
@@ -1181,29 +1191,67 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
     ],
     'players after a creation in each tab',
   );
-  check(true, 'a player created in a otherTab tab gets a free place, not the other tab’s');
+  check(true, 'a player created in another tab gets a free place');
   for (const key of PLAYER_KEYS.map((key) => playerKey(key, 'p2')))
     assert.equal(after[key], aliceKeys[key], `Alice untouched by Bob's creation: ${key}`);
   check(
     (await chipState(otherTab)).name === 'Bob' &&
       (await otherTab.locator('#mission-total').textContent()) === '0 / 18 étoiles',
-    'the player created in the otherTab tab starts a fresh adventure',
+    'the player created in the other tab starts a fresh adventure',
   );
-  // A tab whose own player was deleted elsewhere reloads instead of writing it back.
+  // Alice cannot be deleted while her adventure is open in the other tab.
   await otherTab.locator('#home-parents').click();
   await otherTab.locator('#home-players').click();
   await otherTab.locator('[data-player="p2"] .player-tool').click();
-  await page.evaluate(() => {
-    window.samePage = true;
-  });
+  const beforeDelete = await stored(otherTab);
   await otherTab.locator('#player-delete').click();
-  await page.waitForFunction(() => !window.samePage && !!document.querySelector('#player-chip'));
-  await ready(page);
+  await otherTab
+    .locator('#players-dialog .players-status')
+    .filter({ hasText: /autre onglet/i })
+    .waitFor();
+  assert.deepEqual(await stored(otherTab), beforeDelete, 'the refusal preserves every stored key');
+  check(true, 'the deletion refusal explains why Alice is kept');
+  await page.close();
+  const deletePlayer = otherTab.locator('#player-delete');
+  if (await deletePlayer.isHidden())
+    await otherTab.locator('[data-player="p2"] .player-tool').click();
+  await deletePlayer.click();
+  await otherTab.locator('#players-dialog[data-view="manage"]').waitFor();
+  after = await stored(otherTab);
+  check(
+    !JSON.parse(after[PLAYERS_KEY]).players.some((player) => player.id === 'p2') &&
+      PLAYER_KEYS.every((key) => !(playerKey(key, 'p2') in after)),
+    'Alice can be deleted once her tab has closed',
+  );
+  await otherTab.context().close();
+
+  // An older page may still remove the active profile without cooperating with the lock.
+  page = await open(812, 375, {
+    seed: {
+      [PLAYERS_KEY]: JSON.stringify({ ...two, activeId: 'p2' }),
+      [playerKey(FAMILY, 'p2')]: legacy,
+    },
+    chosen: true,
+  });
+  check((await chipState(page)).name === 'Zoé', 'legacy removal begins with player 2 open');
+  const outside = await page.context().newPage();
+  const legacyUrl = `${url}/legacy-player-removal.html`;
+  await outside.route(legacyUrl, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await outside.goto(legacyUrl);
+  await reloaded(page, () =>
+    outside.evaluate(
+      ({ keys, playersKey, next }) => {
+        for (const key of keys) localStorage.removeItem(key);
+        localStorage.setItem(playersKey, JSON.stringify(next));
+      },
+      { keys: PLAYER_KEYS.map((key) => playerKey(key, 'p2')), playersKey: PLAYERS_KEY, next: one },
+    ),
+  );
   after = await stored(page);
   check(
     !JSON.parse(after[PLAYERS_KEY]).players.some((player) => player.id === 'p2') &&
       PLAYER_KEYS.every((key) => !(playerKey(key, 'p2') in after)),
-    `a tab whose player was deleted elsewhere leaves without restoring it: ${Object.keys(after)}`,
+    'a tab whose player was deleted by an older page leaves without restoring it',
   );
   await page.context().close();
   check(errors.length === 0, 'players: ' + JSON.stringify(errors));

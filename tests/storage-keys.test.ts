@@ -43,13 +43,14 @@ test('les clés de stockage gardent leur valeur, au caractère près', () => {
       APPLES_STORAGE_KEY: 'conquete-serpents:apples:v1',
       PLAYERS_KEY: 'conquete-serpents:players:v1',
       PLAYER_CHOSEN_KEY: 'conquete-serpents:player-chosen:v1',
+      PLAYER_REOPEN_KEY: 'conquete-serpents:player-reopen:v1',
       LANGUAGE_KEY: 'conquete-serpents:language:v1',
       SOUND_SETTINGS_KEY: 'conquete-serpents:sound:v1',
       VISUAL_SETTINGS_KEY: 'conquete-serpents:visual:v1',
       ADS_OFF_KEY: 'conquete-serpents:ads-off:v1',
     },
   );
-  assert.equal(new Set(Object.values(KEYS)).size, 18, 'deux clés ne se partagent pas une adresse');
+  assert.equal(new Set(Object.values(KEYS)).size, 19, 'deux clés ne se partagent pas une adresse');
 });
 
 test('effacer un joueur efface ses douze clés, dont son rappel, sa mission gagnée, ses records, son expédition, ses pommes, la sauvegarde mise de côté et les deux copies', () => {

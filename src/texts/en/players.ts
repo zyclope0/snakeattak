@@ -23,3 +23,11 @@ export const quiJoue = 'Who is playing?';
 export const supprimerCeJoueur = 'Delete this player?';
 export const fermer = 'Close';
 export const impossibleDEnregistrerCeJoueurSur = 'This player cannot be saved on this device.';
+export const fermeLAutreOngletPourSupprimer =
+  'This player is playing in another tab. Close that tab to delete them.';
+export const taSauvegardeAChange = 'Your saved game changed';
+export const reprendsLeCampEnregistre = 'Another tab changed your camp. Resume the saved game.';
+export const ceJoueurEstDejaDansUnAutreOnglet = 'This player is already in another tab';
+export const tonCampEstGardeFermeLAutreOnglet = 'Your camp is safe. Close the other tab.';
+export const reprendreMonCamp = 'Resume my camp';
+export const choisirUnAutreJoueur = 'Choose another player';

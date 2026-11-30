@@ -11,7 +11,7 @@ import * as TEXT from '../texts/fr/players.ts';
  * (« Qui joue ? », the choice of a character, the parents' list: `playerWindow.ts`), a file
  * of its own fetched as the game starts. `playerList.ts` holds the list and writes it.
  */
-export function bindPlayers(options: PlayerListOptions) {
+export function bindPlayers(options: PlayerListOptions, askWhoPlays = true) {
   const list = createPlayerList(options);
   const marks = placePlayerMarks();
   const drawOutside = () => marks.draw(list.me(), list.several());
@@ -58,11 +58,12 @@ export function bindPlayers(options: PlayerListOptions) {
   marks.manage.onclick = () => openFrom(marks.manage, 'manage');
   window.addEventListener('storage', followOtherTab);
   drawOutside();
-  if (list.several() && !list.chosenThisSession()) {
+  if (askWhoPlays && list.several() && !list.chosenThisSession()) {
     // Someone must say who plays before anything else: the window covers the page at once,
     // and its cards come with the views.
     dialog.require(true);
     dialog.show('who', TEXT.quiJoue, [], dialog.close);
     void withViews((shown) => shown.who());
   }
+  return (opener: HTMLElement) => openFrom(opener, 'who');
 }

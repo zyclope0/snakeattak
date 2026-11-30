@@ -86,9 +86,10 @@ export function createPlayerWindow(
     dialog.require(false);
     dialog.shut();
   }
-  function erase(id: PlayerId) {
+  async function erase(id: PlayerId) {
     if (!list.sync()) return;
-    const outcome = list.remove(id);
+    const outcome = await list.removeSafely(id);
+    if (outcome === 'busy') return dialog.fail(TEXT.fermeLAutreOngletPourSupprimer);
     if (outcome === 'failed') return dialog.fail();
     if (outcome === 'leaving') return;
     drawOutside();
