@@ -103,3 +103,21 @@ conservé le cadeau Longue-vue après relance de la page et lancé la vague 13.
 L’installation et le tactile restent à essayer sur le S24 dans « Serpents
 (test) ». Importer le camp d’essai après le premier roi, choisir le cadeau,
 fermer complètement l’application, puis revenir au camp et lancer la vague 13.
+
+## Candidat — cadeaux après le roi
+
+En paysage, le panneau des cadeaux interceptait les commandes de pause. Avec
+des marges système simulées de 30 px en haut, 24 px en bas et 48 px à gauche et
+à droite, les cartes débordaient à 780 × 360. À 568 × 320, elles tenaient en
+une seule colonne et les deux dernières étaient hors du panneau au départ.
+
+L’offre laisse place à la pause puis revient avec le même choix et le focus sur
+son titre. La disposition mobile garde le titre et le bouton de sortie visibles,
+avec les trois cartes sur une ligne. Le remplacement d’un cadeau repart en
+haut du panneau, avec cinq cartes et le bouton « Garder mes cadeaux ». Les
+règles, les cadeaux et les formats de sauvegarde restent ceux du candidat avec
+distances stables.
+
+La recette du sans-fin exerce les choix en français et en anglais à 780 × 360,
+812 × 375 et 568 × 320 avec les marges simulées, et le remplacement sur le plus
+petit écran. L’essai avec le toucher et les barres système du S24 reste à faire.

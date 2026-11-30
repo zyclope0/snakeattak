@@ -23,8 +23,13 @@ type RewardCard = ReturnType<typeof rewardCard>;
 export function bindRewardControls(session: Session, refresh: () => void) {
   const panel = byId('reward-panel');
   const title = byId('reward-title');
+  const board = byId('game');
   const lead = panel.querySelector('p')!;
   const skip = byId<HTMLButtonElement>('skip-reward');
+  const focusOffer = () => {
+    panel.scrollTop = 0;
+    title.focus({ preventScroll: true });
+  };
   /**
    * In the endless adventure, a new lasting gift with the five places full asks which gift
    * gives its place: the cards then show the five gifts the child holds.
@@ -45,7 +50,7 @@ export function bindRewardControls(session: Session, refresh: () => void) {
       replacing = id as LastingBoon;
       hold();
       refresh();
-      title.focus({ preventScroll: true });
+      focusOffer();
       return;
     }
     const taken = replacing ? game.chooseReward(replacing, id) : game.chooseReward(id);
@@ -67,7 +72,7 @@ export function bindRewardControls(session: Session, refresh: () => void) {
       replacing = null;
       hold();
       refresh();
-      return title.focus({ preventScroll: true });
+      return focusOffer();
     }
     if (session.game.skipReward()) {
       refresh();
@@ -82,7 +87,7 @@ export function bindRewardControls(session: Session, refresh: () => void) {
     const reachable = !panel.hidden && !game.paused && session.screen === 'battle' && !dialogOpen();
     if (!reachable || focused === key) return;
     focused = key;
-    title.focus({ preventScroll: true });
+    focusOffer();
     if (narrowScreen()) panel.scrollIntoView({ block: 'nearest' });
   };
   return () => {
@@ -94,10 +99,12 @@ export function bindRewardControls(session: Session, refresh: () => void) {
     }
     const offer: string[] = game.endless ? game.boonOffer : game.rewardOffer;
     if (!offer.length) replacing = null;
-    panel.hidden = !offer.length || game.status !== 'preparing';
-    // The gifts cover the board: a keyboard does not reach under them. The board stays
-    // drawn; it only stops taking the focus where nothing would show it.
-    byId('game').inert = !panel.hidden;
+    const hasOffer = !!offer.length && game.status === 'preparing';
+    // While paused, the pause screen replaces the offer visually. Keep the board inert
+    // until a gift is chosen or skipped and announce the offer again when play resumes.
+    panel.hidden = !hasOffer || game.paused;
+    if (panel.hidden) focused = '';
+    board.inert = hasOffer;
     const shown = replacing ? game.boons.map((b) => b.id) : offer;
     setDisplayText(title, panelTitle(game, replacing));
     setDisplayText(
@@ -166,6 +173,10 @@ function showReward(card: RewardCard, game: Game, id: string, paused: boolean, p
   setDisplayText(card.name, copy.title);
   setDisplayText(card.detail, detail);
   setDisplayText(card.action, action);
+  card.action.classList.toggle(
+    'reward-action-repeated',
+    place || action === TEXT.choisirCeCadeau || action === TEXT.choisirCeBonus,
+  );
   setDisplayAttribute(card.button, 'aria-label', `${copy.title}. ${detail}`);
   paintRewardIcon(card.icon, id);
 }

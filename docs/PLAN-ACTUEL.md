@@ -1,4 +1,4 @@
-# Plan actuel — 29 novembre 2026
+# Plan actuel — 30 novembre 2026
 
 Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
 voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
@@ -40,6 +40,16 @@ concordent entre Chromium et WebKit pour les résultats et les voies. Le build
 66 publié garde ses règles. La recette physique du sans-fin v3 se fait dans
 l’APK de test, après le premier roi.
 
+Le [lot « Cadeaux après le roi »](BILAN-0.41.0.md#candidat--cadeaux-après-le-roi)
+rend les cartes et la reprise accessibles en paysage avec les marges Android.
+Il s’appuie sur le candidat avec distances stables pour la prochaine recette S24.
+
+Le risque de sauvegarde à deux onglets est désormais reproduit sous Chromium.
+Après deux recrutements différents depuis le même camp sur le même profil, le
+second onglet remplace le camp enregistré par le premier. Le lot à venir devra
+conserver le camp enregistré, signaler le conflit et vérifier que deux profils
+différents restent indépendants.
+
 Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
 mission et le nombre d’étoiles à viser quand les seuls autocollants restants
 demandent un caprice encore fermé.
@@ -47,6 +57,7 @@ demandent un caprice encore fermé.
 | Ordre                                      | Travail et dépendances                                                                                                                                                                                 | Critère de fin                                                                                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                         |
+| **P0 — Préserver le camp multi-onglets**   | Protéger le profil quand deux onglets ouverts sur le même camp enregistrent à leur tour. Prévoir une reprise explicite depuis le camp récent.                                                          | La deuxième tentative laisse le premier recrutement intact. L’onglet concerné signale la situation. Deux profils simultanés gardent leurs propres camps.                               |
 | **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
 | **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |
