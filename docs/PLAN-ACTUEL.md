@@ -10,11 +10,25 @@ observer sur le téléphone.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `4b1b8001` (PR 169 et 170), avec 1 119 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46463665124).                                                                                     |
-| Site public              | **0.41.0**, commit `4b1b8001` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46467022051). Le site est sans publicité.           |
+| Code et CI               | `main` à `bf9d60b` (PR 171), avec 1 120 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46503697064).                                                                                             |
+| Site public              | **0.41.0**, commit `bf9d60b` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46508101509). Le site est sans publicité.            |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
+
+## Lot « Lire, poser, lancer »
+
+La branche `codex/lire-poser-lancer` réunit la pause à position fixe, le retour après une
+pose refusée, les voies annoncées au camp et un dock plus étroit en petit paysage.
+Le [bilan du lot](BILAN-0.41.0.md#candidat--lire-poser-lancer) donne les mesures et
+la recette du S24.
+
+Le prochain travail graphique porte sur les **Carapaces** de la capture du parent.
+La protection est dessinée par [capriceShell.ts](../src/render/capriceShell.ts).
+Chercher une coquille modelée qui se lit depuis le dos du serpent, avec un contour
+visible quand plusieurs figurines se croisent. Essayer les matières de l’icône
+Magnific sur une seule figurine, puis comparer l’ennemi avec et sans carapace
+à la taille du plateau. L’effet du caprice et ses textes servent de référence.
 
 ## Lot « Lire la bataille »
 
@@ -46,10 +60,10 @@ Il s’appuie sur le candidat avec distances stables pour la prochaine recette S
 
 Les deux lots ci-dessus sont en ligne depuis le commit `4b1b8001`.
 Le [lot « Sauvegardes à deux onglets »](BILAN-0.41.0.md#candidat--sauvegardes-à-deux-onglets)
-protège les écritures du même profil. Les six scénarios de sauvegarde passent et
-la recette WebKit confirme la reprise depuis le dialogue anglais. Le chargement
-des effets à la première bataille laisse 9 426 octets de marge dans `bootstrap`
-sur le site.
+protège les écritures du même profil. Les six scénarios sont verts en CI et le
+site public a repris le camp exact après fermeture du premier onglet. Le
+chargement des effets à la première bataille laisse 9 426 octets de marge
+dans `bootstrap` sur le site au commit `bf9d60b`.
 
 Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
 mission et le nombre d’étoiles à viser quand les seuls autocollants restants
@@ -58,7 +72,7 @@ demandent un caprice encore fermé.
 | Ordre                                      | Travail et dépendances                                                                                                                                                                                 | Critère de fin                                                                                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                         |
-| **P0 — Préserver le camp multi-onglets**   | Correctif et recette sur `codex/sauvegardes-multi-onglets`. Relire le verrou, les chemins d’écriture et la reprise avant fusion.                                                                       | La deuxième tentative laisse le premier recrutement intact. La reprise restaure le profil d’origine. Deux profils simultanés gardent leurs propres camps.                              |
+| **P0 — Lire, poser, lancer**               | Recette du candidat sur S24. Comparer la lisibilité de la voie, le retour de pose et la pause au démarrage de la vague.                                                                                | Quatre gestes suffisent pour jouer après un recrutement. Les commandes restent en place et les marges du téléphone laissent le plateau visible.                                        |
 | **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
 | **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |

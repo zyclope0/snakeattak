@@ -10,6 +10,9 @@ import { lanePoint } from '../src/routes.ts';
 import { encodeCheckpoint } from '../src/checkpoints.ts';
 import { dockKinds } from '../src/ui/dockModel.ts';
 import { feastLaneAtPoint, activateBoard } from '../src/ui/boardActions.ts';
+import { coachFor } from '../src/ui/coaching.ts';
+import { currentWaveThreats } from '../src/ui/threatPreview.ts';
+import { LANE_NAMES } from '../src/ai.ts';
 
 test('les quatre raccourcis suivent les favoris déverrouillés sans les réécrire', () => {
   const game = new Game(35),
@@ -167,4 +170,44 @@ test('la fin de vague annule le geste ; le recrutement garde son vrai coût', ()
   s.selectUnit('club');
   assert.equal(activateBoard(s, { x: 950, y: 468 }), true);
   assert.equal(s.game.gold, gold - kinds.club.cost);
+});
+
+test('un toucher refusé explique le geste suivant et garde le choix et le camp', () => {
+  const session = new Session(35);
+  const before = encodeCheckpoint(session.game);
+  session.selectUnit('club');
+  assert.equal(activateBoard(session, { x: 240, y: 400 }), false);
+  assert.match(coachFor(session).compact ?? '', /pose ton allié à droite/i);
+  assert.equal(session.selected, 'club');
+  assert.equal(encodeCheckpoint(session.game), before);
+  assert.equal(activateBoard(session, { x: 950, y: 468 }), true);
+  assert.equal(session.actionHint, null);
+  assert.equal(session.game.units.length, 4);
+});
+
+test('si le solde a changé depuis le choix, la pose indique le nombre de pièces manquantes', () => {
+  const session = new Session(35);
+  session.game.base = 60;
+  session.game.gold = kinds.archer.cost;
+  session.selectUnit('archer');
+  assert.ok(session.repair());
+  assert.equal(activateBoard(session, { x: 950, y: 468 }), false);
+  assert.match(coachFor(session).compact ?? '', /Il manque \d+ pièces/);
+  assert.equal(session.selected, 'archer');
+});
+
+test('le briefing court annonce les voies de Dangers avant chacune des vagues du Refuge', () => {
+  const session = new Session(35);
+  const run = createMissionRun('refuge', 35);
+  session.useGame(new Game(35, undefined, run));
+  for (let i = 0; i < session.game.totalWaves; i++) {
+    session.game.wave = i;
+    const preview = currentWaveThreats(session.game)!;
+    assert.equal(
+      coachFor(session).forecast,
+      `Vague ${i + 1} · ${preview.lanes.map((lane) => LANE_NAMES[lane]).join(' · ')}`,
+    );
+  }
+  session.game.startWave();
+  assert.equal(coachFor(session).forecast, undefined);
 });

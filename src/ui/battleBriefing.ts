@@ -108,7 +108,12 @@ export function showSelection(session: Session) {
   const feast = session.selectedFeast;
   byId('selection-panel').hidden = !unit && !feast;
   byId('message').hidden = !!unit || !!feast;
-  if (unit) showChoice(kinds[unit].name, placementAdvice(unit).hint, portraitStyle(unit));
+  if (unit)
+    showChoice(
+      kinds[unit].name,
+      session.actionHint ?? placementAdvice(unit).hint,
+      portraitStyle(unit),
+    );
   else if (feast)
     showChoice(
       feastName(feast),

@@ -6,13 +6,14 @@ import type { EncounterReadout } from './encounterReadout.ts';
 import * as TEXT from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
 import { isMilestone } from '../rewards.ts';
-import type { Kind } from '../data.ts';
+import { kinds, type Kind } from '../data.ts';
+import { nRejointLeCamp } from '../texts/fr/battle.ts';
 import { endlessWave } from '../endless.ts';
 import { newAlliesLine, newSnakeBanner, recruitableKinds } from './newcomers.ts';
 import { boonTitle } from '../ui/boonCopy.ts';
 import { clamp01 } from './clamp.ts';
 export type Notice = {
-  kind: 'wave' | 'boss' | 'clear' | 'egg' | 'fallen';
+  kind: 'wave' | 'boss' | 'clear' | 'egg' | 'fallen' | 'recruit';
   title: string;
   subtitle: string;
   remaining: number;
@@ -56,6 +57,7 @@ const LEAP = 40;
 const NEWCOMER_SECONDS = 3.4;
 /** Its rank among the banners: that of a wave title, which it lets finish before it shows. */
 const NEWCOMER_PRIORITY = 1;
+const RECRUIT_CONFIRMATION_SECONDS = 1.5;
 /**
  * How long a floating word is read, and how high and how long the word of a dodge and of
  * the rare snake's bite is.
@@ -440,6 +442,13 @@ export class Presentation {
       this.text(e.x, e.y - 72, TEXT.aLaRescousse, '#c6e8ed');
       this.placed.set(e.id, 0);
       this.sparks.push({ kind: 'ally', x: e.x, y: e.y });
+      this.announce({
+        kind: 'recruit',
+        title: fill(nRejointLeCamp, kinds[e.kind].name),
+        subtitle: '',
+        duration: RECRUIT_CONFIRMATION_SECONDS,
+        priority: -1,
+      });
       return;
     }
     if (e.x >= DEN_EDGE) this.sparks.push({ kind: 'egg', x: e.x, y: e.y });

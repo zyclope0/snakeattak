@@ -1,6 +1,6 @@
 export const reprendsLaPartiePourPlacerTon = 'Reprends la partie pour placer ton renfort.';
-export const choisisUnEspaceLibreDansLeCampLoin =
-  'Choisis un espace libre dans le camp, loin des rochers et des alliés.';
+export const poseTonAllieADroite = 'Pose ton allié à droite.';
+export const choisisUnePlaceLibreDansTonCamp = 'Choisis une place libre dans ton camp.';
 export const collant = 'COLLANT';
 export const attirant = 'ATTIRANT';
 export const nSerpentsRepoussesNAllies =

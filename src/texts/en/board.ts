@@ -1,6 +1,6 @@
 export const reprendsLaPartiePourPlacerTon = 'Resume the game to place your ally.';
-export const choisisUnEspaceLibreDansLeCampLoin =
-  'Choose a free space in the camp, away from rocks and allies.';
+export const poseTonAllieADroite = 'Place your ally on the right.';
+export const choisisUnePlaceLibreDansTonCamp = 'Choose an open spot in your camp.';
 export const collant = 'SLOW';
 export const attirant = 'LURE';
 export const nSerpentsRepoussesNAllies =

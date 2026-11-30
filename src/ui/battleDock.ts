@@ -59,7 +59,7 @@ function allyShortcut(session: Session, refresh: () => void) {
   const portrait = decoration('span', 'portrait');
   const name = make('span', { className: 'dock-name' });
   const price = make('small', { className: 'dock-price' });
-  const button = make('button', { className: 'dock-card' }, portrait, name, price);
+  const button = make('button', { className: 'dock-card' }, portrait, name, ' ', price);
   button.onclick = () => {
     if (button.disabled) return;
     const kind = button.dataset.dockKind as Kind;
@@ -99,7 +99,8 @@ function showAlly(card: AllyShortcut, kind: Kind | undefined, session: Session) 
     setDisplayText(card.name, kinds[kind].name);
   }
   const cost = game.recruitCost(kind);
-  setDisplayText(card.price, cost === 0 ? TEXT.offert : cost + ' ●');
+  setDisplayText(card.price, cost === 0 ? TEXT.offert : String(cost));
+  card.price.toggleAttribute('data-coin', cost > 0);
   card.button.disabled = game.paused || battleOver(game) || !canSpend(game, cost);
   setPressed(card.button, session.selected === kind);
   setDisplayAttribute(
@@ -118,9 +119,9 @@ function showPot({ button, flavor }: HoneyShortcut, session: Session) {
 /** One short line: what the hand is doing, else the lane to reinforce, else the honey. */
 function dockHint(session: Session): string {
   const game = session.game;
+  if (session.selected) return TEXT.placeTonAllie;
   if (session.actionHint !== null) return session.actionHint;
   if (session.selectedFeast) return TEXT.toucheUnChemin;
-  if (session.selected) return TEXT.placeTonAllie;
   const weakLane = weakLaneAdvice(game);
   if (weakLane !== null) return weakLane;
   if (game.caprice.noHoney) return TEXT.pasDeMielDansCeCaprice;

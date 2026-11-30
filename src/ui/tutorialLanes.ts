@@ -31,6 +31,7 @@ export function bindTutorialLanes() {
   return (game: Game) => {
     panel.hidden = game.mission?.rules !== 2 || battleOver(game);
     if (panel.hidden) return;
+    panel.toggleAttribute('data-preparing', game.status === 'preparing');
     const wave = announcedWave(game);
     const lanes = game.enemyLanes,
       key = `${wave}:${lanes.join(',')}`;
