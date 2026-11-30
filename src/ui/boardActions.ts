@@ -1,10 +1,16 @@
 import type { Game } from '../game.ts';
+import type { Kind } from '../data.ts';
 import type { Session } from '../session.ts';
 import type { Level } from '../levels.ts';
 import type { Point } from '../navigation.ts';
 import { LANES } from '../ai.ts';
 import { lanePoint } from '../routes.ts';
+import { CAMP_LEFT } from '../boardLandmarks.ts';
+import { availableGold } from './capriceBudget.ts';
+import { fill } from '../texts/fill.ts';
+import { ilManqueNPieces } from '../texts/fr/recruiting.ts';
 import * as TEXT from '../texts/fr/battleScreens.ts';
+import * as BOARD from '../texts/fr/board.ts';
 
 /** Hit-test the visible walking paths. Ambiguous merging paths at the fort are excluded. */
 export function feastLaneAtPoint(point: Point, level: Level): number | null {
@@ -30,7 +36,18 @@ export function activateBoard(session: Session, point: Point): boolean {
     session.actionHint = feastRefusal(session.game, lane);
     return false;
   }
-  return session.placeSelected(point.x, point.y);
+  if (!session.selected) return false;
+  if (session.placeSelected(point.x, point.y)) return true;
+  session.actionHint = placementRefusal(session.game, session.selected, point);
+  return false;
+}
+
+function placementRefusal(game: Game, kind: Kind, point: Point) {
+  if (game.paused) return BOARD.reprendsLaPartiePourPlacerTon;
+  const cost = game.recruitCost(kind),
+    missing = cost - availableGold(game);
+  if (cost > 0 && missing > 0) return fill(ilManqueNPieces, missing);
+  return point.x < CAMP_LEFT ? BOARD.poseTonAllieADroite : BOARD.choisisUnePlaceLibreDansTonCamp;
 }
 
 /** Why the pot stayed in hand, in the order the player can fix it. */

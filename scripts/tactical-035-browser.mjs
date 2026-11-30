@@ -24,16 +24,16 @@ await server.listen();
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 try {
   for (const [viewport, locale, choose, autonomy] of [
-    [PHONE, 'fr-CH', /Choisis un allié/i, /alliés se battent seuls/i],
-    [WIDE_PHONE, 'en-US', /Choose an ally/i, /allies fight on their own/i],
-    [COMPUTER, 'fr-CH', /Choisis un allié/i, /alliés se battent seuls/i],
+    [PHONE, 'fr-CH', /Vague 1 · Centre · Choisis un allié\./, /alliés se battent seuls/i],
+    [WIDE_PHONE, 'en-US', /Wave 1 · Middle · Choose an ally\./, /allies fight on their own/i],
+    [COMPUTER, 'fr-CH', /Vague 1 · Centre · Choisis un allié\./, /alliés se battent seuls/i],
   ]) {
     const page = await browser.newPage({ viewport, locale, hasTouch: viewport !== COMPUTER });
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('http://127.0.0.1:4407/');
     await page.locator('#home-primary').click();
     const canvas = page.locator('#game canvas');
-    await canvas.waitFor();
+    await page.locator('#game[aria-busy="false"] canvas').waitFor();
     const announcement = page.locator('#battle-announcement');
     await announcement.filter({ hasText: choose }).waitFor({ timeout: 4500 });
     if (viewport === PHONE) {
@@ -44,6 +44,7 @@ try {
         x + (950 / BOARD_WIDTH) * width,
         y + (468 / BOARD_HEIGHT) * height,
       );
+      await announcement.filter({ hasText: 'Archer rejoint le camp !' }).waitFor();
       await announcement.filter({ hasText: autonomy }).waitFor();
     }
     // Launch directly from a fresh camp on the other two screens.
@@ -116,6 +117,18 @@ try {
         document.querySelector('#battle-announcement').textContent === 'CRAC ! Les œufs ont éclos',
     );
     const eggDuringPlacement = await page.locator('#battle-announcement').isVisible();
+    if (width === WIDE_PHONE.width) {
+      const canvas = await page.locator('#game canvas').boundingBox();
+      await page.touchscreen.tap(
+        canvas.x + (240 / BOARD_WIDTH) * canvas.width,
+        canvas.y + (558 / BOARD_HEIGHT) * canvas.height,
+      );
+      await page.waitForFunction(() => {
+        const message = document.querySelector('#battle-announcement').textContent;
+        return message.includes('CRAC !') && message.includes('Pose ton allié à droite.');
+      });
+      await page.evaluate(() => window.resultFixture.session.selectUnit('archer'));
+    }
     await page.evaluate(
       () => (window.resultFixture.phaser.scene.getScene('Battle').presentation.notice = null),
     );

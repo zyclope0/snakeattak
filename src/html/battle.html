@@ -51,6 +51,8 @@
         <button
           id="pause"
           class="square"
+          aria-controls="pause-overlay"
+          aria-expanded="false"
           aria-label="{{mettreEnPause}}"
           title="{{pauseToucheEspace}}"
         >
@@ -143,10 +145,17 @@
               <button id="loading-retry" class="primary" hidden>{{reessayer}}</button>
             </div>
           </div>
-          <div id="pause-overlay" class="pause-overlay" hidden>
+          <div
+            id="pause-overlay"
+            class="pause-overlay"
+            role="dialog"
+            aria-labelledby="pause-title"
+            aria-describedby="pause-description"
+            hidden
+          >
             <div>
-              <span aria-hidden="true">Ⅱ</span><strong>{{enPause}}</strong>
-              <p>{{tonCampTAttend}}</p>
+              <span aria-hidden="true">Ⅱ</span><strong id="pause-title">{{enPause}}</strong>
+              <p id="pause-description">{{tonCampTAttend}}</p>
               <button id="resume-game" class="primary">{{reprendreLaPartie}}</button>
               <button id="pause-settings" class="secondary" data-settings>{{reglages}}</button>
               <button id="pause-home" class="secondary">{{accueil}}</button>

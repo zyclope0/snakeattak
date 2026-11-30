@@ -19,6 +19,28 @@ test('la présentation observe les combats sans modifier la simulation', () => {
   assert.deepEqual(structuredClone(g), before);
   assert.equal(p.notice?.kind, 'wave');
 });
+test('un allié recruté donne un retour lisible qui expire avant de relire le camp', () => {
+  const game = new Game(35),
+    presentation = new Presentation();
+  presentation.update(game, 16);
+  assert.ok(game.recruit('club', 950, 468));
+  presentation.update(game, 16);
+  assert.match(presentation.notice?.title ?? '', /Massue rejoint le camp/);
+  for (let i = 0; i < 120; i++) presentation.update(game, 16);
+  assert.equal(presentation.notice, null);
+  presentation.update(new Game(35), 16);
+  assert.equal(presentation.notice, null);
+});
+test('le recrutement laisse visible une éclosion annoncée dans la même image', () => {
+  const game = new Game(35),
+    presentation = new Presentation();
+  presentation.update(game, 16);
+  assert.ok(game.recruit('club', 950, 468));
+  game.hatched++;
+  presentation.update(game, 16);
+  assert.equal(presentation.notice?.kind, 'egg');
+  assert.ok(presentation.placed.has(game.units.at(-1)!.id));
+});
 test('dégâts et soins produisent des réactions distinctes, limitées dans le temps', () => {
   const g = new Game(),
     p = new Presentation();

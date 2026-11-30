@@ -48,6 +48,7 @@
     "test:reinforcements-scroll": "node scripts/reinforcements-scroll-037-browser.mjs",
     "test:threat-preparation": "node scripts/threat-preparation-036-browser.mjs",
     "test:child-mobile": "node scripts/child-mobile-035-browser.mjs",
+    "test:pause-camp": "node --experimental-strip-types scripts/hygiene/pause-camp.mjs",
     "test:mission-journey": "node scripts/mission-journey-033-browser.mjs",
     "test:tactical-clarity": "node scripts/tactical-035-browser.mjs",
     "test:locale": "node scripts/extract-locale-035.mjs && node --experimental-strip-types scripts/check-locales-035.mjs && node tests/locale-bindings-035-browser.mjs && node scripts/locale-035-browser.mjs",

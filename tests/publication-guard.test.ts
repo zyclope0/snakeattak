@@ -44,7 +44,7 @@ const GROUPS = [
   'site: true',
   'recettes: >-',
   'test:audit test:threat-preparation test:reinforcements-scroll test:child-mobile',
-  'test:interruptions test:offline test:presentation test:tactical-clarity',
+  'test:pause-camp test:interruptions test:offline test:presentation test:tactical-clarity',
   'test:mission-journey test:endless test:apples test:hidden-boss',
   '- groupe: langue et caprices',
   'recettes: test:locale test:caprices',
@@ -396,7 +396,7 @@ test('for a push, the scope of the CI answers « everything », whatever was cha
 // every commit. It is made here too, on purpose, after reading `docs/SITE.md`, « Publier ».
 const FINGERPRINTS = {
   'deploy-site.yml': 'f355fe13b1aabfe21f9437fc0d0d347582dd5df1a9cc97e3d984327a3288f181',
-  'check.yml': 'fa35dba5b746b4ff8ce27d578a8d4cac878ab35758a0a7abbb271d0aaa0658fd',
+  'check.yml': '6a2ba8bf77ac8ff4d2305c0a116565d74ef9fae5285d9dc04282a50488f95bd1',
 };
 
 test('the workflow that publishes and the one that judges are the ones that were read', () => {

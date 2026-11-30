@@ -2,6 +2,7 @@ export const placementAnnuleChoisisUnAllieOu =
   'Placement annulé. Choisis un allié ou lance la vague.';
 export const reprendre = 'Reprendre';
 export const mettreEnPause = 'Mettre en pause';
+export const vitesseNChanger = '×{0} · Changer la vitesse';
 export const partieTerminee = 'Partie terminée';
 export const choisirUnBonus = 'Choisir un bonus';
 export const vagueEnCours = 'Vague en cours…';

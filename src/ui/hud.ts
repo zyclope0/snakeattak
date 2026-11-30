@@ -9,8 +9,9 @@ import type { Game } from '../game.ts';
 import { LANES, LANE_NAMES, laneDefense } from '../ai.ts';
 import { TOTAL_WAVES } from '../data.ts';
 import { bossReadout } from '../render/bossReadout.ts';
-import { byId, dialogOpen, make, refreshText } from './dom.ts';
-import { bankSummary, battleOver } from './battleState.ts';
+import { byId, make, refreshText } from './dom.ts';
+import { bankSummary } from './battleState.ts';
+import { bindPauseOverlay } from './pauseOverlay.ts';
 import * as TEXT from '../texts/fr/battleScreens.ts';
 import { endlessWave } from '../endless.ts';
 import { fill } from '../texts/fill.ts';
@@ -20,6 +21,8 @@ type LaneRow = ReturnType<typeof laneRow>;
 /** Stable DOM nodes: a simulation refresh updates values, not whole trees. */
 export function bindHud() {
   const tutorial = bindTutorialLanes();
+  const showPause = bindPauseOverlay();
+  const app = byId('app');
   const bank = make('small', { id: 'caprice-bank', className: 'caprice-bank' });
   byId('gold').parentElement!.append(bank);
   const lanes = LANES.map((_, lane) => laneRow(lane));
@@ -40,9 +43,10 @@ export function bindHud() {
     );
     showText('ai-mode', fill(TEXT.iaN, snakeCunning(game.difficultyWave)));
     showMedicalStock(game);
-    byId('app').dataset.status = game.status;
+    app.dataset.status = game.status;
+    app.toggleAttribute('data-foretold', !!game.foretold);
     showKing(game);
-    byId('pause-overlay').hidden = !game.paused || dialogOpen() || battleOver(game);
+    showPause(game);
   };
 }
 

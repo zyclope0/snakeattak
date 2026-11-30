@@ -176,3 +176,50 @@ identifiant `com.conqueteserpents.famille.test` permet de l’installer à côt�
 la version Play. Le paquet Web embarqué passe 15 contrôles hors ligne. Le camp
 après le premier roi reprend jusqu’à la vague 13 avec le cadeau choisi. La
 recette physique sur S24 et les essais avec les enfants restent à faire.
+
+## Candidat — Lire, poser, lancer
+
+L’audit du site `bf9d60b` a mesuré un saut de 71 pixels de Pause à 780 × 360,
+un refus de recrutement sans retour visible et un plateau de 221 pixels de haut
+à 568 × 320. Au clavier, les commandes derrière la pause recevaient les premiers Tab.
+
+- **Pause.** Les commandes du camp et du combat gardent leur place. Le focus va sur
+  « Reprendre la partie », circule dans le panneau et revient au bouton Pause. Les
+  réglages peuvent s’ouvrir pendant la pause et rendent le focus à leur bouton.
+- **Pose.** Un toucher refusé garde le choix et indique de quel côté poser, où
+  trouver une place libre ou combien de pièces manquent. Une pose réussie est
+  confirmée dans le bandeau et près de la figurine. Une éclosion reste annoncée
+  si elle arrive en même temps. Le français et l’anglais sont actualisés séparément
+  pour le titre et la consigne.
+- **Vague.** Le bandeau du camp donne le numéro et les voies ouvertes, d’après
+  le masque utilisé par « Dangers ». Un trait supplémentaire marque les antres
+  concernés pendant la préparation. Les portraits et conseils détaillés sont dans
+  le panneau existant.
+- **Petit paysage.** Les quatre favoris et les deux miels restent accessibles dans
+  une colonne étroite. Sur les formats courts, le catalogue reste accessible depuis
+  la barre de commandes.
+
+| Fenêtre et marges simulées       | Avant, hauteur du plateau | Candidat, hauteur du plateau |
+| -------------------------------- | ------------------------: | ---------------------------: |
+| 568 × 320                        |             221 px (69 %) |                250 px (78 %) |
+| 568 × 320, marges 30/48/24/48 px |             167 px (63 %) |                200 px (75 %) |
+| 780 × 360                        |             312 px (87 %) |                312 px (87 %) |
+| 812 × 375                        |             327 px (87 %) |                327 px (87 %) |
+
+Les pourcentages tiennent compte de la hauteur utilisable. Sur l’APK simulé,
+le rail replié atteignait 254 pixels à 568 × 320 et 200 pixels avec les marges,
+puis reprenait de la place à son ouverture. La colonne a été retenue pour garder
+les figurines à portée et conserver le parcours en quatre gestes jusqu’à la
+première vague avec un recrutement. Les commandes principales mesurent 48 pixels
+CSS au moins sur les formats de la recette.
+
+`npm run verify` passe avec 1 125 tests. La recette tactique vérifie aussi le
+refus affiché en même temps qu’une éclosion et le briefing bilingue. La recette
+de pause rejoue six configurations sous Chromium et WebKit, dont quatre tailles
+et deux jeux de marges. Les douze cas d’interruption passent sous Chromium.
+La recette Android hors ligne couvre quinze contrôles. Une sauvegarde du build 63
+retrouve ses étoiles, puis reprend le Voyage et la grande aventure.
+
+Le S24 doit confirmer la lecture à distance, le toucher, les deux sens du
+paysage et la réaction des enfants après une pose refusée. La carapace du caprice
+est le prochain sujet graphique relevé par le parent.

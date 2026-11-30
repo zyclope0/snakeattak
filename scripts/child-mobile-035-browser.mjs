@@ -35,6 +35,16 @@ async function tapWorld(page, point) {
   const b = await page.locator('#game canvas').boundingBox();
   await page.touchscreen.tap(b.x + (b.width * point.x) / 1100, b.y + (b.height * point.y) / 620);
 }
+async function safeArea(page, insets) {
+  await page.addInitScript((safe) => {
+    const apply = () => {
+      for (const [i, side] of ['top', 'right', 'bottom', 'left'].entries())
+        document.documentElement.style.setProperty('--safe-area-inset-' + side, safe[i] + 'px');
+    };
+    if (document.documentElement) apply();
+    else document.addEventListener('DOMContentLoaded', apply, { once: true });
+  }, insets);
+}
 try {
   await mkdir(artifact, { recursive: true });
   preview = spawn(process.execPath, [
@@ -49,10 +59,12 @@ try {
   await ready('http://127.0.0.1:4361');
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   for (const [width, height, insets] of [
+    [780, 360, [0, 0, 0, 0]],
     [812, 375, [0, 0, 0, 0]],
     [812, 375, [24, 48, 16, 0]],
     [568, 320, [0, 0, 0, 0]],
     [568, 320, [24, 48, 16, 0]],
+    [568, 320, [30, 48, 24, 48]],
     [480, 320, [24, 48, 16, 0]],
     [667, 375, [24, 0, 16, 48]],
   ]) {
@@ -61,11 +73,8 @@ try {
       viewport: { width, height },
       hasTouch: true,
     });
+    await safeArea(page, insets);
     await launch(page, 'http://127.0.0.1:4361');
-    await page.evaluate((safe) => {
-      for (const [i, k] of ['top', 'right', 'bottom', 'left'].entries())
-        document.documentElement.style.setProperty('--safe-area-inset-' + k, safe[i] + 'px');
-    }, insets);
     assert.equal(
       await page.locator('#battle-dock [data-dock-kind]').count(),
       4,
@@ -76,9 +85,14 @@ try {
     const dock = await page.locator('#battle-dock').boundingBox(),
       canvas = await page.locator('#game canvas').boundingBox();
     assert.ok(canvas.x + canvas.width <= dock.x + 1, 'Dock never covers a lane');
-    if (width === 812) {
+    if (width === 780 || width === 812) {
       assert.ok(canvas.height >= (height - insets[0] - insets[2]) * 0.85);
       assert.ok(canvas.width >= (width - insets[1] - insets[3]) * 0.65);
+    } else if (width === 568) {
+      assert.ok(
+        canvas.height >= (height - insets[0] - insets[2]) * 0.75,
+        'The board uses at least 75% of the safe height on a short phone',
+      );
     }
     for (const b of await page.locator('#battle-dock button').all()) {
       if (!(await b.isVisible())) continue;
@@ -94,7 +108,19 @@ try {
       true,
       'Dock needs no scroll',
     );
-    await page.screenshot({ path: `${artifact}/dock-${width}-${insets[1]}.png` });
+    await page.screenshot({ path: `${artifact}/dock-${width}x${height}-${insets.join('_')}.png` });
+    if (width === 568 && insets[1] === 48 && insets[3] === 48) {
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const nurse = page.locator('[data-dock-kind="nurse"]');
+      await nurse.tap();
+      assert.equal(await nurse.getAttribute('aria-pressed'), 'true');
+      assert.equal(
+        await nurse.locator('.dock-name').evaluate((name) => name.offsetHeight),
+        11,
+        'Infirmier stays on one line even when selected with wide system insets',
+      );
+      await nurse.tap();
+    }
     const catalogue = (await page.locator('#dock-catalogue').isVisible())
       ? '#dock-catalogue'
       : '#reinforcements-toggle';
@@ -114,6 +140,35 @@ try {
     );
     await page.locator('#reinforcements-close').click();
     assert.equal(await page.locator('#battle-dock').isVisible(), true);
+    if (width === 812 && insets.every((value) => value === 0)) {
+      await page.waitForFunction(() =>
+        document.querySelector('#battle-announcement').textContent.includes('Vague 1 · Centre'),
+      );
+      const activeRoute = page.locator('#tutorial-lanes[data-preparing] [data-active="true"]');
+      assert.match(await activeRoute.innerText(), /Centre/);
+      assert.equal(
+        await activeRoute.evaluate((node) => getComputedStyle(node).outlineStyle),
+        'solid',
+      );
+      const club = page.locator('[data-dock-kind="club"]');
+      const gold = await page.locator('#gold').innerText();
+      await club.tap();
+      await tapWorld(page, { x: 240, y: 558 });
+      await page.waitForFunction(() =>
+        document
+          .querySelector('#battle-announcement')
+          .textContent.includes('Pose ton allié à droite'),
+      );
+      assert.equal(await club.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#gold').innerText(), gold);
+      await tapWorld(page, { x: 950, y: 468 });
+      await page.waitForFunction(() =>
+        document
+          .querySelector('#battle-announcement')
+          .textContent.includes('Massue rejoint le camp'),
+      );
+      assert.equal(await club.getAttribute('aria-pressed'), 'false');
+    }
     if (height <= 350) {
       await page.locator('[data-dock-feast="lure"]').click();
       assert.equal(
@@ -128,6 +183,29 @@ try {
     }
     sizes.push({ width, height, insets, dock, canvas });
     await page.close();
+  }
+  // The short, inset landscape keeps the four-action first recruitment: play,
+  // pick the Club, tap the board and launch. No disclosure is needed.
+  {
+    const shortPhone = await browser.newPage({
+      locale: 'fr-CH',
+      viewport: { width: 568, height: 320 },
+      hasTouch: true,
+    });
+    shortPhone.on('pageerror', (error) => errors.push(error.message));
+    await safeArea(shortPhone, [30, 48, 24, 48]);
+    await shortPhone.goto('http://127.0.0.1:4361');
+    await shortPhone.locator('#home-primary').tap();
+    await shortPhone.waitForFunction(
+      () => document.querySelector('#game')?.getAttribute('aria-busy') === 'false',
+    );
+    const army = Number(await shortPhone.locator('#army-count').textContent());
+    await shortPhone.locator('[data-dock-kind="club"]').tap();
+    await tapWorld(shortPhone, { x: 950, y: 468 });
+    assert.equal(Number(await shortPhone.locator('#army-count').textContent()), army + 1);
+    await shortPhone.locator('#start').tap();
+    await shortPhone.locator('#app[data-status="fighting"]').waitFor();
+    await shortPhone.close();
   }
   await writeFile(
     fixture,
@@ -347,6 +425,7 @@ try {
           'safe areas',
           '48px',
           'real recruit',
+          'wave forecast, actionable refusal and confirmation on touch',
           'honey touch both flavours',
           'inactive and offroad refusal',
           'pause',

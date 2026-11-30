@@ -31,6 +31,10 @@
   color: #3b341d;
   border-color: #9d782c;
 }
+.tutorial-lanes[data-preparing] .tutorial-lane[data-active='true'] {
+  outline: 2px solid #694825;
+  outline-offset: 1px;
+}
 #feast-hint.tutorial-hint {
   display: block;
   position: static;
@@ -62,6 +66,22 @@
   .dashboard .wave-stat {
     margin: 0;
     justify-self: end;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 350px) and (orientation: landscape) {
+  :root {
+    --mobile-hud-height: 66px;
+  }
+  .dashboard,
+  .game-expanded .dashboard {
+    grid-template-rows: 18px 48px;
+    row-gap: 0;
+  }
+  .dashboard :is(.coin, .heart) {
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
   }
 }
 

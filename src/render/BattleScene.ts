@@ -199,11 +199,7 @@ export class BattleScene extends Phaser.Scene {
     const point = boardPoint(this, pointer);
     if (this.apples.press(this.session.game, point, this.presentation, this.juice)) return;
     if (!this.session.selected && !this.session.selectedFeast) return;
-    if (!activateBoard(this.session, point) && !this.session.selectedFeast) {
-      this.session.game.message = this.session.game.paused
-        ? TEXT.reprendsLaPartiePourPlacerTon
-        : TEXT.choisisUnEspaceLibreDansLeCampLoin;
-    }
+    activateBoard(this.session, point);
     this.onChange();
   }
   /**

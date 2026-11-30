@@ -6,6 +6,8 @@ export type BattleGuide = {
   title: string;
   subtitle: string;
   compact?: string;
+  forecast?: string;
+  placementFeedback?: string;
   priority?: number;
 };
 /** Placement stays actionable; a short urgent fact can outrank a longer flash. */
@@ -46,6 +48,10 @@ export function bindBattleNotices(
 ) {
   const panel = byId('encounter');
   const announcement = byId('battle-announcement');
+  const main = document.createTextNode('');
+  const separator = document.createTextNode('');
+  const detail = document.createTextNode('');
+  announcement.replaceChildren(main, separator, detail);
   let previous = '';
   let previousAnnouncement = '';
   let place: AnnouncementPlace = { raised: false, clear: 0 };
@@ -53,26 +59,38 @@ export function bindBattleNotices(
   return (notice: Notice | null, deltaMs = 0, plaques = false) => {
     const guide = getGuide(),
       placing = forceGuide();
-    const { content, tone } = chooseBattleMessage(notice, guide, placing);
+    const visibleNotice = placing && notice?.kind === 'recruit' ? null : notice;
+    const { content, tone } = chooseBattleMessage(visibleNotice, guide, placing);
     // The former Phaser flash was independent of the separate placement coach.
     // Keep events visible during guidance. Placement, the first steps and the
     // recruitment reminder share one non-interactive bottom line.
     const hint = reminder?.update(deltaMs, {
       visible: !document.hidden && !dialogOpen(),
-      blocked: !!notice || placing || !!guide.compact || (guide.priority ?? 0) > 0,
+      blocked: !!visibleNotice || placing || !!guide.compact || (guide.priority ?? 0) > 0,
     });
-    const title = notice?.title ?? guide.compact ?? (placing ? guide.title : (hint ?? ''));
-    announcement.classList.toggle('placement-instruction', placing && !notice);
+    const instruction = guide.compact ?? (placing ? guide.title : (hint ?? ''));
+    const forecast = !placing && !hint ? guide.forecast : undefined;
+    // An immediate response to the child can share the line with an important event.
+    // Each text stays canonical so a translated forecast cannot hide a French instruction.
+    const title = visibleNotice?.title ?? forecast ?? instruction;
+    const extra = visibleNotice ? guide.placementFeedback : forecast ? instruction : '';
+    const displayed = `${title}\n${extra ?? ''}`;
+    announcement.classList.toggle(
+      'placement-instruction',
+      !!extra || (!visibleNotice && (placing || !!forecast)),
+    );
     const next = placeAnnouncement(place, {
-      changed: title !== previousAnnouncement,
+      changed: displayed !== previousAnnouncement,
       plaques,
       deltaMs,
     });
     if (next.raised !== place.raised) announcement.classList.toggle('above-plaques', next.raised);
     place = next;
-    if (title !== previousAnnouncement) {
-      previousAnnouncement = title;
-      setDisplayText(announcement, title);
+    if (displayed !== previousAnnouncement) {
+      previousAnnouncement = displayed;
+      setDisplayText(main, title);
+      separator.nodeValue = extra ? ' · ' : '';
+      setDisplayText(detail, extra);
       announcement.hidden = !title;
     }
     const key = `${tone}:${content.title}:${content.subtitle}`;

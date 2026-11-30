@@ -82,6 +82,16 @@
   line-height: 14px;
   font-weight: 800;
 }
+.dock-price[data-coin]::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: 0.25em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.1em;
+}
 .battle-dock button[aria-pressed='true'] {
   border: 2px solid #0f7c6d;
   background: #d8eadb;
@@ -181,5 +191,61 @@
   }
   .dock-actions {
     display: none;
+  }
+}
+
+/* Sur les petits paysages, quatre favoris restent visibles à côté du plateau.
+   Les indications de placement sont déjà sur le plateau. */
+@media (max-width: 640px) and (max-height: 350px) and (orientation: landscape) {
+  .play-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(112px, 22%, 132px);
+  }
+  #battle-dock {
+    grid-template-rows: minmax(96px, 1fr) 48px;
+  }
+  #dock-mode {
+    display: none;
+  }
+  .battle-dock .dock-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(16px, 1fr) auto;
+    padding: 2px 0;
+  }
+  .dock-name {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    line-height: 11px;
+    letter-spacing: -0.015em;
+  }
+  .dock-price {
+    padding-inline: 2px;
+    font-size: 11px;
+    line-height: 12px;
+  }
+  .dock-honey button {
+    flex-direction: column;
+    gap: 0;
+    font-size: 11px;
+  }
+  #battle-dock button:focus-visible {
+    outline-offset: -3px;
+  }
+  #battle-dock:has(> #boon-shelf:not([hidden])) {
+    grid-template-rows: minmax(96px, 1fr) 50px 48px;
+    gap: 2px;
+    padding-block: 1px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #boon-shelf .boon-sign {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+  #boon-shelf .boon-stars {
+    font-size: 8px;
+    white-space: nowrap;
   }
 }

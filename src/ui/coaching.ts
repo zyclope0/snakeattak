@@ -9,7 +9,11 @@ import type { Effect, Game } from '../game.ts';
 import { campToolModel, hasFighters, heroTrainingState } from './campToolModel.ts';
 import * as TEXT from '../texts/fr/advice.ts';
 import { choisisUnAllie } from '../texts/fr/battle.ts';
+import { vagueNN } from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
+import { LANE_NAMES } from '../ai.ts';
+import { endlessWave } from '../endless.ts';
+import { announcedWave } from './battleState.ts';
 /** Session-local observation; retain a real first hit between render frames. */
 export function createCoach(session: Session) {
   let previous = session.game,
@@ -38,16 +42,20 @@ export function createCoach(session: Session) {
 /** The first advice that applies, from the most pressing to the most general. */
 export function coachFor(session: Session, contactSeen?: boolean): BattleGuide {
   const game = session.game;
-  return (
-    choiceGuide(session) ??
+  const guide = choiceGuide(session) ??
     outcomeGuide(game) ??
     firstStepsGuide(session) ??
     fightGuide(game, contactSeen) ??
     campGuide(game) ?? {
       title: TEXT.observeLesVoiesFaibles,
       subtitle: TEXT.tesAlliesAgissentSeulsTuPeuxAussi,
-    }
-  );
+    };
+  if (game.status !== 'preparing' || !game.foretold || game.rewards.pending !== null) return guide;
+  // The engine's mask and wave number are the same ones the Dangers panel previews.
+  const local = announcedWave(game);
+  const wave = game.endless ? endlessWave(game.kings, local) : local;
+  const lanes = game.enemyLanes.map((lane) => LANE_NAMES[lane]).join(' · ');
+  return { ...guide, forecast: fill(vagueNN, wave, lanes) };
 }
 
 /** Something is in hand: say where to put it. */
@@ -59,9 +67,11 @@ function choiceGuide(session: Session): BattleGuide | null {
     };
   if (session.selected)
     return {
-      title: fill(TEXT.n2PlaceTonN, kinds[session.selected].name.toLowerCase()),
+      title:
+        session.actionHint ?? fill(TEXT.n2PlaceTonN, kinds[session.selected].name.toLowerCase()),
       subtitle: placementAdvice(session.selected).hint,
-      compact: placementAdvice(session.selected).compactHint,
+      compact: session.actionHint ?? placementAdvice(session.selected).compactHint,
+      placementFeedback: session.actionHint ?? undefined,
     };
   return null;
 }

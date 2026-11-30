@@ -7,6 +7,7 @@ import { byId, dialogOpen } from './dom.ts';
 import { battleOver } from './battleState.ts';
 import * as TEXT from '../texts/fr/battleScreens.ts';
 import * as CAMP from '../texts/fr/camp.ts';
+import { fill } from '../texts/fill.ts';
 import { atKingCamp } from '../endless.ts';
 import { clayWhenRoom } from './clayFit.ts';
 
@@ -19,6 +20,7 @@ type Ports = {
 
 /** The commands of a battle: launch, pause, speed, repair, cancel. Returns their refresh. */
 export function bindBattleCommands(session: Session, refresh: () => void, ports: Ports) {
+  const pause = byId<HTMLButtonElement>('pause');
   byId('start').onclick = () => {
     if (byId('game').getAttribute('aria-busy') === 'true') return;
     ports.beforeWave();
@@ -28,8 +30,11 @@ export function bindBattleCommands(session: Session, refresh: () => void, ports:
   // « Rentrer avec mon record », in the camp after a king of the endless adventure: the record
   // is already written, the game stays saved; the child goes home.
   byId('endless-home').onclick = () => byId('menu-home').click();
-  byId('pause').onclick = () => {
-    if (!battleOver(session.game)) togglePause(session, refresh);
+  pause.onclick = () => {
+    if (battleOver(session.game)) return;
+    // Android Back and some touch browsers click without giving the button focus.
+    if (!session.game.paused) pause.focus({ preventScroll: true });
+    togglePause(session, refresh);
   };
   clayWhenRoom(byId('resume-game'));
   byId('resume-game').onclick = () => {
@@ -53,10 +58,11 @@ export function bindBattleCommands(session: Session, refresh: () => void, ports:
   return () => {
     const game = session.game;
     const finished = battleOver(game);
-    const pause = byId<HTMLButtonElement>('pause');
     setText(pause, game.paused ? '▶' : 'Ⅱ');
     setAttribute(pause, 'aria-label', game.paused ? TEXT.reprendre : TEXT.mettreEnPause);
-    setText(byId('speed'), `×${session.speed}`);
+    const speed = byId('speed');
+    setText(speed, `×${session.speed}`);
+    setAttribute(speed, 'aria-label', fill(TEXT.vitesseNChanger, session.speed));
     showStart(game);
     pause.disabled = finished;
     pause.hidden = finished;
