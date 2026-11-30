@@ -63,3 +63,61 @@ Un nouvel accueil et des menus plus lisibles. Exporte ton aventure depuis Androi
 ```text
 A refreshed home screen and easier-to-read menus. Export your adventure from Android and restore it on another device. The game keeps backup copies and tells you if it can’t save your progress. Look for new surprises on the battlefield, and enjoy a revised pace after each king in new endless adventures.
 ```
+
+## Candidat — distances stables
+
+L’[audit Chromium/WebKit](AUDIT-2026-11-28.md#choix-des-voies-et-distance--29-novembre)
+a isolé les écarts du calcul de distance à deux coordonnées. Le nouveau calcul
+s’applique au classique r8, aux missions et caprices chemins 3, au sans-fin v3
+et à la Grande Expédition v4. Ce sont les mêmes terrains, tirs, règles
+et coûts que dans les versions précédentes de ces modes. Les nouveaux codes
+classiques portent `A`, ceux des missions `B`. Les anciens codes, camps,
+records et Voyages gardent leur propre révision. La navigation conserve un
+cache par calcul de distance, pour qu’un nouveau camp ne modifie pas un ancien.
+
+Les 41 scénarios historiques reproduisent leurs anciens résultats et empreintes
+sur chacun des deux moteurs. Les 41 scénarios des nouvelles révisions aboutissent
+aux mêmes résultats avec les mêmes 10 290 choix de voie et les mêmes 19 reprises
+sur Chromium 156 et WebKit 27.2. La reprise après le premier roi est couverte
+avec le camp, ses pièces, son cristal et ses cadeaux. Les écarts bruts d’état
+subsistent dans 27 scénarios sur 41, en dehors des décisions et résultats
+comparés. La mesure reste limitée à ces versions et à cet échantillon.
+
+| Camp Node 24 x64, 63 alliés  | 20 serpents      | 30 serpents      | 40 serpents      |
+| ---------------------------- | ---------------- | ---------------- | ---------------- |
+| Temps médian par pas v2 → v3 | 0,087 → 0,081 ms | 0,132 → 0,116 ms | 0,145 → 0,137 ms |
+| P95 par pas v2 → v3          | 0,231 → 0,197 ms | 0,328 → 0,279 ms | 0,263 → 0,271 ms |
+
+Cinq répétitions par version, 1 800 pas mesurés par scène, mêmes empreintes
+finales. Ces mesures ne représentent ni le rendu ni les performances sur S24.
+
+`npm run verify` passe avec 1 119 tests. Les recettes navigateur, missions et
+sans-fin passent aussi. `npm run test:locale` valide 529 contrôles bilingues et
+`npm run test:mobile-menus` en valide 7 620 sur les menus mobiles et le Voyage.
+`npm run test:saves:update` vérifie la reprise d’une sauvegarde du build 63.
+
+L’APK de test est signé avec la clé de débogage et utilise l’identifiant
+`com.conqueteserpents.famille.test`. Sur les fichiers extraits de cet APK,
+un essai hors ligne a retrouvé les 12 alliés et les 452 pièces du camp importé,
+conservé le cadeau Longue-vue après relance de la page et lancé la vague 13.
+L’installation et le tactile restent à essayer sur le S24 dans « Serpents
+(test) ». Importer le camp d’essai après le premier roi, choisir le cadeau,
+fermer complètement l’application, puis revenir au camp et lancer la vague 13.
+
+## Candidat — cadeaux après le roi
+
+En paysage, le panneau des cadeaux interceptait les commandes de pause. Avec
+des marges système simulées de 30 px en haut, 24 px en bas et 48 px à gauche et
+à droite, les cartes débordaient à 780 × 360. À 568 × 320, elles tenaient en
+une seule colonne et les deux dernières étaient hors du panneau au départ.
+
+L’offre laisse place à la pause puis revient avec le même choix et le focus sur
+son titre. La disposition mobile garde le titre et le bouton de sortie visibles,
+avec les trois cartes sur une ligne. Le remplacement d’un cadeau repart en
+haut du panneau, avec cinq cartes et le bouton « Garder mes cadeaux ». Les
+règles, les cadeaux et les formats de sauvegarde restent ceux du candidat avec
+distances stables.
+
+La recette du sans-fin exerce les choix en français et en anglais à 780 × 360,
+812 × 375 et 568 × 320 avec les marges simulées, et le remplacement sur le plus
+petit écran. L’essai avec le toucher et les barres système du S24 reste à faire.

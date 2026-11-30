@@ -1,15 +1,14 @@
 # Marche à suivre dans la Play Console — pour le parent
 
-État au 26 novembre 2026, pour l'application gratuite **sans publicité ni achat** (décision du
+État au 29 novembre 2026, pour l'application gratuite **sans publicité ni achat** (décision du
 parent, 17 et 18 novembre 2026). Rien de ce qui suit n'a été fait par Claude : aucun accès à la
 Console, aucun envoi, aucune attestation. Les intitulés de la Console changent parfois :
 suivre ceux qu'elle affiche, et relire les pages d'aide de Google au moment de remplir.
 
 Où on en est, d'après [PLAN-ACTUEL.md](../PLAN-ACTUEL.md) : compte développeur personnel
 actif ; piste de test fermé « Alpha » créée le 20 novembre (groupe `snakeattack-testeurs`) ;
-build 63 promu dans « Alpha » le 20 novembre ; build 64 sur le téléphone du parent le
-22 novembre, sa promotion dans « Alpha » n'est pas notée ; build 65 (0.41.0) préparé dans
-`main`, son envoi n'est pas noté.
+le parent a confirmé la publication du build 66 (0.41.0) le 29 novembre. Sa
+version distribuée et son installation sur le S24 restent à confirmer.
 
 ## 1. Compte et identité
 
@@ -24,7 +23,7 @@ build 63 promu dans « Alpha » le 20 novembre ; build 64 sur le téléphone du 
 
 | Rubrique                                               | Réponse proposée, à confirmer par le parent                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Règles de confidentialité                              | URL : **https://snakeattacktd.com/confidentialite**. Vérifier avant que la page en ligne nomme la version envoyée (0.41.0, build 65) : voir [CONFIDENTIALITE.md](CONFIDENTIALITE.md)                                                                                                                                                                                                                                  |
+| Règles de confidentialité                              | URL : **https://snakeattacktd.com/confidentialite**. Comparer la mention publique au build 66 distribué. La page publique contrôlée indique encore 65 : voir [CONFIDENTIALITE.md](CONFIDENTIALITE.md)                                                                                                                                                                                                                 |
 | Annonces                                               | « Non, mon application ne contient pas d'annonces. » L'encart du site Web ne fait pas partie de l'application                                                                                                                                                                                                                                                                                                         |
 | Accès à l'application                                  | Tout est accessible sans identifiant ni compte. La question pour adulte avant l'export (une multiplication) n'est pas une connexion : la mentionner dans les instructions si la Console le demande                                                                                                                                                                                                                    |
 | Public cible et contenu                                | **Décision du parent.** Le jeu vise les 6 à 10 ans ; les tranches de la Console sont plus larges (par exemple 6–8 et 9–12). Avec un public d'enfants, le programme Familles de Google s'applique. Ne pas cocher d'autres âges pour l'éviter                                                                                                                                                                           |
@@ -57,7 +56,7 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 
 ## 4. Le build envoyé
 
-- Construire l'AAB signé du build exact ([ANDROID-BUILD-65.md](../ANDROID-BUILD-65.md)) ;
+- Construire l'AAB signé du build exact ([guide Android](../ANDROID.md)) ;
   vérifier la signature, le paquet, versionCode et versionName.
 - Relever le **manifeste fusionné** (permissions) et le **trafic réseau** du build exact, au
   premier lancement, en partie, à l'export : voir [SECURITE-DES-DONNEES-V2.md](SECURITE-DES-DONNEES-V2.md).

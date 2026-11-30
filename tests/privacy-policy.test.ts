@@ -139,12 +139,11 @@ test('the paragraphs about the family save file are the ones approved for build 
     for (const gone of [first, forTesters, now64, exportBefore])
       assert.ok(!said.includes(gone), `${language}: the paragraphs it replaces are gone`);
   }
-  // It names the application that is built and the one the testers may still have: when
-  // another build is prepared, it is read again (the test below says so too).
-  const { version, build } = POLICY_APP;
+  // The approved paragraph records the builds in which the save format changed.
+  // The separate check below keeps the current Android build in the policy heading.
   const [fr, en] = [approvedBuild65.fr.replaced[0][1], approvedBuild65.en.replaced[0][1]];
-  assert.ok(fr.includes(`l’application Android ${version} (build ${build})`));
-  assert.ok(en.includes(`the Android app ${version} (build ${build})`));
+  assert.match(fr, /application Android 0\.41\.0 \(build 65\)/);
+  assert.match(en, /Android app 0\.41\.0 \(build 65\)/);
   assert.match(fr, /application Android 0\.39\.0 \(build 63\)/);
   assert.match(en, /Android app 0\.39\.0 \(build 63\)/);
 });

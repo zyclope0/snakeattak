@@ -4,7 +4,7 @@ import { LANES } from '../ai.ts';
 import { feastPoint, STICKY_ZONE } from '../tactics.ts';
 import type { HiddenBossTuning } from '../hiddenBossTuning.ts';
 import type { Entity } from './state.ts';
-import { addEffect, createEntity, distance, faceToward, nearestTo } from './state.ts';
+import { addEffect, createEntity, faceToward, nearestTo } from './state.ts';
 import { CRYSTAL_X, DEN_EXIT_X } from './field.ts';
 import { followRoute, pickLane } from './movement.ts';
 import { damageAlly } from './damage.ts';
@@ -110,7 +110,7 @@ export function chainTurn(game: Game, chain: BossChain, tuning: HiddenBossTuning
     eatHoney(game, chain, tuning);
   }
   swallowFallen(game, chain, tuning);
-  followHead(chain, ringsOf(game), tuning);
+  followHead(game, chain, ringsOf(game), tuning);
   // The head in the crystal: the camp falls, by the rule of every lost battle.
   if (head.x > CRYSTAL_X) game.base = 0;
 }
@@ -138,7 +138,13 @@ function walk(game: Game, head: Entity, tuning: HiddenBossTuning, dt: number) {
 }
 /** The nearest ally within reach of the head. */
 function biteTarget(game: Game, head: Entity, tuning: HiddenBossTuning): Entity | undefined {
-  return nearestTo(head, game.units, (u) => u.hp > 0 && distance(u, head) < tuning.biteReach);
+  return nearestTo(
+    head,
+    game.units,
+    (u) => u.hp > 0 && game.distance(u, head) < tuning.biteReach,
+    undefined,
+    game.hypot,
+  );
 }
 function bite(game: Game, head: Entity, prey: Entity, tuning: HiddenBossTuning, dt: number) {
   head.state = 'attack';
@@ -182,7 +188,11 @@ function eatHoney(game: Game, chain: BossChain, tuning: HiddenBossTuning) {
  */
 function swallowFallen(game: Game, chain: BossChain, tuning: HiddenBossTuning) {
   for (const ally of game.units) {
-    if (ally.hp > 0 || ally.kind === 'wall' || distance(ally, chain.head) > tuning.swallowReach)
+    if (
+      ally.hp > 0 ||
+      ally.kind === 'wall' ||
+      game.distance(ally, chain.head) > tuning.swallowReach
+    )
       continue;
     chain.allies++;
     chain.gulp = tuning.allyGulp;
@@ -192,10 +202,10 @@ function swallowFallen(game: Game, chain: BossChain, tuning: HiddenBossTuning) {
   }
 }
 /** The trail grows at the head, and every ring takes its place along it. */
-function followHead(chain: BossChain, rings: Entity[], tuning: HiddenBossTuning) {
+function followHead(game: Game, chain: BossChain, rings: Entity[], tuning: HiddenBossTuning) {
   const { head, trail } = chain;
   let last = trail[0];
-  let gap = distance(head, last);
+  let gap = game.distance(head, last);
   while (gap >= TRAIL_STEP) {
     const share = TRAIL_STEP / gap;
     last = {
@@ -204,7 +214,7 @@ function followHead(chain: BossChain, rings: Entity[], tuning: HiddenBossTuning)
       lane: head.lane,
     };
     trail.unshift(last);
-    gap = distance(head, last);
+    gap = game.distance(head, last);
   }
   trail.length = Math.min(trail.length, trailLength(tuning));
   let ahead: { x: number } = head;

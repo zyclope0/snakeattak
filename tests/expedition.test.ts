@@ -203,7 +203,7 @@ test('une expédition gardée se relit telle quelle, à chaque pas ; une fausse 
 
 test('version 2 : un défi fixe par étape, le même à chaque expédition ; la version 1 se relit', () => {
   const defis = (seed: number) =>
-    X.planExpedition(seed)!.tableaux.map((tableau) =>
+    X.planExpedition(seed, 2)!.tableaux.map((tableau) =>
       tableau.flatMap((step) =>
         step.kind === 'halt'
           ? []
@@ -212,7 +212,6 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
             : [step.calm.run.caprice, step.brave.run.caprice],
       ),
     );
-  assert.equal(X.CURRENT_EXPEDITION_VERSION, 3);
   // The challenges never change with the seed; the setup and the fight do.
   assert.deepEqual(defis(SEED), defis(SEED + 7));
   assert.deepEqual(defis(SEED)[0], [
@@ -231,7 +230,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.deepEqual(X.EXPEDITION_TUNINGS[1].strength, { hpStep: 0.06, biteStep: 0.03 });
   const setups = new Set(
     [SEED, SEED + 1, SEED + 2, SEED + 3].map((seed) => {
-      const first = X.planExpedition(seed)!.tableaux[0][0];
+      const first = X.planExpedition(seed, 2)!.tableaux[0][0];
       return first.kind === 'battle' ? `${first.battle.run.layout}-${first.battle.run.seed}` : '';
     }),
   );
@@ -241,7 +240,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 4 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 5 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -270,12 +269,40 @@ test('version 3 : la version 2, avec les secondes règles de chemin et rien d’
   );
   const { paths: _, ...rest } = X.EXPEDITION_TUNINGS[3];
   assert.deepEqual(rest, X.EXPEDITION_TUNINGS[2]);
-  // A new expedition is a version 3; one begun in version 2 reads back and stays one.
-  assert.equal(X.startExpedition(SEED)!.version, 3);
-  const begun = { ...X.startExpedition(SEED)!, version: 2 };
-  assert.equal(X.readExpeditionState(begun)?.version, 2);
-  assert.equal(X.createExpeditionGame(X.planExpedition(SEED, 2)!, begun as never)!.pathRules, 1);
-  assert.equal(X.createExpeditionGame(plan, X.startExpedition(SEED)!)!.pathRules, 2);
+  // Expeditions begun in v2 and v3 both keep the paths they began with.
+  const begun = X.readExpeditionState({ ...X.startExpedition(SEED)!, version: 2 })!;
+  assert.equal(begun.version, 2);
+  assert.equal(X.createExpeditionGame(X.expeditionPlanOf(begun), begun)!.pathRules, 1);
+  const v3 = X.readExpeditionState({ ...begun, version: 3 })!;
+  assert.equal(X.createExpeditionGame(X.expeditionPlanOf(v3), v3)!.pathRules, 2);
+});
+
+test('une nouvelle expédition utilise les distances stables et chaque version garde ses combats', () => {
+  const fresh = X.startExpedition(SEED)!;
+  const previous = X.readExpeditionState({ ...fresh, version: 3 })!;
+  const freshPlan = X.expeditionPlanOf(fresh);
+  const previousPlan = X.expeditionPlanOf(previous);
+  const newGame = X.createExpeditionGame(freshPlan, fresh)!;
+  const oldGame = X.createExpeditionGame(previousPlan, previous)!;
+  assert.equal(newGame.pathRules, 3);
+  assert.equal(oldGame.pathRules, 2);
+  const expectedPlan = JSON.parse(
+    JSON.stringify(previousPlan).replaceAll(',"paths":2', ',"paths":3'),
+  );
+  assert.deepEqual(freshPlan, { ...expectedPlan, version: 4 });
+  assert.equal(X.createExpeditionGame(previousPlan, fresh), null);
+  newGame.status = 'won';
+  oldGame.status = 'won';
+  assert.equal(X.winBattle(freshPlan, fresh, oldGame), null);
+  assert.equal(X.winBattle(previousPlan, previous, newGame), null);
+  for (const [layout, state, game, version] of [
+    [freshPlan, fresh, newGame, 4],
+    [previousPlan, previous, oldGame, 3],
+  ] as const) {
+    const progress = X.winBattle(layout, state, game);
+    assert.ok(progress);
+    assert.equal(X.readExpeditionState(JSON.parse(JSON.stringify(progress)))?.version, version);
+  }
 });
 
 test('chaque défi fixe joue vraiment là où il est placé', async () => {

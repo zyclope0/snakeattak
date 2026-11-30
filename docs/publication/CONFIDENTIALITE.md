@@ -1,6 +1,6 @@
 # Confidentialité — la politique publiée et la fiche Play
 
-État au 26 novembre 2026. **Ce document ne rédige pas de politique.** La politique approuvée
+État au 29 novembre 2026. **Ce document ne rédige pas de politique.** La politique approuvée
 par l'éditeur est publiée à **https://snakeattacktd.com/confidentialite** ; sa seule source est
 `src/i18n/privacyPolicy.ts`, en français et en anglais, qui sert aussi la fenêtre
 « Confidentialité » de l'application. Son texte ne se change pas ici : toute modification est
@@ -11,8 +11,9 @@ une décision de l'éditeur, dans les deux langues, avec une nouvelle date
 
 Résumé pour s'y retrouver ; le texte qui fait foi est celui de la page.
 
-- Elle décrit l'application Android **0.41.0, build 65** (`POLICY_APP`, qu'un test tient égal
-  à `package.json`), et nomme son éditeur.
+- La page publique contrôlée au commit `9f39d9c` nomme le build 65. La fenêtre hors ligne de
+  l’application **0.41.0, build 66** nomme le build 66. Les deux textes bilingues approuvés
+  décrivent le même usage des données.
 - On joue sans compte et sans connexion Internet pour les parties. Jusqu'à quatre profils
   locaux, avec un surnom facultatif. Progression, sauvegardes, autocollants, favoris et
   réglages restent sur l'appareil ; l'éditeur ne les reçoit pas par l'application.
@@ -28,10 +29,10 @@ Résumé pour s'y retrouver ; le texte qui fait foi est celui de la page.
 
 ## À garder cohérent avant d'envoyer la fiche
 
-- **La page en ligne nomme la version envoyée.** Si un autre build que le 65 part sur Play, la
-  politique doit d'abord le nommer (nouvelle approbation de l'éditeur). Le contrôle local
-  compare `POLICY_APP` à `package.json`, pas la page en ligne : le parent l'ouvre et vérifie
-  (`legal.privacyOnlineMatchesBuild`).
+- **Mention de version publique.** Aligner les métadonnées du site sur le build envoyé lors
+  de la prochaine publication du site. Le contrôle local compare `POLICY_APP` à `package.json`
+  et au `versionCode` Android. La vérification de la page publique reste à consigner dans
+  `legal.privacyOnlineMatchesBuild`.
 - **La fiche ne promet rien de plus que la politique** : pas de pub et pas d'achat dans
   l'application, pas de compte, progression sur l'appareil, export volontaire.
 - **Le formulaire Sécurité des données dit la même chose** que la politique et que le

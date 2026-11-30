@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game.ts';
 import { missionLevel } from '../src/levels.ts';
-import { CURRENT_MISSION_PATHS, createMissionRun, readMissionRun } from '../src/missions.ts';
+import { createMissionRun, readMissionRun } from '../src/missions.ts';
 import { CELL, COLS, ROWS, blocked, findPath } from '../src/navigation.ts';
 import type { PathRules, Point } from '../src/navigation.ts';
 import { decodeCheckpoint, encodeCheckpoint } from '../src/checkpoints.ts';
@@ -97,7 +97,6 @@ test('avec les secondes règles, un allié ne reste plus collé au rocher', () =
 });
 
 test('une mission garde ses règles de chemin : tirage, code de départ, sauvegarde', () => {
-  assert.equal(CURRENT_MISSION_PATHS, 2);
   const old = createMissionRun('course', 77, null, 2);
   const fresh = createMissionRun('course', 77, null, 2, 2);
   assert.equal(Object.hasOwn(old, 'paths'), false);
@@ -105,11 +104,11 @@ test('une mission garde ses règles de chemin : tirage, code de départ, sauvega
   assert.equal(new Game(1, undefined, old).pathRules, 1);
   assert.equal(new Game(1, undefined, fresh).pathRules, 2);
   assert.equal(new Game(1).pathRules, 1, 'the great adventure keeps the first rules');
-  // Only with the second balance revision, and only the value 2.
+  // Versioned path rules always name the second balance revision.
   assert.throws(() => createMissionRun('course', 77, null, undefined, 2));
   const { balance: _, ...first } = fresh;
   assert.equal(readMissionRun(first), null);
-  assert.equal(readMissionRun({ ...fresh, paths: 3 }), null);
+  assert.equal(readMissionRun({ ...fresh, paths: 4 }), null);
   assert.deepEqual(readMissionRun(fresh), fresh);
 
   // The departure code: a rule of its own; the old code keeps its exact text.
@@ -128,7 +127,7 @@ test('une mission garde ses règles de chemin : tirage, code de départ, sauvega
   assert.deepEqual(decodeDeparture(code.replace('-N0-', '-NO-')), decodeDeparture(code));
   assert.deepEqual(decodeDeparture(oldCode.replace('-N0-', '-NO-')), decodeDeparture(oldCode));
   // A rule this version does not know is « another version », never a code badly typed.
-  for (const rule of ['A', 'B', 'Z'])
+  for (const rule of ['C', 'D', 'Z'])
     assert.deepEqual(decodeDeparture(code.replace('VIFS-0-', `VIFS-${rule}-`)), {
       ok: false,
       reason: 'version',

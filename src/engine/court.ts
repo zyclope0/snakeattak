@@ -13,7 +13,7 @@ import type { BossState } from '../boss.ts';
 import { defenseRole } from '../defenders.ts';
 import type { Kind } from '../data.ts';
 import type { Entity } from './state.ts';
-import { distance, nearestTo, addEffect, forgetPath } from './state.ts';
+import { nearestTo, addEffect, forgetPath } from './state.ts';
 import { BRIDGE_END_X, CAMP_RIGHT, CONTACT_RANGE, routeStages } from './field.ts';
 import { moveUnit } from './movement.ts';
 import { damageAlly } from './damage.ts';
@@ -73,8 +73,8 @@ export function updateCourt(
   }
   const place = courtPlace(unit, court, king);
   if (
-    (!target || distance(unit, king) > GUARD_RECALL_DISTANCE) &&
-    distance(unit, place) > FORMATION_TOLERANCE
+    (!target || game.distance(unit, king) > GUARD_RECALL_DISTANCE) &&
+    game.distance(unit, place) > FORMATION_TOLERANCE
   )
     moveUnit(game, unit, place, speed * COURT_PACE, dt, false);
   else if (unit.state !== 'heal') unit.state = target ? 'attack' : 'idle';
@@ -82,7 +82,7 @@ export function updateCourt(
   return true;
 }
 function healCourt(game: Game, healer: Entity, court: CourtState, dt: number) {
-  const proposal = tickCourtHeal(court, dt, healer, game.enemies);
+  const proposal = tickCourtHeal(court, dt, healer, game.enemies, game.hypot);
   if (!proposal) return;
   const patient = proposal.target;
   if (patient.bossState?.heads) {
@@ -105,7 +105,10 @@ function guardTarget(game: Game, guard: Entity, king: Entity): Entity | undefine
   return nearestTo(
     guard,
     game.units,
-    (u) => u.hp > 0 && distance(u, guard) <= CONTACT_RANGE && distance(u, king) <= GUARD_LEASH,
+    (u) =>
+      u.hp > 0 && game.distance(u, guard) <= CONTACT_RANGE && game.distance(u, king) <= GUARD_LEASH,
+    undefined,
+    game.hypot,
   );
 }
 /** The escort's place in the formation: guards on both sides, the healer behind. */
@@ -134,21 +137,22 @@ function landBossShot(game: Game, king: Entity, state: BossState, dt: number) {
   const point = { x: state.targetX, y: state.targetY };
   const factor = state.shotHead === 'hybrid' ? HYBRID_SHOT_FACTOR : 1;
   for (const target of game.units) {
-    if (target.hp <= 0 || distance(target, point) > game.tuning.bossShotRadius) continue;
+    if (target.hp <= 0 || game.distance(target, point) > game.tuning.bossShotRadius) continue;
     damageAlly(game, king, target, game.tuning.bossShotDamage * factor, true);
   }
   state.shotsFired++;
   cancelBossShot(state);
 }
 function aimBossShot(game: Game, king: Entity, state: BossState) {
-  const contact = game.units.some((u) => u.hp > 0 && distance(u, king) <= CONTACT_RANGE);
+  const contact = game.units.some((u) => u.hp > 0 && game.distance(u, king) <= CONTACT_RANGE);
   const attack = state.heads ? bossShotAttack(state, contact) : undefined;
   if ((state.heads ? !attack : state.shotCooldown > 0) || game.tuning.bossShotDamage === 0) return;
   const target = nearestTo(
     king,
     game.units,
-    (u) => u.hp > 0 && distance(u, king) <= game.tuning.bossShotRange,
+    (u) => u.hp > 0 && game.distance(u, king) <= game.tuning.bossShotRange,
     shooterRank,
+    game.hypot,
   );
   if (!target) return;
   if (state.heads && attack) {

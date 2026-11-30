@@ -11,7 +11,8 @@
 // d'Android), les cadeaux tenus au-dessus des cartes, les cinq cartes de « remplacer » dans la
 // fenêtre, le prix barré du marché, les secondes du miel, les pièces de la rente, le récap quand
 // on rentre et quand le camp tombe. Captures du lot dans artifacts/infini-lot-b/.
-// « Lire la bataille » : Dangers annonce la vague 13 après le premier roi, en v1 et v2, en FR et EN.
+// Dangers annonce la vague 13 dans les anciennes et nouvelles versions (FR et EN). Le cadeau
+// de la version actuelle est choisi, conservé après rechargement et suivi de la vague 13.
 import { registerHooks } from 'node:module';
 import { setTimeout } from 'node:timers/promises';
 import { mkdir } from 'node:fs/promises';
@@ -26,7 +27,7 @@ registerHooks({
   },
 });
 const { Game } = await import('../src/game.ts');
-const { ENDLESS_RULES } = await import('../src/endless.ts');
+const { CURRENT_ENDLESS_VERSION, ENDLESS_RULES } = await import('../src/endless.ts');
 const { encodeCheckpoint } = await import('../src/checkpoints.ts');
 const { freshRosters } = await import('../src/roster.ts');
 const KEYS = await import('../src/storageKeys.ts');
@@ -47,13 +48,15 @@ function clear(game, wave) {
 /** Just past the time a control that changed meaning takes no touch (`src/ui/tapHold.ts`). */
 const HOLD = TAP_HOLD_MS + 50;
 /** The camp right after the first king, its gift still to choose. */
-function afterKing() {
-  const game = new Game(4242, undefined, undefined, rules.balance, undefined, rules);
+function afterKing(version = 1) {
+  const campRules = ENDLESS_RULES[version];
+  const game = new Game(4242, undefined, undefined, campRules.balance, undefined, campRules);
   clear(game, 12);
   return encodeCheckpoint(game);
 }
 /** Three kings beaten, five places full, and « la longue-vue » among the gifts offered. */
-function placesFull() {
+function placesFull(version = 1) {
+  const rules = ENDLESS_RULES[version];
   for (let seed = 1; seed < 500; seed++) {
     const game = new Game(seed, undefined, undefined, rules.balance, undefined, rules);
     for (let king = 0; king < 3; king++) clear(game, 12);
@@ -157,7 +160,8 @@ try {
           box.right <= outer.right + 0.5 &&
           box.top >= outer.top - 0.5 &&
           box.bottom <= outer.bottom + 0.5,
-        `${label}: ${selector} out of ${name}`,
+        `${label}: ${selector} (${box.left}, ${box.top}, ${box.right}, ${box.bottom}) ` +
+          `out of ${name} (${outer.left}, ${outer.top}, ${outer.right}, ${outer.bottom})`,
       );
   };
   /** Every piece of text of `selector` stands on one line (pieces of a line overlap in height). */
@@ -177,21 +181,132 @@ try {
       );
   };
 
+  const openCompactGift = async (size, language, camp) => {
+    const { page, errors } = await open(
+      size,
+      {
+        [KEYS.CAREER_STORAGE_KEY]: career(true),
+        [KEYS.CAMP_STORAGE_KEY]: camp,
+        [KEYS.LANGUAGE_KEY]: language,
+      },
+      { touch: true },
+    );
+    await page.evaluate(() => {
+      for (const [side, margin] of Object.entries({ top: 30, left: 48, right: 48, bottom: 24 }))
+        document.documentElement.style.setProperty(`--safe-area-inset-${side}`, `${margin}px`);
+    });
+    if (await shown(page, 'home-continue')) await page.locator('#home-continue').tap();
+    await page.locator('#game[aria-busy="false"]').waitFor();
+    await page.locator('#reward-held').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    return { page, errors };
+  };
+  const checkCompactCards = async (page, count, label) => {
+    const cards = '#reward-cards button:not([hidden])';
+    assert.equal(await page.locator(cards).count(), count, `${label}: cards offered`);
+    for (let index = 1; index <= count; index++)
+      await inside(page, `#reward-cards button:nth-child(${index})`, '#reward-panel', label);
+    await tall(page, `${cards}, #skip-reward`, label);
+    await inside(page, '#skip-reward', '#reward-panel', label);
+    await fits(page, label);
+  };
+
+  // Simulated Android bars leave much less room than the nominal landscape viewport.
+  const compactGifts = [];
+  for (const size of [PHONE, { width: 812, height: 375 }, { width: 568, height: 320 }]) {
+    for (const language of ['fr', 'en']) {
+      const label = `${size.width}×${size.height} ${language} with safe areas`;
+      const { page, errors } = await openCompactGift(
+        size,
+        language,
+        afterKing(CURRENT_ENDLESS_VERSION),
+      );
+      const cards = page.locator('#reward-cards button:not([hidden])');
+      await page.screenshot({ path: `${folder}/safe-${size.width}-${language}-gift.png` });
+      await checkCompactCards(page, 3, label);
+
+      await page.locator('#pause').tap();
+      const resume = page.locator('#resume-game');
+      assert.ok(
+        await resume.evaluate((button) => {
+          const { x, y, width, height } = button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }),
+        `${label}: the pending gifts must not cover Resume`,
+      );
+      if (size.width === PHONE.width && language === 'en') {
+        await page.locator('#pause-settings').tap();
+        await page.locator('#settings-dialog[open]').waitFor();
+        await page.locator('#settings-close').tap();
+        assert.ok(await shown(page, 'pause-overlay'), `${label}: closing settings keeps pause`);
+      }
+      await resume.tap();
+      assert.equal(await shown(page, 'pause-overlay'), false, label);
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'reward-title', label);
+      assert.equal(await cards.count(), 3, `${label}: resuming leaves the offer`);
+      await cards.first().tap();
+      assert.equal(await shown(page, 'reward-panel'), false, `${label}: the gift can be taken`);
+      assert.deepEqual(errors, []);
+      compactGifts.push(label);
+      await page.close();
+    }
+  }
+  for (const language of ['fr', 'en']) {
+    const size = { width: 568, height: 320 };
+    const label = `${size.width}×${size.height} ${language} replacing a gift with safe areas`;
+    const { page, errors } = await openCompactGift(
+      size,
+      language,
+      placesFull(CURRENT_ENDLESS_VERSION),
+    );
+    await page.locator('#reward-cards [data-reward="vue"]').tap();
+    await page.locator('#reward-panel[data-replacing="true"]').waitFor();
+    await page.screenshot({ path: `${folder}/safe-${size.width}-${language}-replacement.png` });
+    await checkCompactCards(page, 5, label);
+    await page.waitForTimeout(HOLD);
+    await page.locator('#skip-reward').tap();
+    await checkCompactCards(page, 3, `${label}, back to the offer`);
+    assert.deepEqual(errors, []);
+    compactGifts.push(label);
+    await page.close();
+  }
+
   const forecasts = [];
   const mismatches = [];
-  for (const version of [1, 2]) {
+  for (const version of [1, 2, CURRENT_ENDLESS_VERSION]) {
     for (const language of ['fr', 'en']) {
       const label = `v${version} ${language} ${PHONE.width}×${PHONE.height}`;
+      const chooseAndResume = version === CURRENT_ENDLESS_VERSION;
       const { page, errors } = await open(
         PHONE,
         {
           [KEYS.CAREER_STORAGE_KEY]: career(true),
-          [KEYS.CAMP_STORAGE_KEY]: campWith(1, [], undefined, version),
+          [KEYS.CAMP_STORAGE_KEY]: chooseAndResume
+            ? afterKing(version)
+            : campWith(1, [], undefined, version),
           [KEYS.LANGUAGE_KEY]: language,
         },
         { touch: true },
       );
       if (await shown(page, 'home-continue')) await page.locator('#home-continue').tap();
+      if (chooseAndResume) {
+        const gift = page.locator('#reward-cards button[data-reward="miel"]');
+        await gift.tap();
+        await page.waitForFunction(
+          ({ key, revision }) => {
+            const camp = JSON.parse(localStorage.getItem(key));
+            return camp?.endless === revision && camp.boons.some((boon) => boon.id === 'miel');
+          },
+          { key: KEYS.CAMP_STORAGE_KEY, revision: version },
+        );
+        await page.reload();
+        await page.locator('#home-primary:visible, #start:visible').first().waitFor();
+        if (await shown(page, 'home-primary')) {
+          await page.locator('[data-home-target="classic"]').click();
+          await page.locator('#home-continue').tap();
+        }
+        await page.locator('#boon-shelf .boon-case[data-boon="miel"]').waitFor();
+      }
       const threat = page.locator('#wave-threats');
       await threat.tap();
       const dialog = page.locator('#threat-dialog');
@@ -561,7 +676,7 @@ try {
     }
     checks.push(name);
   }
-  console.log(JSON.stringify({ endless: checks, forecasts, screenshots: folder }));
+  console.log(JSON.stringify({ endless: checks, compactGifts, forecasts, screenshots: folder }));
 } finally {
   // A browser that will not close gets ten seconds; once it has closed, the wait is
   // called off so that it does not hold the process.

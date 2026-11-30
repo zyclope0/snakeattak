@@ -1,14 +1,14 @@
 import { BOON_RULES } from './boons.ts';
 import type { CapriceTier } from './caprices.ts';
-import type { MissionId } from './missions.ts';
+import type { MissionId, MissionRun } from './missions.ts';
 
 /**
  * The tables of « La Grande Expédition », one per version. A saved expedition names its
  * version and is played with its table for good: the rules of a version never change once
  * played. New values, new version.
  */
-export type ExpeditionVersion = 1 | 2 | 3;
-export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 3;
+export type ExpeditionVersion = 1 | 2 | 3 | 4;
+export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 4;
 /** The gifts of the expedition follow the first table of gifts (boons.ts): places, levels, steps. */
 export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 
@@ -52,7 +52,7 @@ export type ExpeditionTuning = Readonly<{
   /** Caprices never drawn here: those that limit the kinds of allies (the camp is built). */
   excluded: readonly string[];
   /** The path rules of its battles (`navigation.ts`); absent, the first ones. */
-  paths?: 2;
+  paths?: MissionRun['paths'];
 }>;
 
 /**
@@ -145,8 +145,11 @@ const VERSION_2: ExpeditionTuning = {
  * challenges at the same steps, the same strength.
  */
 const VERSION_3: ExpeditionTuning = { ...VERSION_2, paths: 2 };
+/** Version 4 keeps the same expedition and uses the path rules with stable distances. */
+const VERSION_4: ExpeditionTuning = { ...VERSION_3, paths: 3 };
 export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTuning>> = {
   1: VERSION_1,
   2: VERSION_2,
   3: VERSION_3,
+  4: VERSION_4,
 };

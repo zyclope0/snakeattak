@@ -64,10 +64,10 @@ try {
   assert.equal(backup.version, 5);
   assert.equal(backup.missions.version, 2);
   assert.equal(second.balance, 2);
-  assert.equal(second.paths, 2);
+  assert.equal(second.paths, 3);
   assert.ok(backup.albums.children.length >= 1);
   assert.equal(backup.albums.version, 1);
-  assert.equal(JSON.parse(backup.camp).version, 16);
+  assert.equal(JSON.parse(backup.camp).version, 18);
   assert.equal(JSON.parse(backup.camp).balance, 2);
   assert.deepEqual(JSON.parse(backup.camp).mission, second);
   await revealControl(page, '[data-kind="ninja"]');
@@ -148,11 +148,10 @@ try {
   await inject(page, raw);
   await showHomePage(page, 'missions');
   await page.locator('#mission-continue').click();
+  await page.locator('#game[aria-busy="false"]').waitFor();
   await page.locator('#speed').click();
   await page.locator('#start').click();
-  await page.waitForFunction(() => document.getElementById('app').dataset.status === 'won', {
-    timeout: 90000,
-  });
+  await page.locator('#app[data-status="won"]').waitFor({ timeout: 90_000 });
   await revealControl(page, '#mission-result');
   assert.ok(await page.locator('#mission-result').isVisible());
   assert.ok(await page.locator('#end-restart').isHidden(), 'Pas de restart classique en mission');

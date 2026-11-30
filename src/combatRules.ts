@@ -1,4 +1,5 @@
 import type { Entity } from './game.ts';
+import type { Hypot } from './geometry.ts';
 
 const GUARD_RADIUS = 72;
 export const GUARD_COOLDOWN = 3;
@@ -14,7 +15,11 @@ export function umbrellaCover(source: Entity, target: Entity): boolean {
   );
 }
 /** One living nearby protector per projectile, deterministic tie-break. */
-export function coveringShield(units: readonly Entity[], target: Entity): Entity | undefined {
+export function coveringShield(
+  units: readonly Entity[],
+  target: Entity,
+  hypot: Hypot = Math.hypot,
+): Entity | undefined {
   return units
     .filter(
       (u) =>
@@ -22,11 +27,11 @@ export function coveringShield(units: readonly Entity[], target: Entity): Entity
         u.id !== target.id &&
         u.hp > 0 &&
         u.guardCool <= 0 &&
-        Math.hypot(u.x - target.x, u.y - target.y) <= GUARD_RADIUS,
+        hypot(u.x - target.x, u.y - target.y) <= GUARD_RADIUS,
     )
     .sort(
       (a, b) =>
-        Math.hypot(a.x - target.x, a.y - target.y) - Math.hypot(b.x - target.x, b.y - target.y) ||
+        hypot(a.x - target.x, a.y - target.y) - hypot(b.x - target.x, b.y - target.y) ||
         a.id - b.id,
     )[0];
 }

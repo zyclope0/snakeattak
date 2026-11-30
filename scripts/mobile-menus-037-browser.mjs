@@ -15,7 +15,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { Game } from '../src/game.ts';
 import { encodeCheckpoint } from '../src/checkpoints.ts';
-import { createMissionRun, MISSIONS } from '../src/missions.ts';
+import { createMissionRun, CURRENT_MISSION_PATHS, MISSIONS } from '../src/missions.ts';
 import { createMissionProgressController } from '../src/missionProgress.ts';
 import { createCareer } from '../src/progression.ts';
 import { createCapriceAlbumsController } from '../src/capriceAlbums.ts';
@@ -296,7 +296,7 @@ try {
     check(await p.locator('#mission-dialog').isVisible(), 'Missions page opens preparation');
     const prepared = JSON.parse(await p.locator('#mission-dialog').getAttribute('data-run'));
     check(
-      prepared.balance === 2 && prepared.paths === 2,
+      prepared.balance === 2 && prepared.paths === CURRENT_MISSION_PATHS,
       'preparation keeps current balance revision and the path rules of a new departure',
     );
     check(

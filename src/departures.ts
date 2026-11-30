@@ -38,16 +38,29 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   8  the sixth balance revision: the same
  *   9  the seventh balance revision: the same
  *   0  an expedition of the second balance revision with the second path rules
+ *   A  the eighth balance revision, in the great adventure
+ *   B  an expedition of the second balance revision with the third path rules
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
- * missions. Versions 3, 4 and 0 keep one more bit for the tutorial rules of the refuge.
+ * missions. Versions 3, 4, 0 and B keep one more bit for the tutorial rules of the refuge.
  */
-/**
- * The rule of an expedition begun with the second path rules: written like rule 4. A digit,
- * as every rule so far: the applications already given out only read a digit there, and
- * answer « another version of the rules » to one they do not know, as they should.
- */
-const PATHS_RULE = '0';
-const RULES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', PATHS_RULE] as const;
+/** The rules of an expedition with versioned paths, both written like rule 4. */
+const RULE_BY_PATHS = { 2: '0', 3: 'B' } as const;
+const RULES = [
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  RULE_BY_PATHS[2],
+  'A',
+  RULE_BY_PATHS[3],
+] as const;
+const pathsOf = (rule: string) =>
+  rule === RULE_BY_PATHS[2] ? 2 : rule === RULE_BY_PATHS[3] ? 3 : undefined;
 /** The rule of each revision that exists in the great adventure only. */
 const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   3: '5',
@@ -55,13 +68,15 @@ const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   5: '7',
   6: '8',
   7: '9',
+  8: 'A',
 };
 const classicRevisionOf = (rule: string): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_RULE).find(([, written]) => written === rule);
   return found ? (Number(found[0]) as ClassicRevision) : null;
 };
 type Rule = (typeof RULES)[number];
-const hasTutorialBit = (rule: string) => rule === '3' || rule === '4' || rule === PATHS_RULE;
+const hasTutorialBit = (rule: string) =>
+  rule === '3' || rule === '4' || pathsOf(rule) !== undefined;
 // The setup takes the low seven bits of the payload; the tutorial bit, when there is one,
 // comes next; the seed takes the rest.
 const SETUP_RANGE = 128;
@@ -95,8 +110,8 @@ function missionParts(raw: MissionRun): CodeParts {
   if (!run || !isPersistableMissionRun(run)) throw new RangeError(TEXT.departInvalide);
   // The newest rule in use names the version: older codes keep their exact text.
   const rule =
-    run.paths === 2
-      ? PATHS_RULE
+    run.paths !== undefined
+      ? RULE_BY_PATHS[run.paths]
       : run.balance === 2
         ? '4'
         : run.caprice
@@ -190,12 +205,13 @@ export function decodeDeparture(raw: unknown): Result {
   // The tutorial rules only exist in the refuge, the first eighteen setups.
   const inRefuge = config >= 1 && config <= MISSION_SETUPS;
   if (rules2 && !inRefuge) return refused(rule === '2' ? 'version' : 'setup');
-  const second = rule === '4' || rule === PATHS_RULE;
+  const paths = pathsOf(rule);
+  const second = rule === '4' || paths !== undefined;
   const hasChallenge = rule === '3' || (second && suffix !== NO_CHALLENGE);
   if (hasChallenge && (config === 0 || !CHALLENGE_SUFFIX.test(suffix))) return refused('setup');
   if (config === 0) {
-    // The second path rules only exist in an expedition.
-    if (word !== TEXT.aventure || rule === PATHS_RULE) return refused('setup');
+    // The versioned path rules only exist in an expedition.
+    if (word !== TEXT.aventure || paths !== undefined) return refused('setup');
     const classic = classicRevisionOf(rule);
     const balance = classic ? { balance: classic } : rule === '4' ? { balance: 2 as const } : {};
     return { ok: true, departure: Object.freeze({ kind: 'classic', seed, ...balance }) };
@@ -211,7 +227,7 @@ export function decodeDeparture(raw: unknown): Result {
   const run = readMissionRun({
     missionId: MISSIONS[index].id,
     ...(second ? { balance: 2 } : {}),
-    ...(rule === PATHS_RULE ? { paths: 2 } : {}),
+    ...(paths === undefined ? {} : { paths }),
     ...(rules2 ? { rules: 2 } : {}),
     ...(caprice ? { caprice: caprice.id } : {}),
     seed,

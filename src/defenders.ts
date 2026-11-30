@@ -5,6 +5,7 @@ import type { Kind } from './data.ts';
 import type { Entity } from './game.ts';
 import { fartherThan, nearestCampPoint } from './navigation.ts';
 import type { Point } from './navigation.ts';
+import type { Hypot } from './geometry.ts';
 import { levelForWave } from './levels.ts';
 import type { Level } from './levels.ts';
 import * as TEXT from './texts/fr/battle.ts';
@@ -24,14 +25,14 @@ export function defenseRole(kind: Kind): DefenseRole {
   if (kind === 'archer' || kind === 'dragon' || kind === 'tank') return 'ranged';
   return 'guard';
 }
-export function canEngage(unit: Entity, enemy: Entity): boolean {
+export function canEngage(unit: Entity, enemy: Entity, hypot: Hypot = Math.hypot): boolean {
   if (enemy.hp <= 0) return false;
   // Immediate self-defence remains possible at the lip of a bridge.
   const dx = unit.x - enemy.x,
     dy = unit.y - enemy.y;
   if (
-    (!fartherThan(dx, dy, CONTACT_RANGE) && Math.hypot(dx, dy) <= CONTACT_RANGE) ||
-    rangedThreat(unit, enemy)
+    (!fartherThan(dx, dy, CONTACT_RANGE) && hypot(dx, dy) <= CONTACT_RANGE) ||
+    rangedThreat(unit, enemy, hypot)
   )
     return true;
   if (enemy.x < CAMP_LEFT) return false;
@@ -41,20 +42,25 @@ export function canEngage(unit: Entity, enemy: Entity): boolean {
     Math.abs(enemy.y - unit.homeY) <= 108
   );
 }
-function rangedThreat(unit: Entity, enemy: Entity): boolean {
+function rangedThreat(unit: Entity, enemy: Entity, hypot: Hypot): boolean {
   return (
     enemy.x >= CAMP_FRONT_X &&
     enemies[enemy.variant].range > CONTACT_RANGE &&
-    Math.hypot(unit.x - enemy.x, unit.y - enemy.y) <= enemies[enemy.variant].range + 24
+    hypot(unit.x - enemy.x, unit.y - enemy.y) <= enemies[enemy.variant].range + 24
   );
 }
-export function defenseGoal(unit: Entity, enemy: Entity, level: Level = levelForWave(1)): Point {
+export function defenseGoal(
+  unit: Entity,
+  enemy: Entity,
+  level: Level = levelForWave(1),
+  hypot: Hypot = Math.hypot,
+): Point {
   const role = defenseRole(unit.kind as Kind);
   if (
     role === 'mobile' ||
-    rangedThreat(unit, enemy) ||
+    rangedThreat(unit, enemy, hypot) ||
     (role === 'guard' &&
-      Math.hypot(unit.x - enemy.x, unit.y - enemy.y) <= kinds[unit.kind as Kind].range + 72)
+      hypot(unit.x - enemy.x, unit.y - enemy.y) <= kinds[unit.kind as Kind].range + 72)
   )
     return { x: Math.max(CAMP_FRONT_X, Math.min(CAMP_RIGHT, enemy.x)), y: enemy.y };
   const range = kinds[unit.kind as Kind].range;
@@ -71,6 +77,8 @@ export function defenseGoal(unit: Entity, enemy: Entity, level: Level = levelFor
       y: role === 'ranged' && enemy.x < CRYSTAL_ALERT_X ? unit.homeY : enemy.y,
     },
     level,
+    undefined,
+    hypot,
   );
 }
 export function roleDescription(kind: Kind): string {
@@ -94,14 +102,19 @@ const closer = (a: Entity, da: number, b: Entity, db: number) =>
  * The two fighters closest to `target`, closest first, leaving out `skip`: what sorting them
  * all by that order and keeping the first two gave, found in one pass (26 November 2026).
  */
-function nearestTwo(fighters: readonly Entity[], target: Point, skip: (u: Entity) => boolean) {
+function nearestTwo(
+  fighters: readonly Entity[],
+  target: Point,
+  skip: (u: Entity) => boolean,
+  hypot: Hypot,
+) {
   let first: Entity | undefined,
     second: Entity | undefined,
     d1 = Infinity,
     d2 = Infinity;
   for (const u of fighters) {
     if (skip(u)) continue;
-    const d = Math.hypot(u.x - target.x, u.y - target.y);
+    const d = hypot(u.x - target.x, u.y - target.y);
     if (!first || closer(u, d, first, d1)) {
       second = first;
       d2 = d1;
@@ -114,7 +127,11 @@ function nearestTwo(fighters: readonly Entity[], target: Point, skip: (u: Entity
   }
   return second ? [first!, second] : first ? [first] : [];
 }
-export function reliefTeams(units: Entity[], enemies: Entity[]): Map<number, Set<number>> {
+export function reliefTeams(
+  units: Entity[],
+  enemies: Entity[],
+  hypot: Hypot = Math.hypot,
+): Map<number, Set<number>> {
   const teams = new Map<number, Set<number>>();
   const bridgeTeams = new Map<number, Set<number>>();
   // A spinosaurus away in the river (seventh revision) is sent nowhere else.
@@ -124,26 +141,31 @@ export function reliefTeams(units: Entity[], enemies: Entity[]): Map<number, Set
       const engaged = new Set(
         fighters.filter(
           (u) =>
-            canEngage(u, e) && Math.hypot(u.x - e.x, u.y - e.y) <= kinds[u.kind as Kind].range + 20,
+            canEngage(u, e, hypot) &&
+            hypot(u.x - e.x, u.y - e.y) <= kinds[u.kind as Kind].range + 20,
         ),
       );
-      const crowded = e.x < CAMP_FRONT_X && crowd(enemies, e) >= 3;
+      const crowded = e.x < CAMP_FRONT_X && crowd(enemies, e, hypot) >= 3;
       if (engaged.size && !crowded) continue;
       if (crowded && bridgeTeams.has(e.lane)) {
         teams.set(e.id, bridgeTeams.get(e.lane)!);
         continue;
       }
-      const primary = crowded ? nearestTwo([...engaged], e, () => false)[0] : undefined;
-      const nearest = nearestTwo(fighters, e, (u) => (crowded ? u === primary : engaged.has(u)));
+      const primary = crowded ? nearestTwo([...engaged], e, () => false, hypot)[0] : undefined;
+      const nearest = nearestTwo(
+        fighters,
+        e,
+        (u) => (crowded ? u === primary : engaged.has(u)),
+        hypot,
+      );
       teams.set(e.id, new Set(nearest.map((u) => u.id)));
       if (crowded) bridgeTeams.set(e.lane, teams.get(e.id)!);
     }
   return teams;
 }
 /** Living snakes closer than 84 to `e`, itself included; counting stops at three. */
-function crowd(enemies: readonly Entity[], e: Entity): number {
+function crowd(enemies: readonly Entity[], e: Entity, hypot: Hypot): number {
   let count = 0;
-  for (const v of enemies)
-    if (v.hp > 0 && Math.hypot(v.x - e.x, v.y - e.y) < 84 && ++count >= 3) break;
+  for (const v of enemies) if (v.hp > 0 && hypot(v.x - e.x, v.y - e.y) < 84 && ++count >= 3) break;
   return count;
 }

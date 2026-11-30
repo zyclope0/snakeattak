@@ -9,7 +9,7 @@
     "packageIdApproved": true,
     "packageIdSource": "docs/IDENTIFIANTS-APPLICATION.md : paquet accepté par Google Play depuis le build 52 ; il ne peut plus changer sans créer une autre application.",
     "version": "0.41.0",
-    "versionCode": 65,
+    "versionCode": 66,
     "gameLanguages": ["fr", "en"]
   },
   "publisher": {

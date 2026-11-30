@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import {
-  BALANCE_REVISIONS,
-  CURRENT_BALANCE_REVISION,
   allyExists,
   balanceRecruitPrice,
   grasshopperLeap,
@@ -76,10 +74,7 @@ function pond(x: number, y: number, sx: number, sy = LANES[1] + 11) {
   return { game, spino, snake };
 }
 
-test('la révision 7 est la révision courante et n’ajoute que le spinosaure', () => {
-  assert.deepEqual([...BALANCE_REVISIONS], [1, 2, 3, 4, 5, 6, 7]);
-  // Accepted by the parent on 19 November 2026 after 2 800 simulated games.
-  assert.equal(CURRENT_BALANCE_REVISION, 7);
+test('la révision 7 n’ajoute que le spinosaure', () => {
   assert.deepEqual(spinosaurusRule(7), {
     sailRadius: 72,
     sailShare: 0.25,

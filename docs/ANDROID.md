@@ -1,10 +1,7 @@
-# Android — candidat 0.41.0 / build 65
+# Android — 0.41.0 / build 66
 
-Le dépôt prépare **0.41.0 / build 65**. L'état des vérifications et de la piste Alpha
-figure dans le [plan actuel](PLAN-ACTUEL.md). Le build 64 était sur le S24 le
-22 novembre, d'après le parent. Le build 65 de publication reste à qualifier avec la
-[recette native](ANDROID-BUILD-65.md). Les notes FR/EN et le contenu sont dans
-le [bilan 0.41.0](BILAN-0.41.0.md).
+Le build 66 contient les [correctifs du S24](BILAN-RETOURS-S24-0.41.0.md).
+L’état des vérifications et de Google Play figure dans le [plan actuel](PLAN-ACTUEL.md).
 
 Package Play **com.conqueteserpents.famille**, clé d'envoi d'origine, paysage,
 SDK minimum 24, cible 36 et R8 actif. La distribution Android est locale et exclut
@@ -37,14 +34,14 @@ La configuration Capacitor extraite est comparée elle aussi. Le dossier de livr
 est réservé de façon exclusive et n’est jamais écrasé. Les commandes Java/Node
 sont invoquées sans shell pour préserver les chemins Windows contenant des espaces.
 
-La sortie attendue est `artifacts/android/conquete-serpents-v0.41.0-build65/`
+La sortie attendue est `artifacts/android/conquete-serpents-<version>-build<code>/`
 avec l'AAB `*-play.aab`, l'APK `*-release.apk`, le mapping R8, `SHA256SUMS.txt`,
 le manifeste et `release-report.json`. Le rapport distingue les contrôles de
 construction de la qualification native à effectuer. `SERPENTS_RELEASE_DIR` permet
 de choisir un dossier dédié. Si les dépendances sont en cache,
 `SERPENTS_GRADLE_OFFLINE=1` permet de compiler Gradle hors réseau.
 
-Avant envoi, exécuter la [recette du build 65](ANDROID-BUILD-65.md) sur un appareil
+Avant envoi, exécuter les [contrôles natifs de la recette](ANDROID-BUILD-65.md#contrôles-natifs) sur un appareil
 de test ou un émulateur accéléré. L'AAB signé est le fichier à importer dans Play
 Console. L'APK de publication dérivé sert à la recette locale. « Serpents (test) »,
 produit par `npm run android:apk:debug`, cohabite avec l'installation Play et
@@ -55,6 +52,23 @@ signature Play App Signing pour les installations issues du Store. Si l'APK loca
 est incompatible, conserver l'installation familiale et tester la mise à jour
 via Play ou sur un appareil de test avec deux versions signées de façon identique.
 La commande de construction s'arrête à la génération des fichiers locaux.
+
+## Build 66 — livraison Play
+
+Le 29 novembre 2026, l’AAB **0.41.0 / 66** a été compilé depuis `87bee2d99bc75afcde26bee8211e93d335ce3520`,
+dont le parent `9f39d9c` est le commit du site alors publié. Le build a passé
+1 109 tests unitaires, la recette navigateur et 15 contrôles Android hors ligne.
+Bundletool a validé l’AAB et les 178 fichiers web embarqués correspondent à la
+cible Android. Le manifeste de publication conserve le SDK minimum 24, la cible
+36 et l’absence de permission `INTERNET`. Le mapping R8 est embarqué.
+
+Le parent a signé l’AAB compilé avec son keystore d’envoi. Le journal transmis
+vérifie les 629 entrées avec le certificat d’origine. SHA-256 du bundle signé
+`ce87bde5c438e12aabc5094626ae92a55f36e38eee72358513a27a20fb9828ec`.
+Le parent a ensuite confirmé la publication dans Google Play. Le démarrage,
+la reprise d’un camp et le comportement du sans-fin après le premier roi restent
+à observer sur le S24. Les [contrôles natifs du build 65](ANDROID-BUILD-65.md#contrôles-natifs)
+servent aussi de recette pour le 66.
 
 ## Build release optimisé — à partir du build 62
 
@@ -220,7 +234,7 @@ L'export `dist-portable/` reste une livraison web séparée.
 | SDK de compilation / cible     | 36 / 36                                                           |
 | Android Gradle Plugin          | 8.13.0                                                            |
 | Wrapper Gradle                 | 8.14.3, fourni dans `android/`                                    |
-| Version native                 | `versionName "0.41.0"`, `versionCode 65`                          |
+| Version native                 | `versionName "0.41.0"`, `versionCode 66`                          |
 
 Installer Android Studio et le SDK via son SDK Manager, dont Platform API 36,
 les Build Tools requis par AGP et les Platform Tools pour un téléphone. Android

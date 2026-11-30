@@ -1,4 +1,5 @@
 import type { RewardId } from './rewards.ts';
+import type { EndlessRules } from './endless.ts';
 import { seededStream, shuffle } from './seededRandom.ts';
 import { isArrayOfLength, isIntegerIn, isRecord } from './plainData.ts';
 import { HONEY_REWARD_SECONDS } from './gameConstants.ts';
@@ -36,12 +37,13 @@ const VERSION_1 = Object.freeze({
 });
 export type BoonRules = typeof VERSION_1;
 /**
- * The gift tables, by version of the endless adventure (`EndlessRules['version']`). Version 2
- * changes the waves of the later rounds, not the gifts: it keeps the table of version 1.
+ * The gift tables, by version of the endless adventure. Versions 2 and 3 keep the table of
+ * version 1.
  */
-export const BOON_RULES: Readonly<Record<1 | 2, BoonRules>> = Object.freeze({
+export const BOON_RULES: Readonly<Record<EndlessRules['version'], BoonRules>> = Object.freeze({
   1: VERSION_1,
   2: VERSION_1,
+  3: VERSION_1,
 });
 /** The places and the top level of version 1: what the tests and the measures name. */
 export const BOON_PLACES = VERSION_1.places;

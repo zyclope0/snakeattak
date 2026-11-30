@@ -6,7 +6,6 @@ import { decodeCheckpoint, encodeCheckpoint } from '../src/checkpoints.ts';
 import { waveStats } from '../src/data.ts';
 import { enemies } from '../src/enemies.ts';
 import {
-  CURRENT_ENDLESS_VERSION,
   ENDLESS_RULES,
   atKingCamp,
   crystalDamage,
@@ -38,8 +37,7 @@ registerHooks({
 
 const RULES = ENDLESS_RULES[1];
 const BOON_STEPS = BOON_RULES[1].steps;
-const endless = (seed = 7) =>
-  new Game(seed, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, RULES);
+const endless = (seed = 7) => new Game(seed, undefined, undefined, RULES.balance, undefined, RULES);
 
 /** Plays the wave `wave` as if every snake had fallen at once: the wave closes. */
 function clearWave(game: Game, wave: number) {
@@ -53,14 +51,14 @@ function clearWave(game: Game, wave: number) {
   game.step(1 / 30);
 }
 
-test('l’aventure sans fin ne se joue qu’avec la révision courante, sans mission', () => {
+test('l’aventure sans fin demande la révision de ses propres règles, sans mission', () => {
   assert.throws(() => new Game(7, undefined, undefined, 6, undefined, RULES));
   assert.throws(
     () => new Game(7, undefined, createMissionRun('refuge', 7, null, 2), 2, undefined, RULES),
   );
   assert.throws(
     () =>
-      new Game(7, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, {
+      new Game(7, undefined, undefined, RULES.balance, undefined, {
         ...RULES,
         hpStep: -1,
       }),
@@ -314,7 +312,7 @@ test('la forge frappe plus fort, la longue-vue porte plus loin', () => {
 type Rules2 = Extract<EndlessRules, { version: 2 }>;
 const RULES_2 = ENDLESS_RULES[2] as Rules2;
 const endless2 = (seed = 7) =>
-  new Game(seed, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, RULES_2);
+  new Game(seed, undefined, undefined, RULES_2.balance, undefined, RULES_2);
 
 test('version 2 : dès le 2e tour, la vague w se joue comme la vague min(11, 4 + ⌈w/2⌉)', () => {
   const round = (kings: number) =>
@@ -365,7 +363,7 @@ test('version 2 : des règles relues telles quelles, ou refusées', () => {
 
 test('version 2 : les serpents suivent la vague jouée, la carte et les cadeaux la vague du tour', () => {
   const game = endless2();
-  const before = new Game(7, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, RULES);
+  const before = endless();
   // The first round is the great adventure, as in version 1.
   game.wave = 0;
   assert.ok(game.startWave());
@@ -407,7 +405,7 @@ test('version 2 : les serpents suivent la vague jouée, la carte et les cadeaux 
 
 test('version 2 : un camp se relit en version 2, un camp de version 1 reste en version 1', () => {
   for (const rules of [RULES, RULES_2]) {
-    const game = new Game(7, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, rules);
+    const game = new Game(7, undefined, undefined, rules.balance, undefined, rules);
     clearWave(game, TOTAL_WAVES);
     assert.ok(game.chooseReward(game.boonOffer[0]));
     clearWave(game, 2);
@@ -437,7 +435,6 @@ test('version 2 : la prévision du camp montre les serpents de la vague jouée',
 });
 
 test('version 2 : le cristal sent les rois comme les alliés, la version 1 non', () => {
-  assert.equal(CURRENT_ENDLESS_VERSION, 2, 'a new endless adventure plays version 2');
   assert.equal(RULES_2.crystalBite, true);
   assert.equal(crystalDamage(RULES_2, 0, 9), 9, 'the first round is the great adventure');
   assert.equal(crystalDamage(RULES_2, 1, 9), 9 * (1 + RULES_2.biteStep));
@@ -451,7 +448,7 @@ test('version 2 : le cristal sent les rois comme les alliés, la version 1 non',
     [RULES_2, 9 * 1.2 * 1.2],
     [RULES, 9],
   ] as const) {
-    const game = new Game(7, undefined, undefined, CURRENT_BALANCE_REVISION, undefined, rules);
+    const game = new Game(7, undefined, undefined, rules.balance, undefined, rules);
     game.kings = 2;
     game.rewards.ward = 0;
     assert.ok(game.startWave());

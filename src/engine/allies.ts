@@ -9,7 +9,7 @@ import type { Kind } from '../data.ts';
 import { nearestCampPoint, notCloserThan } from '../navigation.ts';
 import type { Point } from '../navigation.ts';
 import type { Entity, Effect } from './state.ts';
-import { distance, nearestTo, addEffect, faceToward, forgetPath } from './state.ts';
+import { nearestTo, addEffect, faceToward, forgetPath } from './state.ts';
 import { CAMP_FRONT_X, CAMP_LEFT, CAMP_RIGHT, CRYSTAL_ALERT_X, standable } from './field.ts';
 import { moveUnit, returnHome } from './movement.ts';
 import { hitEnemy } from './damage.ts';
@@ -50,10 +50,10 @@ const SEPARATION_DISTANCE = 36;
 const SEPARATION_SPEED = 22;
 
 /** Lower is more urgent. */
-function threat(u: Entity, e: Entity) {
+function threat(game: Game, u: Entity, e: Entity) {
   // Protect home lane, but intercept nearby intruders and urgent threats to the crystal.
   return (
-    distance(u, e) +
+    game.distance(u, e) +
     Math.abs(u.homeY - e.y) * 0.35 -
     (e.x >= CRYSTAL_ALERT_X ? 1000 : 0) -
     Math.max(0, e.x - 780) * 0.5
@@ -63,6 +63,8 @@ function supplyGoal(game: Game, unit: Entity): Point {
   return nearestCampPoint(
     { x: CAMP_RIGHT, y: SUPPLY_Y + ((unit.id % 3) - 1) * SUPPLY_SPACING },
     game.level,
+    undefined,
+    game.hypot,
   );
 }
 /** False while a healer without bandages walks to the crystal or refills there. */
@@ -72,14 +74,14 @@ function medicalReady(game: Game, unit: Entity, dt: number): boolean {
   if (!medical) return false;
   if (medical.phase === 'ready') return true;
   const goal = supplyGoal(game, unit);
-  const atBase = distance(unit, goal) <= SUPPLY_REACH;
+  const atBase = game.distance(unit, goal) <= SUPPLY_REACH;
   tickMedical(medical, dt, atBase, unit.kind as Kind);
   if (!atBase) moveUnit(game, unit, goal, kinds[unit.kind as Kind].speed, dt);
   return false;
 }
 /** Tour des alliés : soins, choix de cible, déplacement et attaque. */
 export function updateAllies(game: Game, dt: number) {
-  const relief = reliefTeams(game.units, game.enemies);
+  const relief = reliefTeams(game.units, game.enemies, game.hypot);
   const assignments: Assignments = new Map();
   for (const u of game.units) {
     if (u.hp <= 0) continue;
@@ -101,7 +103,7 @@ function tendWounded(game: Game, healer: Entity, dt: number) {
     returnHome(game, healer, d.speed, dt);
     return;
   }
-  if (distance(healer, injured) > d.range) {
+  if (game.distance(healer, injured) > d.range) {
     moveUnit(game, healer, injured, d.speed, dt);
     return;
   }
@@ -118,7 +120,8 @@ function mostWounded(game: Game, healer: Entity): Entity | undefined {
   const home = { x: healer.homeX, y: healer.homeY };
   return game.units
     .filter(
-      (v) => v.kind !== 'wall' && v.hp > 0 && v.hp < v.maxHp && distance(home, v) <= CARE_RADIUS,
+      (v) =>
+        v.kind !== 'wall' && v.hp > 0 && v.hp < v.maxHp && game.distance(home, v) <= CARE_RADIUS,
     )
     .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.id - b.id)[0];
 }
@@ -138,7 +141,7 @@ function fight(game: Game, u: Entity, dt: number, relief: Relief, assignments: A
   }
   assignments.set(target.id, (assignments.get(target.id) ?? 0) + 1);
   faceToward(u, target);
-  if (distance(u, target) > allyReach(game, u.kind as Kind))
+  if (game.distance(u, target) > allyReach(game, u.kind as Kind))
     moveUnit(game, u, approachGoal(game, u, target, relief), d.speed, dt);
   else if (u.cool <= 0) strike(game, u, target);
 }
@@ -168,7 +171,7 @@ function chooseTarget(
     (e) =>
       e.hp > 0 &&
       (!isFlying(e) || canHitFlying(u.kind)) &&
-      (canEngage(u, e) || relief.get(e.id)?.has(u.id)),
+      (canEngage(u, e, game.hypot) || relief.get(e.id)?.has(u.id)),
   );
   // A ninja hunts only the snakes at the crystal while there are some.
   const urgentOnly = u.kind === 'ninja' && candidates.some(atCrystal);
@@ -178,7 +181,7 @@ function chooseTarget(
   let retainedScore = 0;
   for (const e of candidates) {
     if (urgentOnly && !atCrystal(e)) continue;
-    const score = targetScore(u, e, assignments);
+    const score = targetScore(game, u, e, assignments);
     // The lowest score, the oldest snake on a tie: the order the candidates were sorted by.
     if (!best || score < bestScore || (score === bestScore && e.id < best.id)) {
       best = e;
@@ -194,28 +197,28 @@ function chooseTarget(
   return best && retained && retainedScore <= bestScore + TARGET_LOCK_MARGIN ? retained : best;
 }
 const atCrystal = (e: Entity) => e.x >= CRYSTAL_ALERT_X;
-function targetScore(u: Entity, e: Entity, assignments: Assignments) {
+function targetScore(game: Game, u: Entity, e: Entity, assignments: Assignments) {
   return (
-    threat(u, e) +
+    threat(game, u, e) +
     (defenseRole(u.kind as Kind) === 'mobile'
       ? CROWDED_TARGET_PENALTY * (assignments.get(e.id) ?? 0)
       : 0) -
-    (huntsSpitter(u, e) ? SPITTER_HUNT_BONUS : 0)
+    (huntsSpitter(game, u, e) ? SPITTER_HUNT_BONUS : 0)
   );
 }
-function huntsSpitter(u: Entity, e: Entity) {
+function huntsSpitter(game: Game, u: Entity, e: Entity) {
   return (
     u.kind === 'ninja' &&
     e.variant === 'spitter' &&
     e.x >= CAMP_FRONT_X &&
-    distance(u, e) <= SPITTER_HUNT_RANGE
+    game.distance(u, e) <= SPITTER_HUNT_RANGE
   );
 }
 /** Where to walk: straight to a blocked snake when sent as relief, else the unit's post. */
 function approachGoal(game: Game, u: Entity, target: Entity, relief: Relief): Point {
   return relief.get(target.id)?.has(u.id)
     ? { x: Math.max(CAMP_FRONT_X, Math.min(CAMP_RIGHT, target.x)), y: target.y }
-    : defenseGoal(u, target, game.level);
+    : defenseGoal(u, target, game.level, game.hypot);
 }
 
 /** One attack: the blow or blast, then the cooldown and the effect the scene shows. */
@@ -245,7 +248,7 @@ export function blast(game: Game, u: Entity, target: Entity, damage: number) {
   // The blast stays where it fell, even when the snake it was aimed at comes back elsewhere.
   const centre = { x: target.x, y: target.y };
   for (const enemy of game.enemies)
-    if (enemy.hp > 0 && distance(enemy, centre) < radius)
+    if (enemy.hp > 0 && game.distance(enemy, centre) < radius)
       hitEnemy(
         game,
         u,
@@ -271,7 +274,7 @@ function sweepSail(game: Game, u: Entity, target: Entity, damage: number) {
       enemy !== target &&
       enemy.hp > 0 &&
       !isFlying(enemy) &&
-      distance(enemy, u) <= rule.sailRadius
+      game.distance(enemy, u) <= rule.sailRadius
     )
       hitEnemy(game, u, enemy, damage * rule.sailShare, false);
   addEffect(game, u, target, 'sail');
@@ -282,7 +285,9 @@ function strikeWithSecondHead(game: Game, u: Entity, target: Entity, damage: num
   const second = nearestTo(
     u,
     game.enemies,
-    (e) => e !== target && e.hp > 0 && !isFlying(e) && distance(e, u) <= reach,
+    (e) => e !== target && e.hp > 0 && !isFlying(e) && game.distance(e, u) <= reach,
+    undefined,
+    game.hypot,
   );
   if (!second) return;
   hitEnemy(game, u, second, damage);
@@ -303,7 +308,7 @@ export function separateAllies(game: Game, dt: number) {
       const a = units[i],
         b = units[j];
       if (notCloserThan(a.x - b.x, a.y - b.y, SEPARATION_DISTANCE)) continue;
-      const d = distance(a, b);
+      const d = game.distance(a, b);
       if (d >= SEPARATION_DISTANCE) continue;
       // Two allies on the same point part along the x axis.
       const dx = d ? (a.x - b.x) / d : 1,
@@ -317,7 +322,7 @@ function nudge(game: Game, u: Entity, dx: number, dy: number, dt: number) {
   if (u.kind === 'wall') return;
   const x = u.x + dx * SEPARATION_SPEED * dt,
     y = u.y + dy * SEPARATION_SPEED * dt;
-  if (x >= CAMP_LEFT && x <= CAMP_RIGHT && standable(x, y, game.level)) {
+  if (x >= CAMP_LEFT && x <= CAMP_RIGHT && standable(x, y, game.level, game.hypot)) {
     u.x = x;
     u.y = y;
   }

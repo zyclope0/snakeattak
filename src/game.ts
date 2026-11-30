@@ -31,7 +31,8 @@ import {
   WAVES_PER_CHAPTER,
 } from './gameConstants.ts';
 import { levelForWave, missionLevel } from './levels.ts';
-import type { PathRules } from './navigation.ts';
+import type { PathRules, Point } from './navigation.ts';
+import { stableHypot, type Hypot } from './geometry.ts';
 import { missionById, missionWave, readMissionRun } from './missions.ts';
 import type { MissionRun } from './missions.ts';
 import {
@@ -46,7 +47,7 @@ import type { CapriceRules } from './caprices.ts';
 import { openStage, readStageRules } from './voyageRules.ts';
 import type { StageRules } from './voyageRules.ts';
 import type { Entity, Egg, Effect } from './engine/state.ts';
-import { addAlly } from './engine/state.ts';
+import { addAlly, distance } from './engine/state.ts';
 import { normalizeCamp as normalizeCampRule } from './engine/camp.ts';
 import { spawnNext, hatchEggs, layWaveEggs, layLateEgg } from './engine/spawning.ts';
 import { tickBosses } from './engine/court.ts';
@@ -141,6 +142,14 @@ export class Game {
     return true;
   }
   readonly #balanceRevision: BalanceRevision;
+  readonly #hypot: Hypot;
+  /** Old departures keep their browser's original calculation. */
+  get hypot(): Hypot {
+    return this.#hypot;
+  }
+  distance(a: Point, b: Point): number {
+    return distance(a, b, this.hypot);
+  }
   get balanceRevision(): BalanceRevision {
     return this.#balanceRevision;
   }
@@ -205,6 +214,8 @@ export class Game {
     )
       throw new RangeError(TEXT.revisionInvalide);
     this.#balanceRevision = balance ?? revision;
+    this.#hypot =
+      this.#balanceRevision >= 8 || this.mission?.paths === 3 ? stableHypot : Math.hypot;
     this.#lateEggs = this.mission ? null : lateEggRule(this.#balanceRevision);
     // The endless adventure is the great adventure of its own revision, played on.
     this.#endless = endless === undefined ? null : readEndlessRules(endless);
@@ -266,7 +277,7 @@ export class Game {
    * keeps the first ones, and every game of it stays the game it was.
    */
   get pathRules(): PathRules {
-    return this.mission?.paths === 2 ? 2 : 1;
+    return this.mission?.paths ?? 1;
   }
   get level() {
     if (this.mission) return missionLevel(this.mission.layout);
@@ -494,7 +505,7 @@ export class Game {
       this.isUnlocked(kind) &&
       // An ally offered costs nothing: the coins a caprice keeps in the bank never stop it.
       (this.recruitCost(kind) === 0 || spendableGold(this) >= this.recruitCost(kind)) &&
-      isPlacementFree(this.units, x, y, this.level)
+      isPlacementFree(this.units, x, y, this.level, this.hypot)
     );
   }
   recruit(kind: Kind, x: number, y: number): boolean {
