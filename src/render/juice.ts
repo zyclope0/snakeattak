@@ -14,10 +14,6 @@ const PUFF = 1,
 type Cloud = { color: number; alpha: number; drag: number; size: number; growth: number };
 const PUFF_CLOUD: Cloud = { color: 0xf6ecd0, alpha: 0.8, drag: 0.7, size: 0.7, growth: 0.9 },
   DUST_CLOUD: Cloud = { color: 0xe2d3ad, alpha: 0.5, drag: 0, size: 0.8, growth: 1.3 };
-const CONFETTI = [0xeacd79, 0xb9d795, 0xf0b08c, 0xa8d6de, 0xf6ecd0];
-/** Burst length; the calm falling confetti takes over afterwards. */
-const CONFETTI_BURST = 2.4;
-
 /** Where a coin flies to, in board coordinates: the HUD counter, kept inside the board. */
 export function coinTarget(
   canvas: { left: number; top: number; width: number; height: number },
@@ -228,55 +224,5 @@ export class BattleJuice {
     g.fillCircle(x, y, r - 2);
     g.fillStyle(0xfff3c4, alpha);
     g.fillCircle(x - r * 0.28, y - r * 0.3, r * 0.3);
-  }
-}
-
-/**
- * The paper of a victory won `victoryAge` visual seconds ago: a burst from both lower corners,
- * then a calm fall. With reduced motion the paper appears at once and stays still.
- */
-export function drawCelebration(
-  g: Phaser.GameObjects.Graphics,
-  victoryAge: number,
-  clock: number,
-  reduced: boolean,
-) {
-  const burst = reduced ? Infinity : victoryAge;
-  if (burst < CONFETTI_BURST) drawConfettiBurst(g, burst);
-  else drawFallingConfetti(g, Math.min(1, burst - CONFETTI_BURST), clock, reduced);
-}
-
-/** Thirty-two papers falling at one speed; `rise` fades them in after the burst. */
-function drawFallingConfetti(
-  g: Phaser.GameObjects.Graphics,
-  rise: number,
-  clock: number,
-  reduced: boolean,
-) {
-  for (let i = 0; i < 32; i++) {
-    const x = (i * 173 + 42) % BOARD_WIDTH,
-      y = reduced ? 80 + ((i * 37) % 450) : (i * 71 + clock * 42) % 580;
-    g.fillStyle(i % 2 ? 0xeacd79 : 0xb9d795, 0.7 * rise);
-    g.fillRect(x, y, 5, 9);
-  }
-}
-
-/** Closed-form paper burst from both lower corners: no state, no allocation. */
-function drawConfettiBurst(g: Phaser.GameObjects.Graphics, age: number) {
-  const fade = Math.min(1, (CONFETTI_BURST - age) / 0.5);
-  if (fade <= 0) return;
-  for (let i = 0; i < 36; i++) {
-    const left = i % 2 === 0,
-      a = (i * 0.618034) % 1,
-      b = (i * 0.754878 + 0.3) % 1;
-    const vx = (left ? 1 : -1) * (90 + a * 380),
-      vy = 620 + b * 380,
-      t = Math.max(0, age - (i % 3) * 0.05);
-    const x = (left ? 140 : 960) + vx * t * (1 - t * 0.14),
-      y = 628 - vy * t + 470 * t * t;
-    if (y > 624) continue;
-    const flip = Math.cos(t * 7 + i);
-    g.fillStyle(CONFETTI[i % CONFETTI.length], 0.92 * fade);
-    g.fillRect(x - (1.5 + Math.abs(flip) * 4), y - 6, 3 + Math.abs(flip) * 8, 12);
   }
 }

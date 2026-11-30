@@ -24,3 +24,12 @@ export const supprimerCeJoueur = 'Supprimer ce joueur ?';
 export const fermer = 'Fermer';
 export const impossibleDEnregistrerCeJoueurSur =
   'Impossible d’enregistrer ce joueur sur cet appareil.';
+export const fermeLAutreOngletPourSupprimer =
+  'Ce joueur joue dans un autre onglet. Ferme cet onglet pour le supprimer.';
+export const taSauvegardeAChange = 'Ta sauvegarde a changé';
+export const reprendsLeCampEnregistre =
+  'Un autre onglet a changé ton camp. Reprends la partie enregistrée.';
+export const ceJoueurEstDejaDansUnAutreOnglet = 'Ce joueur est déjà dans un autre onglet';
+export const tonCampEstGardeFermeLAutreOnglet = 'Ton camp est gardé. Ferme l’autre onglet.';
+export const reprendreMonCamp = 'Reprendre mon camp';
+export const choisirUnAutreJoueur = 'Choisir un autre joueur';

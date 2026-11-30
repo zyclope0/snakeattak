@@ -4,7 +4,7 @@ import {
   sharpenCanvasTexts,
 } from '../i18n/phaser.ts';
 import { ThreatMarkers } from './threatMarkers.ts';
-import { victoryCopy, defeatCopy } from './resultCopy.ts';
+import type { createBattleEffects } from './battleEffects.ts';
 import { activateBoard } from '../ui/boardActions.ts';
 import { drawFeastPlacement } from './feastPlacement.ts';
 import { FlightSignals } from './flightSignals.ts';
@@ -20,7 +20,6 @@ import { Presentation } from './presentation.ts';
 import type { Notice } from './presentation.ts';
 import { BattleFeedback } from './battleFeedback.ts';
 import Phaser from 'phaser';
-import { battleOver } from '../game.ts';
 import type { Game } from '../game.ts';
 import type { Kind } from '../data.ts';
 import type { Session } from '../session.ts';
@@ -45,8 +44,7 @@ import { pauseForDialog } from '../ui/dialogs.ts';
 import { performanceEnabled } from './performanceRecording.ts';
 import { onSceneExit } from './sceneExit.ts';
 import { BODY_FONT } from './fonts.ts';
-import { BattleJuice, drawCelebration } from './juice.ts';
-import { EffectTrails } from './effectTrails.ts';
+import { BattleJuice } from './juice.ts';
 import * as TEXT from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
 import * as DEPTH from './boardLayers.ts';
@@ -66,14 +64,12 @@ export class BattleScene extends Phaser.Scene {
   private presentation = new Presentation();
   private feedback!: BattleFeedback;
   private juice!: BattleJuice;
-  private resultSize = 0;
+  private createEffects?: typeof createBattleEffects;
+  private effects?: ReturnType<typeof createBattleEffects>;
   /** Canvas width the camera, the labels and the terrain cache were last fitted to. */
   private fittedWidth = 0;
   private motionQuery = window.matchMedia('(prefers-reduced-motion:reduce)');
   private onPresentation: (notice: Notice | null, deltaMs: number, plaques: boolean) => void;
-  private resultStats!: Phaser.GameObjects.Text;
-  private resultSubtitle!: Phaser.GameObjects.Text;
-  private celebration!: Phaser.GameObjects.Graphics;
   private ink!: Phaser.GameObjects.Graphics;
   private honeyInk!: Phaser.GameObjects.Graphics;
   private actors!: Actors;
@@ -85,10 +81,8 @@ export class BattleScene extends Phaser.Scene {
   private bossSignals!: BossSignals;
   private flightSignals!: FlightSignals;
   private medicalSignals!: MedicalSignals;
-  private effectTrails!: EffectTrails;
   private apples!: AppleLayer;
   private feastLabel!: Phaser.GameObjects.Text;
-  private overlay!: Phaser.GameObjects.Container;
   private session: Session;
   private onChange: () => void;
   private onFrame: (game: Game) => void;
@@ -124,6 +118,7 @@ export class BattleScene extends Phaser.Scene {
     this.initialized = true;
     onSceneExit(this.events, () => {
       this.initialized = false;
+      this.effects = undefined;
     });
     if (performanceEnabled(location.search, import.meta.env.DEV)) void this.createMeter();
     const releaseInputBounds = bindInputBounds(this.game.canvas, () => this.scale.updateBounds());
@@ -140,7 +135,6 @@ export class BattleScene extends Phaser.Scene {
     this.bossSignals = new BossSignals(this);
     this.flightSignals = new FlightSignals(this);
     this.medicalSignals = new MedicalSignals(this);
-    this.effectTrails = new EffectTrails(this);
     this.ink = this.add.graphics().setDepth(DEPTH.ink);
     this.honeyInk = this.add.graphics().setDepth(DEPTH.honeyZone);
     this.feedback = new BattleFeedback(this);
@@ -156,7 +150,13 @@ export class BattleScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(DEPTH.feastLabel)
       .setVisible(false);
-    this.createResultOverlay();
+    // Load the trails and canvas finish while the first camp is being prepared.
+    // HTML still presents the result and its actions if this layer cannot load.
+    if (!this.createEffects)
+      void import('./battleEffects.ts').then(
+        ({ createBattleEffects }) => (this.createEffects = createBattleEffects),
+        () => {},
+      );
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.pressBoard(pointer));
     this.onChange();
   }
@@ -192,35 +192,6 @@ export class BattleScene extends Phaser.Scene {
     });
   }
   /**
-   * The accessible HTML result owns the heading and actions. The canvas keeps
-   * the atmosphere, outcome detail and survivors without repeating that title.
-   */
-  private createResultOverlay() {
-    const shade = this.add.rectangle(
-      BOARD_WIDTH / 2,
-      BOARD_HEIGHT / 2,
-      BOARD_WIDTH,
-      BOARD_HEIGHT,
-      0x082a23,
-      0.82,
-    );
-    const centredLine = (y: number, fontSize: string, color: string) =>
-      addCanvasCopy(this.add, 550, y, '', {
-        fontFamily: BODY_FONT,
-        fontSize,
-        color,
-        align: 'center',
-        wordWrap: { width: 1040 },
-      }).setOrigin(0.5);
-    this.resultSubtitle = centredLine(300, '21px', '#deebd0');
-    this.resultStats = centredLine(358, '18px', '#d9e9c7');
-    this.celebration = this.add.graphics();
-    this.overlay = this.add
-      .container(0, 0, [shade, this.celebration, this.resultSubtitle, this.resultStats])
-      .setDepth(DEPTH.resultOverlay)
-      .setVisible(false);
-  }
-  /**
    * A press on the board takes the apple when it is on it, and does nothing else; otherwise
    * it places what is selected, or says why it cannot.
    */
@@ -251,7 +222,6 @@ export class BattleScene extends Phaser.Scene {
     Figurines.of(this).setScale(scale);
     // Scenery props are prepared images too.
     this.terrain.invalidate();
-    this.resultSize = 0;
   }
   private drawTerrain() {
     const renderer = this.game.renderer;
@@ -306,11 +276,13 @@ export class BattleScene extends Phaser.Scene {
     this.bossSignals.draw(game, reduced);
     this.flightSignals.draw(game);
     this.medicalSignals.draw(game);
-    this.effectTrails.draw(this.ink, game.effects, this.presentation.clock, reduced);
+    // Create Phaser objects in the live draw loop after the module arrives.
+    if (this.createEffects) this.effects ??= this.createEffects(this);
+    this.effects?.trails.draw(this.ink, game.effects, this.presentation.clock, reduced);
     this.feedback.draw(this.presentation, game, reduced);
     this.juice.draw(this.presentation, reduced);
     if (this.session.selected) this.drawPlacement(game, this.session.selected);
-    this.drawResult(game, reduced);
+    this.effects?.drawOutcome(game, this.presentation, reduced);
     this.assets.afterDraw();
     this.refreshHud(delta);
     this.meter?.frame(
@@ -345,39 +317,6 @@ export class BattleScene extends Phaser.Scene {
     const pointer = this.input.activePointer;
     const onBoard = this.game.canvas.matches(':hover') || pointer.isDown;
     drawPlacementGuide(this.ink, game, kind, boardPoint(this, pointer), onBoard);
-  }
-  /** Victory or defeat: the shade, the two lines of the outcome and, after a win, the paper. */
-  private drawResult(game: Game, reduced: boolean) {
-    const end = battleOver(game);
-    this.overlay.setVisible(end);
-    this.resultStats.setVisible(end);
-    if (end) this.writeResult(game);
-    this.celebration.clear();
-    if (game.status === 'won')
-      drawCelebration(
-        this.celebration,
-        this.presentation.victoryAge,
-        this.presentation.clock,
-        reduced,
-      );
-  }
-  private writeResult(game: Game) {
-    // The board is drawn at about half size on a phone: keep 13 CSS px at least.
-    const size = readableBoardSize(this, 18, 13.5);
-    if (size !== this.resultSize) {
-      this.resultSize = size;
-      this.resultSubtitle.setFontSize(Math.max(21, size));
-      this.resultStats.setFontSize(size);
-    }
-    setCanvasCopy(
-      this.resultSubtitle,
-      game.status === 'won' ? victoryCopy(game).subtitle : defeatCopy(game).subtitle,
-    );
-    setCanvasCopy(
-      this.resultStats,
-      game.ending?.stats ??
-        fill(TEXT.nSerpentsRepoussesNAllies, game.kills, game.units.length, Math.ceil(game.base)),
-    ).setY(300 + this.resultSubtitle.height / 2 + 16 + this.resultStats.height / 2);
   }
   /** The HTML dashboard is refreshed a few times a second, not at every frame. */
   private refreshHud(delta: number) {

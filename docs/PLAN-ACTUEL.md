@@ -10,8 +10,8 @@ observer sur le téléphone.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `9f39d9c` (PR 168), avec 1 109 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46234810095).                                                                                             |
-| Site public              | **0.41.0**, commit `9f39d9c` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46241397458). Le site est sans publicité.            |
+| Code et CI               | `main` à `4b1b8001` (PR 169 et 170), avec 1 119 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46463665124).                                                                                     |
+| Site public              | **0.41.0**, commit `4b1b8001` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46467022051). Le site est sans publicité.           |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
@@ -44,11 +44,12 @@ Le [lot « Cadeaux après le roi »](BILAN-0.41.0.md#candidat--cadeaux-après-le
 rend les cartes et la reprise accessibles en paysage avec les marges Android.
 Il s’appuie sur le candidat avec distances stables pour la prochaine recette S24.
 
-Le risque de sauvegarde à deux onglets est désormais reproduit sous Chromium.
-Après deux recrutements différents depuis le même camp sur le même profil, le
-second onglet remplace le camp enregistré par le premier. Le lot à venir devra
-conserver le camp enregistré, signaler le conflit et vérifier que deux profils
-différents restent indépendants.
+Les deux lots ci-dessus sont en ligne depuis le commit `4b1b8001`.
+Le [lot « Sauvegardes à deux onglets »](BILAN-0.41.0.md#candidat--sauvegardes-à-deux-onglets)
+protège les écritures du même profil. Les six scénarios de sauvegarde passent et
+la recette WebKit confirme la reprise depuis le dialogue anglais. Le chargement
+des effets à la première bataille laisse 9 426 octets de marge dans `bootstrap`
+sur le site.
 
 Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
 mission et le nombre d’étoiles à viser quand les seuls autocollants restants
@@ -57,12 +58,12 @@ demandent un caprice encore fermé.
 | Ordre                                      | Travail et dépendances                                                                                                                                                                                 | Critère de fin                                                                                                                                                                         |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                         |
-| **P0 — Préserver le camp multi-onglets**   | Protéger le profil quand deux onglets ouverts sur le même camp enregistrent à leur tour. Prévoir une reprise explicite depuis le camp récent.                                                          | La deuxième tentative laisse le premier recrutement intact. L’onglet concerné signale la situation. Deux profils simultanés gardent leurs propres camps.                               |
+| **P0 — Préserver le camp multi-onglets**   | Correctif et recette sur `codex/sauvegardes-multi-onglets`. Relire le verrou, les chemins d’écriture et la reprise avant fusion.                                                                       | La deuxième tentative laisse le premier recrutement intact. La reprise restaure le profil d’origine. Deux profils simultanés gardent leurs propres camps.                              |
 | **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
 | **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |
 | **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1, v2 et v3.                        | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
-| **P3 — Réduire la dette restante**         | Suivre le candidat avec distances stables, puis les régressions reproductibles d’interface. Réexaminer Phaser séparément.                                                                              | Pour chaque lot, résultat mesuré avant/après, empreintes moteur préservées, budgets web et Android respectés et plateau jouable en développement comme en production.                  |
+| **P3 — Réduire la dette restante**         | Le chargement à la demande des effets donne de la marge au lot multi-onglets. Rendre le banc Chromium/WebKit relançable et réexaminer Phaser séparément.                                               | Budgets vérifiés sur les variantes. Plateau, effets et résultat utilisables en développement et dans les distributions prévues.                                                        |
 
 ## Mode d'emploi
 

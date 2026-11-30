@@ -183,15 +183,48 @@ export const playerKey = (key: string, id: PlayerId): string =>
  * closed it reads nothing and writes nothing, so the page being left cannot write back the
  * adventure of a player who was just deleted.
  */
-export function playerStorage(device: StoragePort, id: PlayerId) {
+export function playerStorage(device: StoragePort, id: PlayerId, onConflict?: () => void) {
   let open = true;
+  let conflicted = false;
+  const keys = onConflict ? PLAYER_KEYS.map((key) => playerKey(key, id)) : [];
+  const snapshot = () => new Map(keys.map((key) => [key, device.getItem(key)]));
+  let expected: ReturnType<typeof snapshot> | undefined;
+  if (onConflict) {
+    try {
+      expected = snapshot();
+    } catch {
+      // A refusal to read is handled by the save components, as on an ordinary start.
+    }
+  }
+  const checkForConflict = (eventKey: string | null) => {
+    if (!open || conflicted || !expected || (eventKey !== null && !expected.has(eventKey))) return;
+    for (const [key, value] of expected) {
+      if (device.getItem(key) === value) continue;
+      conflicted = true;
+      onConflict?.();
+      break;
+    }
+  };
+  function write(key: string, value: string | null) {
+    if (!open) return;
+    const address = playerKey(key, id);
+    if (onConflict && PLAYER_KEYS.includes(key)) {
+      // Check all keys before the first write, even if the external storage event is queued.
+      expected ??= snapshot();
+      checkForConflict(null);
+      if (conflicted) throw Error('profile-conflict');
+    }
+    if (value === null) device.removeItem(address);
+    else device.setItem(address, value);
+    if (expected?.has(address)) expected.set(address, value);
+  }
   return {
     getItem: (key: string) => (open ? device.getItem(playerKey(key, id)) : null),
-    setItem(key: string, value: string) {
-      if (open) device.setItem(playerKey(key, id), value);
-    },
-    removeItem(key: string) {
-      if (open) device.removeItem(playerKey(key, id));
+    setItem: (key: string, value: string) => write(key, value),
+    removeItem: (key: string) => write(key, null),
+    checkForConflict,
+    get conflicted() {
+      return conflicted;
     },
     close() {
       open = false;

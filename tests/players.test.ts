@@ -295,6 +295,27 @@ test('a closed storage neither reads nor writes: the page being left stays silen
   assert.equal(device.values.get(FAMILY), 'kept');
 });
 
+test('a stale web session cannot write a different key after an external profile change', () => {
+  const device = memory({ [FAMILY]: 'first camp' });
+  let conflicts = 0;
+  const storage = playerStorage(device, 'p1', () => conflicts++);
+  storage.setItem(FAMILY, 'own camp');
+  storage.checkForConflict(FAMILY);
+  assert.equal(conflicts, 0);
+
+  device.setItem(FAMILY + ':p2', 'another player');
+  storage.checkForConflict(FAMILY + ':p2');
+  storage.setItem(PLAYER_KEYS[4], 'own checkpoint');
+  assert.equal(conflicts, 0);
+
+  device.setItem(FAMILY, 'newer camp');
+  assert.throws(() => storage.setItem(PLAYER_KEYS[4], 'stale checkpoint'));
+  assert.throws(() => storage.removeItem(FAMILY));
+  assert.equal(conflicts, 1);
+  assert.equal(device.getItem(FAMILY), 'newer camp');
+  assert.equal(device.getItem(PLAYER_KEYS[4]), 'own checkpoint');
+});
+
 test('adding: up to four players, the same character twice, the new player becomes active', () => {
   let state = createPlayers();
   assert.equal(suggestedCharacter(state), 'club');
