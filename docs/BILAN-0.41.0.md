@@ -243,3 +243,29 @@ Le prototype porte sur une seule silhouette. Sur le S24, ouvrir « Les carapaces
 dans « Défi du créateur » au Refuge, après deux étoiles sur la mission, puis
 jouer jusqu’à la troisième vague. La lecture en mouvement et l’avis des
 enfants restent à vérifier avant de décliner la pose sur d’autres serpents.
+
+## Candidat — Les carapaces sur les huit silhouettes
+
+Le même accessoire en terre cuite est posé sur le serpent vert, le rapide à
+lunettes, le serpent bleu, le cracheur, le serpent à rouages, le parapluie, la
+sonnette et le volant. Les positions et tailles sont ajustées aux planches,
+avec un appui distinct pour le parapluie fermé. Le même pivot que le corps
+fait suivre à la coquille son orientation et ses mouvements. Le WebP de
+7 256 octets est partagé. Le dessin de secours a la forme et la palette de la
+coquille en cours de chargement.
+
+Le moteur détermine quels serpents sont protégés. Le rendu s’appuie sur ce
+marquage, y compris quand un ancien départ ouvre des silhouettes rares.
+Deux groupes à retrouver avec « Pour les parents » puis « Code de départ ».
+
+- Refuge, `REFUGE-4-0000-0AM2-C2-CK`, troisième vague, avec le vert et le jaune.
+- Carrefour, `FOUGERE-4-0000-08V9-C2-XN`, troisième vague, avec le cracheur,
+  le parapluie et le vert. La recette renforce le camp avant les vagues.
+
+Les 1 125 tests de `npm run verify` passent. Le témoin du navigateur vérifie
+la présence d’une texture visible par serpent protégé en WebGL et Canvas. Les
+captures du Refuge et du Carrefour comparent l’état du moteur avant et après.
+Le test de chargement différé confirme que le plateau reste utilisable et que
+la texture remplace la forme de secours au même endroit, en un seul exemplaire.
+
+Le regard en mouvement sur le S24 et l’avis des enfants restent à recueillir.

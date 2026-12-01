@@ -1,4 +1,10 @@
-import { CLAY_SHELL, shellGeometry, drawCapriceShell } from './capriceShell.ts';
+import {
+  CLAY_SHELL,
+  CLAY_SHELL_ASPECT,
+  shellAnchor,
+  shellGeometry,
+  drawCapriceShell,
+} from './capriceShell.ts';
 import { Figurines } from './figurines.ts';
 import type { PreparedFrame, Rim } from './figurines.ts';
 import { isFlying, flightLift } from '../flying.ts';
@@ -289,7 +295,7 @@ export class Actors {
     );
     if (flash) body.setTintFill(FLASH);
     else body.setTint(bodyTint(unit, game, stance.hurt));
-    if (unit.shell) this.drawShell(unit, stance);
+    if (unit.shell) this.drawShell(unit, stance, idle === UMBRELLA_CLOSED_ART);
     if (swimming) this.drawWater(unit.id, stance, game.time, reduced);
     this.health(
       unit,
@@ -379,36 +385,39 @@ export class Actors {
       .setDepth(stance.depth);
   }
   /** The shell of a caprice sits on the back of its snake and follows its every move. */
-  private drawShell(unit: Entity, stance: Stance) {
+  private drawShell(unit: Entity, stance: Stance, closedUmbrella: boolean) {
     const { id, variant } = unit;
-    if (variant === 'runner' && this.loaded(CLAY_SHELL.texture)) {
-      // The yellow runner's source faces left. The shell sits behind its neck, on the coils.
-      const x = stance.width * (stance.flip ? -0.17 : 0.17);
-      const y = -stance.height * 0.205;
-      const cos = Math.cos(stance.angle);
-      const sin = Math.sin(stance.angle);
+    const anchor = shellAnchor(variant, closedUmbrella);
+    const flip = stance.flip ? -1 : 1;
+    const localX = (anchor.x - FOOT_X) * stance.width * flip;
+    const localY = (anchor.y - FOOT_Y) * stance.height;
+    const cos = Math.cos(stance.angle);
+    const sin = Math.sin(stance.angle);
+    const x = stance.x + localX * cos - localY * sin;
+    const y = stance.y + localX * sin + localY * cos;
+    const width = stance.width * anchor.width;
+    const height = stance.height * anchor.width * CLAY_SHELL_ASPECT;
+    const depth = stance.depth + 0.00001;
+    if (this.loaded(CLAY_SHELL.texture)) {
       this.piece(`shell:${id}`, CLAY_SHELL)
         .setOrigin(0.5)
-        .setPosition(stance.x + x * cos - y * sin, stance.y + x * sin + y * cos)
-        .setDisplaySize(stance.width * 0.49, stance.height * 0.28)
+        .setPosition(x, y)
+        .setDisplaySize(width, height)
         .setAlpha(stance.alpha)
         .setRotation(stance.angle)
         .setFlipX(stance.flip)
-        .setDepth(stance.depth + 0.00001);
+        .setDepth(depth);
       return;
     }
     const shell = this.shells.acquire(id);
     shell
       .clear()
-      .setPosition(stance.x, stance.y)
+      .setPosition(x, y)
       .setRotation(stance.angle)
-      .setScale(stance.flip ? -1 : 1, 1)
+      .setScale(flip, 1)
       .setAlpha(stance.alpha)
-      .setDepth(stance.depth + 0.00001);
-    shell.save();
-    shell.translateCanvas(0, -stance.height * 0.38);
-    drawCapriceShell(shell, stance.width * 0.53, stance.height * 0.37);
-    shell.restore();
+      .setDepth(depth);
+    drawCapriceShell(shell, width, height);
   }
   /**
    * The river in front of a swimming spinosaurus: a band of water over its legs, with two

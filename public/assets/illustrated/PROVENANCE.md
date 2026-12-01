@@ -211,3 +211,7 @@ et le rebord clair s'inspirent de la matière de l'icône Magnific approuvée.
 Aucun élément de l'icône ni image de stock n'est inclus dans la texture.
 Export transparent 196 × 112 px, WebP qualité 89, 7 256 octets. Aucun crédit de
 génération consommé. Le modèle Blender est livré avec le comparatif de l'essai.
+
+La même texture sert ensuite aux huit silhouettes du caprice. Leur point
+d’appui est réglé dans `src/render/capriceShell.ts`. Le WebP d’origine est partagé
+entre toutes ces poses.
