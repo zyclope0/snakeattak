@@ -227,10 +227,16 @@ function incubationJitter(seed: number, local: number, index: number): number {
   );
 }
 /** Where and when the eggs of one wave hatch. An egg never lies on a lane closed to serpents. */
-function missionEggs(run: MissionRun, local: number, rank: number, caprice: CapriceRules) {
+function missionEggs(
+  run: MissionRun,
+  local: number,
+  rank: number,
+  caprice: CapriceRules,
+  flood?: true,
+) {
   const clustered = run.nest === 'clustered';
   const nestLane = (run.seed + local) % LANE_COUNT;
-  const lanes = activeEnemyLanes(run, local);
+  const lanes = activeEnemyLanes(run, local, flood);
   const count = Math.min(3, (rank >= 8 ? 3 : rank >= 4 ? 2 : 1) + caprice.eggs);
   return Array.from({ length: count }, (_, index) => {
     const wanted = clustered ? nestLane : (nestLane + index) % LANE_COUNT;
@@ -266,6 +272,7 @@ export function missionWave(
   run: MissionRun,
   local: number,
   tacticalRulesEnabled = true,
+  flood?: true,
 ): MissionWave {
   const valid = readMissionRun(run);
   const definition = valid && missionById(valid.missionId);
@@ -286,7 +293,7 @@ export function missionWave(
     stats,
     composition: Object.freeze(composition),
     cadence: Object.freeze(assaultCadence(valid.assault)),
-    eggs: Object.freeze(missionEggs(valid, local, rank, caprice)),
+    eggs: Object.freeze(missionEggs(valid, local, rank, caprice, flood)),
     pattern: Object.freeze({
       title: waveBriefing(rank).title,
       tip: patternTip(valid, rank, tacticalRulesEnabled),

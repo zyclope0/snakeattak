@@ -192,7 +192,7 @@ export function waveThreats(game: PreviewSource, local: number): WaveThreats {
   for (const kind of kinds) counts.set(kind, (counts.get(kind) ?? 0) + 1);
   return {
     local,
-    lanes: activeEnemyLanes(game.mission, local),
+    lanes: activeEnemyLanes(game.mission, local, game.stage?.flood),
     entries: orderedThreats(counts.keys()).map((kind) => ({ kind, count: counts.get(kind)! })),
     eggs: plan?.eggs.length ?? waveEggCount(played),
   };

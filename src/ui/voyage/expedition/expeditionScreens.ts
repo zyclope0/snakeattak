@@ -43,6 +43,7 @@ import {
   replaceSentence,
 } from './expeditionWords.ts';
 import * as TEXT from '../../../texts/fr/expedition.ts';
+import { lesPontsMouilles } from '../../../texts/fr/flood.ts';
 
 /** A battle put on the board: the expedition it was opened from, and how it ended. */
 type Playing = {
@@ -169,7 +170,9 @@ function battleOnBoard(screen: Screen): StageOnBoard | null {
   return session.screen === 'battle'
     ? {
         mark: battleMark(live.state),
-        defi: capriceById(live.game.mission?.caprice)?.name,
+        defi: live.game.stage?.flood
+          ? lesPontsMouilles
+          : capriceById(live.game.mission?.caprice)?.name,
         outcome: live.outcome,
         kept: keptLine(screen.saved),
       }

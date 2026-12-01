@@ -7,8 +7,8 @@ import type { MissionId, MissionRun } from './missions.ts';
  * version and is played with its table for good: the rules of a version never change once
  * played. New values, new version.
  */
-export type ExpeditionVersion = 1 | 2 | 3 | 4;
-export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 4;
+export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5;
+export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 5;
 /** The gifts of the expedition follow the first table of gifts (boons.ts): places, levels, steps. */
 export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 
@@ -20,7 +20,8 @@ export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
  */
 export type Draw =
   | Readonly<{ missions: readonly MissionId[]; tiers: readonly CapriceTier[] }>
-  | Readonly<{ defi: string }>;
+  | Readonly<{ defi: string }>
+  | Readonly<{ flood: 'trois-ponts' }>;
 /** One draw for each of the three forks of a tableau, in order. */
 export type ForkDraws = readonly [Draw, Draw, Draw];
 export type TableauTuning = Readonly<{
@@ -147,9 +148,17 @@ const VERSION_2: ExpeditionTuning = {
 const VERSION_3: ExpeditionTuning = { ...VERSION_2, paths: 2 };
 /** Version 4 keeps the same expedition and uses the path rules with stable distances. */
 const VERSION_4: ExpeditionTuning = { ...VERSION_3, paths: 3 };
+/** The first battle of the Marais has its own challenge, using the same waves as before. */
+const VERSION_5: ExpeditionTuning = {
+  ...VERSION_4,
+  tableaux: VERSION_4.tableaux.map((tableau, index) =>
+    index === 1 ? { ...tableau, first: { flood: 'trois-ponts' } } : tableau,
+  ),
+};
 export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTuning>> = {
   1: VERSION_1,
   2: VERSION_2,
   3: VERSION_3,
   4: VERSION_4,
+  5: VERSION_5,
 };

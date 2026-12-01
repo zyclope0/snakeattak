@@ -19,6 +19,7 @@ import type { Battle, ExpeditionState, HaltKind, Path } from '../../../expeditio
 import { setAttribute } from '../../../i18n/dom.ts';
 import { missionById } from '../../../missions.ts';
 import { activeEnemyLanes } from '../../../tutorial.ts';
+import { BRIDGE_REOPENS_WAVE } from '../../../expeditionFlood.ts';
 import { BOON_SIGNS } from '../../boonCopy.ts';
 import { frenchLeaf } from '../../capriceCopy.ts';
 import { decoration, make } from '../../dom.ts';
@@ -43,6 +44,7 @@ import {
 } from './expeditionWords.ts';
 import type { RoadStop } from './expeditionWords.ts';
 import * as TEXT from '../../../texts/fr/expedition.ts';
+import { lesPontsMouilles, pontDuHautSousLEauRouvreVagueN } from '../../../texts/fr/flood.ts';
 import { fill } from '../../../texts/fill.ts';
 
 /** What the buttons of the views ask for; the expedition itself decides what happens. */
@@ -228,24 +230,35 @@ function battleCard(
   go: () => void,
   explain: ExpeditionActions['explain'],
 ) {
-  const lanes = activeEnemyLanes(battle.run, 1);
+  const lanes = activeEnemyLanes(battle.run, 1, battle.flood);
   const card = make('article', { className: 'exp-card' });
   card.dataset.path = battle.path;
+  if (battle.flood) card.dataset.flood = '';
   const head = make('h3', { id: `exp-head-${battle.path}`, text: title });
   const map = make('span', { className: 'stop-map' }, stopMap(battle.run, lanes));
   const facts = make('div', { className: 'exp-facts' });
   // An étape is named by its fixed challenge, never by the mission whose waves it borrows.
   // A battle of version 1 may have none: the mission names it, as it did then.
   const caprice = capriceDefinitionForRun(battle.run);
-  if (!caprice) facts.append(make('strong', { text: missionById(battle.run.missionId)!.name }));
+  if (!caprice && !battle.flood)
+    facts.append(make('strong', { text: missionById(battle.run.missionId)!.name }));
   // The guardian's name is the card's title: its picture stands beside the map.
   if (battle.king) facts.append(make('span', { className: 'exp-guardian' }, king()));
-  const named = caprice && frenchLeaf('strong', caprice.name);
+  const challengeName = battle.flood ? lesPontsMouilles : caprice?.name;
+  const named = challengeName ? frenchLeaf('strong', challengeName) : null;
+  if (named) named.id = `exp-defi-${battle.path}`;
+  const floodTip = battle.flood
+    ? make('span', {
+        id: 'exp-flood-tip',
+        text: fill(pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE),
+      })
+    : null;
   if (caprice && named) {
-    named.id = `exp-defi-${battle.path}`;
     // The sticker of the caprice that surprises a mission: shown in advance, and a button.
     const sticker = capriceSticker(caprice, capriceLabel(caprice.name), explain);
     facts.append(make('span', { className: 'exp-caprice' }, sticker, named));
+  } else if (floodTip && named) {
+    facts.append(make('span', {}, named), floodTip);
   }
   // King Snake ends the expedition: no gift waits after him.
   const last = endsExpedition(state, battle);
@@ -262,7 +275,7 @@ function battleCard(
   const play = button(undefined, ['primary', 'exp-go'], TEXT.cEstParti, go);
   play.dataset.path = battle.path;
   // Two « C'est parti ! » side by side: each one is told by its path and its challenge.
-  const told = [title ? head.id : '', named ? named.id : ''].filter(Boolean).join(' ');
+  const told = [title ? head.id : '', named?.id, floodTip?.id].filter(Boolean).join(' ');
   if (told) play.setAttribute('aria-describedby', told);
   card.append(top, make('div', { className: 'exp-body' }, map, facts), play);
   return card;

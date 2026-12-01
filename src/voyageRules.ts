@@ -26,6 +26,8 @@ export type StageRules = Readonly<{
   ward: number;
   /** Version 3 only: how much stronger the snakes are at this point of the expedition. */
   strength?: Readonly<{ hp: number; bite: number }>;
+  /** The first two waves of the flooded bridge stage, introduced in expedition version 5. */
+  flood?: true;
   /** The bonus cards kept from the earlier stages: free allies to place, longer honey. */
   bag: readonly RewardId[];
 }>;
@@ -63,6 +65,8 @@ export function readStageRules(raw: unknown): StageRules | null {
     !isIntegerIn(raw.ward, 0, WARD_LIMIT) ||
     !isArrayOfLength(raw.bag, 0, STAGE_BAG_LIMIT) ||
     !raw.bag.every(isBonusCard) ||
+    (raw.flood !== undefined &&
+      (raw.version !== EXPEDITION_STAGE_VERSION || raw.flood !== true || raw.king)) ||
     (raw.strength !== undefined &&
       (raw.version !== EXPEDITION_STAGE_VERSION || !isStrength(raw.strength)))
   )
@@ -75,6 +79,7 @@ export function readStageRules(raw: unknown): StageRules | null {
     ward: raw.ward,
     bag: Object.freeze([...raw.bag]),
     ...(isStrength(raw.strength) ? { strength: Object.freeze({ ...raw.strength }) } : {}),
+    ...(raw.flood === true ? { flood: true } : {}),
   });
 }
 

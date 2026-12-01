@@ -279,3 +279,35 @@ Le 1er décembre 2026, le parent a confirmé le point 2 du kit sur son S24
 avec l’APK « Serpents (test) » issu de `8f233cc2`. Le parcours commence par
 l’import du camp juste avant la vague 12, puis couvre le premier roi, le choix
 de La longue-vue en paysage et la reprise jusqu’au lancement de la vague 13.
+
+## Candidat — Les Ponts Mouillés
+
+La Grande Expédition v5 remplace La tirelire par Les Ponts Mouillés au début du
+Marais Glouglou, au moment où un nouveau camp attend l'enfant. Les trois voies
+restent dessinées. Les serpents arrivent par les deux traversées ouvertes et
+leurs œufs y sont répartis. Le chemin des alliés tient compte de la crue. Le
+pont du haut revient en préparation de la troisième vague. Le dessin utilise
+le pont existant, visible sous l'eau, et de petites rides d'eau.
+
+La carte annonce la réouverture avant le départ. Le plateau reprend
+l'information dans sa ligne d'annonce et « Dangers » indique les voies
+ouvertes. Le nom du défi reste en français et les consignes sont bilingues.
+Les expéditions v1 à v4 relisent leur plan d'origine à partir de leur graine.
+
+Sur 20 graines appariées et trois profils automatiques, les 120 combats de
+la première étape du Marais se terminent en victoire. Pour le profil moyen,
+le cristal perd en moyenne 3,6 points en v5 (0,5 en v4), avec un maximum de
+36 points (9 en v4). La mesure compare les deux défis au même endroit, à
+camp neuf et sans cadeaux. Elle ne mesure pas la compréhension des enfants.
+Sur 240 expéditions complètes simulées, le profil moyen termine 6 parcours
+mixtes sur 20 en v5 et 4 sur 20 en v4. Le profil apprenti atteint le
+troisième tableau dans 6 parcours calmes sur 20 en v5 et 3 sur 20 en v4.
+
+La recette navigateur couvre l'annonce et les commandes à 780 × 360,
+812 × 375 et 1280 × 800. Elle joue les trois vagues et vérifie la réouverture
+à 780 × 360 tactile. Le fichier de démarrage Android pèse 199 020 octets
+sur un budget de 200 000. Le plateau ne charge que les textes du défi.
+
+Sur le S24, laisser l'enfant lire la carte et préparer le camp. Observer s'il
+repère le pont du haut et les deux passages ouverts, puis s'il adapte ses
+renforts quand la troisième voie redevient praticable.

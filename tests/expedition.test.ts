@@ -11,6 +11,9 @@ registerHooks({
 });
 const X = await import('../src/expedition.ts');
 const { kinds } = await import('../src/data.ts');
+const { blocked } = await import('../src/navigation.ts');
+const { moveUnit } = await import('../src/engine/movement.ts');
+const { waveThreats } = await import('../src/ui/threatPreview.ts');
 
 const SEED = 4242;
 const plan = X.planExpedition(SEED)!;
@@ -240,7 +243,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 5 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 6 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -278,7 +281,7 @@ test('version 3 : la version 2, avec les secondes règles de chemin et rien d’
 });
 
 test('une nouvelle expédition utilise les distances stables et chaque version garde ses combats', () => {
-  const fresh = X.startExpedition(SEED)!;
+  const fresh = X.readExpeditionState({ ...X.startExpedition(SEED)!, version: 4 })!;
   const previous = X.readExpeditionState({ ...fresh, version: 3 })!;
   const freshPlan = X.expeditionPlanOf(fresh);
   const previousPlan = X.expeditionPlanOf(previous);
@@ -302,6 +305,89 @@ test('une nouvelle expédition utilise les distances stables et chaque version g
     const progress = X.winBattle(layout, state, game);
     assert.ok(progress);
     assert.equal(X.readExpeditionState(JSON.parse(JSON.stringify(progress)))?.version, version);
+  }
+});
+
+/** Reach the Marais by the normal transitions, starting a fresh camp after its guardian. */
+function reachMarsh(start: NonNullable<ReturnType<typeof X.startExpedition>>) {
+  const route = X.expeditionPlanOf(start);
+  let state = start;
+  while (state.tableau === 0 || state.pending) {
+    if (state.pending?.kind === 'gift') state = X.skipGift(state)!;
+    else if (state.pending?.kind === 'roulotte') state = X.leaveRoulotte(state)!;
+    else if (X.expeditionPhase(state) === 'halt') state = X.chooseHalt(route, state, 0)!;
+    else {
+      const game = X.createExpeditionGame(route, state, 'calm')!;
+      game.status = 'won';
+      state = X.winBattle(route, state, game, 'calm')!;
+    }
+  }
+  return state;
+}
+
+test('seul le premier combat du Marais change et la reprise respecte la version', () => {
+  const fresh = X.startExpedition(SEED)!;
+  const old = X.readExpeditionState({ ...fresh, version: 4 })!;
+  const marsh = X.readExpeditionState(JSON.parse(JSON.stringify(reachMarsh(fresh))))!;
+  const oldMarsh = X.readExpeditionState(JSON.parse(JSON.stringify(reachMarsh(old))))!;
+  const freshPlan = X.expeditionPlanOf(marsh);
+  const oldPlan = X.expeditionPlanOf(oldMarsh);
+  for (const [n, chapter] of freshPlan.tableaux.entries()) {
+    for (const [s, step] of chapter.entries()) {
+      if (n !== 1 || s !== 0) assert.deepEqual(step, oldPlan.tableaux[n][s]);
+    }
+  }
+  const game = X.createExpeditionGame(freshPlan, marsh)!;
+  const oldGame = X.createExpeditionGame(oldPlan, oldMarsh)!;
+  assert.deepEqual(oldGame.enemyLanes, [0, 1, 2]);
+  assert.deepEqual(game.enemyLanes, [1, 2]);
+  assert.equal(blocked(528, 180, oldGame.level, oldGame.hypot), false);
+  assert.equal(blocked(528, 180, game.level, game.hypot), true);
+  assert.equal(oldGame.mission?.caprice, 'trois-ponts-createur-petit');
+  assert.equal(game.mission?.caprice, undefined);
+  assert.equal(game.mission?.seed, oldGame.mission?.seed);
+  const retry = X.createExpeditionGame(freshPlan, marsh)!;
+  assert.deepEqual(retry.enemyLanes, game.enemyLanes);
+  assert.deepEqual(retry.level, game.level);
+});
+
+test('la crue bloque la traversée du haut pendant deux vagues puis rend le pont praticable', () => {
+  const marsh = reachMarsh(X.startExpedition(SEED)!);
+  const game = X.createExpeditionGame(X.expeditionPlanOf(marsh), marsh)!;
+  // Walk from the opposite bank to the camp, with the same movement as an autonomous ally.
+  const ally = game.units[0];
+  ally.x = 444;
+  ally.y = 180;
+  for (let frame = 0; frame < 300; frame++) {
+    moveUnit(game, ally, { x: 684, y: 180 }, 120, 0.05);
+    if (ally.x > 480 && ally.x < 576) assert.ok(Math.abs(ally.y - 180) > 36);
+  }
+  assert.ok(ally.x >= 640, 'l’allié atteint le camp par un pont ouvert');
+  game.units = [];
+  for (const wave of [1, 2, 3]) {
+    assert.equal(blocked(528, 180, game.level, game.hypot), wave < 3);
+    assert.equal(blocked(528, 324, game.level, game.hypot), false);
+    assert.deepEqual(waveThreats(game, wave).lanes, wave < 3 ? [1, 2] : [0, 1, 2]);
+    assert.ok(game.startWave());
+    if (wave < 3) assert.ok(game.eggs.every((egg) => egg.lane !== 0));
+    const honeyAccepted = game.offerFeast(0);
+    assert.equal(honeyAccepted, wave === 3);
+    const crossed = new Set<number>();
+    let crossedUpper = false;
+    for (let frame = 0; frame < 1800 && game.status === 'fighting'; frame++) {
+      game.step(0.05);
+      for (const snake of game.enemies) {
+        if (snake.x <= 480 || snake.x >= 576) continue;
+        if (wave < 3) assert.ok(Math.abs(snake.y - 180) > 36, 'pas de serpent dans la crue');
+        if (Math.abs(snake.y - 180) <= 36) crossedUpper = true;
+        crossed.add(snake.id);
+      }
+      // Remove entrants only after their whole crossing to leave the crystal intact.
+      for (const snake of game.enemies) if (snake.x >= 612) snake.hp = 0;
+    }
+    assert.ok(crossed.size > 0, 'des serpents ont vraiment traversé');
+    assert.equal(crossedUpper, wave === 3);
+    assert.equal(game.status, wave < 3 ? 'preparing' : 'won');
   }
 });
 

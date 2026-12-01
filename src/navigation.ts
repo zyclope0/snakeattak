@@ -1,6 +1,7 @@
 import { LANES } from './ai.ts';
 import { levelForWave } from './levels.ts';
 import type { Level } from './levels.ts';
+import { FLOODED_BRIDGE_LANE } from './expeditionFlood.ts';
 import type { Hypot } from './geometry.ts';
 import * as TEXT from './texts/fr/battle.ts';
 import {
@@ -26,8 +27,10 @@ export const notCloserThan = (dx: number, dy: number, limit: number): boolean =>
 export const fartherThan = (dx: number, dy: number, limit: number): boolean =>
   Math.abs(dx) > limit || Math.abs(dy) > limit;
 /** In the river, beside the bridges: only a swimmer goes there. */
-export function inRiver(x: number, y: number): boolean {
+export function inRiver(x: number, y: number, level?: Level): boolean {
   if (!(x > RIVER_LEFT_X && x < BRIDGE_END_X)) return false;
+  if (level?.floodedBridge && Math.abs(y - LANES[FLOODED_BRIDGE_LANE]) <= BRIDGE_HALF_WIDTH)
+    return true;
   // Plain loops: this runs for every point a path is checked on.
   for (const lane of LANES) if (Math.abs(y - lane) <= BRIDGE_HALF_WIDTH) return false;
   return true;
@@ -46,7 +49,7 @@ export function blocked(
     x > 1080 ||
     y < 96 ||
     y > 552 ||
-    inRiver(x, y)
+    inRiver(x, y, level)
   )
     return true;
   for (const r of level.rocks)

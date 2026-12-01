@@ -10,6 +10,7 @@ import { Figurines } from './figurines.ts';
 import { BOARD_WIDTH, BOARD_HEIGHT, boardScale } from './boardResolution.ts';
 import { standingDepth } from './boardDepth.ts';
 import { SHEET } from '../art.ts';
+import { FLOODED_BRIDGE_LANE } from '../expeditionFlood.ts';
 
 type Graphics = Phaser.GameObjects.Graphics;
 type Image = Phaser.GameObjects.Image;
@@ -45,6 +46,29 @@ function drawStream(ground: Graphics) {
     ground.lineBetween(513 + Math.sin(y) * 5, y, 530 + Math.sin(y) * 5, y + 2);
     ground.lineStyle(1, BOARD_COLOR.ripple, 0.25);
     ground.lineBetween(536, y + 8, 546, y + 9);
+  }
+}
+
+/** A stone deck just below the surface. Keep the same bridge art and the stream's colours. */
+function submergeBridge(
+  scene: Phaser.Scene,
+  objects: Phaser.GameObjects.Container,
+  deck: Image,
+  x: number,
+  y: number,
+) {
+  objects.add(deck.setTint(0x83b4b5).setAlpha(0.34));
+  const water = scene.add.graphics();
+  objects.add(water);
+  water.lineStyle(3, BOARD_COLOR.ripple, 0.9);
+  for (const dy of [-15, 0, 15]) {
+    water.beginPath();
+    water.moveTo(x - 41, y + dy);
+    water.lineTo(x - 22, y + dy + 3);
+    water.lineTo(x - 4, y + dy - 2);
+    water.lineTo(x + 12, y + dy - 4);
+    water.lineTo(x + 34, y + dy);
+    water.strokePath();
   }
 }
 
@@ -109,10 +133,15 @@ export function refinedTerrain(
   };
   const composition = stageComposition(level, seed);
   drawStream(ground);
-  for (const p of composition.bridges) {
+  for (const [lane, p] of composition.bridges.entries()) {
+    const deck = prop(0, p.x, p.y, STAGE_SIZES.bridge);
+    if (level.floodedBridge && lane === FLOODED_BRIDGE_LANE) {
+      submergeBridge(scene, objects, deck, p.x, p.y);
+      continue;
+    }
     ground.fillStyle(0x314b40, 0.16);
     ground.fillEllipse(p.x, p.y + 18, 120, 48);
-    objects.add(prop(0, p.x, p.y, STAGE_SIZES.bridge));
+    objects.add(deck);
   }
   const foreground: Image[] = [];
   addDecor(composition.decor, theme.tint, prop, objects, foreground);

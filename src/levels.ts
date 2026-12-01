@@ -4,6 +4,7 @@ import { chapterOfWave } from './gameConstants.ts';
 export type Rock = Readonly<{ x: number; y: number; r: number }>;
 export type Level = Readonly<{
   id: string;
+  floodedBridge?: true;
   artId?: 'clearing' | 'grove' | 'ruins';
   layout?: Readonly<{
     junctions: readonly [number, number];
@@ -135,6 +136,13 @@ for (const level of missionLevels) {
   level.rocks.forEach(Object.freeze);
   Object.freeze(level.rocks);
   Object.freeze(level);
+}
+// A* and the renderer key their caches by the terrain id.
+const floodedMissionLevels: readonly Level[] = missionLevels.map((level) =>
+  Object.freeze({ ...level, id: `${level.id}-flood`, floodedBridge: true }),
+);
+export function floodedMissionLevel(layout: 0 | 1 | 2): Level {
+  return floodedMissionLevels[layout];
 }
 export function missionLevel(layout: 0 | 1 | 2): Level {
   return missionLevels[layout];
