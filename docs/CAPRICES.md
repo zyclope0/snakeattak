@@ -88,8 +88,8 @@ de déblocage. Ids `<mission>-createur-<niveau>`.
 
 La réserve bloque aussi la réparation du cristal et l'entraînement du héros sous le
 seuil. Les carapaces sont les serpents 3, 6, 9… de chaque vague (pas le roi ni les
-éclosions). Interface : afficher les pièces bloquées dans la bourse, et dessiner les
-carapaces plus grandes avec une coquille (rendu en code, sans nouvelle image).
+éclosions). L’interface affiche les pièces bloquées dans la bourse. La protection se
+lit sur les figurines agrandies qui portent une coquille en terre cuite.
 
 Joueur moyen, part de victoires (facile / moyen / difficile) : 100/100/78, 100/100/74,
 100/100/74, 100/100/48, 98/93/67, 94/89/44 pour les missions 1 à 6.

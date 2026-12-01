@@ -853,6 +853,18 @@ try {
       await p.evaluate(() => window.capricesFixture.session.game.enemies.some((e) => e.shell)),
       'actual third snake shell',
     );
+    check(
+      await p.waitForFunction(() => {
+        const { game } = window.capricesFixture.session;
+        const protectedSnakes = game.enemies.filter((enemy) => enemy.shell);
+        const actors = window.shellPhaser.scene.getScene('Battle').children.list;
+        const shells = actors.filter(
+          (actor) => actor.visible && actor.texture?.key === 'carapace-argile',
+        );
+        return protectedSnakes.length > 0 && protectedSnakes.length === shells.length;
+      }),
+      'every protected snake wears one clay shell in the actual renderer',
+    );
     const before = await p.evaluate(() => JSON.stringify(window.capricesFixture.session.game));
     await shot(p, 'controlled-shell-' + (canvas ? 'canvas' : 'webgl'));
     check(

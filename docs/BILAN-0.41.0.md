@@ -175,7 +175,8 @@ L’APK « Serpents (test) » est construit depuis `f97e1938` et signé en debug
 identifiant `com.conqueteserpents.famille.test` permet de l’installer à côté de
 la version Play. Le paquet Web embarqué passe 15 contrôles hors ligne. Le camp
 après le premier roi reprend jusqu’à la vague 13 avec le cadeau choisi. La
-recette physique sur S24 et les essais avec les enfants restent à faire.
+[recette physique du sans-fin v3](#retour-s24--premier-roi-de-laventure-sans-fin)
+a ensuite été confirmée par le parent.
 
 ## Candidat — Lire, poser, lancer
 
@@ -243,3 +244,38 @@ Le prototype porte sur une seule silhouette. Sur le S24, ouvrir « Les carapaces
 dans « Défi du créateur » au Refuge, après deux étoiles sur la mission, puis
 jouer jusqu’à la troisième vague. La lecture en mouvement et l’avis des
 enfants restent à vérifier avant de décliner la pose sur d’autres serpents.
+
+## Candidat — Les carapaces sur les huit silhouettes
+
+Le même accessoire en terre cuite est posé sur le serpent vert, le rapide à
+lunettes, le serpent bleu, le cracheur, le serpent à rouages, le parapluie, la
+sonnette et le volant. Les positions et tailles sont ajustées aux planches,
+avec un appui distinct pour le parapluie fermé. Le même pivot que le corps
+fait suivre à la coquille son orientation et ses mouvements. Le WebP de
+7 256 octets est partagé. Le dessin de secours a la forme et la palette de la
+coquille en cours de chargement.
+
+Le moteur détermine quels serpents sont protégés. Le rendu s’appuie sur ce
+marquage, y compris quand un ancien départ ouvre des silhouettes rares.
+Deux groupes à retrouver avec « Pour les parents » puis « Code de départ ».
+
+- Refuge, `REFUGE-4-0000-0AM2-C2-CK`, troisième vague, avec le vert et le jaune.
+- Carrefour, `FOUGERE-4-0000-08V9-C2-XN`, troisième vague, avec le cracheur,
+  le parapluie et le vert. La recette renforce le camp avant les vagues.
+
+Les 1 125 tests de `npm run verify` passent. Le témoin du navigateur vérifie
+la présence d’une texture visible par serpent protégé en WebGL et Canvas. Les
+captures du Refuge et du Carrefour comparent l’état du moteur avant et après.
+Le test de chargement différé confirme que le plateau reste utilisable et que
+la texture remplace la forme de secours au même endroit, en un seul exemplaire.
+
+Le 1er décembre 2026, le parent a confirmé sur son S24 que les carapaces du vert
+et du jaune se repèrent en mouvement pendant la troisième vague du Refuge.
+L’essai a été préparé avec le kit « Serpents (test) » issu de `8f233cc2`.
+
+## Retour S24 — Premier roi de l’Aventure sans fin
+
+Le 1er décembre 2026, le parent a confirmé le point 2 du kit sur son S24
+avec l’APK « Serpents (test) » issu de `8f233cc2`. Le parcours commence par
+l’import du camp juste avant la vague 12, puis couvre le premier roi, le choix
+de La longue-vue en paysage et la reprise jusqu’au lancement de la vague 13.
