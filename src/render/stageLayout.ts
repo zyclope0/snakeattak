@@ -1,5 +1,6 @@
 import { BRIDGE_END_X, BRIDGE_HALF_WIDTH, RIVER_LEFT_X } from '../boardLandmarks.ts';
 import type { Level } from '../levels.ts';
+import { floodedMissionLevel, missionLevel } from '../levels.ts';
 import { laneRoad, junctionRoad, routeJunctions } from '../routes.ts';
 import { LANE_IDS, LANES } from '../ai.ts';
 import { seededStream } from '../seededRandom.ts';
@@ -29,7 +30,10 @@ export function stageTheme(level: Level) {
     };
   return {
     ground: 'ground-clearing',
-    scenery: level.id === 'mission-clearing-1' ? 'scenery-marsh' : 'scenery-flood',
+    scenery:
+      level.id === missionLevel(1).id || level.id === floodedMissionLevel(1).id
+        ? 'scenery-marsh'
+        : 'scenery-flood',
     path: 0xbda378,
     inner: 0xe0cda2,
     stone: 0xf0dfb5,

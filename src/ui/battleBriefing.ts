@@ -15,6 +15,7 @@ import { endlessWave } from '../endless.ts';
 import { chapterOfWave, WAVES_PER_CHAPTER } from '../gameConstants.ts';
 import { fill } from '../texts/fill.ts';
 import { EXPEDITION_STAGE_VERSION } from '../voyageRules.ts';
+import { lesPontsMouilles } from '../texts/fr/expedition.ts';
 
 /**
  * The name of the place: the mission first when there is one, then its map. A step of « La
@@ -24,10 +25,13 @@ export function showLevel(game: Game) {
   const name = byId('level-name');
   const defi =
     game.stage?.version === EXPEDITION_STAGE_VERSION ? capriceById(game.mission?.caprice) : null;
-  frenchName(name, !!defi);
+  frenchName(name, !!defi || !!game.stage?.flood);
   setText(
     name,
-    defi?.name ?? (game.mission ? missionById(game.mission.missionId)!.name : game.level.name),
+    game.stage?.flood
+      ? lesPontsMouilles
+      : (defi?.name ??
+          (game.mission ? missionById(game.mission.missionId)!.name : game.level.name)),
   );
   const round = game.mission ? null : endlessRound(game);
   const subtitle = byId('level-subtitle');

@@ -7,7 +7,14 @@ import { registerHooks } from 'node:module';
 import { setTimeout } from 'node:timers/promises';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { COMPUTER, PHONE, SCREENS, launchChromium, startPreview } from './lib/recipe.mjs';
+import {
+  COMPUTER,
+  PHONE,
+  SCREENS,
+  WIDE_PHONE,
+  launchChromium,
+  startPreview,
+} from './lib/recipe.mjs';
 
 registerHooks({
   load(url, context, nextLoad) {
@@ -26,6 +33,9 @@ const HOME = await import('../src/texts/fr/home.ts');
 const HOME_EN = await import('../src/texts/en/home.ts');
 const { capriceById } = await import('../src/caprices.ts');
 const VOYAGE_FR = await import('../src/texts/fr/voyageScreens.ts');
+const { BRIDGE_REOPENS_WAVE } = await import('../src/expeditionFlood.ts');
+const { fill } = await import('../src/texts/fill.ts');
+const { BOARD_HEIGHT, BOARD_WIDTH } = await import('../src/render/boardResolution.ts');
 /** The challenge of the first step, the same in every expedition of this version. */
 const FIRST_DEFI = capriceById(
   X.EXPEDITION_TUNINGS[X.CURRENT_EXPEDITION_VERSION].tableaux[0].first.defi,
@@ -77,6 +87,18 @@ function arrived() {
   return state;
 }
 
+function atMarsh() {
+  let state = X.startExpedition(SEED);
+  while (state.tableau === 0 || state.pending) {
+    const phase = X.expeditionPhase(state);
+    if (phase === 'gift') state = X.skipGift(state);
+    else if (phase === 'roulotte') state = X.leaveRoulotte(state);
+    else if (phase === 'halt') state = X.chooseHalt(plan, state, 0);
+    else state = win(state, 'calm');
+  }
+  return state;
+}
+
 const folder = 'artifacts/expedition';
 await mkdir(folder, { recursive: true });
 const server = await startPreview({ port: 4192 });
@@ -86,8 +108,8 @@ const checks = [];
 try {
   browser = await launchChromium();
   /** A fresh page whose storage holds `stored`, on the home; `enter()` opens the expedition. */
-  async function open(size, stored = {}, language = 'fr') {
-    const page = await browser.newPage({ viewport: size });
+  async function open(size, stored = {}, language = 'fr', touch = false) {
+    const page = await browser.newPage({ viewport: size, hasTouch: touch });
     await page.addInitScript(
       (entries) => {
         if (sessionStorage.getItem('seeded')) return;
@@ -100,6 +122,12 @@ try {
     page.on('pageerror', (error) => errors.push(String(error)));
     await page.goto(origin);
     await page.locator('#home-voyage').waitFor();
+    if (touch)
+      await page.evaluate(() => {
+        document.documentElement.style.setProperty('--safe-area-inset-top', '24px');
+        document.documentElement.style.setProperty('--safe-area-inset-right', '48px');
+        document.documentElement.style.setProperty('--safe-area-inset-bottom', '16px');
+      });
     return { page, errors };
   }
   /** The door of the home, beside « Jouer », now « La Grande Expédition ». */
@@ -128,15 +156,18 @@ try {
   }
   const status = (page) => page.locator('#app').getAttribute('data-status');
   /** Plays the mission on the board to its end without placing anyone, on a fast clock. */
+  async function playWave(page) {
+    await page.locator('#start').click();
+    for (let step = 0; step < 240 && (await status(page)) === 'fighting'; step++)
+      await page.clock.runFor(1000);
+    await page.clock.runFor(400);
+  }
+
   async function playOut(page) {
     await page.locator('#speed').click();
     await page.clock.install();
-    for (let wave = 0; wave < 8 && (await status(page)) === 'preparing'; wave++) {
-      await page.locator('#start').click();
-      for (let step = 0; step < 240 && (await status(page)) === 'fighting'; step++)
-        await page.clock.runFor(1000);
-    }
-    await page.clock.runFor(400);
+    for (let wave = 0; wave < 8 && (await status(page)) === 'preparing'; wave++)
+      await playWave(page);
     return status(page);
   }
 
@@ -356,6 +387,79 @@ try {
       await page.close();
     }
     checks.push(name);
+  }
+  // The Marais explains the flood before departing, then reopens the bridge in the camp.
+  for (const [size, language, copy] of [
+    [PHONE, 'fr', FR],
+    [WIDE_PHONE, 'en', EN],
+    [COMPUTER, 'fr', FR],
+  ]) {
+    const touch = size !== COMPUTER;
+    const seedLog = { [KEYS.EXPEDITION_STORAGE_KEY]: log(atMarsh()) };
+    const { page, errors } = await open(size, seedLog, language, touch);
+    const prefix = `${folder}/${size.width}x${size.height}-crue-${language}`;
+    const closed = fill(copy.pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE);
+    const click = (locator) => (touch ? locator.tap() : locator.click());
+    await enter(page);
+    await page.locator('#exp-flood-tip').waitFor();
+    await fits(page, `flood ${size.width}`);
+    assert.equal(await text(page, '#exp-defi-first'), FR.lesPontsMouilles);
+    assert.equal(await text(page, '#exp-flood-tip'), closed);
+    assert.match(await page.locator('.exp-go').getAttribute('aria-describedby'), /exp-flood-tip/);
+    await page.screenshot({ path: `${prefix}-carte.png` });
+    await click(page.locator('.exp-go'));
+    const canvas = page.locator('#game[aria-busy="false"] canvas');
+    await canvas.waitFor();
+    assert.equal(await text(page, '#voyage-mark-defi'), FR.lesPontsMouilles);
+    assert.equal(await text(page, '#battle-announcement'), closed);
+    for (const control of ['#start', '#wave-threats']) {
+      const b = await page.locator(control).boundingBox();
+      assert.ok(b && b.y >= 0 && b.y + b.height <= size.height + 1);
+    }
+    await page.screenshot({ path: `${prefix}-vague1.png` });
+    await click(page.locator('#wave-threats'));
+    assert.doesNotMatch(await text(page, '#threat-lanes'), /\b(Haut|Top)\b/i);
+    await click(page.locator('#threat-close'));
+    checks.push(`crue ${size.width} ${language}`);
+    if (size !== PHONE) {
+      assert.deepEqual(errors, []);
+      await page.close();
+      continue;
+    }
+    const board = await canvas.boundingBox();
+    for (const [kind, x, y] of [
+      ['archer', 636, 324],
+      ['archer', 636, 468],
+      ['club', 684, 322],
+      ['club', 684, 467],
+    ]) {
+      await click(page.locator(`[data-dock-kind="${kind}"]`));
+      const px = board.x + (x / BOARD_WIDTH) * board.width;
+      const py = board.y + (y / BOARD_HEIGHT) * board.height;
+      if (touch) await page.touchscreen.tap(px, py);
+      else await page.mouse.click(px, py);
+    }
+    assert.equal(Number(await text(page, '#army-count')), 7);
+    await page.locator('#speed').click();
+    await page.clock.install();
+    await playWave(page);
+    assert.equal(await status(page), 'preparing');
+    await page.clock.runFor(5000);
+    assert.equal(await text(page, '#battle-announcement'), closed);
+    await page.screenshot({ path: `${prefix}-vague2.png` });
+    await playWave(page);
+    assert.equal(await status(page), 'preparing');
+    assert.equal(await text(page, '#battle-announcement'), copy.lePontDuHautEstRouvert);
+    await page.screenshot({ path: `${prefix}-vague3.png` });
+    await click(page.locator('#wave-threats'));
+    assert.match(await text(page, '#threat-lanes'), /\b(Haut|Top)\b/i);
+    await click(page.locator('#threat-close'));
+    await playWave(page);
+    assert.equal(await status(page), 'won');
+    assert.equal((await stored(page)).current.step, 1);
+    assert.deepEqual(errors, []);
+    await page.close();
+    checks.push('crue trois vagues');
   }
 
   // A voyage begun before the expedition took its place: the door says so, and it is finished

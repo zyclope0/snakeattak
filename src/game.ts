@@ -30,7 +30,8 @@ import {
   START_GOLD,
   WAVES_PER_CHAPTER,
 } from './gameConstants.ts';
-import { levelForWave, missionLevel } from './levels.ts';
+import { floodedMissionLevel, levelForWave, missionLevel } from './levels.ts';
+import { bridgeFlooded } from './expeditionFlood.ts';
 import type { PathRules, Point } from './navigation.ts';
 import { stableHypot, type Hypot } from './geometry.ts';
 import { missionById, missionWave, readMissionRun } from './missions.ts';
@@ -206,6 +207,8 @@ export class Game {
     // A stage is an expedition of the second balance revision, nothing older.
     if (stage !== undefined && (!this.#stage || this.mission?.balance !== 2))
       throw new RangeError(TEXT.expeditionInvalide);
+    if (this.#stage?.flood && (this.mission?.missionId !== 'trois-ponts' || this.mission.caprice))
+      throw new RangeError(TEXT.expeditionInvalide);
     const revision = this.mission?.balance ?? 1;
     // An expedition names its own revision; the third one only exists in the great adventure.
     if (
@@ -266,7 +269,7 @@ export class Game {
       : waveBriefing(this.difficultyWave);
   }
   get enemyLanes(): readonly number[] {
-    return activeEnemyLanes(this.mission, this.localWave);
+    return activeEnemyLanes(this.mission, this.localWave, this.#stage?.flood);
   }
   get missionStars(): number {
     return this.mission && this.status === 'won' ? chapterStars(this.missionMinBase) : 0;
@@ -280,7 +283,10 @@ export class Game {
     return this.mission?.paths ?? 1;
   }
   get level() {
-    if (this.mission) return missionLevel(this.mission.layout);
+    if (this.mission)
+      return this.#stage?.flood && bridgeFlooded(this.#stage.flood, this.localWave)
+        ? floodedMissionLevel(this.mission.layout)
+        : missionLevel(this.mission.layout);
     return levelForWave(facedWave(this));
   }
   /** Used at chapter boundaries and when restoring an older camp. Keeps live identities. */
@@ -530,7 +536,9 @@ export class Game {
     this.wave++;
     if (!this.mission && (this.wave - 1) % WAVES_PER_CHAPTER === 0)
       this.campaign.chapterMin[chapterIndex(this.wave)] = this.base;
-    const plan = this.mission ? missionWave(this.mission, this.wave) : null;
+    const plan = this.mission
+      ? missionWave(this.mission, this.wave, true, this.#stage?.flood)
+      : null;
     this.remaining = (plan?.stats ?? waveStats(this.snakeWave)).count;
     this.spawnTimer = 0;
     this.#waveSeconds = 0;

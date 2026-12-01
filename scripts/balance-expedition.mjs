@@ -40,9 +40,11 @@ X.EXPEDITION_TUNINGS[X.CURRENT_EXPEDITION_VERSION] = T;
 for (const swap of (process.env.DEFIS ?? '').split(',').filter(Boolean)) {
   const [where, defi] = swap.split('=');
   const [tableau, slot, index] = where.split('.');
-  const draw = T.tableaux[Number(tableau)][slot];
-  if (index === undefined) draw.defi = defi;
-  else draw[Number(index)] = { defi };
+  const table = T.tableaux[Number(tableau)];
+  if (index === undefined) {
+    const { flood: _flood, ...draw } = table[slot];
+    table[slot] = { ...draw, defi };
+  } else table[slot][Number(index)] = { defi };
 }
 if (process.env.HP || process.env.BITE)
   T.strength = {

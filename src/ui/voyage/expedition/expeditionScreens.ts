@@ -169,7 +169,9 @@ function battleOnBoard(screen: Screen): StageOnBoard | null {
   return session.screen === 'battle'
     ? {
         mark: battleMark(live.state),
-        defi: capriceById(live.game.mission?.caprice)?.name,
+        defi: live.game.stage?.flood
+          ? TEXT.lesPontsMouilles
+          : capriceById(live.game.mission?.caprice)?.name,
         outcome: live.outcome,
         kept: keptLine(screen.saved),
       }

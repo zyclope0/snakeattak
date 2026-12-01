@@ -12,6 +12,8 @@ import { endlessWave } from '../endless.ts';
 import { newAlliesLine, newSnakeBanner, recruitableKinds } from './newcomers.ts';
 import { boonTitle } from '../ui/boonCopy.ts';
 import { clamp01 } from './clamp.ts';
+import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
+import { lePontDuHautEstRouvert } from '../texts/fr/expedition.ts';
 export type Notice = {
   kind: 'wave' | 'boss' | 'clear' | 'egg' | 'fallen' | 'recruit';
   title: string;
@@ -302,7 +304,10 @@ export class Presentation {
       this.announceIncome(game);
       this.announce({
         kind: 'clear',
-        title: fill(TEXT.vagueNRepoussee, shown),
+        title:
+          game.stage?.flood && game.wave + 1 === BRIDGE_REOPENS_WAVE
+            ? lePontDuHautEstRouvert
+            : fill(TEXT.vagueNRepoussee, shown),
         subtitle:
           !game.mission && isMilestone(game.wave)
             ? fill(TEXT.nouvelleClairiereN, game.level.name)

@@ -25,6 +25,7 @@ export type Battle = Readonly<{
   king: boolean;
   court: boolean;
   kingHp: number;
+  flood?: true;
 }>;
 /** One step of a tableau: a battle, a choice of two battles, or a choice of two halts. */
 export type Step =
@@ -64,15 +65,16 @@ function drawBattle(
   // A fixed challenge brings the mission it was tuned for; only the setup and the fight vary.
   const fixed = 'defi' in draw ? capriceById(draw.defi) : null;
   if ('defi' in draw && !fixed) throw new RangeError(draw.defi);
-  const drawn = 'defi' in draw ? null : draw;
-  const missionId = fixed ? fixed.missionId : pickOne(random, drawn!.missions);
+  const drawn = 'missions' in draw ? draw : null;
+  const flood = 'flood' in draw ? draw.flood : null;
+  const missionId = flood ?? fixed?.missionId ?? pickOne(random, drawn!.missions);
   const setup = missionSetup(Math.floor(random() * MISSION_SETUPS));
   const fightSeed = Math.floor(random() * SEED_RANGE);
-  const caprices = fixed
-    ? [fixed]
-    : capricesForMission(missionId).filter(
-        (c) => drawn!.tiers.includes(c.tier) && !tuning.excluded.includes(c.id) && !c.rules.king,
-      );
+  const caprices = drawn
+    ? capricesForMission(missionId).filter(
+        (c) => drawn.tiers.includes(c.tier) && !tuning.excluded.includes(c.id) && !c.rules.king,
+      )
+    : [];
   const caprice = fixed ?? (caprices.length ? pickOne(random, caprices) : null);
   const run = readMissionRun({
     missionId,
@@ -89,6 +91,7 @@ function drawBattle(
     king: !!guardian,
     court: guardian?.court ?? false,
     kingHp: guardian?.kingHp ?? 1,
+    ...(flood ? { flood: true } : {}),
   });
 }
 

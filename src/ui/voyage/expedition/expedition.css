@@ -511,6 +511,24 @@
   .exp-choices[data-count='1'] {
     grid-template-columns: minmax(0, calc(var(--hu) * 50));
   }
+  /* Le lancement partage la ligne du défi, même avec les barres Android. */
+  .exp-choices[data-count='1']:has(> [data-flood]) {
+    grid-template-columns: minmax(0, calc(var(--hu) * 65));
+  }
+  .exp-card[data-flood] {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.42fr);
+    grid-template-rows: auto auto;
+    column-gap: calc(var(--hu) * 1);
+  }
+  .exp-card[data-flood] .exp-card-head {
+    grid-column: 1 / -1;
+  }
+  .exp-card[data-flood] .exp-body {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  }
+  .exp-card[data-flood] .exp-go {
+    align-self: center;
+  }
   .exp-guardian:not(:has(:not(.exp-king))) {
     display: none;
   }

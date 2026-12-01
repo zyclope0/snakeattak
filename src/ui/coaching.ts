@@ -14,6 +14,8 @@ import { fill } from '../texts/fill.ts';
 import { LANE_NAMES } from '../ai.ts';
 import { endlessWave } from '../endless.ts';
 import { announcedWave } from './battleState.ts';
+import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
+import { lePontDuHautEstRouvert, pontDuHautSousLEauRouvreVagueN } from '../texts/fr/expedition.ts';
 /** Session-local observation; retain a real first hit between render frames. */
 export function createCoach(session: Session) {
   let previous = session.game,
@@ -53,6 +55,13 @@ export function coachFor(session: Session, contactSeen?: boolean): BattleGuide {
   if (game.status !== 'preparing' || !game.foretold || game.rewards.pending !== null) return guide;
   // The engine's mask and wave number are the same ones the Dangers panel previews.
   const local = announcedWave(game);
+  if (game.stage?.flood)
+    return {
+      ...guide,
+      forecast: game.level.floodedBridge
+        ? fill(pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE)
+        : lePontDuHautEstRouvert,
+    };
   const wave = game.endless ? endlessWave(game.kings, local) : local;
   const lanes = game.enemyLanes.map((lane) => LANE_NAMES[lane]).join(' · ');
   return { ...guide, forecast: fill(vagueNN, wave, lanes) };

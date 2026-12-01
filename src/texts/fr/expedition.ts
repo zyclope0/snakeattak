@@ -44,6 +44,9 @@ export const unCadeauRareAGagner = 'Un cadeau rare à gagner';
 export const cEstParti = 'C’est parti !';
 export const leDefiDeLEtape = 'Le défi de l’étape';
 export const leDefiDeLEtapeN = 'Le défi de l’étape : {0}';
+export const lesPontsMouilles = 'Les Ponts Mouillés';
+export const pontDuHautSousLEauRouvreVagueN = 'Pont du haut sous l’eau · Rouvre à la vague {0}';
+export const lePontDuHautEstRouvert = 'Le pont du haut est rouvert !';
 export const lesSerpentsGrandissentAChaqueEtape = 'Les serpents grandissent à chaque étape.';
 export const unNouveauCampTAttend = 'Un nouveau camp t’attend : recrute tes alliés.';
 
