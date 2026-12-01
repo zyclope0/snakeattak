@@ -202,3 +202,12 @@ Magnific pour quatre pièces modelées en pâte ; 537 dépensés. Détail des cr
   (`interface-craft`).
 
 Fichiers servis : `src/assets/home/clairiere-*.webp`.
+
+## Prototype Carapaces — serpent jaune à lunettes
+
+`src/assets/illustrated/carapace-argile.webp` est un accessoire original modelé
+et éclairé localement dans Blender 4.3.2. La terre cuite mate, les plaques irrégulières
+et le rebord clair s'inspirent de la matière de l'icône Magnific approuvée.
+Aucun élément de l'icône ni image de stock n'est inclus dans la texture.
+Export transparent 196 × 112 px, WebP qualité 89, 7 256 octets. Aucun crédit de
+génération consommé. Le modèle Blender est livré avec le comparatif de l'essai.

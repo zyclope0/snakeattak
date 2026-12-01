@@ -1,5 +1,8 @@
 import type Phaser from 'phaser';
 import * as BOARD_COLOR from './palette.ts';
+
+export const CLAY_SHELL = { texture: 'carapace-argile', frame: '__BASE' };
+
 /** Visual geometry only: never writes an entity or its collision radius. */
 export function shellGeometry(size: number, shell: boolean) {
   const scale = shell ? 1.18 : 1;

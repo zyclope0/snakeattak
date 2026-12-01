@@ -1,4 +1,4 @@
-import { shellGeometry, drawCapriceShell } from './capriceShell.ts';
+import { CLAY_SHELL, shellGeometry, drawCapriceShell } from './capriceShell.ts';
 import { Figurines } from './figurines.ts';
 import type { PreparedFrame, Rim } from './figurines.ts';
 import { isFlying, flightLift } from '../flying.ts';
@@ -289,7 +289,7 @@ export class Actors {
     );
     if (flash) body.setTintFill(FLASH);
     else body.setTint(bodyTint(unit, game, stance.hurt));
-    if (unit.shell) this.drawShell(unit.id, stance);
+    if (unit.shell) this.drawShell(unit, stance);
     if (swimming) this.drawWater(unit.id, stance, game.time, reduced);
     this.health(
       unit,
@@ -379,7 +379,24 @@ export class Actors {
       .setDepth(stance.depth);
   }
   /** The shell of a caprice sits on the back of its snake and follows its every move. */
-  private drawShell(id: number, stance: Stance) {
+  private drawShell(unit: Entity, stance: Stance) {
+    const { id, variant } = unit;
+    if (variant === 'runner' && this.loaded(CLAY_SHELL.texture)) {
+      // The yellow runner's source faces left. The shell sits behind its neck, on the coils.
+      const x = stance.width * (stance.flip ? -0.17 : 0.17);
+      const y = -stance.height * 0.205;
+      const cos = Math.cos(stance.angle);
+      const sin = Math.sin(stance.angle);
+      this.piece(`shell:${id}`, CLAY_SHELL)
+        .setOrigin(0.5)
+        .setPosition(stance.x + x * cos - y * sin, stance.y + x * sin + y * cos)
+        .setDisplaySize(stance.width * 0.49, stance.height * 0.28)
+        .setAlpha(stance.alpha)
+        .setRotation(stance.angle)
+        .setFlipX(stance.flip)
+        .setDepth(stance.depth + 0.00001);
+      return;
+    }
     const shell = this.shells.acquire(id);
     shell
       .clear()

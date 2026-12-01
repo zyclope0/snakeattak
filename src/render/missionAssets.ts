@@ -3,6 +3,7 @@ import type Phaser from 'phaser';
 import type { Game } from '../game.ts';
 import type { Kind } from '../data.ts';
 import { kinds } from '../data.ts';
+import clayShellUrl from '../assets/illustrated/carapace-argile.webp';
 import {
   ALLY_ART,
   ART_SHEETS,
@@ -20,6 +21,7 @@ import * as TEXT from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
 import { waveThreats } from '../ui/threatPreview.ts';
 import { setBoardLoading } from '../ui/dom.ts';
+import { CLAY_SHELL } from './capriceShell.ts';
 /** Select from the rules without advancing them or consuming their random stream. */
 function texturesForGame(game: Game): Set<string> {
   const textures = new Set([
@@ -71,6 +73,7 @@ export class MissionAssets {
   private posesArriving = new Set<string>();
   /** Per sheet: how many times it was asked, and not before when it may be asked again. */
   private posesAsked = new Map<string, { tries: number; retryAt: number }>();
+  private clayAsked = false;
   private closed = false;
   private exists = (key: string) => this.scene.textures.exists(key);
   constructor(private scene: Phaser.Scene) {
@@ -107,12 +110,14 @@ export class MissionAssets {
   }
   preload(game: Game) {
     this.current = game;
+    this.loadClayShell(game);
     this.queue(texturesForGame(game));
     this.waiting = true;
     this.show(TEXT.preparationDuTerrain);
   }
   ready(game: Game): boolean {
     this.drawn = false;
+    if (game !== this.current) this.loadClayShell(game);
     this.current = game;
     const wanted = texturesForGame(game);
     const missing = new Set([...wanted].filter((key) => !this.scene.textures.exists(key)));
@@ -149,6 +154,20 @@ export class MissionAssets {
     for (const ground of [...GROUND_ART, ...SCENERY_ART])
       if (keys.has(ground.key) && !this.scene.textures.exists(ground.key))
         this.scene.load.image(ground.key, ground.url);
+  }
+  /** A missing or late optional overlay does not delay the mission. */
+  private loadClayShell(game: Game) {
+    if (!game.caprice.shellEvery || this.clayAsked || this.exists(CLAY_SHELL.texture)) return;
+    this.clayAsked = true;
+    const image = new Image();
+    image.onload = () => {
+      if (!this.closed && !this.exists(CLAY_SHELL.texture))
+        this.scene.textures.addImage(CLAY_SHELL.texture, image);
+    };
+    image.onerror = () => {
+      this.clayAsked = false;
+    };
+    image.src = clayShellUrl;
   }
   /**
    * Optional attack poses follow the sheets the mission requires. They never go through the
