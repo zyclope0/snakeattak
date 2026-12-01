@@ -44,6 +44,7 @@ import {
 } from './expeditionWords.ts';
 import type { RoadStop } from './expeditionWords.ts';
 import * as TEXT from '../../../texts/fr/expedition.ts';
+import { lesPontsMouilles, pontDuHautSousLEauRouvreVagueN } from '../../../texts/fr/flood.ts';
 import { fill } from '../../../texts/fill.ts';
 
 /** What the buttons of the views ask for; the expedition itself decides what happens. */
@@ -243,13 +244,13 @@ function battleCard(
     facts.append(make('strong', { text: missionById(battle.run.missionId)!.name }));
   // The guardian's name is the card's title: its picture stands beside the map.
   if (battle.king) facts.append(make('span', { className: 'exp-guardian' }, king()));
-  const challengeName = battle.flood ? TEXT.lesPontsMouilles : caprice?.name;
+  const challengeName = battle.flood ? lesPontsMouilles : caprice?.name;
   const named = challengeName ? frenchLeaf('strong', challengeName) : null;
   if (named) named.id = `exp-defi-${battle.path}`;
   const floodTip = battle.flood
     ? make('span', {
         id: 'exp-flood-tip',
-        text: fill(TEXT.pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE),
+        text: fill(pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE),
       })
     : null;
   if (caprice && named) {

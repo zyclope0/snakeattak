@@ -299,6 +299,14 @@ la première étape du Marais se terminent en victoire. Pour le profil moyen,
 le cristal perd en moyenne 3,6 points en v5 (0,5 en v4), avec un maximum de
 36 points (9 en v4). La mesure compare les deux défis au même endroit, à
 camp neuf et sans cadeaux. Elle ne mesure pas la compréhension des enfants.
+Sur 240 expéditions complètes simulées, le profil moyen termine 6 parcours
+mixtes sur 20 en v5 et 4 sur 20 en v4. Le profil apprenti atteint le
+troisième tableau dans 6 parcours calmes sur 20 en v5 et 3 sur 20 en v4.
+
+La recette navigateur couvre l'annonce et les commandes à 780 × 360,
+812 × 375 et 1280 × 800. Elle joue les trois vagues et vérifie la réouverture
+à 780 × 360 tactile. Le fichier de démarrage Android pèse 199 020 octets
+sur un budget de 200 000. Le plateau ne charge que les textes du défi.
 
 Sur le S24, laisser l'enfant lire la carte et préparer le camp. Observer s'il
 repère le pont du haut et les deux passages ouverts, puis s'il adapte ses

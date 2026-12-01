@@ -43,9 +43,6 @@ export const unCadeauRareAGagner = 'A rare gift to win';
 export const cEstParti = "Let's go!";
 export const leDefiDeLEtape = 'The stage’s challenge';
 export const leDefiDeLEtapeN = 'The stage’s challenge: {0}';
-export const lesPontsMouilles = 'Les Ponts Mouillés';
-export const pontDuHautSousLEauRouvreVagueN = 'Top bridge flooded · Reopens in wave {0}';
-export const lePontDuHautEstRouvert = 'The top bridge is open again!';
 export const lesSerpentsGrandissentAChaqueEtape = 'The snakes get stronger with every stage.';
 export const unNouveauCampTAttend = 'A new camp is waiting: recruit your allies.';
 

@@ -29,6 +29,8 @@ const { planVoyage } = await import('../src/voyage.ts');
 const { CURRENT_VOYAGE_VERSION } = await import('../src/voyageTuning.ts');
 const FR = await import('../src/texts/fr/expedition.ts');
 const EN = await import('../src/texts/en/expedition.ts');
+const FLOOD_FR = await import('../src/texts/fr/flood.ts');
+const FLOOD_EN = await import('../src/texts/en/flood.ts');
 const HOME = await import('../src/texts/fr/home.ts');
 const HOME_EN = await import('../src/texts/en/home.ts');
 const { capriceById } = await import('../src/caprices.ts');
@@ -390,9 +392,9 @@ try {
   }
   // The Marais explains the flood before departing, then reopens the bridge in the camp.
   for (const [size, language, copy] of [
-    [PHONE, 'fr', FR],
-    [WIDE_PHONE, 'en', EN],
-    [COMPUTER, 'fr', FR],
+    [PHONE, 'fr', FLOOD_FR],
+    [WIDE_PHONE, 'en', FLOOD_EN],
+    [COMPUTER, 'fr', FLOOD_FR],
   ]) {
     const touch = size !== COMPUTER;
     const seedLog = { [KEYS.EXPEDITION_STORAGE_KEY]: log(atMarsh()) };
@@ -403,14 +405,14 @@ try {
     await enter(page);
     await page.locator('#exp-flood-tip').waitFor();
     await fits(page, `flood ${size.width}`);
-    assert.equal(await text(page, '#exp-defi-first'), FR.lesPontsMouilles);
+    assert.equal(await text(page, '#exp-defi-first'), FLOOD_FR.lesPontsMouilles);
     assert.equal(await text(page, '#exp-flood-tip'), closed);
     assert.match(await page.locator('.exp-go').getAttribute('aria-describedby'), /exp-flood-tip/);
     await page.screenshot({ path: `${prefix}-carte.png` });
     await click(page.locator('.exp-go'));
     const canvas = page.locator('#game[aria-busy="false"] canvas');
     await canvas.waitFor();
-    assert.equal(await text(page, '#voyage-mark-defi'), FR.lesPontsMouilles);
+    assert.equal(await text(page, '#voyage-mark-defi'), FLOOD_FR.lesPontsMouilles);
     assert.equal(await text(page, '#battle-announcement'), closed);
     for (const control of ['#start', '#wave-threats']) {
       const b = await page.locator(control).boundingBox();

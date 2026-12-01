@@ -15,7 +15,7 @@ import { endlessWave } from '../endless.ts';
 import { chapterOfWave, WAVES_PER_CHAPTER } from '../gameConstants.ts';
 import { fill } from '../texts/fill.ts';
 import { EXPEDITION_STAGE_VERSION } from '../voyageRules.ts';
-import { lesPontsMouilles } from '../texts/fr/expedition.ts';
+import { lesPontsMouilles } from '../texts/fr/flood.ts';
 
 /**
  * The name of the place: the mission first when there is one, then its map. A step of « La

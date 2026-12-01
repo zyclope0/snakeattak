@@ -13,7 +13,7 @@ import { newAlliesLine, newSnakeBanner, recruitableKinds } from './newcomers.ts'
 import { boonTitle } from '../ui/boonCopy.ts';
 import { clamp01 } from './clamp.ts';
 import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
-import { lePontDuHautEstRouvert } from '../texts/fr/expedition.ts';
+import { lePontDuHautEstRouvert } from '../texts/fr/flood.ts';
 export type Notice = {
   kind: 'wave' | 'boss' | 'clear' | 'egg' | 'fallen' | 'recruit';
   title: string;

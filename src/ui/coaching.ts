@@ -15,7 +15,7 @@ import { LANE_NAMES } from '../ai.ts';
 import { endlessWave } from '../endless.ts';
 import { announcedWave } from './battleState.ts';
 import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
-import { lePontDuHautEstRouvert, pontDuHautSousLEauRouvreVagueN } from '../texts/fr/expedition.ts';
+import { lePontDuHautEstRouvert, pontDuHautSousLEauRouvreVagueN } from '../texts/fr/flood.ts';
 /** Session-local observation; retain a real first hit between render frames. */
 export function createCoach(session: Session) {
   let previous = session.game,
