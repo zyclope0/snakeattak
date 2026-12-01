@@ -27,14 +27,16 @@ la recette du S24.
 ## Lot « Carapaces »
 
 Le [prototype du serpent jaune à lunettes](https://github.com/zyclope0/snakeattak/pull/173)
-est en ligne. Le lot suivant décline sa coquille bombée sur les huit silhouettes
+est en ligne. La [PR 174](https://github.com/zyclope0/snakeattak/pull/174) décline
+sa coquille bombée sur les huit silhouettes
 protégées par le caprice **Les carapaces**, y compris celles des anciens départs.
 Le WebP transparent de 7 256 octets est partagé. L’appui tient compte du profil de
 chaque serpent, du côté et des deux poses du parapluie. Une petite coquille de même
 couleur apparaît pendant le chargement du WebP.
 
-Le [bilan du lot](BILAN-0.41.0.md#candidat--les-carapaces-sur-les-huit-silhouettes)
-donne les cas à essayer sur le S24. La [provenance](../public/assets/illustrated/PROVENANCE.md)
+Le parent a confirmé sur le S24 que les carapaces du vert et du jaune se repèrent
+en mouvement dans le groupe du Refuge. Le [bilan](BILAN-0.41.0.md#candidat--les-carapaces-sur-les-huit-silhouettes)
+rassemble les vérifications. La [provenance](../public/assets/illustrated/PROVENANCE.md)
 retrouve le modèle du prototype.
 
 ## Lot « Lire la bataille »

@@ -269,7 +269,9 @@ captures du Refuge et du Carrefour comparent l’état du moteur avant et après
 Le test de chargement différé confirme que le plateau reste utilisable et que
 la texture remplace la forme de secours au même endroit, en un seul exemplaire.
 
-Le regard en mouvement sur le S24 et l’avis des enfants restent à recueillir.
+Le 1er décembre 2026, le parent a confirmé sur son S24 que les carapaces du vert
+et du jaune se repèrent en mouvement pendant la troisième vague du Refuge.
+L’essai a été préparé avec le kit « Serpents (test) » issu de `8f233cc2`.
 
 ## Retour S24 — Premier roi de l’Aventure sans fin
 
