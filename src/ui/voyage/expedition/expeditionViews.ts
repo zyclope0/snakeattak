@@ -233,7 +233,7 @@ function battleCard(
   const lanes = activeEnemyLanes(battle.run, 1, battle.flood);
   const card = make('article', { className: 'exp-card' });
   card.dataset.path = battle.path;
-  card.toggleAttribute('data-flood', !!battle.flood);
+  if (battle.flood) card.dataset.flood = '';
   const head = make('h3', { id: `exp-head-${battle.path}`, text: title });
   const map = make('span', { className: 'stop-map' }, stopMap(battle.run, lanes));
   const facts = make('div', { className: 'exp-facts' });
