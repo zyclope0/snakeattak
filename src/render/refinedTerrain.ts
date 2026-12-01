@@ -22,7 +22,7 @@ type PropMaker = (frame: number, x: number, y: number, size: number, baked?: boo
 // feather the banks without rectangular patches or right-angled ends.
 const STREAM = Array.from({ length: 161 }, (_, i) => {
   const y = -10 + i * 4;
-  return { x: 528 + Math.sin(y / 54) * 5 + Math.sin(y / 21) * 2, y };
+  return { x: 528 + Math.sin(y / 54) * 5 + Math.sin(y / 21) * 2, y, swell: 0 };
 });
 /** The stream from its soft banks to its bright middle: radius, colour, opacity. */
 const WATER = [
@@ -36,10 +36,17 @@ const WATER = [
 ] as const;
 const LANE_MARKS = [0x6da6b8, 0x9b97b8, 0xb8a269];
 
-function drawStream(ground: Graphics) {
+function drawStream(ground: Graphics, floodedY?: number) {
+  const surface =
+    floodedY === undefined
+      ? STREAM
+      : STREAM.map((p) => {
+          const spread = Math.max(0, 1 - ((p.y - floodedY) / 68) ** 2) ** 2;
+          return { x: p.x + spread * 5, y: p.y, swell: spread * 16 };
+        });
   for (const [radius, color, alpha] of WATER) {
     ground.fillStyle(color, alpha);
-    for (const p of STREAM) ground.fillCircle(p.x, p.y, radius);
+    for (const p of surface) ground.fillCircle(p.x, p.y, radius + p.swell);
   }
   for (let y = 8; y < BOARD_HEIGHT; y += 23) {
     ground.lineStyle(1.4, BOARD_COLOR.ripple, 0.45);
@@ -49,7 +56,7 @@ function drawStream(ground: Graphics) {
   }
 }
 
-/** A stone deck just below the surface. Keep the same bridge art and the stream's colours. */
+/** Layer water over the original stone relief in both Canvas and WebGL. */
 function submergeBridge(
   scene: Phaser.Scene,
   objects: Phaser.GameObjects.Container,
@@ -57,19 +64,26 @@ function submergeBridge(
   x: number,
   y: number,
 ) {
-  objects.add(deck.setTint(0x83b4b5).setAlpha(0.34));
+  objects.add(deck.setAlpha(0.62));
   const water = scene.add.graphics();
   objects.add(water);
-  water.lineStyle(3, BOARD_COLOR.ripple, 0.9);
-  for (const dy of [-15, 0, 15]) {
-    water.beginPath();
-    water.moveTo(x - 41, y + dy);
-    water.lineTo(x - 22, y + dy + 3);
-    water.lineTo(x - 4, y + dy - 2);
-    water.lineTo(x + 12, y + dy - 4);
-    water.lineTo(x + 34, y + dy);
-    water.strokePath();
+  water.fillStyle(0x315d63, 0.22).fillEllipse(x + 2, y + 7, 124, 54);
+  water.fillStyle(BOARD_COLOR.river, 0.48).fillEllipse(x - 3, y - 2, 114, 57);
+  water.fillStyle(BOARD_COLOR.ripple, 0.13).fillEllipse(x - 8, y - 8, 94, 36);
+  // Uneven lengths and bends let part of the damp stone show through.
+  for (const [dx, dy, width, rise] of [
+    [-36, -17, 43, 9],
+    [2, 3, 37, -10],
+    [-24, 16, 30, 6],
+  ]) {
+    const curl = Array.from({ length: 9 }, (_, i) => {
+      const t = i / 8;
+      return { x: x + dx + t * width, y: y + dy + t * rise + Math.sin(Math.PI * t) * 6 };
+    });
+    water.lineStyle(4, 0x315d63, 0.38).strokePoints(curl.map((p) => ({ x: p.x, y: p.y + 2 })));
+    water.lineStyle(2.6, BOARD_COLOR.ripple, 0.84).strokePoints(curl);
   }
+  water.fillStyle(BOARD_COLOR.ripple, 0.62).fillEllipse(x + 26, y + 22, 9, 4);
 }
 
 /** Framing props: baked into the cache, except those in front of the fighters. */
@@ -132,7 +146,7 @@ export function refinedTerrain(
       .setTint(theme.tint);
   };
   const composition = stageComposition(level, seed);
-  drawStream(ground);
+  drawStream(ground, level.floodedBridge ? composition.bridges[FLOODED_BRIDGE_LANE].y : undefined);
   for (const [lane, p] of composition.bridges.entries()) {
     const deck = prop(0, p.x, p.y, STAGE_SIZES.bridge);
     if (level.floodedBridge && lane === FLOODED_BRIDGE_LANE) {

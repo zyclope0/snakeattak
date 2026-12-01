@@ -11,8 +11,8 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `1e761721` (PR 174), avec 1 125 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46704118302).                                                                                            |
-| Site public              | **0.41.0**, commit `5917bff` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46600811426). Le site est sans publicité.            |
+| Code et CI               | `main` à `31e70430` (PR 175), avec 1 127 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46746509510).                                                                                            |
+| Site public              | **0.41.0**, commit `31e70430` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46749281856). Le site est sans publicité.           |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
@@ -25,6 +25,10 @@ troisième. Le même indicateur guide la collision, la carte et « Dangers ».
 La v5 remplace La tirelire sur cette étape et garde le même tirage de décor et
 de combat. Les expéditions commencées conservent leur version.
 [Bilan et recette S24](BILAN-0.41.0.md#candidat--les-ponts-mouillés)
+
+Le parent a validé le déroulement du défi sur le site. La finition graphique
+rend le tablier visible sous l’eau et élargit le courant autour du pont.
+[Bilan de la finition](BILAN-0.41.0.md#finition-graphique--les-ponts-mouillés)
 
 ## Lot « Lire, poser, lancer »
 
