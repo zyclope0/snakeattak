@@ -175,7 +175,8 @@ L’APK « Serpents (test) » est construit depuis `f97e1938` et signé en debug
 identifiant `com.conqueteserpents.famille.test` permet de l’installer à côté de
 la version Play. Le paquet Web embarqué passe 15 contrôles hors ligne. Le camp
 après le premier roi reprend jusqu’à la vague 13 avec le cadeau choisi. La
-recette physique sur S24 et les essais avec les enfants restent à faire.
+[recette physique du sans-fin v3](#retour-s24--premier-roi-de-laventure-sans-fin)
+a ensuite été confirmée par le parent.
 
 ## Candidat — Lire, poser, lancer
 
@@ -269,3 +270,10 @@ Le test de chargement différé confirme que le plateau reste utilisable et que
 la texture remplace la forme de secours au même endroit, en un seul exemplaire.
 
 Le regard en mouvement sur le S24 et l’avis des enfants restent à recueillir.
+
+## Retour S24 — Premier roi de l’Aventure sans fin
+
+Le 1er décembre 2026, le parent a confirmé le point 2 du kit sur son S24
+avec l’APK « Serpents (test) » issu de `8f233cc2`. Le parcours commence par
+l’import du camp juste avant la vague 12, puis couvre le premier roi, le choix
+de La longue-vue en paysage et la reprise jusqu’au lancement de la vague 13.

@@ -1,10 +1,11 @@
-# Plan actuel — 1 décembre 2026
+# Plan actuel — 1er décembre 2026
 
 Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
 voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
 Les correctifs du [bilan S24](BILAN-RETOURS-S24-0.41.0.md) sont intégrés
-à `main` et au build 66. La reprise du sans-fin après le premier roi reste à
-observer sur le téléphone.
+à `main` et au build 66. Le parent a validé sur son S24 le parcours du premier
+roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
+[Retour S24](BILAN-0.41.0.md#retour-s24--premier-roi-de-laventure-sans-fin)
 
 ## État du projet
 
@@ -57,8 +58,8 @@ du S24 figurent dans le [bilan du lot](BILAN-LISIBILITE-0.41.0.md).
 Le [lot « Distances stables »](BILAN-0.41.0.md#candidat--distances-stables)
 introduit un calcul commun aux nouveaux départs. Les 41 scénarios du banc
 concordent entre Chromium et WebKit pour les résultats et les voies. Le build
-66 publié garde ses règles. La recette physique du sans-fin v3 se fait dans
-l’APK de test, après le premier roi.
+66 publié garde ses règles. Le parent a validé la recette physique du sans-fin
+v3 sur l’APK de test `8f233cc2`.
 
 Le [lot « Cadeaux après le roi »](BILAN-0.41.0.md#candidat--cadeaux-après-le-roi)
 rend les cartes et la reprise accessibles en paysage avec les marges Android.
@@ -82,7 +83,7 @@ demandent un caprice encore fermé.
 | **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
 | **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
 | **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |
-| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1, v2 et v3.                        | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
+| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1 et v2.                            | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
 | **P3 — Réduire la dette restante**         | Le chargement à la demande des effets donne de la marge au lot multi-onglets. Rendre le banc Chromium/WebKit relançable et réexaminer Phaser séparément.                                               | Budgets vérifiés sur les variantes. Plateau, effets et résultat utilisables en développement et dans les distributions prévues.                                                        |
 
 ## Mode d'emploi
