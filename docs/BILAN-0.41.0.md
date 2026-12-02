@@ -311,3 +311,17 @@ sur un budget de 200 000. Le plateau ne charge que les textes du défi.
 Sur le S24, laisser l'enfant lire la carte et préparer le camp. Observer s'il
 repère le pont du haut et les deux passages ouverts, puis s'il adapte ses
 renforts quand la troisième voie redevient praticable.
+
+## Finition graphique — Les Ponts Mouillés
+
+Le parent a validé le déroulement du défi sur le site après la publication de
+`31e70430`. Il souhaite une finition des graphismes. Le courant s’élargit
+autour des pierres et passe au-dessus du tablier. Le voile turquoise laisse
+apparaître le relief du pont existant. Les remous suivent des courbes
+irrégulières de différentes longueurs.
+
+Les comparaisons en paysage tactile à 780 × 360 couvrent le pont fermé et sa
+réouverture, avec Canvas et WebGL. Après réouverture, le plateau avant et
+après cette retouche est identique au pixel près dans chaque moteur de
+rendu. Le fichier de démarrage Android atteint 199 466 octets sur le budget
+de 200 000. Les captures sont prises en navigateur.
