@@ -14,6 +14,7 @@ import { boonTitle } from '../ui/boonCopy.ts';
 import { clamp01 } from './clamp.ts';
 import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
 import { lePontDuHautEstRouvert } from '../texts/fr/flood.ts';
+import { deuxGardiensParDeuxVoies, siUnGardienAtteintLeCristal } from '../texts/fr/expedition.ts';
 export type Notice = {
   kind: 'wave' | 'boss' | 'clear' | 'egg' | 'fallen' | 'recruit';
   title: string;
@@ -290,8 +291,10 @@ export class Presentation {
       if (!fresh) this.sparks.push({ kind: 'boss', x: boss.x, y: boss.y });
       this.announce({
         kind: 'boss',
-        title: TEXT.kingSnakeEntreDansLaVallee,
-        subtitle: TEXT.sIlAtteintLeCristalLaPartieEst,
+        title: game.stage?.doubleCrown ? deuxGardiensParDeuxVoies : TEXT.kingSnakeEntreDansLaVallee,
+        subtitle: game.stage?.doubleCrown
+          ? siUnGardienAtteintLeCristal
+          : TEXT.sIlAtteintLeCristalLaPartieEst,
         duration: 4,
         priority: 4,
       });

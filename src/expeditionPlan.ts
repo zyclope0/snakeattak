@@ -26,6 +26,7 @@ export type Battle = Readonly<{
   court: boolean;
   kingHp: number;
   flood?: true;
+  doubleCrown?: true;
 }>;
 /** One step of a tableau: a battle, a choice of two battles, or a choice of two halts. */
 export type Step =
@@ -75,7 +76,10 @@ function drawBattle(
         (c) => drawn.tiers.includes(c.tier) && !tuning.excluded.includes(c.id) && !c.rules.king,
       )
     : [];
-  const caprice = fixed ?? (caprices.length ? pickOne(random, caprices) : null);
+  const doubleCrown = guardian?.doubleCrown;
+  const caprice = doubleCrown
+    ? null
+    : (fixed ?? (caprices.length ? pickOne(random, caprices) : null));
   const run = readMissionRun({
     missionId,
     balance: 2,
@@ -92,6 +96,7 @@ function drawBattle(
     court: guardian?.court ?? false,
     kingHp: guardian?.kingHp ?? 1,
     ...(flood ? { flood: true } : {}),
+    ...(doubleCrown ? { doubleCrown } : {}),
   });
 }
 

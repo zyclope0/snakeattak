@@ -7,7 +7,7 @@ import * as TEXT from '../texts/fr/board.ts';
 import { fill } from '../texts/fill.ts';
 import * as DEPTH from './boardLayers.ts';
 import * as BOARD_COLOR from './palette.ts';
-import { boardShownSmall, readableBoardSize } from './boardResolution.ts';
+import { BOARD_WIDTH, boardShownSmall, readableBoardSize } from './boardResolution.ts';
 
 /** Size the captions of the king and of his court are drawn at, in board units. */
 const COURT_TEXT = 10;
@@ -15,6 +15,8 @@ const COURT_TEXT = 10;
 const COURT_SIGN = 11;
 /** How far under the snake's position its sign is centred: in the ring drawn at its feet. */
 const COURT_SIGN_DROP = 6;
+const CROWN_BADGE = 17;
+const CROWN_TEXT_PX = 12;
 /** Finite graphics layers; no images, per-actor shader or independent simulation. */
 export class BossSignals {
   private ground: Phaser.GameObjects.Graphics;
@@ -50,6 +52,7 @@ export class BossSignals {
     for (const label of [...this.headLabels, ...this.courtLabels]) label.setVisible(false);
     const small = boardShownSmall(this.scene),
       courtSize = readableBoardSize(this.scene, COURT_TEXT);
+    const twins = game.stage?.doubleCrown;
     let courtIndex = 0;
     for (const boss of game.enemies) {
       if (boss.hp > 0 && boss.court && courtIndex < this.courtLabels.length) {
@@ -82,7 +85,33 @@ export class BossSignals {
       }
       const r = bossReadout(boss, game.tuning);
       if (!r) continue;
-      if (r.heads) {
+      if (twins) {
+        const twin = !!boss.expeditionTwin;
+        const x = Math.max(
+          CROWN_BADGE,
+          Math.min(BOARD_WIDTH - CROWN_BADGE, boss.x + (twin ? 57 : -57)),
+        );
+        const y = boss.y - 82;
+        ink.fillStyle(0x19382f, 1);
+        if (twin)
+          ink.fillRoundedRect(
+            x - CROWN_BADGE,
+            y - CROWN_BADGE,
+            2 * CROWN_BADGE,
+            2 * CROWN_BADGE,
+            5,
+          );
+        else ink.fillCircle(x, y, CROWN_BADGE);
+        const label = this.headLabels[twin ? 1 : 0];
+        const size = readableBoardSize(this.scene, CROWN_BADGE, CROWN_TEXT_PX);
+        if (label.style.fontSize !== `${size}px`) label.setFontSize(size);
+        setCanvasCopy(label, twin ? '2' : '1')
+          .setOrigin(0.5, 0.5)
+          .setPosition(x, y)
+          .setVisible(true);
+      }
+      // A pair keeps each total health bar readable. Six smaller gauges crowd the guardians.
+      if (r.heads && !twins) {
         r.heads.forEach((head, i) => {
           const x = boss.x - 72 + i * 72;
           const color = head.alive ? [0xbad0e6, 0xd7b3ef, 0xf0c982][i] : 0x6e7375;
@@ -94,10 +123,10 @@ export class BossSignals {
             ink.lineStyle(2, BOARD_COLOR.kingWarning, 1);
             ink.strokeRoundedRect(x - 34, boss.y - 117, 68, 10, 2);
           }
-          setCanvasCopy(
-            this.headLabels[i],
-            `${head.label}${head.alive ? (head.active ? TEXT.tir : '') : ' KO'}`,
-          )
+          const label = this.headLabels[i];
+          if (label.style.fontSize !== `${COURT_TEXT}px`) label.setFontSize(COURT_TEXT);
+          setCanvasCopy(label, `${head.label}${head.alive ? (head.active ? TEXT.tir : '') : ' KO'}`)
+            .setOrigin(0.5, 1)
             .setPosition(x, boss.y - 119)
             .setVisible(true);
         });

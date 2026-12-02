@@ -12,8 +12,16 @@ loading.setAttribute('role', 'status');
 loading.textContent = TEXT.chargementLoading;
 document.body.append(loading);
 void Promise.all([initializeLanguageControls(), loadGameFonts()])
-  .then(() => Promise.all([import('./bootstrap.ts'), import('./boot/profileAccess.ts')]))
-  .then(async ([{ startGame }, { openProfile }]) => startGame(await openProfile()))
+  .then(() =>
+    Promise.all([
+      import('./bootstrap.ts'),
+      import('./boot/profileAccess.ts'),
+      import('./render/BattleScene.ts'),
+    ]),
+  )
+  .then(async ([{ startGame }, { openProfile }, { BattleScene }]) =>
+    startGame(await openProfile(), BattleScene),
+  )
   .then(() => {
     loading.remove();
     // Android's « retour » button is the game's from here, in the application: before, and

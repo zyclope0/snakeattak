@@ -243,7 +243,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 6 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 7 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -326,7 +326,7 @@ function reachMarsh(start: NonNullable<ReturnType<typeof X.startExpedition>>) {
 }
 
 test('seul le premier combat du Marais change et la reprise respecte la version', () => {
-  const fresh = X.startExpedition(SEED)!;
+  const fresh = X.readExpeditionState({ ...X.startExpedition(SEED)!, version: 5 })!;
   const old = X.readExpeditionState({ ...fresh, version: 4 })!;
   const marsh = X.readExpeditionState(JSON.parse(JSON.stringify(reachMarsh(fresh))))!;
   const oldMarsh = X.readExpeditionState(JSON.parse(JSON.stringify(reachMarsh(old))))!;
@@ -349,6 +349,96 @@ test('seul le premier combat du Marais change et la reprise respecte la version'
   const retry = X.createExpeditionGame(freshPlan, marsh)!;
   assert.deepEqual(retry.enemyLanes, game.enemyLanes);
   assert.deepEqual(retry.level, game.level);
+});
+
+test('Double Couronne conserve la carte et la reprise de la v5 hors du gardien du Marais', () => {
+  const current = X.startExpedition(SEED)!;
+  assert.equal(current.version, 6);
+  const oldPlan = X.planExpedition(SEED, 5)!;
+  for (const [tableau, steps] of plan.tableaux.entries()) {
+    for (const [step, entry] of steps.entries()) {
+      const before = oldPlan.tableaux[tableau][step];
+      if (tableau === 1 && step === X.STEPS_PER_TABLEAU - 1) {
+        assert.ok(entry.kind === 'battle' && before.kind === 'battle');
+        assert.equal(entry.battle.doubleCrown, true);
+        assert.equal(before.battle.doubleCrown, undefined);
+        assert.equal(entry.battle.run.seed, before.battle.run.seed);
+        assert.equal(entry.battle.run.layout, before.battle.run.layout);
+        assert.equal(entry.battle.run.caprice, undefined);
+      } else assert.deepEqual(entry, before);
+    }
+  }
+});
+
+test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent une victoire', () => {
+  const { STEPS_PER_TABLEAU } = X;
+  const reached = {
+    ...X.startExpedition(SEED)!,
+    tableau: 1,
+    step: STEPS_PER_TABLEAU - 1,
+    picks: Array(10).fill(0),
+    camp: { units: [], gold: 300, base: 100 },
+  };
+  const current = X.readExpeditionState(JSON.parse(JSON.stringify(reached)))!;
+  const older = X.readExpeditionState({ ...reached, version: 5 })!;
+  assert.equal(current.version, 6);
+  assert.equal(older.version, 5);
+  const olderPlan = X.expeditionPlanOf(older);
+  const single = X.createExpeditionGame(olderPlan, older)!;
+  const pair = X.createExpeditionGame(X.expeditionPlanOf(current), current)!;
+  for (const game of [single, pair]) {
+    assert.ok(game.startWave());
+    game.remaining = 2;
+    game.step(1 / 30);
+    assert.equal(game.enemies.filter((enemy) => enemy.boss).length, 0);
+    game.wave = game.totalWaves - 1;
+    game.status = 'preparing';
+    game.enemies = [];
+    assert.ok(game.startWave());
+    game.remaining = 2;
+    assert.ok(game.offerFeast(1, 'lure'));
+    game.step(1 / 30);
+  }
+  assert.equal(single.enemies.filter((enemy) => enemy.boss).length, 0);
+  single.spawnTimer = 0;
+  single.step(1 / 30);
+  const oldKing = single.enemies.find((enemy) => enemy.boss)!;
+  assert.ok(oldKing);
+  assert.equal(oldKing.expeditionTwin, undefined);
+  assert.equal(pair.remaining, 0);
+  const [first, twin] = pair.enemies.filter((enemy) => enemy.boss);
+  assert.ok(first && twin);
+  assert.notEqual(first.lane, twin.lane);
+  assert.equal(first.expeditionTwin, undefined);
+  assert.equal(twin.expeditionTwin, true);
+  assert.equal(first.maxHp, twin.maxHp);
+
+  // The same bounty is split and the gift waits for the last threat of the wave.
+  const purse = pair.gold;
+  first.hp = 0;
+  pair.step(1 / 30);
+  assert.equal(pair.status, 'fighting');
+  assert.equal(X.winBattle(plan, current, pair), null);
+  assert.ok(pair.gold > purse);
+  twin.hp = 0;
+  const egg = pair.eggs[0];
+  assert.ok(egg, 'la vague contient encore un œuf');
+  const beforeLast = pair.gold;
+  pair.step(1 / 30);
+  assert.equal(pair.status, 'fighting');
+  assert.equal(pair.gold - beforeLast, beforeLast - purse);
+  single.gold = 0;
+  oldKing.hp = 0;
+  single.step(1 / 30);
+  assert.equal(pair.gold - purse, single.gold);
+  pair.eggs = [];
+  pair.step(1 / 30);
+  assert.equal(pair.status, 'won');
+  assert.equal(X.winBattle(olderPlan, older, pair), null);
+  const next = X.winBattle(plan, current, pair);
+  assert.equal(next?.tableau, 2);
+  assert.equal(next.pending?.kind, 'gift');
+  assert.equal(X.winBattle(plan, next, pair), null);
 });
 
 test('la crue bloque la traversée du haut pendant deux vagues puis rend le pont praticable', () => {
@@ -426,12 +516,13 @@ test('sous « La tirelire », un allié offert se pose même quand la bourse est
   // The guardian of the second tableau keeps coins in the bank; the bag holds an ally.
   const state = {
     ...X.startExpedition(SEED)!,
+    version: 5 as const,
     tableau: 1,
     step: 6,
     bag: ['renfort-ninja' as const],
     camp: { units: [], gold: 30, base: 100 },
   };
-  const game = X.createExpeditionGame(plan, state)!;
+  const game = X.createExpeditionGame(X.expeditionPlanOf(state), state)!;
   const reserve = capriceById(game.mission!.caprice)!.rules.reserve;
   assert.ok(
     reserve > 0 && game.gold < reserve,

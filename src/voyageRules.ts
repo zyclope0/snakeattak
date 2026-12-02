@@ -28,6 +28,8 @@ export type StageRules = Readonly<{
   strength?: Readonly<{ hp: number; bite: number }>;
   /** The first two waves of the flooded bridge stage, introduced in expedition version 5. */
   flood?: true;
+  /** The second tableau's last battle in expedition version 6. */
+  doubleCrown?: true;
   /** The bonus cards kept from the earlier stages: free allies to place, longer honey. */
   bag: readonly RewardId[];
 }>;
@@ -36,6 +38,8 @@ export type StageRules = Readonly<{
 export const STAGE_BAG_LIMIT = 4;
 /** The stage rules of « La Grande Expédition » : a camp carried, snakes that grow. */
 export const EXPEDITION_STAGE_VERSION = 3;
+/** One slot per guardian, taken together at the end of the final wave. */
+export const DOUBLE_CROWN_SLOTS = 2;
 const COINS_LIMIT = 5000;
 const WARD_LIMIT = 500;
 /**
@@ -67,6 +71,11 @@ export function readStageRules(raw: unknown): StageRules | null {
     !raw.bag.every(isBonusCard) ||
     (raw.flood !== undefined &&
       (raw.version !== EXPEDITION_STAGE_VERSION || raw.flood !== true || raw.king)) ||
+    (raw.doubleCrown !== undefined &&
+      (raw.version !== EXPEDITION_STAGE_VERSION ||
+        raw.doubleCrown !== true ||
+        !raw.king ||
+        raw.court)) ||
     (raw.strength !== undefined &&
       (raw.version !== EXPEDITION_STAGE_VERSION || !isStrength(raw.strength)))
   )
@@ -80,6 +89,7 @@ export function readStageRules(raw: unknown): StageRules | null {
     bag: Object.freeze([...raw.bag]),
     ...(isStrength(raw.strength) ? { strength: Object.freeze({ ...raw.strength }) } : {}),
     ...(raw.flood === true ? { flood: true } : {}),
+    ...(raw.doubleCrown === true ? { doubleCrown: true } : {}),
   });
 }
 

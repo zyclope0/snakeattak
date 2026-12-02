@@ -7,6 +7,7 @@ import { registerHooks } from 'node:module';
 import { setTimeout } from 'node:timers/promises';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { createServer } from 'vite';
 import {
   COMPUTER,
   PHONE,
@@ -101,6 +102,19 @@ function atMarsh() {
   return state;
 }
 
+function atMarshGuardian() {
+  let state = atMarsh();
+  while (state.tableau === 1 && !X.nextBattle(plan, state)?.king) {
+    const phase = X.expeditionPhase(state);
+    if (phase === 'gift') state = X.skipGift(state);
+    else if (phase === 'roulotte') state = X.leaveRoulotte(state);
+    else if (phase === 'halt') state = X.chooseHalt(plan, state, 0);
+    else state = win(state, 'calm');
+  }
+  assert.equal(state.tableau, 1);
+  return state;
+}
+
 const folder = 'artifacts/expedition';
 await mkdir(folder, { recursive: true });
 const server = await startPreview({ port: 4192 });
@@ -110,7 +124,7 @@ const checks = [];
 try {
   browser = await launchChromium();
   /** A fresh page whose storage holds `stored`, on the home; `enter()` opens the expedition. */
-  async function open(size, stored = {}, language = 'fr', touch = false) {
+  async function open(size, stored = {}, language = 'fr', touch = false, pageOrigin = origin) {
     const page = await browser.newPage({ viewport: size, hasTouch: touch });
     await page.addInitScript(
       (entries) => {
@@ -122,7 +136,7 @@ try {
     );
     const errors = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(origin);
+    await page.goto(pageOrigin);
     await page.locator('#home-voyage').waitFor();
     if (touch)
       await page.evaluate(() => {
@@ -462,6 +476,134 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
     checks.push('crue trois vagues');
+  }
+
+  // A source server exposes the live Session to this browser test, as in the Classic Snake
+  // recipe. No test entry point ships with the app.
+  const sourceServer = await createServer({
+    server: { host: '127.0.0.1', port: 4193, strictPort: true, watch: null, hmr: false },
+  });
+  try {
+    await sourceServer.listen();
+    for (const [size, language, words] of [
+      [PHONE, 'fr', FR],
+      [WIDE_PHONE, 'en', EN],
+      [COMPUTER, 'fr', FR],
+    ]) {
+      const state = atMarshGuardian();
+      const touch = size !== COMPUTER;
+      const prefix = `${folder}/${size.width}x${size.height}-double-couronne-${language}`;
+      const { page, errors } = await open(
+        size,
+        { [KEYS.EXPEDITION_STORAGE_KEY]: log(state) },
+        language,
+        touch,
+        sourceServer.resolvedUrls.local[0],
+      );
+      const press = (selector) =>
+        touch ? page.locator(selector).tap() : page.locator(selector).click();
+      try {
+        await enter(page);
+        await page.locator('#exp-double-crown-tip').waitFor();
+        assert.equal(await text(page, '#exp-defi-guardian'), words.doubleCouronne);
+        assert.equal(await text(page, '#exp-double-crown-tip'), words.deuxGardiensALaDerniereVague);
+        await fits(page, `Double Couronne ${size.width}`);
+        await page.screenshot({ path: `${prefix}-carte.png` });
+        await page.evaluate(async () => {
+          const { Session } = await import('/src/session.ts');
+          const advance = Session.prototype.advance;
+          Session.prototype.advance = function (delta) {
+            window.crownSession = this;
+            return advance.call(this, delta);
+          };
+        });
+        await press('.exp-go');
+        await page.locator('#game[aria-busy="false"] canvas').waitFor();
+        await page.waitForFunction(() => window.crownSession?.game.stage?.doubleCrown);
+        assert.equal(await text(page, '#voyage-mark-defi'), words.doubleCouronne);
+        await page.evaluate(() => {
+          const game = window.crownSession.game;
+          game.wave = game.totalWaves - 1;
+        });
+        await page.waitForFunction(
+          (copy) => document.querySelector('#battle-announcement').textContent.includes(copy),
+          words.deuxGardiensParDeuxVoies,
+        );
+        await press('#wave-threats');
+        assert.equal(await text(page, '#threat-route-note'), words.deuxGardiensParDeuxVoies);
+        assert.equal(
+          await text(page, '[data-threat="king"] strong'),
+          words.madameGloupsEtSonJumeau,
+        );
+        await press('#threat-close');
+        await press('#start');
+        const pair = await page.evaluate(() => {
+          const game = window.crownSession.game;
+          const guardians = () => game.enemies.filter((enemy) => enemy.boss && enemy.hp > 0);
+          for (let step = 0; step < 120 * 30 && game.status === 'fighting'; step++) {
+            if (guardians().length === 2) break;
+            // Expose the real arrival schedule without relying on the strength of the fixture camp.
+            game.enemies = guardians();
+            game.step(1 / 30);
+          }
+          return guardians().map((enemy) => ({ lane: enemy.lane, twin: !!enemy.expeditionTwin }));
+        });
+        assert.equal(pair.length, 2, 'les deux gardiens sortent de la dernière vague');
+        assert.notEqual(pair[0].lane, pair[1].lane, 'ils entrent par des voies distinctes');
+        assert.deepEqual(
+          pair.map(({ twin }) => twin),
+          [false, true],
+        );
+        const counter = page.locator('#voyage-mark-guardians');
+        await page.waitForFunction(
+          (copy) => document.querySelector('#voyage-mark-guardians').textContent === copy,
+          fill(words.nGardiens, pair.length),
+        );
+        await page.waitForFunction(
+          (copy) => document.querySelector('#battle-announcement').textContent.includes(copy),
+          words.deuxGardiensParDeuxVoies,
+        );
+        await page.screenshot({ path: `${prefix}-deux.png` });
+        await page.evaluate(() => {
+          const game = window.crownSession.game;
+          game.enemies = game.enemies.filter((enemy) => enemy.boss);
+          game.eggs = [];
+          game.enemies.find((enemy) => !enemy.expeditionTwin).hp = 0;
+          game.step(1 / 30);
+        });
+        await page.waitForFunction(
+          (copy) => document.querySelector('#voyage-mark-guardians').textContent === copy,
+          words.unGardienReste,
+        );
+        assert.equal(await status(page), 'fighting');
+        assert.equal((await stored(page)).current.step, state.step);
+        await page.screenshot({ path: `${prefix}-un.png` });
+        await page.evaluate(() => {
+          const game = window.crownSession.game;
+          game.enemies.find((enemy) => enemy.expeditionTwin).hp = 0;
+          game.step(1 / 30);
+        });
+        await page.locator('#app[data-status="won"]').waitFor();
+        await counter.waitFor({ state: 'hidden' });
+        assert.equal(
+          await text(page, '#voyage-result-note'),
+          words.lesDeuxGardiensSontVaincusUnNouveauTableau,
+        );
+        await press('#voyage-continue');
+        await page.locator('.exp-gift').first().waitFor();
+        const advanced = await stored(page);
+        assert.equal(advanced.best, X.battlesWon(state) + 1);
+        assert.equal(advanced.current.tableau, state.tableau + 1);
+        assert.equal(advanced.current.step, 0);
+        assert.equal(advanced.current.pending.kind, 'gift');
+        assert.deepEqual(errors, []);
+        checks.push(`Double Couronne ${size.width} ${language}`);
+      } finally {
+        await page.close();
+      }
+    }
+  } finally {
+    await sourceServer.close();
   }
 
   // A voyage begun before the expedition took its place: the door says so, and it is finished

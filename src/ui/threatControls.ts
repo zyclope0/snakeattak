@@ -10,6 +10,8 @@ import { renderThreatCards, renderThreatAdvice } from './threatCards.ts';
 import { byId, make } from './dom.ts';
 import { snakeIndexDoor } from './snakeIndexDoor.ts';
 import * as TEXT from '../texts/fr/advice.ts';
+import { deuxGardiensParDeuxVoies, madameGloupsEtSonJumeau } from '../texts/fr/expedition.ts';
+import { ilsPeuventPasserParLesVoies } from '../texts/fr/page.ts';
 import { fill } from '../texts/fill.ts';
 
 type WaveThreats = NonNullable<ReturnType<typeof currentWaveThreats>>;
@@ -54,6 +56,7 @@ export function bindThreatControls(session: Session, refresh: () => void) {
 
 function showThreats(game: Game, preview: WaveThreats) {
   const wave = game.endless ? endlessWave(game.kings, preview.local) : preview.local;
+  const twins = game.stage?.doubleCrown && preview.local === game.totalWaves;
   setDisplayText(byId('threat-title'), fill(TEXT.vagueNLesSerpentsAnnonces, wave));
   setDisplayText(
     byId('threat-lanes'),
@@ -61,8 +64,17 @@ function showThreats(game: Game, preview: WaveThreats) {
     // the English catalogue does not know, and half of it stayed in French.
     fill(TEXT.voiesOuvertesN, preview.lanes.map((l) => LANE_NAMES[l]).join(' · ')),
   );
+  setDisplayText(
+    byId('threat-route-note'),
+    twins ? deuxGardiensParDeuxVoies : ilsPeuventPasserParLesVoies,
+  );
   const types = preview.entries.map((e) => e.kind);
-  renderThreatCards(byId('wave-threat-list'), types, game.balanceRevision);
+  renderThreatCards(
+    byId('wave-threat-list'),
+    types,
+    game.balanceRevision,
+    twins ? madameGloupsEtSonJumeau : undefined,
+  );
   renderThreatAdvice(
     byId('wave-threat-advice'),
     threatAdvice(types, (k) => game.isUnlocked(k) && game.capriceAllows(k)),

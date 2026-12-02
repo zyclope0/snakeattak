@@ -27,6 +27,8 @@ export type Entity = Point & {
   nav: number;
   boss: boolean;
   bossState?: BossState;
+  /** Identifies the second guardian of Double Couronne even after the first falls. */
+  expeditionTwin?: true;
   /** Blows a ninja snake still dodges. Absent on every other fighter. */
   dodges?: number;
   /** Leaps a grasshopper snake still has. Absent on every other fighter. */

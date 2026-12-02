@@ -38,7 +38,7 @@ function portrait(className: string, style: string) {
   return node;
 }
 /** A snake to expect: its portrait with the badge of its ability, its name, what it does. */
-function threatCard(kind: ThreatKind, revision?: BalanceRevision) {
+function threatCard(kind: ThreatKind, revision?: BalanceRevision, name?: string) {
   const detail = THREAT_DETAILS[kind];
   const card = make('div', { className: 'threat-card' });
   card.dataset.threat = kind;
@@ -47,7 +47,7 @@ function threatCard(kind: ThreatKind, revision?: BalanceRevision) {
   const copy = make(
     'div',
     {},
-    make('strong', { text: detail.name }),
+    make('strong', { text: name ?? detail.name }),
     make('small', { text: abilityOf(kind, revision) }),
   );
   card.append(picture, copy);
@@ -58,8 +58,11 @@ export function renderThreatCards(
   host: HTMLElement,
   types: readonly ThreatKind[],
   revision?: BalanceRevision,
+  kingName?: string,
 ) {
-  host.replaceChildren(...types.map((kind) => threatCard(kind, revision)));
+  host.replaceChildren(
+    ...types.map((kind) => threatCard(kind, revision, kind === 'king' ? kingName : undefined)),
+  );
 }
 export function renderThreatAdvice(
   host: HTMLElement,

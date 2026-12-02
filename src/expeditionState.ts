@@ -130,6 +130,7 @@ export function createExpeditionGame(
     king: battle.king,
     court: battle.court,
     ...(battle.flood ? { flood: battle.flood } : {}),
+    ...(battle.doubleCrown ? { doubleCrown: true } : {}),
     ...(before ? { strength: { hp: grown(hpStep, before), bite: grown(biteStep, before) } } : {}),
     coins: 0,
     ward: countCards(state.bag, 'cristal') * CRYSTAL_WARD,
@@ -201,6 +202,7 @@ export function winBattle(
     game.status !== 'won' ||
     game.stage?.version !== EXPEDITION_STAGE_VERSION ||
     game.stage.flood !== battle.flood ||
+    game.stage.doubleCrown !== battle.doubleCrown ||
     JSON.stringify(game.mission) !== JSON.stringify(battle.run)
   )
     return null;

@@ -14,6 +14,7 @@ import { fill } from '../texts/fill.ts';
 import { LANE_NAMES } from '../ai.ts';
 import { endlessWave } from '../endless.ts';
 import { announcedWave } from './battleState.ts';
+import { deuxGardiensParDeuxVoies, unGardienPrepareSonCrachat } from '../texts/fr/expedition.ts';
 import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
 import { lePontDuHautEstRouvert, pontDuHautSousLEauRouvreVagueN } from '../texts/fr/flood.ts';
 /** Session-local observation; retain a real first hit between render frames. */
@@ -55,6 +56,8 @@ export function coachFor(session: Session, contactSeen?: boolean): BattleGuide {
   if (game.status !== 'preparing' || !game.foretold || game.rewards.pending !== null) return guide;
   // The engine's mask and wave number are the same ones the Dangers panel previews.
   const local = announcedWave(game);
+  if (game.stage?.doubleCrown && local === game.totalWaves)
+    return { ...guide, forecast: deuxGardiensParDeuxVoies };
   if (game.stage?.flood)
     return {
       ...guide,
@@ -138,7 +141,7 @@ function signalGuide(game: Game): BattleGuide | null {
   const readout = encounterReadout(game);
   if (readout.shot)
     return {
-      title: TEXT.leRoiPrepareSonCrachat,
+      title: game.stage?.doubleCrown ? unGardienPrepareSonCrachat : TEXT.leRoiPrepareSonCrachat,
       priority: 5,
       subtitle: TEXT.leCercleAuSolIndiqueLaZoneQuiSera,
     };

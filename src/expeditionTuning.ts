@@ -7,8 +7,8 @@ import type { MissionId, MissionRun } from './missions.ts';
  * version and is played with its table for good: the rules of a version never change once
  * played. New values, new version.
  */
-export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5;
-export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 5;
+export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5 | 6;
+export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 6;
 /** The gifts of the expedition follow the first table of gifts (boons.ts): places, levels, steps. */
 export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 
@@ -32,7 +32,7 @@ export type TableauTuning = Readonly<{
   /** The brave path: a harder draw, a rare gift after it; one a fork in version 2. */
   brave: Draw | ForkDraws;
   /** The guardian's mission; the king closes it with this much life (6 to 10, as in a mission). */
-  guardian: Draw & { kingHp: number; court: boolean };
+  guardian: Draw & { kingHp: number; court: boolean; doubleCrown?: true };
 }>;
 export type ExpeditionTuning = Readonly<{
   tableaux: readonly TableauTuning[];
@@ -155,10 +155,20 @@ const VERSION_5: ExpeditionTuning = {
     index === 1 ? { ...tableau, first: { flood: 'trois-ponts' } } : tableau,
   ),
 };
+/** Madame Gloups and her twin take the two last slots, with their own share of life. */
+const VERSION_6: ExpeditionTuning = {
+  ...VERSION_5,
+  tableaux: VERSION_5.tableaux.map((tableau, index) =>
+    index === 1
+      ? { ...tableau, guardian: { ...tableau.guardian, doubleCrown: true, kingHp: 6.6 } }
+      : tableau,
+  ),
+};
 export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTuning>> = {
   1: VERSION_1,
   2: VERSION_2,
   3: VERSION_3,
   4: VERSION_4,
   5: VERSION_5,
+  6: VERSION_6,
 };

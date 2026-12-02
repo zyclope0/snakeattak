@@ -8,6 +8,7 @@ export type StageOnBoard = {
   mark: string;
   /** The challenge of the step, in the son's French words: the board names it, phones too. */
   defi?: string;
+  guardians?: string;
   outcome: { note: string; button: string } | null;
   /** What the status line says is kept; the voyage's words when absent. */
   kept?: string;
@@ -23,7 +24,8 @@ export function voyageBattle(onward: () => void): (stage: StageOnBoard | null) =
   const step = make('span', { id: 'voyage-mark-step' });
   const defi = frenchLeaf('span', '');
   defi.id = 'voyage-mark-defi';
-  const mark = make('p', { id: 'voyage-mark' }, step, defi);
+  const guardians = make('span', { id: 'voyage-mark-guardians' });
+  const mark = make('p', { id: 'voyage-mark' }, step, defi, guardians);
   byId('game').before(mark);
   const note = make('p', { id: 'voyage-result-note' });
   const button = make('button', { id: 'voyage-continue', className: 'primary' });
@@ -37,6 +39,8 @@ export function voyageBattle(onward: () => void): (stage: StageOnBoard | null) =
     refreshText(step, stage.mark);
     defi.hidden = !stage.defi;
     defi.textContent = stage.defi ?? '';
+    guardians.hidden = !stage.guardians;
+    refreshText(guardians, stage.guardians ?? '');
     // The camp of a stage is not saved between its waves: the usual status would say it is.
     setText(byId('save-status'), stage.kept ?? TEXT.leVoyageEstGardeEntreDeuxEtapes);
     if (!stage.outcome) return;

@@ -209,6 +209,8 @@ export class Game {
       throw new RangeError(TEXT.expeditionInvalide);
     if (this.#stage?.flood && (this.mission?.missionId !== 'trois-ponts' || this.mission.caprice))
       throw new RangeError(TEXT.expeditionInvalide);
+    if (this.#stage?.doubleCrown && this.mission?.caprice)
+      throw new RangeError(TEXT.expeditionInvalide);
     const revision = this.mission?.balance ?? 1;
     // An expedition names its own revision; the third one only exists in the great adventure.
     if (

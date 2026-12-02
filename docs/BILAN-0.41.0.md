@@ -325,3 +325,49 @@ réouverture, avec Canvas et WebGL. Après réouverture, le plateau avant et
 après cette retouche est identique au pixel près dans chaque moteur de
 rendu. Le fichier de démarrage Android atteint 199 466 octets sur le budget
 de 200 000. Les captures sont prises en navigateur.
+
+## Candidat — Double Couronne
+
+Le parent a confirmé le 3 décembre 2026 l’arrivée du jumeau de Madame Gloups
+sur une autre voie à la fin de la dernière vague. Le candidat remplace La
+tirelire du gardien du Marais Glouglou dans les nouvelles expéditions v6.
+Les gardiens entrent ensemble par deux des trois voies. Ils occupent les
+deux dernières places de la vague et se partagent les 90 pièces de la prime.
+Chaque gardien a 55 % des PV de la gardienne v5. La victoire et le cadeau
+suivent le dernier gardien et les dernières menaces. Le tirage de ce terrain
+et de ce combat reprend la même graine, les versions v1 à v5 gardent leur
+plan, et le roi final garde sa cour.
+
+La carte et Dangers présentent le duo. Les figurines en pâte à modeler
+gardent leur silhouette. Les repères ronds et carrés suivent les barres de
+vie, et le compteur passe de deux à un après le premier KO. Les deux zones
+de tir restent tracées. L’alerte indique le tir qui partira en premier.
+
+Quarante graines par profil ont été jouées depuis le départ par le chemin
+tranquille. Le même camp arrivé au gardien a servi au combat v5 puis v6.
+
+| Profil   | Camps arrivés | Victoires v5 | Victoires v6 |
+| -------- | ------------: | -----------: | -----------: |
+| Expert   |            40 |           40 |           40 |
+| Moyen    |            33 |           32 |           33 |
+| Apprenti |             9 |            7 |            7 |
+
+Les 82 rejouages v6 ont donné le même résultat. Les deux gardiens sont
+entrés par deux voies dans tous ces combats. Le profil apprenti a gagné
+deux combats qu’il perdait en v5 et en a perdu deux qu’il gagnait. Le faible
+nombre de camps apprentis arrivés limite la portée de la mesure.
+
+Le conseil retient ce réglage pour le candidat. Sur un S24, vérifier que
+l’enfant annonce deux gardiens depuis la carte, repère les deux arrivées et
+comprend qu’il lui reste un gardien après le premier KO.
+
+Les 1 130 tests de `npm run verify` passent. La recette ciblée couvre les
+écrans à 780 × 360, 812 × 375 et 1280 × 800, le français et l’anglais,
+les indices de Dangers, le premier KO et le passage unique à l’étape suivante.
+Les captures proviennent du navigateur avec des marges Android simulées.
+La recette physique avec les enfants reste à jouer.
+
+Le paquet de démarrage charge le rendu Phaser en parallèle de l’interface.
+Les règles sont toujours dans leur paquet et la fenêtre de secours reste
+disponible au premier chargement. Le budget de 200 000 octets par fichier
+JavaScript hors Phaser reste utilisé pour les distributions.

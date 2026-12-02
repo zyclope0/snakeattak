@@ -33,7 +33,7 @@ import { bindPrivacyDoor } from './ui/privacyDoor.ts';
 import { bindClassicSnakeDoor } from './ui/classicSnakeDoor.ts';
 import { bindBoonDoor } from './ui/boonDoor.ts';
 import { Session } from './session.ts';
-import { BattleScene } from './render/BattleScene.ts';
+import type { BattleScene } from './render/BattleScene.ts';
 import { bindControls } from './ui/controls.ts';
 import './style.css';
 import './ui/mobileMenus.css';
@@ -57,14 +57,10 @@ import { bindHomePrimary } from './boot/homePrimary.ts';
 // part of the interface in its binding order. Each part lives in its own module; the few
 // steps named below are function declarations, written after the list that calls them.
 
-export function startGame({
-  device,
-  players,
-  storage,
-  runRemoval,
-  rememberPlayer,
-  watchConflict,
-}: ProfileAccess) {
+export function startGame(
+  { device, players, storage, runRemoval, rememberPlayer, watchConflict }: ProfileAccess,
+  BoardScene: typeof BattleScene,
+) {
   // --- What is stored. Every save goes through the active player's keys; player 1 keeps the
   // historical ones.
   const persistence = createPersistence(storage);
@@ -143,7 +139,7 @@ export function startGame({
     () => !!session.selected || !!session.selectedFeast,
     createRecruitmentReminder(session, createReminderMarkers(storage)),
   );
-  const battle = new BattleScene(session, refresh, soundFrame, battleNotices, {
+  const battle = new BoardScene(session, refresh, soundFrame, battleNotices, {
     has: apples.has,
     collect: apples.add,
     sound: soundFrame.apple,

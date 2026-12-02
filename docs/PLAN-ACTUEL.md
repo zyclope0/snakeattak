@@ -1,4 +1,4 @@
-# Plan actuel — 1er décembre 2026
+# Plan actuel — 3 décembre 2026
 
 Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
 voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
@@ -11,11 +11,19 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `31e70430` (PR 175), avec 1 127 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46746509510).                                                                                            |
+| Code et CI               | `main` à `6fd42187` (PR 176), avec 1 127 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46988239976).                                                                                            |
 | Site public              | **0.41.0**, commit `31e70430` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46749281856). Le site est sans publicité.           |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
+
+## Candidat « Double Couronne »
+
+Le parent a confirmé que le jumeau de Madame Gloups arrive sur une autre voie
+à la fin de la dernière vague. La Grande Expédition v6 intègre cette rencontre
+sur la dernière étape du Marais. Les versions v1 à v5 rejouent leur plan d’origine.
+Le [bilan](BILAN-0.41.0.md#candidat--double-couronne) donne le réglage, les mesures
+et la recette. Le prochain défi à préparer avec le créateur est Serpents Vitaminés.
 
 ## Lot « Les Ponts Mouillés »
 
