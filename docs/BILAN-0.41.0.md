@@ -408,3 +408,30 @@ construit vérifie les deux cartes, la consigne et Dangers à 780 × 360,
 bouton reste à côté de son défi et le pied de panneau est visible. Le
 build Android respecte le budget de démarrage. Le S24 physique reste à
 essayer en famille.
+
+## Qualification Android — Double Couronne et Serpents Vitaminés
+
+Les APK debug des commits `5dc65981` et `e88684b2` contiennent exactement
+les fichiers WebView joués en Chromium hors ligne. La première recette a
+joué les trois vagues de Double Couronne avec un camp de test, vu le
+décompte passer de deux à un et poursuivi vers un seul cadeau. La seconde
+a ouvert Serpents Vitaminés dans une nouvelle v7 et joué sa première vague.
+Lors du passage du paquet v6 au paquet v7 à la même origine, le profil actif,
+le profil voisin et le camp préparé au toucher étaient conservés. Une
+expédition v6 a retrouvé les Rafales à l’embranchement. Aucune erreur
+JavaScript, ressource manquante ou requête externe pendant ces recettes.
+
+Le contrôle de compilation parcourt les imports statiques de cinq modules
+chargés pour le démarrage Android. Il vérifie le bootstrap, le profil,
+BattleScene, le dictionnaire anglais et le maintien de l’écran éveillé. Le
+bouton Retour Android et le partage de secours gardent leur chargement
+différé. Les tests ciblés vérifient aussi le cas d’une dépendance transitive
+et celui d’un module présent mais absent des imports de la page. Sur une
+copie du vrai paquet v7, le contrôle refuse un import statique de Capacitor
+ajouté à BattleScene puis au profil. Les deux paquets originaux passent.
+
+En reprise de l’audit, le budget reste à 200 000 octets par fichier
+JavaScript hors Phaser. Dans le candidat v7, le bootstrap mesure
+103 228 octets et le plus gros fichier de règles 149 755 octets.
+L’accueil attend encore le rendu. La qualification native et la
+comparaison des temps sur S24 restent à jouer avec les APK de test.
