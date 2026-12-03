@@ -132,3 +132,5 @@ export const madameGloupsEtSonJumeau = 'Madam Gulp and her twin';
 export const lesDeuxGardiensSontVaincus = 'Both guardians are beaten!';
 export const lesDeuxGardiensSontVaincusUnNouveauTableau =
   'Both guardians are beaten! A new land is waiting.';
+export const serpentsVitamines = 'Vitamin-Boosted Snakes';
+export const lesSerpentsAvancentPlusViteEtOntPlusDeVie = 'Snakes move faster and have more health.';

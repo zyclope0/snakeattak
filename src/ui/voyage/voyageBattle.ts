@@ -6,8 +6,9 @@ import * as TEXT from '../../texts/fr/voyageScreens.ts';
 /** A stage on the board: its mark, and once it is over what to say and the one way on. */
 export type StageOnBoard = {
   mark: string;
-  /** The challenge of the step, in the son's French words: the board names it, phones too. */
+  /** The challenge of the step, spoken in French when it keeps its original name. */
   defi?: string;
+  defiLocalized?: boolean;
   guardians?: string;
   outcome: { note: string; button: string } | null;
   /** What the status line says is kept; the voyage's words when absent. */
@@ -38,6 +39,8 @@ export function voyageBattle(onward: () => void): (stage: StageOnBoard | null) =
     if (!stage) return;
     refreshText(step, stage.mark);
     defi.hidden = !stage.defi;
+    if (stage.defiLocalized) defi.removeAttribute('lang');
+    else if (defi.lang !== 'fr') defi.lang = 'fr';
     defi.textContent = stage.defi ?? '';
     guardians.hidden = !stage.guardians;
     refreshText(guardians, stage.guardians ?? '');

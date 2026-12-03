@@ -14,7 +14,11 @@ import { fill } from '../texts/fill.ts';
 import { LANE_NAMES } from '../ai.ts';
 import { endlessWave } from '../endless.ts';
 import { announcedWave } from './battleState.ts';
-import { deuxGardiensParDeuxVoies, unGardienPrepareSonCrachat } from '../texts/fr/expedition.ts';
+import {
+  deuxGardiensParDeuxVoies,
+  lesSerpentsAvancentPlusViteEtOntPlusDeVie,
+  unGardienPrepareSonCrachat,
+} from '../texts/fr/expedition.ts';
 import { BRIDGE_REOPENS_WAVE } from '../expeditionFlood.ts';
 import { lePontDuHautEstRouvert, pontDuHautSousLEauRouvreVagueN } from '../texts/fr/flood.ts';
 /** Session-local observation; retain a real first hit between render frames. */
@@ -65,6 +69,8 @@ export function coachFor(session: Session, contactSeen?: boolean): BattleGuide {
         ? fill(pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE)
         : lePontDuHautEstRouvert,
     };
+  if (game.stage?.vitamins)
+    return { ...guide, forecast: lesSerpentsAvancentPlusViteEtOntPlusDeVie };
   const wave = game.endless ? endlessWave(game.kings, local) : local;
   const lanes = game.enemyLanes.map((lane) => LANE_NAMES[lane]).join(' · ');
   return { ...guide, forecast: fill(vagueNN, wave, lanes) };

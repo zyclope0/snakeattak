@@ -7,8 +7,8 @@ import type { MissionId, MissionRun } from './missions.ts';
  * version and is played with its table for good: the rules of a version never change once
  * played. New values, new version.
  */
-export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5 | 6;
-export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 6;
+export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 7;
 /** The gifts of the expedition follow the first table of gifts (boons.ts): places, levels, steps. */
 export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 
@@ -21,7 +21,8 @@ export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 export type Draw =
   | Readonly<{ missions: readonly MissionId[]; tiers: readonly CapriceTier[] }>
   | Readonly<{ defi: string }>
-  | Readonly<{ flood: 'trois-ponts' }>;
+  | Readonly<{ flood: 'trois-ponts' }>
+  | Readonly<{ vitamins: 'course' }>;
 /** One draw for each of the three forks of a tableau, in order. */
 export type ForkDraws = readonly [Draw, Draw, Draw];
 export type TableauTuning = Readonly<{
@@ -89,6 +90,11 @@ const VERSION_1: ExpeditionTuning = {
   eggCoins: 150,
   excluded: ['sonnette-petit', 'carrefour-moyen'],
 };
+const VALLEE_CALM: ForkDraws = [
+  { defi: 'refuge-createur-petit' },
+  { defi: 'course-petit' },
+  { defi: 'coquilles-petit' },
+];
 /**
  * Version 2 (decision of the parent, 21 November 2026): one fixed challenge a step, the
  * same in every expedition, from the son's caprices; the brave path has the harder one. The
@@ -106,11 +112,7 @@ const VERSION_2: ExpeditionTuning = {
   tableaux: [
     {
       first: { defi: 'refuge-petit' },
-      calm: [
-        { defi: 'refuge-createur-petit' },
-        { defi: 'course-petit' },
-        { defi: 'coquilles-petit' },
-      ],
+      calm: VALLEE_CALM,
       brave: [
         { defi: 'refuge-moyen' },
         { defi: 'sonnette-moyen' },
@@ -164,6 +166,15 @@ const VERSION_6: ExpeditionTuning = {
       : tableau,
   ),
 };
+/** The second calm fork of the Vallée trades its Rafales for Serpents Vitaminés. */
+const VERSION_7: ExpeditionTuning = {
+  ...VERSION_6,
+  tableaux: VERSION_6.tableaux.map((tableau, index) =>
+    index === 0
+      ? { ...tableau, calm: [VALLEE_CALM[0], { vitamins: 'course' }, VALLEE_CALM[2]] }
+      : tableau,
+  ),
+};
 export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTuning>> = {
   1: VERSION_1,
   2: VERSION_2,
@@ -171,4 +182,5 @@ export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTu
   4: VERSION_4,
   5: VERSION_5,
   6: VERSION_6,
+  7: VERSION_7,
 };

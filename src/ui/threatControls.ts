@@ -10,7 +10,11 @@ import { renderThreatCards, renderThreatAdvice } from './threatCards.ts';
 import { byId, make } from './dom.ts';
 import { snakeIndexDoor } from './snakeIndexDoor.ts';
 import * as TEXT from '../texts/fr/advice.ts';
-import { deuxGardiensParDeuxVoies, madameGloupsEtSonJumeau } from '../texts/fr/expedition.ts';
+import {
+  deuxGardiensParDeuxVoies,
+  lesSerpentsAvancentPlusViteEtOntPlusDeVie,
+  madameGloupsEtSonJumeau,
+} from '../texts/fr/expedition.ts';
 import { ilsPeuventPasserParLesVoies } from '../texts/fr/page.ts';
 import { fill } from '../texts/fill.ts';
 
@@ -66,7 +70,11 @@ function showThreats(game: Game, preview: WaveThreats) {
   );
   setDisplayText(
     byId('threat-route-note'),
-    twins ? deuxGardiensParDeuxVoies : ilsPeuventPasserParLesVoies,
+    twins
+      ? deuxGardiensParDeuxVoies
+      : game.stage?.vitamins
+        ? lesSerpentsAvancentPlusViteEtOntPlusDeVie
+        : ilsPeuventPasserParLesVoies,
   );
   const types = preview.entries.map((e) => e.kind);
   renderThreatCards(

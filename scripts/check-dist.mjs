@@ -58,6 +58,7 @@ async function reaches(name, seen = new Set()) {
 {
   const entry = /<script type="module"[^>]* src="\.\/assets\/([\w.-]+\.js)"/.exec(html)?.[1];
   assert.ok(entry, 'The page has a first script');
+  const entryCode = await readFile(`${root}/assets/${entry}`, 'utf8');
   const loaded = await reaches(entry);
   const heavy = [...loaded].filter((f) => f !== entry && !LIGHT.test(f));
   assert.deepEqual(heavy, [], `${entry} must not need ${heavy.join(', ')}`);
@@ -86,12 +87,21 @@ async function reaches(name, seen = new Set()) {
     assert.ok(holding.length, 'The application holds the code that hands a file over');
     const early = holding.filter((name) => loaded.has(name));
     assert.deepEqual(early, [], 'Capacitor is not loaded with the first script');
-    // Nor with the game's own code: it is asked for apart, once the game has started (the
-    // « retour » button) or when a file is asked for (the share).
-    const start = files.find((f) => /^bootstrap-[\w-]+\.js$/.test(f));
-    const game = start ? await reaches(start) : new Set();
-    const withGame = holding.filter((name) => game.has(name));
-    assert.deepEqual(withGame, [], 'Capacitor is not loaded with the game');
+    // These imports in main.ts and language.ts are awaited for the home screen or started
+    // alongside it (screenAwake). The return button and rescue sharing are asked for later.
+    // Verify the actual imports so a missing or renamed entry cannot escape the check.
+    const startupModules = ['bootstrap', 'profileAccess', 'BattleScene', 'english', 'screenAwake'];
+    const dynamicImport = /\bimport\s*\(\s*["']\.\/([\w.-]+\.js)["']\s*\)/g;
+    const splitImports = [...entryCode.matchAll(dynamicImport)].map((match) => match[1]);
+    const startup = new Set(loaded);
+    for (const name of startupModules) {
+      const prefix = new RegExp(`^${name}-[\\w-]+\\.js$`);
+      const roots = [...new Set(splitImports.filter((file) => prefix.test(file)))];
+      assert.equal(roots.length, 1, `Android entry must import exactly one ${name} chunk`);
+      await reaches(roots[0], startup);
+    }
+    const withStartup = holding.filter((name) => startup.has(name));
+    assert.deepEqual(withStartup, [], 'Capacitor is not loaded with Android startup modules');
     // The start-up rescue hands files over with all of it: Capacitor, the two plugins (found by
     // the names they register) and the question for an adult (by its answer box). None may
     // need the rules, the game or Phaser, which may be what failed. Each may load only the
@@ -113,8 +123,11 @@ async function reaches(name, seen = new Set()) {
     }
   } else assert.deepEqual(holding, [], 'The website holds none of Capacitor');
   // The windows are in that script, not in files of their own asked for at the bad moment.
-  const code = await readFile(`${root}/assets/${entry}`, 'utf8');
-  assert.match(code, /start-dialog|["'`]start["'`]/, 'The start-up window ships with the page');
+  assert.match(
+    entryCode,
+    /start-dialog|["'`]start["'`]/,
+    'The start-up window ships with the page',
+  );
   assert.ok(
     !files.some((f) => /^(rescue|trouble|failureWindow)-[\w-]+\.js$/.test(f)),
     'The failure windows are not files fetched later',

@@ -1,4 +1,5 @@
 import { REWARDS } from './rewards.ts';
+import { NO_CAPRICE } from './caprices.ts';
 import type { RewardId } from './rewards.ts';
 import { isArrayOfLength, isIntegerIn, isNumberIn, isRecord } from './plainData.ts';
 import type { Game } from './game.ts';
@@ -30,6 +31,8 @@ export type StageRules = Readonly<{
   flood?: true;
   /** The second tableau's last battle in expedition version 6. */
   doubleCrown?: true;
+  /** The calm third battle of the Vallée, introduced in expedition version 7. */
+  vitamins?: true;
   /** The bonus cards kept from the earlier stages: free allies to place, longer honey. */
   bag: readonly RewardId[];
 }>;
@@ -40,6 +43,8 @@ export const STAGE_BAG_LIMIT = 4;
 export const EXPEDITION_STAGE_VERSION = 3;
 /** One slot per guardian, taken together at the end of the final wave. */
 export const DOUBLE_CROWN_SLOTS = 2;
+/** Serpents Vitaminés uses the same life and pace modifiers as an ordinary caprice. */
+export const VITAMIN_RULES = Object.freeze({ ...NO_CAPRICE, hp: 1.1, speed: 1.18 });
 const COINS_LIMIT = 5000;
 const WARD_LIMIT = 500;
 /**
@@ -76,6 +81,11 @@ export function readStageRules(raw: unknown): StageRules | null {
         raw.doubleCrown !== true ||
         !raw.king ||
         raw.court)) ||
+    (raw.vitamins !== undefined &&
+      (raw.version !== EXPEDITION_STAGE_VERSION ||
+        raw.vitamins !== true ||
+        raw.king ||
+        raw.flood)) ||
     (raw.strength !== undefined &&
       (raw.version !== EXPEDITION_STAGE_VERSION || !isStrength(raw.strength)))
   )
@@ -90,6 +100,7 @@ export function readStageRules(raw: unknown): StageRules | null {
     ...(isStrength(raw.strength) ? { strength: Object.freeze({ ...raw.strength }) } : {}),
     ...(raw.flood === true ? { flood: true } : {}),
     ...(raw.doubleCrown === true ? { doubleCrown: true } : {}),
+    ...(raw.vitamins === true ? { vitamins: true } : {}),
   });
 }
 

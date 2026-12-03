@@ -135,3 +135,6 @@ export const madameGloupsEtSonJumeau = 'Madame Gloups et son jumeau';
 export const lesDeuxGardiensSontVaincus = 'Les deux gardiens sont vaincus !';
 export const lesDeuxGardiensSontVaincusUnNouveauTableau =
   'Les deux gardiens sont vaincus ! Un nouveau tableau t’attend.';
+export const serpentsVitamines = 'Serpents Vitaminés';
+export const lesSerpentsAvancentPlusViteEtOntPlusDeVie =
+  'Les serpents avancent plus vite et ont plus de vie.';

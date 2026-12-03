@@ -11,6 +11,7 @@ registerHooks({
 });
 const X = await import('../src/expedition.ts');
 const { kinds } = await import('../src/data.ts');
+const { Game } = await import('../src/game.ts');
 const { blocked } = await import('../src/navigation.ts');
 const { moveUnit } = await import('../src/engine/movement.ts');
 const { waveThreats } = await import('../src/ui/threatPreview.ts');
@@ -243,7 +244,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 7 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 8 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -352,10 +353,11 @@ test('seul le premier combat du Marais change et la reprise respecte la version'
 });
 
 test('Double Couronne conserve la carte et la reprise de la v5 hors du gardien du Marais', () => {
-  const current = X.startExpedition(SEED)!;
+  const current = X.readExpeditionState({ ...X.startExpedition(SEED)!, version: 6 })!;
   assert.equal(current.version, 6);
+  const doubleCrownPlan = X.expeditionPlanOf(current);
   const oldPlan = X.planExpedition(SEED, 5)!;
-  for (const [tableau, steps] of plan.tableaux.entries()) {
+  for (const [tableau, steps] of doubleCrownPlan.tableaux.entries()) {
     for (const [step, entry] of steps.entries()) {
       const before = oldPlan.tableaux[tableau][step];
       if (tableau === 1 && step === X.STEPS_PER_TABLEAU - 1) {
@@ -374,6 +376,7 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
   const { STEPS_PER_TABLEAU } = X;
   const reached = {
     ...X.startExpedition(SEED)!,
+    version: 6,
     tableau: 1,
     step: STEPS_PER_TABLEAU - 1,
     picks: Array(10).fill(0),
@@ -384,8 +387,9 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
   assert.equal(current.version, 6);
   assert.equal(older.version, 5);
   const olderPlan = X.expeditionPlanOf(older);
+  const currentPlan = X.expeditionPlanOf(current);
   const single = X.createExpeditionGame(olderPlan, older)!;
-  const pair = X.createExpeditionGame(X.expeditionPlanOf(current), current)!;
+  const pair = X.createExpeditionGame(currentPlan, current)!;
   for (const game of [single, pair]) {
     assert.ok(game.startWave());
     game.remaining = 2;
@@ -418,7 +422,7 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
   first.hp = 0;
   pair.step(1 / 30);
   assert.equal(pair.status, 'fighting');
-  assert.equal(X.winBattle(plan, current, pair), null);
+  assert.equal(X.winBattle(currentPlan, current, pair), null);
   assert.ok(pair.gold > purse);
   twin.hp = 0;
   const egg = pair.eggs[0];
@@ -435,10 +439,73 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
   pair.step(1 / 30);
   assert.equal(pair.status, 'won');
   assert.equal(X.winBattle(olderPlan, older, pair), null);
-  const next = X.winBattle(plan, current, pair);
+  const next = X.winBattle(currentPlan, current, pair);
   assert.equal(next?.tableau, 2);
   assert.equal(next.pending?.kind, 'gift');
-  assert.equal(X.winBattle(plan, next, pair), null);
+  assert.equal(X.winBattle(currentPlan, next, pair), null);
+});
+
+test('Serpents Vitaminés remplace seulement les Rafales du troisième combat tranquille', () => {
+  const fresh = X.startExpedition(SEED)!;
+  assert.equal(fresh.version, 7);
+  const old = X.planExpedition(SEED, 6)!;
+  for (const [tableau, steps] of plan.tableaux.entries()) {
+    for (const [step, entry] of steps.entries()) {
+      const before = old.tableaux[tableau][step];
+      if (tableau === 0 && step === 3) {
+        assert.ok(entry.kind === 'fork' && before.kind === 'fork');
+        assert.deepEqual(entry.brave, before.brave);
+        const { caprice, ...run } = before.calm.run;
+        assert.equal(caprice, 'course-petit');
+        assert.deepEqual(entry.calm, { ...before.calm, run, vitamins: true });
+      } else assert.deepEqual(entry, before);
+    }
+  }
+});
+
+test('les vitamines accélèrent les serpents et renforcent aussi ceux sortis des œufs', () => {
+  const atFork = {
+    ...X.startExpedition(SEED)!,
+    step: 3,
+    picks: [0, 0],
+    camp: { units: [], gold: 300, base: 100 },
+  };
+  const saved = X.readExpeditionState(JSON.parse(JSON.stringify(atFork)))!;
+  assert.equal(saved.version, 7);
+  const game = X.createExpeditionGame(plan, saved, 'calm')!;
+  const retry = X.createExpeditionGame(X.expeditionPlanOf(saved), saved, 'calm')!;
+  assert.equal(game.stage!.vitamins, true);
+  assert.equal(X.createExpeditionGame(plan, saved, 'brave')!.stage?.vitamins, undefined);
+  const old = X.readExpeditionState({ ...saved, version: 6 })!;
+  const rafales = X.createExpeditionGame(X.expeditionPlanOf(old), old, 'calm')!;
+  assert.equal(rafales.mission!.caprice, 'course-petit');
+  assert.equal(rafales.stage?.vitamins, undefined);
+
+  const { vitamins, ...stage } = game.stage!;
+  const ordinary = new Game(game.initialSeed!, undefined, game.mission!, 2, stage);
+  assert.deepEqual(game.caprice, { ...ordinary.caprice, hp: 1.1, speed: 1.18 });
+  ordinary.units = [];
+  const distances = [];
+  for (const battle of [game, ordinary, retry]) {
+    assert.ok(battle.startWave());
+    battle.eggs[0].hatchIn = 0.001;
+    battle.step(1 / 30);
+    const first = battle.enemies[0];
+    const { x, y } = first;
+    battle.step(1 / 30);
+    distances.push(Math.hypot(first.x - x, first.y - y));
+  }
+  assert.equal(game.remaining, ordinary.remaining);
+  assert.equal(game.spawnTimer, ordinary.spawnTimer);
+  assert.deepEqual(game.eggs, ordinary.eggs);
+  assert.equal(game.enemies.length, 3, 'une entrée et deux éclosions');
+  for (const [i, snake] of game.enemies.entries())
+    assert.ok(Math.abs(snake.maxHp / ordinary.enemies[i].maxHp - 1.1) < 1e-9);
+  assert.ok(Math.abs(distances[0] / distances[1] - 1.18) < 1e-9);
+  assert.deepEqual(game.enemies, retry.enemies);
+  assert.equal(distances[0], distances[2]);
+  ordinary.status = 'won';
+  assert.equal(X.winBattle(plan, saved, ordinary, 'calm'), null);
 });
 
 test('la crue bloque la traversée du haut pendant deux vagues puis rend le pont praticable', () => {

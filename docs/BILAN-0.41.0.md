@@ -371,3 +371,67 @@ Le paquet de démarrage charge le rendu Phaser en parallèle de l’interface.
 Les règles sont toujours dans leur paquet et la fenêtre de secours reste
 disponible au premier chargement. Le budget de 200 000 octets par fichier
 JavaScript hors Phaser reste utilisé pour les distributions.
+
+## Candidat — Serpents Vitaminés
+
+Le parent a confirmé le 3 décembre 2026 le principe et le Chemin Tranquille
+de la troisième étape de la Vallée des Sifflements. Dans les nouvelles
+expéditions v7, Serpents Vitaminés prend la place de Rafales de serpents.
+Le moteur applique 18 % de vitesse et 10 % de points de vie en plus par
+rapport aux serpents ordinaires, y compris ceux qui sortent des œufs.
+Le même tirage fixe le terrain, l’assaut, les nids et le combat. Les
+versions v1 à v6 relisent leur plan et le Chemin des Braves garde son tirage.
+
+Les deux chemins restent visibles côte à côte. Le défi est nommé sur la
+carte et sur le plateau. Dangers explique l’effet dans les deux langues.
+Les figurines et le décor existants gardent leur matière et leur silhouette.
+
+Quarante graines par profil ont été jouées jusqu’à l’embranchement. Chacun
+des 120 camps a joué les trois variantes. Les 360 combats se terminent en
+victoire. Le cristal reste à 100 % sur les deux chemins tranquilles.
+
+| Profil   | Alliés perdus avec les Rafales v6 | Alliés perdus avec Vitaminés v7 | Alliés perdus côté Braves |
+| -------- | --------------------------------: | ------------------------------: | ------------------------: |
+| Expert   |                              1,20 |                            1,98 |                      9,85 |
+| Moyen    |                              2,35 |                            3,88 |                     14,35 |
+| Apprenti |                              2,48 |                            3,45 |                     14,30 |
+
+Les 120 reprises v7 reproduisent l’empreinte finale. Les 120 reprises v6
+reproduisent celle du candidat Double Couronne. Les plans v1 à v6 restent
+identiques sur les 40 graines. Le conseil retient le réglage du candidat.
+La recette familiale permettra d’observer si l’enfant repère le changement
+de rythme et adapte le placement de ses renforts.
+
+Les 1 132 tests de `npm run verify` passent. La recette ciblée du site
+construit vérifie les deux cartes, la consigne et Dangers à 780 × 360,
+812 × 375 et 1280 × 800, ainsi qu’une reprise v6. En petit paysage, le
+bouton reste à côté de son défi et le pied de panneau est visible. Le
+build Android respecte le budget de démarrage. Le S24 physique reste à
+essayer en famille.
+
+## Qualification Android — Double Couronne et Serpents Vitaminés
+
+Les APK debug des commits `5dc65981` et `e88684b2` contiennent exactement
+les fichiers WebView joués en Chromium hors ligne. La première recette a
+joué les trois vagues de Double Couronne avec un camp de test, vu le
+décompte passer de deux à un et poursuivi vers un seul cadeau. La seconde
+a ouvert Serpents Vitaminés dans une nouvelle v7 et joué sa première vague.
+Lors du passage du paquet v6 au paquet v7 à la même origine, le profil actif,
+le profil voisin et le camp préparé au toucher étaient conservés. Une
+expédition v6 a retrouvé les Rafales à l’embranchement. Aucune erreur
+JavaScript, ressource manquante ou requête externe pendant ces recettes.
+
+Le contrôle de compilation parcourt les imports statiques de cinq modules
+chargés pour le démarrage Android. Il vérifie le bootstrap, le profil,
+BattleScene, le dictionnaire anglais et le maintien de l’écran éveillé. Le
+bouton Retour Android et le partage de secours gardent leur chargement
+différé. Les tests ciblés vérifient aussi le cas d’une dépendance transitive
+et celui d’un module présent mais absent des imports de la page. Sur une
+copie du vrai paquet v7, le contrôle refuse un import statique de Capacitor
+ajouté à BattleScene puis au profil. Les deux paquets originaux passent.
+
+En reprise de l’audit, le budget reste à 200 000 octets par fichier
+JavaScript hors Phaser. Dans le candidat v7, le bootstrap mesure
+103 228 octets et le plus gros fichier de règles 149 755 octets.
+L’accueil attend encore le rendu. La qualification native et la
+comparaison des temps sur S24 restent à jouer avec les APK de test.
