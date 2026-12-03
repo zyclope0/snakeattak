@@ -82,6 +82,10 @@ async function pageAt(width, height, raw) {
   await p.locator('#home-caprice-album').waitFor({ state: 'visible' });
   return p;
 }
+async function openAlbum(page) {
+  await page.locator('#home-caprice-album').click();
+  await page.locator('#caprice-album-dialog[open]').waitFor();
+}
 async function capture(p, name) {
   measurements.push({
     name,
@@ -244,7 +248,7 @@ try {
     ]) {
       const p = await pageAt(w, h);
       await capture(p, `before-home-${w}x${h}`);
-      await p.locator('#home-caprice-album').click();
+      await openAlbum(p);
       await capture(p, `before-album-${w}x${h}`);
       await p.close();
     }
@@ -293,6 +297,7 @@ try {
     await leaveBattle(p);
     await showHomePage(p, 'missions');
     await p.locator('#home-play').click();
+    await p.locator('#mission-dialog[open]').waitFor();
     check(await p.locator('#mission-dialog').isVisible(), 'Missions page opens preparation');
     const prepared = JSON.parse(await p.locator('#mission-dialog').getAttribute('data-run'));
     check(
@@ -353,7 +358,7 @@ try {
       'favorites pages disjoint',
     );
     await p.locator('#home-back').click();
-    await p.locator('#home-caprice-album').click();
+    await openAlbum(p);
     check(
       (await p
         .locator(
@@ -407,7 +412,7 @@ try {
     await p.close();
   }
   const p = await pageAt(780, 360, family());
-  await p.locator('#home-caprice-album').click();
+  await openAlbum(p);
   await p.locator('#caprice-album-next').click();
   check(
     await p.locator('#caprice-album-profile').isVisible(),
@@ -424,7 +429,7 @@ try {
   await p.locator('#caprice-album-close').click();
   await chooseLanguage(p, 'en');
   await p.waitForFunction(() => document.documentElement.lang === 'en');
-  await p.locator('#home-caprice-album').click();
+  await openAlbum(p);
   assert.deepEqual(await p.locator('[data-sticker]:visible [lang="fr"]').allTextContents(), leaves);
   checks++;
   check(
@@ -530,7 +535,7 @@ try {
       document.documentElement.style.setProperty(`--safe-area-inset-${side}`, `${value}px`);
   }, safeAreas);
   checkClearing(check, await clearingState(realSafe, safeAreas), 'home 780×360 with safe areas');
-  await realSafe.locator('#home-caprice-album').click();
+  await openAlbum(realSafe);
   check(
     await realSafe.locator('[data-sticker]:visible').evaluateAll((ns) =>
       ns.every((n) => {
@@ -560,7 +565,7 @@ try {
   );
   // The smallest phone with its safe areas: the whole first screen, not the wheel alone.
   checkClearing(check, await clearingState(safe, safeAreas), 'home 568×320 with safe areas');
-  await safe.locator('#home-caprice-album').click();
+  await openAlbum(safe);
   const closeBox = await safe.locator('#caprice-album-close').boundingBox();
   check(closeBox.y >= 24 && closeBox.x + closeBox.width <= 536, 'album exit respects safe areas');
   await capture(safe, 'after-album-safe-568x320');
@@ -714,7 +719,7 @@ try {
       frame.right <= w - (insets?.right ?? 0) + 1 &&
       frame.bottom <= h - (insets?.bottom ?? 0) + 1;
     const phone = await openAt(w, h, insets);
-    await phone.locator('#home-caprice-album').click();
+    await openAlbum(phone);
     let state = await dialogState(phone, '#caprice-album-dialog');
     check(state.stickers === 6, `six stickers in view at ${where}: ${JSON.stringify(state)}`);
     check(inSafeArea(state.frame) && !state.small.length, `sticker book whole at ${where}`);
@@ -731,7 +736,7 @@ try {
     await phone.locator('#caprice-album-close').click();
     // A family that already had two books keeps its choice: everything must still fit.
     const several = await openAt(w, h, insets, family());
-    await several.locator('#home-caprice-album').click();
+    await openAlbum(several);
     state = await dialogState(several, '#caprice-album-dialog');
     check(
       state.stickers === 6 && state.hint === 1 && state.choice === 1,

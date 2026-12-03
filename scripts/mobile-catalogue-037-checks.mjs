@@ -29,6 +29,7 @@ export async function checkCatalogue({ browser, url, check, reachable, capture, 
       await chooseLanguage(p, language);
       await showHomePage(p, 'missions');
       await p.locator('[data-mission-card="sonnette"]').click();
+      await p.locator('#mission-dialog[open]').waitFor();
       const retained = await p.evaluate(() => JSON.stringify(window.capricesFixture.session.game));
       const previewRun = JSON.parse(await p.locator('#mission-dialog').getAttribute('data-run'));
       check(

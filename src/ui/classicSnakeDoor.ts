@@ -1,6 +1,6 @@
 import { setAttribute, setText } from '../i18n/dom.ts';
 import { APPLES_TO_UNLOCK } from '../apples.ts';
-import { byId, make } from './dom.ts';
+import { byId, dialogOpen, make } from './dom.ts';
 import type { ClassicSnakePorts } from './classicSnake/classicSnakeBattle.ts';
 import * as TEXT from '../texts/fr/home.ts';
 import { fill } from '../texts/fill.ts';
@@ -34,7 +34,7 @@ export function bindClassicSnakeDoor(found: () => number, ports: ClassicSnakePor
         // After a touch that failed, the button says its own name again.
         delete door.dataset.failed;
         setText(name, TEXT.classicSnake);
-        start();
+        if (door.getClientRects().length && !dialogOpen()) start();
       },
       () => {
         // The package or a picture did not arrive (a web page without network nor cache). A

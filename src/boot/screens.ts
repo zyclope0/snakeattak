@@ -7,10 +7,13 @@ import { byId, setBoardLoading } from '../ui/dom.ts';
  */
 export function createScreens(watchKeeping: () => void) {
   let phaser: Phaser.Game | undefined;
+  let resize: (() => void) | undefined;
   return {
-    attach(game: Phaser.Game) {
+    attach(game: Phaser.Game, invalidate: () => void) {
       phaser = game;
+      resize = invalidate;
     },
+    onBoardMoved: () => resize?.(),
     /** The home or the board. The scene sleeps at home and wakes with fresh bounds. */
     show(home: boolean) {
       byId('home-screen').hidden = !home;
@@ -22,7 +25,7 @@ export function createScreens(watchKeeping: () => void) {
       // Both screens share a document: never inherit the map/menu scroll in battle.
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       requestAnimationFrame(() => {
-        if (!phaser) return;
+        if (!phaser || byId('app').hidden !== home) return;
         if (home && phaser.scene.keys.Battle && phaser.scene.isActive('Battle'))
           phaser.scene.sleep('Battle');
         if (!home) {

@@ -15,7 +15,7 @@ import { missionJourney } from './missionJourney.ts';
 import { missionCard, showJourney } from './missionJourneyView.ts';
 import { missionStickers, stickerGoal } from './stickerGoals.ts';
 import type { StickerEarned } from './stickerGoals.ts';
-import { byId } from './dom.ts';
+import { byId, dialogOpen } from './dom.ts';
 import * as TEXT from '../texts/fr/missionScreens.ts';
 import { fill } from '../texts/fill.ts';
 
@@ -40,21 +40,40 @@ export function bindExpeditions(
   albums?: AlbumsController,
 ) {
   const allowed = (run: MissionRun) => launchAllowed(progress, run);
+  const home = byId('home-screen');
+  let latestDraft = 0;
+  /** Wait for this request while the player is on the same screen and game. */
+  function withDraft(use: (ready: Draft) => void, where = 'home-next-mission') {
+    const request = ++latestDraft;
+    const { screen, game } = session;
+    const page = home.dataset.page;
+    const current = () =>
+      request === latestDraft &&
+      session.screen === screen &&
+      session.game === game &&
+      home.dataset.page === page;
+    void loadDraft().then(
+      (ready) => {
+        if (current() && !dialogOpen()) use(ready);
+      },
+      () => {
+        if (current()) setDisplayText(byId(where), TEXT.missionsIndisponibles);
+      },
+    );
+  }
   /**
    * The form of a departure code, on the parents' page, works before the preparation window
    * has arrived: a mission code waits for the window, a classic code never needs it.
    */
   const departures = bindDepartureControls(session, {
     unlocked: allowed,
-    previewMission: (run) =>
-      void withDraft(loadDraft, (ready) => ready.show(run), 'departure-message'),
+    previewMission: (run) => withDraft((ready) => ready.show(run), 'departure-message'),
     launchClassic: actions.launchClassic,
   });
   const loadDraft = missionDraftLoader(progress, actions, departures, albums);
-  const prepare = (id: MissionId) =>
-    void withDraft(loadDraft, (ready) => ready.show(freshRun(progress, id)));
+  const prepare = (id: MissionId) => withDraft((ready) => ready.show(freshRun(progress, id)));
   const prepareCaprices = (id: MissionId) =>
-    void withDraft(loadDraft, (ready) => ready.showCaprices(freshRun(progress, id)));
+    withDraft((ready) => ready.showCaprices(freshRun(progress, id)));
 
   // Stickers are read from the book a new game would fill and, after a game, from the book
   // that game fills. Both are the same book unless an old save holds several.
@@ -97,16 +116,13 @@ export function bindExpeditions(
     byId('mission-continue').hidden = !actions.canResume();
     refreshOutcome();
   };
-  // Asked for once the home is drawn, not before: the first screen never waits for it.
-  setTimeout(() => void loadDraft().catch(() => undefined), 0);
   return Object.assign(refresh, { playNow, playLabel, resume: actions.resume });
 }
 
 /**
- * The preparation window comes in a package of its own, asked for as soon as the home is
- * drawn: the first screen does not wait for it, and it is there by the first tap. If it
- * did not arrive, the next tap asks again; a browser keeps a module that failed once, so the
- * words say to reload the page (`missionsIndisponibles`).
+ * The preparation window comes in a package of its own. A tap that opens it or a mission
+ * departure code asks for it. If it did not arrive, the next tap asks again; a browser keeps a
+ * module that failed once, so the words say to reload the page (`missionsIndisponibles`).
  */
 function missionDraftLoader(
   progress: Progress,
@@ -123,15 +139,6 @@ function missionDraftLoader(
         throw error;
       },
     ));
-}
-
-/** `where`: the line that says it when the window did not arrive. */
-function withDraft(
-  load: () => Promise<Draft>,
-  use: (ready: Draft) => void,
-  where = 'home-next-mission',
-) {
-  return load().then(use, () => setDisplayText(byId(where), TEXT.missionsIndisponibles));
 }
 
 /** A new draw of a mission; its last departure tells which draw not to repeat. */
