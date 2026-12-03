@@ -26,6 +26,8 @@ export type Battle = Readonly<{
   court: boolean;
   kingHp: number;
   flood?: true;
+  doubleCrown?: true;
+  vitamins?: true;
 }>;
 /** One step of a tableau: a battle, a choice of two battles, or a choice of two halts. */
 export type Step =
@@ -67,7 +69,8 @@ function drawBattle(
   if ('defi' in draw && !fixed) throw new RangeError(draw.defi);
   const drawn = 'missions' in draw ? draw : null;
   const flood = 'flood' in draw ? draw.flood : null;
-  const missionId = flood ?? fixed?.missionId ?? pickOne(random, drawn!.missions);
+  const vitamins = 'vitamins' in draw ? draw.vitamins : null;
+  const missionId = flood ?? vitamins ?? fixed?.missionId ?? pickOne(random, drawn!.missions);
   const setup = missionSetup(Math.floor(random() * MISSION_SETUPS));
   const fightSeed = Math.floor(random() * SEED_RANGE);
   const caprices = drawn
@@ -75,7 +78,10 @@ function drawBattle(
         (c) => drawn.tiers.includes(c.tier) && !tuning.excluded.includes(c.id) && !c.rules.king,
       )
     : [];
-  const caprice = fixed ?? (caprices.length ? pickOne(random, caprices) : null);
+  const doubleCrown = guardian?.doubleCrown;
+  const caprice = doubleCrown
+    ? null
+    : (fixed ?? (caprices.length ? pickOne(random, caprices) : null));
   const run = readMissionRun({
     missionId,
     balance: 2,
@@ -92,6 +98,8 @@ function drawBattle(
     court: guardian?.court ?? false,
     kingHp: guardian?.kingHp ?? 1,
     ...(flood ? { flood: true } : {}),
+    ...(doubleCrown ? { doubleCrown } : {}),
+    ...(vitamins ? { vitamins: true } : {}),
   });
 }
 

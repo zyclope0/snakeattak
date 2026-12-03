@@ -45,7 +45,7 @@ import {
 import type { BalanceRevision, LateEggRule } from './balanceRevision.ts';
 import { capriceBudget, capriceRules } from './caprices.ts';
 import type { CapriceRules } from './caprices.ts';
-import { openStage, readStageRules } from './voyageRules.ts';
+import { openStage, readStageRules, VITAMIN_RULES } from './voyageRules.ts';
 import type { StageRules } from './voyageRules.ts';
 import type { Entity, Egg, Effect } from './engine/state.ts';
 import { addAlly, distance } from './engine/state.ts';
@@ -129,7 +129,7 @@ export class Game {
   /** Sortes d'alliés recrutées pendant une mission à caprice « copains ». */
   readonly #capriceKinds = new Set<Kind>();
   get caprice(): CapriceRules {
-    return capriceRules(this.mission);
+    return this.#stage?.vitamins ? VITAMIN_RULES : capriceRules(this.mission);
   }
   /**
    * The words a battle of its own kind ends with (Classic Snake, `hiddenBoss.ts`), or null: the
@@ -208,6 +208,10 @@ export class Game {
     if (stage !== undefined && (!this.#stage || this.mission?.balance !== 2))
       throw new RangeError(TEXT.expeditionInvalide);
     if (this.#stage?.flood && (this.mission?.missionId !== 'trois-ponts' || this.mission.caprice))
+      throw new RangeError(TEXT.expeditionInvalide);
+    if (this.#stage?.doubleCrown && this.mission?.caprice)
+      throw new RangeError(TEXT.expeditionInvalide);
+    if (this.#stage?.vitamins && (this.mission?.missionId !== 'course' || this.mission.caprice))
       throw new RangeError(TEXT.expeditionInvalide);
     const revision = this.mission?.balance ?? 1;
     // An expedition names its own revision; the third one only exists in the great adventure.

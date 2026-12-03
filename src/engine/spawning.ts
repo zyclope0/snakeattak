@@ -24,6 +24,7 @@ import { DEN_EXIT_X } from './field.ts';
 import { pickLane } from './movement.ts';
 import type { Game } from '../game.ts';
 import type { LateEggRule } from '../balanceRevision.ts';
+import { DOUBLE_CROWN_SLOTS } from '../voyageRules.ts';
 import * as TEXT from '../texts/fr/battle.ts';
 
 /** On even waves, one snake in three is a sturdier one. */
@@ -63,24 +64,27 @@ export function spawnNext(game: Game, dt: number) {
     : null;
   const stats = game.strengthen(plan?.stats ?? waveStats(game.snakeWave));
   const withCourt = kingBringsCourt(game);
-  const boss = isKingSlot(game, withCourt);
+  const twins =
+    game.stage?.doubleCrown &&
+    game.wave === game.totalWaves &&
+    game.remaining === DOUBLE_CROWN_SLOTS;
+  const boss = twins || isKingSlot(game, withCourt);
   const index = Math.max(0, stats.count - game.remaining);
   const variant = slotVariant(game, plan, index, boss);
   const lane = chooseEntryLane(game, index, boss, variant === 'flying');
-  const entry = spawnSnake(
-    game,
-    DEN_EXIT_X,
-    LANES[lane],
-    lane,
-    stats.hp * game.caprice.hp * slotHpFactor(game, boss),
-    boss,
-    variant,
-  );
+  const hp =
+    (stats.hp * game.caprice.hp * slotHpFactor(game, boss)) / (twins ? DOUBLE_CROWN_SLOTS : 1);
+  const entry = spawnSnake(game, DEN_EXIT_X, LANES[lane], lane, hp, boss, variant);
   if (!boss) hardenShell(game, entry, index);
   if (withCourt) {
     spawnCourt(game, entry, stats.hp * game.caprice.hp);
     game.remaining = 0;
     game.message = TEXT.leRoiArriveAvecSaGardeEtUnSoigneur;
+  } else if (twins) {
+    const otherLanes = game.enemyLanes.filter((other) => other !== lane);
+    const other = pickLane(game, true, undefined, undefined, false, otherLanes);
+    spawnSnake(game, DEN_EXIT_X, LANES[other], other, hp, true).expeditionTwin = true;
+    game.remaining = 0;
   } else game.remaining--;
   game.spawnTimer = plan
     ? plan.cadence[index % plan.cadence.length] * game.caprice.cadence

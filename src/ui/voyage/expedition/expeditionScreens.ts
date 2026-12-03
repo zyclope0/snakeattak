@@ -44,6 +44,8 @@ import {
 } from './expeditionWords.ts';
 import * as TEXT from '../../../texts/fr/expedition.ts';
 import { lesPontsMouilles } from '../../../texts/fr/flood.ts';
+import { copy } from '../../../i18n/copy.ts';
+import { fill } from '../../../texts/fill.ts';
 
 /** A battle put on the board: the expedition it was opened from, and how it ended. */
 type Playing = {
@@ -167,12 +169,24 @@ function battleOnBoard(screen: Screen): StageOnBoard | null {
   const live = screen.playing?.game === session.game ? screen.playing : null;
   if (!live) return null;
   if (!live.outcome && battleOver(live.game)) live.outcome = record(screen, live);
+  const { stage } = live.game;
+  const count =
+    stage?.doubleCrown && live.game.status === 'fighting'
+      ? live.game.enemies.filter((enemy) => enemy.boss && enemy.hp > 0).length
+      : 0;
   return session.screen === 'battle'
     ? {
         mark: battleMark(live.state),
-        defi: live.game.stage?.flood
-          ? lesPontsMouilles
-          : capriceById(live.game.mission?.caprice)?.name,
+        defi: stage?.doubleCrown
+          ? copy(TEXT.doubleCouronne)
+          : stage?.flood
+            ? lesPontsMouilles
+            : stage?.vitamins
+              ? copy(TEXT.serpentsVitamines)
+              : capriceById(live.game.mission?.caprice)?.name,
+        defiLocalized: stage?.doubleCrown || stage?.vitamins,
+        guardians:
+          count > 1 ? fill(TEXT.nGardiens, count) : count === 1 ? TEXT.unGardienReste : undefined,
         outcome: live.outcome,
         kept: keptLine(screen.saved),
       }

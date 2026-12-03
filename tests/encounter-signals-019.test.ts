@@ -83,6 +83,34 @@ test('0.19 : le crachat complète la vraie cible de BossSignals sans nouveau min
   assert.equal(read(game)?.shot, null);
 });
 
+test('le signal de tir donne la priorité au gardien qui vise le plus tôt', () => {
+  const game = new Game(19);
+  game.wave = 11;
+  game.startWave();
+  game.remaining = 1;
+  game.eggs = [];
+  game.step(1 / 30);
+  const first = game.enemies.find((enemy) => enemy.boss)!;
+  const second = structuredClone(first);
+  second.id += 1;
+  Object.assign(first.bossState!, { windup: 1.4, targetX: 900, targetY: 324 });
+  Object.assign(second.bossState!, { windup: 0.6, targetX: 670, targetY: 180 });
+  game.enemies = [first, second];
+
+  assert.deepEqual(read(game)?.shot, {
+    x: 670,
+    y: 180,
+    radius: game.tuning.bossShotRadius,
+    remaining: 0.6,
+    label: 'Crachat ici · 1 s',
+  });
+  second.bossState!.windup = first.bossState!.windup;
+  assert.equal(read(game)?.shot?.x, 900);
+  second.bossState!.windup = 0.6;
+  second.hp = 0;
+  assert.equal(read(game)?.shot?.x, 900);
+});
+
 test('0.19 : pause, fin et redémarrage ne laissent aucun signal périmé', () => {
   const game = fighting();
   game.eggs[0].hatchIn = 2;

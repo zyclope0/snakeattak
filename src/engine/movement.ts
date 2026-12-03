@@ -30,6 +30,7 @@ export function pickLane(
   at?: Point,
   previousLane?: number,
   airborne = false,
+  allowed = game.enemyLanes,
 ) {
   const decision = decideTemptation(
     laneDefense(airborne ? game.units.filter((u) => canHitFlying(u.kind)) : game.units),
@@ -37,7 +38,7 @@ export function pickLane(
     nextRandom(game),
     game.feast?.flavor === 'lure' ? game.feast.lane : null,
     boss,
-    game.enemyLanes,
+    allowed,
   );
   if (decision.tempted && at) {
     addEffect(game, at, { x: at.x, y: LANES[decision.lane] }, 'honey');

@@ -24,6 +24,7 @@ import { enemyPace, damageAlly } from './damage.ts';
 import { updateCourt, updateBossShot, shooterRank } from './court.ts';
 import type { Game } from '../game.ts';
 import * as TEXT from '../texts/fr/battle.ts';
+import { unGardienAPonduUnOeuf } from '../texts/fr/expedition.ts';
 import { fill } from '../texts/fill.ts';
 import { LANE_COUNT } from '../gameConstants.ts';
 
@@ -105,7 +106,7 @@ function brood(game: Game, king: Entity, dt: number) {
     count: 2,
   });
   king.broodCool = ROYAL_EGG_INTERVAL;
-  game.message = TEXT.kingSnakeAPonduUnNouvelOeuf;
+  game.message = game.stage?.doubleCrown ? unGardienAPonduUnOeuf : TEXT.kingSnakeAPonduUnNouvelOeuf;
 }
 /** The ally within reach to bite: the nearest, except that spitters aim at shooters first. */
 function biteTarget(game: Game, e: Entity): Entity | undefined {

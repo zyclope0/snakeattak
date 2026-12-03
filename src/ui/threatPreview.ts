@@ -10,6 +10,7 @@ import { variantFor, waveEggCount, TOTAL_WAVES } from '../waves.ts';
 import { flyingVariant } from '../flying.ts';
 import { activeEnemyLanes } from '../tutorial.ts';
 import { playedWave } from '../endless.ts';
+import { DOUBLE_CROWN_SLOTS } from '../voyageRules.ts';
 import { missionById, missionWave } from '../missions.ts';
 import type { MissionRun } from '../missions.ts';
 import * as TEXT from '../texts/fr/advice.ts';
@@ -145,6 +146,8 @@ function missionWaveKinds(
 ): ThreatKind[] {
   const invited = capriceRules(game.mission).king || !!game.stage?.king;
   const crowned = invited && local === game.totalWaves;
+  if (crowned && game.stage?.doubleCrown)
+    return [...composition.slice(0, -DOUBLE_CROWN_SLOTS), 'king', 'king'];
   if (crowned && game.stage?.court) {
     const before = composition.slice(0, Math.max(0, composition.length - COURT_SLOTS));
     return [...before, 'king', ...BOSS_COURT.map((member) => member.variant)];

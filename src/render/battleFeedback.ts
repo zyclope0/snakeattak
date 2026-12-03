@@ -164,7 +164,7 @@ export class BattleFeedback {
   /** The king's name, his gauge at the top of the board, and the marks under him. */
   private drawBoss(p: Presentation, game: Game, reduced: boolean) {
     const g = this.graphics;
-    const boss = game.enemies.find((e) => e.boss && e.hp > 0);
+    const boss = game.stage?.doubleCrown ? undefined : game.enemies.find((e) => e.boss && e.hp > 0);
     this.bossLabel.setVisible(!!boss);
     if (!boss) return;
     // The name keeps its top edge; the gauge goes down by what the name grew.

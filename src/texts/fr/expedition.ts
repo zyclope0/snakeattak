@@ -122,3 +122,19 @@ export const continuerLExpedition = 'Continuer l’expédition';
 export const rienNEstPerduRejoueCetteEtape =
   'Rien n’est perdu : rejoue cette étape depuis l’expédition.';
 export const revenirALExpedition = 'Revenir à l’expédition';
+export const doubleCouronne = 'Double Couronne';
+export const deuxGardiensALaDerniereVague = 'Deux gardiens à la dernière vague';
+export const deuxGardiensParDeuxVoies = 'Deux gardiens arrivent par deux voies !';
+export const unGardienPrepareSonCrachat = 'Un gardien prépare son crachat';
+export const unGardienAPonduUnOeuf = 'Un gardien a pondu un nouvel œuf !';
+export const siUnGardienAtteintLeCristal =
+  'Si un gardien atteint le cristal, la partie est perdue.';
+export const nGardiens = '{0} gardiens';
+export const unGardienReste = '1 gardien reste';
+export const madameGloupsEtSonJumeau = 'Madame Gloups et son jumeau';
+export const lesDeuxGardiensSontVaincus = 'Les deux gardiens sont vaincus !';
+export const lesDeuxGardiensSontVaincusUnNouveauTableau =
+  'Les deux gardiens sont vaincus ! Un nouveau tableau t’attend.';
+export const serpentsVitamines = 'Serpents Vitaminés';
+export const lesSerpentsAvancentPlusViteEtOntPlusDeVie =
+  'Les serpents avancent plus vite et ont plus de vie.';

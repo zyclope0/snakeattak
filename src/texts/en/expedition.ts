@@ -119,3 +119,18 @@ export const continuerLExpedition = 'Continue the expedition';
 export const rienNEstPerduRejoueCetteEtape =
   'Nothing is lost: play this stage again from the expedition.';
 export const revenirALExpedition = 'Back to the expedition';
+export const doubleCouronne = 'Double Crown';
+export const deuxGardiensALaDerniereVague = 'Two guardians in the final wave';
+export const deuxGardiensParDeuxVoies = 'Two guardians are coming down two lanes!';
+export const unGardienPrepareSonCrachat = 'A guardian is getting ready to spit';
+export const unGardienAPonduUnOeuf = 'A guardian has laid a new egg!';
+export const siUnGardienAtteintLeCristal =
+  'If either guardian reaches the crystal, the battle is lost.';
+export const nGardiens = '{0} guardians';
+export const unGardienReste = '1 guardian left';
+export const madameGloupsEtSonJumeau = 'Madam Gulp and her twin';
+export const lesDeuxGardiensSontVaincus = 'Both guardians are beaten!';
+export const lesDeuxGardiensSontVaincusUnNouveauTableau =
+  'Both guardians are beaten! A new land is waiting.';
+export const serpentsVitamines = 'Vitamin-Boosted Snakes';
+export const lesSerpentsAvancentPlusViteEtOntPlusDeVie = 'Snakes move faster and have more health.';

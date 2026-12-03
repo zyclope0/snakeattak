@@ -142,7 +142,7 @@ function showMedicalStock(game: Game) {
 }
 
 function showKing(game: Game) {
-  const king = game.enemies.find((e) => e.boss && e.hp > 0);
+  const king = game.stage?.doubleCrown ? undefined : game.enemies.find((e) => e.boss && e.hp > 0);
   const readout = king ? bossReadout(king, game.tuning) : null;
   byId('boss-status').hidden = !readout;
   if (!readout) return;

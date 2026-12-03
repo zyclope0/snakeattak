@@ -50,6 +50,7 @@ export function encounterReadout(game: Readonly<Game>): EncounterReadout {
     const shot = bossReadout(boss, game.tuning)?.shot;
     if (!shot) continue;
     const remaining = boss.bossState!.windup;
+    if (result.shot && remaining >= result.shot.remaining) continue;
     result.shot = {
       x: shot.x,
       y: shot.y,
@@ -57,7 +58,6 @@ export function encounterReadout(game: Readonly<Game>): EncounterReadout {
       remaining,
       label: fill(TEXT.crachatIciNS, Math.ceil(remaining)),
     };
-    break;
   }
   return result;
 }

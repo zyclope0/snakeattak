@@ -4,7 +4,7 @@ import { missionById } from '../missions.ts';
 import { isMilestone } from '../rewards.ts';
 import type { Milestone } from '../rewards.ts';
 import { CRYSTAL_MAX, TOTAL_WAVES, WAVES_PER_CHAPTER } from '../gameConstants.ts';
-import { EXPEDITION_STAGE_VERSION } from '../voyageRules.ts';
+import { DOUBLE_CROWN_SLOTS, EXPEDITION_STAGE_VERSION } from '../voyageRules.ts';
 import { addEffect } from './state.ts';
 import { normalizeCamp } from './camp.ts';
 import { climbOut } from './swim.ts';
@@ -23,6 +23,7 @@ export function collectFallen(game: Game) {
     // A snake that reached the crystal has maxHp 0: it pays nothing.
     if (e.hp <= 0 && e.maxHp > 0) {
       game.gold += e.boss ? KING_BOUNTY : SNAKE_BOUNTY;
+      if (e.boss && game.stage?.doubleCrown) game.gold -= KING_BOUNTY / DOUBLE_CROWN_SLOTS;
       game.kills++;
       addEffect(game, e, e, 'gold');
     }

@@ -640,10 +640,12 @@
   pointer-events: none;
 }
 /* Le défi de l'étape suit le repère, en français : sur téléphone, le titre du plateau se cache. */
-#voyage-mark-defi::before {
+#voyage-mark-defi::before,
+#voyage-mark-guardians::before {
   content: ' · ';
 }
-#voyage-mark-defi[hidden] {
+#voyage-mark-defi[hidden],
+#voyage-mark-guardians[hidden] {
   display: none;
 }
 #voyage-result[hidden] {

@@ -42,6 +42,10 @@ const GUARDIAN_BEATEN_ONWARD = [
   TEXT.capitaineZigzagEstVaincuUnNouveauTableau,
   TEXT.madameGloupsEstVaincueUnNouveauTableau,
 ] as const;
+
+const beatTwoGuardians = (state: ExpeditionState) =>
+  state.step === 0 && !!tuningOf(state).tableaux[state.tableau - 1]?.guardian.doubleCrown;
+
 export const PATH_NAMES: Record<Path, string> = {
   calm: TEXT.leCheminTranquille,
   brave: TEXT.leCheminDesBraves,
@@ -70,7 +74,11 @@ export function expeditionHeading(state: ExpeditionState): { title: string; step
   if (phase === 'roulotte') return { title: TEXT.laRoulotteDeMamiePistache, step: '' };
   if (phase === 'gift') {
     // A guardian has just fallen when the gift opens a new tableau.
-    const title = state.step === 0 ? GUARDIAN_BEATEN[state.tableau - 1] : TEXT.etapeGagnee;
+    const title = beatTwoGuardians(state)
+      ? TEXT.lesDeuxGardiensSontVaincus
+      : state.step === 0
+        ? GUARDIAN_BEATEN[state.tableau - 1]
+        : TEXT.etapeGagnee;
     return { title, step: '' };
   }
   const step =
@@ -155,7 +163,11 @@ export function roadColumns(state: ExpeditionState): RoadStop[][] {
         kind: king ? 'guardian' : 'battle',
         mission,
         state: stop,
-        name: king ? fill(TEXT.leGardienN, GUARDIAN_NAMES[state.tableau]) : number,
+        name: step.battle.doubleCrown
+          ? TEXT.madameGloupsEtSonJumeau
+          : king
+            ? fill(TEXT.leGardienN, GUARDIAN_NAMES[state.tableau])
+            : number,
         detail: '',
         said: MISSION_SAID[stop],
       },
@@ -257,8 +269,9 @@ export function battleOutcome(after: ExpeditionState | null | 'unsaved'): {
       note: fill(TEXT.nEstVaincuTuAsFiniLaGrandeExpedition, GUARDIAN_NAMES.at(-1)!),
       button: TEXT.continuerLExpedition,
     };
-  const note =
-    after.step === 0
+  const note = beatTwoGuardians(after)
+    ? TEXT.lesDeuxGardiensSontVaincusUnNouveauTableau
+    : after.step === 0
       ? GUARDIAN_BEATEN_ONWARD[after.tableau - 1]
       : TEXT.tonCampTeSuitALEtapeSuivante;
   return { note, button: TEXT.continuerLExpedition };
