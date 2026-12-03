@@ -11,13 +11,21 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 
 | Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `6fd42187` (PR 176), avec 1 127 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46988239976).                                                                                            |
-| Site public              | **0.41.0**, commit `31e70430` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46749281856). Le site est sans publicité.           |
+| Code et CI               | `main` à `733319c1` (PR 177 à 179), avec 1 140 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/47138442753).                                                                                      |
+| Site public              | **0.41.0**, commit `733319c1` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/47143167365). Le site est sans publicité.           |
 | Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
 
-## Qualification Android des candidats
+## Audit du démarrage Android
+
+Le lot de démarrage prépare un accueil utilisable pendant que le rendu reste
+en attente du premier combat. Le contrôle du paquet protège cette séparation
+et mesure les dépendances du menu et du premier plateau. Le
+[bilan](BILAN-0.41.0.md#audit-du-démarrage-android) donne la comparaison et
+consigne les recommandations restantes.
+
+## Qualification Android de Double Couronne et Serpents Vitaminés
 
 Les APK de test Double Couronne et Serpents Vitaminés sont qualifiés dans
 Chromium hors ligne avec les fichiers réellement embarqués. La mise à jour

@@ -435,3 +435,63 @@ JavaScript hors Phaser. Dans le candidat v7, le bootstrap mesure
 103 228 octets et le plus gros fichier de règles 149 755 octets.
 L’accueil attend encore le rendu. La qualification native et la
 comparaison des temps sur S24 restent à jouer avec les APK de test.
+
+## Audit du démarrage Android
+
+L’audit de la PR 176 relevait une marge de 534 octets sous le plafond de
+200 000 octets. Sur `733319c1`, le plus gros JavaScript hors Phaser est déjà
+à 149 755 octets. Le découpage précédent a regagné la marge, tandis que le
+navigateur devait encore charger Phaser pour afficher l’accueil.
+
+Le lot charge le rendu et crée le plateau au premier combat. L’accueil
+peut afficher le profil, reprendre un camp et ouvrir ses menus sans
+attendre le moteur graphique. Une seule scène sert aux combats successifs.
+Le voyant de chargement protège le lancement de la vague, et la pause
+laisse revenir à l’accueil même pendant l’attente. La fenêtre de secours
+au démarrage reste dans le premier script. Si seul le rendu manque,
+l’accueil répond encore et la tentative d’ouverture du plateau utilise
+la fenêtre de relance déjà présente.
+
+La préparation des missions, le carnet des caprices et les opérations
+de fichier familial se chargent sur leur premier clic. La lecture des
+profils, la récupération des camps et la protection des sauvegardes restent
+disponibles dès l’accueil. Un test hors ligne vérifie les premiers clics.
+Une autre recette garde l’option parentale de désactivation sur l’accueil
+du build publicitaire de test. Elle utilise exclusivement un script fictif
+servi par le test.
+
+Sur la base `733319c1`, Terser 5.51.4 avec deux passes sûres gagne 21 333
+octets après gzip sur la somme des JavaScript. Ce gain concerne surtout
+Phaser. Le JavaScript brut demandé dès l’accueil français grossit de 1 404
+octets, et la compilation Android passe de 15 à 37 secondes dans un essai
+par configuration. Le projet garde esbuild.
+
+La comparaison en Chromium hors ligne mesure cinq paires par langue entre
+`733319c1` et le premier paquet qui diffère le rendu. Le navigateur reçoit
+1 562 460 octets de JavaScript en moins avant l’accueil dans les deux langues.
+Au premier plateau, le volume cumulé est proche de la référence.
+
+| Médiane dans Chromium             | Français, avant → après | Anglais, avant → après |
+| --------------------------------- | ----------------------- | ---------------------- |
+| JavaScript reçu avant l’accueil   | 1 864 557 → 302 097 o   | 1 968 669 → 406 209 o  |
+| Navigation → accueil utilisable   | 2 665 → 622 ms          | 1 486 → 926 ms         |
+| Clic → premier plateau utilisable | 9 395 → 12 417 ms       | 9 504 → 10 205 ms      |
+
+Ces chronos proviennent d’un navigateur cloud chargé. Un parcours
+supplémentaire a dépassé la limite de vingt secondes. Le volume reçu
+avant le premier clic est reproductible. La durée du premier plateau
+reste à mesurer sur le Galaxy S24 en mode avion, avec un même camp
+comparé à la version de référence. Le lot retient le chargement au
+clic, ce qui permet de parcourir les menus sans initialiser Phaser.
+
+Les comparaisons à la graine 4242 en 780 × 360 ont gardé le même cadrage.
+Le plateau des Ponts Mouillés est identique pixel par pixel en Canvas
+et WebGL. Avec Les carapaces, les captures complètes sont identiques dans
+les deux rendus dès que la garde du bouton Encourager est levée.
+
+Les réglages alimentent déjà la langue, les boutons audio et les préférences
+de rendu. Ce lot garde leur initialisation ciblée, ainsi que les chargeurs
+dont les écrans ont des comportements différents en cas de perte de réseau.
+Le rendu différé emporte ses décors, dont les Ponts Mouillés, avec lui. Le
+plafond par fichier, les valeurs de jeu, les codes de départ et les formats
+de sauvegarde restent les mêmes.

@@ -73,7 +73,14 @@ export function bindWebAds({ onBoardMoved, scriptUrl }: Options): void {
   };
   /** Looks for room, once the battle screen is there; stops for good when the box is placed. */
   const look = () => {
-    if (frame || !screen.matches || adsSwitchedOff(storage) || adBlocked(nodes.app)) return;
+    if (
+      frame ||
+      nodes.board.getAttribute('aria-busy') !== 'false' ||
+      !screen.matches ||
+      adsSwitchedOff(storage) ||
+      adBlocked(nodes.app)
+    )
+      return;
     const plan = planAdPlacement(measureAd(nodes, 0));
     if (!plan) return;
     place(plan);

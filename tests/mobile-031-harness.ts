@@ -25,11 +25,11 @@ const phaser = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   audio: { noAudio: true },
 });
-bindBoardResize(phaser, document.getElementById('game')!);
+const invalidateBoard = bindBoardResize(phaser, document.getElementById('game')!);
 Object.assign(window, { mobileInterface: { session, phaser } });
 if (earlyDeparture) {
   const screens = createScreens(() => {});
-  screens.attach(phaser);
+  screens.attach(phaser, invalidateBoard);
   // Select a departure after the scene has been created at home, before the first Phaser frame.
   phaser.events.once('ready', () => {
     session.screen = 'battle';

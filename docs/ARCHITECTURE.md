@@ -9,7 +9,7 @@ Le jeu reste une application statique : navigateur + fichiers sur un hébergemen
 | Fichier                     | Responsabilité                                                                           |
 | --------------------------- | ---------------------------------------------------------------------------------------- |
 | `src/main.ts`               | Démarrage : choisit la langue, puis charge `bootstrap.ts`.                               |
-| `src/bootstrap.ts`          | Assemble session, sauvegardes, interface et Phaser ; ses morceaux sont dans `src/boot/`. |
+| `src/bootstrap.ts`          | Assemble l’accueil, les sauvegardes et l’interface. Charge le plateau au premier combat. |
 | `src/session.ts`            | Session et horloge à 30 calculs/seconde ; pause et redémarrage.                          |
 | `src/game.ts`               | État de la partie et commandes du joueur ; orchestre un pas de simulation.               |
 | `src/gameGifts.ts`          | Cadeaux de l'aventure sans fin ; `src/campArrival.ts` : camp porté.                      |
@@ -54,7 +54,12 @@ Node 24, TypeScript strict sur l'application, les tests et la configuration ; d�
 
 Mesure indicative avec `npm run benchmark` : depuis le 26 novembre 2026 (lot A du rapport du conseil sur l'aventure sans fin), un vrai camp mélangé de 63 alliés, troisième roi passé, contre 20, 30 et 40 serpents vivants tenus à ce nombre, 1 800 pas mesurés par scène, avec l'empreinte finale de chaque scène (une optimisation ne doit pas la changer). L'ancien banc (120 ninjas) ne voyait ni les chemins ni le camp. Ce test ne mesure ni le rendu GPU, ni une tablette physique, et ne constitue pas une garantie de performance. Les gros postes de coût sont mesurables sans déplacer le jeu sur un serveur. Éviter d'introduire des optimisations qui changeraient les règles sans mesure ni tests.
 
-Budgets : HTML 32 Ko maximum, code du jeu 200 Ko, moteur Phaser 2 Mo. Un dépassement fait échouer le build. Les tests fonctionnels couvrent les règles, les jonctions, les éclosions, les fins de partie et l'horloge.
+Le build plafonne le HTML initial à 32 Kio, chaque fichier JavaScript hors Phaser à
+200 000 octets et Phaser à 2 000 000 octets. Le contrôle suit les imports statiques
+des modules de l’accueil et vérifie que Phaser arrive par le module du plateau.
+Il rapporte les volumes JavaScript de l’accueil, avec et sans le dictionnaire
+anglais, puis le supplément du premier plateau. Les tests fonctionnels couvrent
+les règles, les jonctions, les éclosions, les fins de partie et l'horloge.
 
 ## Sécurité et hébergement
 
@@ -1734,7 +1739,7 @@ Décision du parent ; tout est décrit dans
 [PUBLICITE-WEB-PROPOSITION.md](publication/PUBLICITE-WEB-PROPOSITION.md). Dans le code :
 
 - **Un interrupteur**, `WEB_AD_DELIVERY` (`src/ui/webAds/contract.ts`), sur `disabled`. Le
-  build en tire `__WEB_ADS__` (`vite.config.ts`) : faux, la branche de `src/boot/phaser.ts` qui
+  build en tire `__WEB_ADS__` (`vite.config.ts`) : faux, la branche de `src/bootstrap.ts` qui
   charge `ui/webAds/delivery.ts` disparaît du paquet avec tout ce qu'elle importe. Le site
   publié ne contient donc aucun code publicitaire, et `scripts/check-web-ad-disabled.mjs`
   échoue s'il en trouve. Android et la copie portable n'en reçoivent jamais.
@@ -1918,7 +1923,7 @@ Phaser ne redemande une image qu'une fois la précédente terminée : une except
 dans une image arrête le plateau pour de bon. La page reste, ses boutons répondent, plus rien
 ne bouge. C'était le point faible relevé par [l'analyse](ANALYSE-2026-11-22.md) (S1 et S2).
 
-- **Le guetteur** (`src/failureWatch.ts`, branché dans `src/boot/phaser.ts`). Après toute erreur
+- **Le guetteur** (`src/failureWatch.ts`, branché dans `src/boot/battle.ts`). Après toute erreur
   (`error`, `unhandledrejection`), il laisse trois images au plateau. Si le plateau devait
   tourner et n'en a dessiné aucune, il le dit, une seule fois. Une erreur que le plateau
   traverse n'affiche rien ; un plateau endormi parce que la page est cachée n'est pas une

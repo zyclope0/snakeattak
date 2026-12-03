@@ -165,9 +165,12 @@ export default defineConfig(({ mode }) => {
                   // Cache the browser-independent rules separately from the expanding UI. The
                   // battle of Classic Snake comes with its own package, at the first touch of
                   // its button (`ui/classicSnake/`): its rules are not in the rules' package.
+                  // The family file's extra import/export operations follow its own window.
                   if (
                     /\/src\/(?:engine\/)?[^/]+\.ts$/.test(id) &&
-                    !/\/(?:main|bootstrap|art|hiddenBoss|hiddenBossTuning|bossChain)\.ts$/.test(id)
+                    !/\/(?:main|bootstrap|art|hiddenBoss|hiddenBossTuning|bossChain|familyExtras)\.ts$/.test(
+                      id,
+                    )
                   )
                     return 'rules';
                 },

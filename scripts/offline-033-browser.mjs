@@ -26,6 +26,8 @@ const errors = [],
   external = [],
   served = new Set(),
   checks = [];
+const servedChunk = (name) =>
+  [...served].some((p) => p.startsWith(`/assets/${name}-`) && p.endsWith('.js'));
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 let browser;
 try {
@@ -67,6 +69,15 @@ try {
   // Locale initialization loads bootstrap asynchronously, including offline.
   // Wait for the real menu before inspecting its version.
   await page.locator('#home-screen').waitFor({ state: 'visible' });
+  // Let the initial requests and any immediate prefetch finish before checking the first taps.
+  await page.waitForLoadState('networkidle');
+  for (const name of ['capriceBook', 'missionDraft', 'familyActions', 'familyControls'])
+    assert.ok(!servedChunk(name), `${name} is loaded only when first used`);
+  await page.locator('#home-caprice-album').click();
+  await page.locator('#caprice-album-dialog[open]').waitFor();
+  assert.ok(servedChunk('capriceBook'), 'The first tap loads the caprice book from disk');
+  await page.locator('#caprice-album-close').click();
+  checks.push('the caprice book opens on its first tap, from its own package');
   assert.ok(
     !(await page.locator('body').innerText()).includes(pkg.version),
     'The first screen does not show the version number',
@@ -87,6 +98,9 @@ try {
   await showHomePage(page, 'home');
   await showHomePage(page, 'missions');
   await page.locator('#home-play').click();
+  await page.locator('#mission-dialog[open]').waitFor();
+  assert.ok(servedChunk('missionDraft'), 'The first tap loads mission preparation from disk');
+  checks.push('mission preparation opens on its first tap, from its own package');
   await page.locator('#mission-launch').click();
   await page.waitForFunction(
     () => document.querySelector('#game')?.getAttribute('aria-busy') === 'false',
@@ -235,16 +249,12 @@ try {
   checks.push('the privacy policy is read offline, from a package of its own, after a cold start');
   // The family backup window is a package of its own too (26 November 2026), asked for on the
   // first touch of its button.
-  assert.ok(
-    ![...served].some((p) => p.includes('familyControls')),
-    'The family backup package is not loaded before its button is touched',
-  );
+  for (const name of ['familyActions', 'familyControls'])
+    assert.ok(!servedChunk(name), `${name} is not loaded before the family button is touched`);
   await page.locator('#home-family').click();
   await page.locator('#family-dialog[open]').waitFor();
-  assert.ok(
-    [...served].some((p) => /familyControls-[\w-]+\.js$/.test(p)),
-    'Family backup file served from disk',
-  );
+  for (const name of ['familyActions', 'familyControls'])
+    assert.ok(servedChunk(name), `The first tap loads ${name} from disk`);
   await page.locator('#family-close').click();
   checks.push('the family backup window opens offline, from a package of its own');
   // The battle of Classic Snake (hidden boss, lot 3): its rules, its words and its three
@@ -270,6 +280,21 @@ try {
       ![...served].some((p) => file.test(p)),
       `Classic Snake is not loaded before its button is touched: ${file}`,
     );
+  const hiddenBossArt = '**/assets/classic-snake-tete-*.webp';
+  let releaseArt;
+  const heldArt = new Promise((resolve) => (releaseArt = resolve));
+  await context.route(hiddenBossArt, async (route) => {
+    await heldArt;
+    await route.fallback();
+  });
+  await page.locator('#home-classic-snake').click();
+  await showHomePage(page, 'parents');
+  releaseArt();
+  await page.waitForLoadState('networkidle');
+  await context.unroute(hiddenBossArt);
+  assert.equal(await page.locator('#home-screen[data-page="parents"]:visible').count(), 1);
+  checks.push('leaving the home while Classic Snake loads keeps the new page open');
+  await showHomePage(page, 'home');
   await page.locator('#home-classic-snake').click();
   await page.waitForFunction(
     () => document.querySelector('#game')?.getAttribute('aria-busy') === 'false',
