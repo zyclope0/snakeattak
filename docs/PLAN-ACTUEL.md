@@ -17,6 +17,15 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
 
+## Qualification Android des candidats
+
+Les APK de test Double Couronne et Serpents Vitaminés sont qualifiés dans
+Chromium hors ligne avec les fichiers réellement embarqués. La mise à jour
+entre les deux conserve le profil actif, son camp et la partie v6 en cours.
+Le S24 reste à qualifier, y compris les temps d’accueil et du premier plateau.
+Le [bilan](BILAN-0.41.0.md#qualification-android--double-couronne-et-serpents-vitaminés)
+consigne aussi le contrôle renforcé des imports de démarrage.
+
 ## Candidat « Serpents Vitaminés »
 
 Dans la Grande Expédition v7, ce défi remplace Rafales de serpents sur le
