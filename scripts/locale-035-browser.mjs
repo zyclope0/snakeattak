@@ -801,9 +801,15 @@ try {
               'Fern Crossroads',
             ];
             check(`${name}: six canonical mission previews`, missions.length === 6);
+            const missionDialog = page.locator('#mission-dialog');
             for (const [i, mission] of missions.entries()) {
+              if (i > 0) {
+                await page.locator('#mission-close').click();
+                await missionDialog.waitFor({ state: 'hidden' });
+              }
               const beforePreview = await page.evaluate(() => window.localeFixture.snapshot());
               await page.evaluate((id) => window.localeFixture.previewMission(id), mission.id);
+              await missionDialog.waitFor({ state: 'visible' });
               check(
                 `${name}: mission ${mission.id} English name`,
                 (await page.locator('#mission-title').innerText()) === missionNames[i],

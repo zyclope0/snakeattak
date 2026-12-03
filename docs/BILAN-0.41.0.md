@@ -484,6 +484,15 @@ reste à mesurer sur le Galaxy S24 en mode avion, avec un même camp
 comparé à la version de référence. Le lot retient le chargement au
 clic, ce qui permet de parcourir les menus sans initialiser Phaser.
 
+Sur les fichiers embarqués dans l’APK final `180b25ae`, trois essais
+appariés par langue en Canvas hors ligne ont lancé la première vague.
+Avant l’accueil, le JavaScript reçu passe de 1 864 557 à 299 464 octets
+en français et de 1 968 669 à 403 576 en anglais. En français, la médiane
+jusqu’à l’accueil passe de 396 à 158 ms et celle du clic au plateau de
+523 à 706 ms. Du chargement de la page jusqu’au plateau avec clic immédiat, la médiane
+passe de 1 146 à 861 ms. La recette S24 doit reproduire les deux intervalles
+avec le même camp.
+
 Les comparaisons à la graine 4242 en 780 × 360 ont gardé le même cadrage.
 Le plateau des Ponts Mouillés est identique pixel par pixel en Canvas
 et WebGL. Avec Les carapaces, les captures complètes sont identiques dans
@@ -495,3 +504,11 @@ dont les écrans ont des comportements différents en cas de perte de réseau.
 Le rendu différé emporte ses décors, dont les Ponts Mouillés, avec lui. Le
 plafond par fichier, les valeurs de jeu, les codes de départ et les formats
 de sauvegarde restent les mêmes.
+
+`npm run verify` passe 1 141 tests. Les recettes du site, de l’APK hors
+ligne (18 contrôles), du HTML autonome, du secours, de la reprise du
+build 63, de la fermeture forcée et des onglets concurrents passent.
+La recette bilingue compte 529 contrôles sans erreur. Aventure sans fin,
+Grande Expédition et Classic Snake ont été joués. Le test de cadence a
+dépassé son seuil sous charge concurrente. Rejoué seul, il passe, y compris
+la restauration WebGL du terrain, du refuge et de l’antre.
