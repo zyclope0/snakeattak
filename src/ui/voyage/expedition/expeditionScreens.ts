@@ -169,19 +169,22 @@ function battleOnBoard(screen: Screen): StageOnBoard | null {
   const live = screen.playing?.game === session.game ? screen.playing : null;
   if (!live) return null;
   if (!live.outcome && battleOver(live.game)) live.outcome = record(screen, live);
-  const doubleCrown = live.game.stage?.doubleCrown;
+  const { stage } = live.game;
   const count =
-    doubleCrown && live.game.status === 'fighting'
+    stage?.doubleCrown && live.game.status === 'fighting'
       ? live.game.enemies.filter((enemy) => enemy.boss && enemy.hp > 0).length
       : 0;
   return session.screen === 'battle'
     ? {
         mark: battleMark(live.state),
-        defi: doubleCrown
+        defi: stage?.doubleCrown
           ? copy(TEXT.doubleCouronne)
-          : live.game.stage?.flood
+          : stage?.flood
             ? lesPontsMouilles
-            : capriceById(live.game.mission?.caprice)?.name,
+            : stage?.vitamins
+              ? copy(TEXT.serpentsVitamines)
+              : capriceById(live.game.mission?.caprice)?.name,
+        defiLocalized: stage?.doubleCrown || stage?.vitamins,
         guardians:
           count > 1 ? fill(TEXT.nGardiens, count) : count === 1 ? TEXT.unGardienReste : undefined,
         outcome: live.outcome,

@@ -240,7 +240,12 @@ function battleCard(
   // An étape is named by its fixed challenge, never by the mission whose waves it borrows.
   // A battle of version 1 may have none: the mission names it, as it did then.
   const caprice = capriceDefinitionForRun(battle.run);
-  if (!caprice && !battle.flood && !battle.doubleCrown)
+  const translatedName = battle.doubleCrown
+    ? TEXT.doubleCouronne
+    : battle.vitamins
+      ? TEXT.serpentsVitamines
+      : undefined;
+  if (!caprice && !battle.flood && !translatedName)
     facts.append(make('strong', { text: missionById(battle.run.missionId)!.name }));
   // The guardian's name is the card's title: its picture stands beside the map.
   if (battle.king)
@@ -248,8 +253,8 @@ function battleCard(
       make('span', { className: 'exp-guardian' }, king(), ...(battle.doubleCrown ? [king()] : [])),
     );
   const challengeName = battle.flood ? lesPontsMouilles : caprice?.name;
-  const named = battle.doubleCrown
-    ? make('strong', { text: TEXT.doubleCouronne })
+  const named = translatedName
+    ? make('strong', { text: translatedName })
     : challengeName
       ? frenchLeaf('strong', challengeName)
       : null;
@@ -261,7 +266,12 @@ function battleCard(
           id: 'exp-flood-tip',
           text: fill(pontDuHautSousLEauRouvreVagueN, BRIDGE_REOPENS_WAVE),
         })
-      : null;
+      : battle.vitamins
+        ? make('span', {
+            id: 'exp-vitamins-tip',
+            text: TEXT.lesSerpentsAvancentPlusViteEtOntPlusDeVie,
+          })
+        : null;
   if (caprice && named) {
     // The sticker of the caprice that surprises a mission: shown in advance, and a button.
     const sticker = capriceSticker(caprice, capriceLabel(caprice.name), explain);
@@ -390,6 +400,7 @@ export function mapView(
     );
   else if (step.kind === 'fork') {
     ask = TEXT.choisisTonChemin;
+    if (step.calm.vitamins) choices.dataset.vitamins = '';
     for (const path of ['calm', 'brave'] as const)
       choices.append(
         battleCard(state, step[path], PATH_NAMES[path], () => actions.play(path), actions.explain),

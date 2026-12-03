@@ -371,3 +371,40 @@ Le paquet de démarrage charge le rendu Phaser en parallèle de l’interface.
 Les règles sont toujours dans leur paquet et la fenêtre de secours reste
 disponible au premier chargement. Le budget de 200 000 octets par fichier
 JavaScript hors Phaser reste utilisé pour les distributions.
+
+## Candidat — Serpents Vitaminés
+
+Le parent a confirmé le 3 décembre 2026 le principe et le Chemin Tranquille
+de la troisième étape de la Vallée des Sifflements. Dans les nouvelles
+expéditions v7, Serpents Vitaminés prend la place de Rafales de serpents.
+Le moteur applique 18 % de vitesse et 10 % de points de vie en plus par
+rapport aux serpents ordinaires, y compris ceux qui sortent des œufs.
+Le même tirage fixe le terrain, l’assaut, les nids et le combat. Les
+versions v1 à v6 relisent leur plan et le Chemin des Braves garde son tirage.
+
+Les deux chemins restent visibles côte à côte. Le défi est nommé sur la
+carte et sur le plateau. Dangers explique l’effet dans les deux langues.
+Les figurines et le décor existants gardent leur matière et leur silhouette.
+
+Quarante graines par profil ont été jouées jusqu’à l’embranchement. Chacun
+des 120 camps a joué les trois variantes. Les 360 combats se terminent en
+victoire. Le cristal reste à 100 % sur les deux chemins tranquilles.
+
+| Profil   | Alliés perdus avec les Rafales v6 | Alliés perdus avec Vitaminés v7 | Alliés perdus côté Braves |
+| -------- | --------------------------------: | ------------------------------: | ------------------------: |
+| Expert   |                              1,20 |                            1,98 |                      9,85 |
+| Moyen    |                              2,35 |                            3,88 |                     14,35 |
+| Apprenti |                              2,48 |                            3,45 |                     14,30 |
+
+Les 120 reprises v7 reproduisent l’empreinte finale. Les 120 reprises v6
+reproduisent celle du candidat Double Couronne. Les plans v1 à v6 restent
+identiques sur les 40 graines. Le conseil retient le réglage du candidat.
+La recette familiale permettra d’observer si l’enfant repère le changement
+de rythme et adapte le placement de ses renforts.
+
+Les 1 132 tests de `npm run verify` passent. La recette ciblée du site
+construit vérifie les deux cartes, la consigne et Dangers à 780 × 360,
+812 × 375 et 1280 × 800, ainsi qu’une reprise v6. En petit paysage, le
+bouton reste à côté de son défi et le pied de panneau est visible. Le
+build Android respecte le budget de démarrage. Le S24 physique reste à
+essayer en famille.

@@ -63,6 +63,17 @@ function atRoulotte() {
     choice: halts.indexOf('roulotte'),
   };
 }
+
+function atThirdBattle() {
+  const { state, choice } = atRoulotte();
+  const next = X.leaveRoulotte(X.chooseHalt(plan, state, choice));
+  assert.ok(next);
+  assert.equal(next.tableau, 0);
+  assert.equal(X.battlesWon(next), 2);
+  assert.equal(plan.tableaux[next.tableau][next.step].kind, 'fork');
+  return next;
+}
+
 /** A gift to choose with the five places full, and a new lasting gift among the three. */
 function placesFull() {
   const five = ['forge', 'armure', 'marche', 'rente', 'solide'].map((id) => ({ id, level: 1 }));
@@ -640,6 +651,84 @@ try {
     await page.close();
   }
   checks.push('voyage');
+
+  // Serpents Vitaminés replaces the quiet path's challenge at the third battle of the Valley.
+  const atVitamins = atThirdBattle();
+  for (const [size, language, words] of [
+    [PHONE, 'fr', FR],
+    [WIDE_PHONE, 'en', EN],
+    [COMPUTER, 'fr', FR],
+  ]) {
+    const touch = size !== COMPUTER;
+    const prefix = `${folder}/${size.width}x${size.height}-vitamines-${language}`;
+    const { page, errors } = await open(
+      size,
+      { [KEYS.EXPEDITION_STORAGE_KEY]: log(atVitamins) },
+      language,
+      touch,
+    );
+    const press = (selector) =>
+      touch ? page.locator(selector).tap() : page.locator(selector).click();
+    const tip = words.lesSerpentsAvancentPlusViteEtOntPlusDeVie;
+    try {
+      await enter(page);
+      await page.locator('#exp-vitamins-tip').waitFor();
+      assert.equal(await page.locator('.exp-card').count(), 2);
+      assert.equal(await text(page, '#exp-defi-calm'), words.serpentsVitamines);
+      assert.equal(await text(page, '#exp-vitamins-tip'), tip);
+      assert.equal(await page.locator('[data-path="brave"] #exp-vitamins-tip').count(), 0);
+      const calm = '.exp-card[data-path="calm"] .exp-go';
+      assert.match(await page.locator(calm).getAttribute('aria-describedby'), /exp-vitamins-tip/);
+      await fits(page, `Serpents Vitaminés ${size.width}`);
+      await page.screenshot({ path: `${prefix}-carte.png` });
+      await press(calm);
+      await page.locator('#game[aria-busy="false"] canvas').waitFor();
+      assert.equal(await text(page, '#voyage-mark-defi'), words.serpentsVitamines);
+      assert.equal(await page.locator('#voyage-mark-defi').getAttribute('lang'), null);
+      await page.waitForFunction(
+        (copy) => document.querySelector('#battle-announcement').textContent.includes(copy),
+        tip,
+      );
+      await page.locator('#battle-announcement').waitFor();
+      for (const control of ['#start', '#wave-threats']) {
+        const box = await page.locator(control).boundingBox();
+        assert.ok(box && box.height >= 48 && box.y >= 0 && box.y + box.height <= size.height + 1);
+      }
+      await page.screenshot({ path: `${prefix}-plateau.png` });
+      await press('#wave-threats');
+      await page.locator('#threat-route-note').waitFor();
+      assert.equal(await text(page, '#threat-route-note'), tip);
+      await page.screenshot({ path: `${prefix}-dangers.png` });
+      await press('#threat-close');
+      await press('#start');
+      await page.locator('#app[data-status="fighting"]').waitFor();
+      assert.equal(await text(page, '#voyage-mark-defi'), words.serpentsVitamines);
+      assert.deepEqual(errors, []);
+      checks.push(`vitamines ${size.width} ${language}`);
+    } finally {
+      await page.close();
+    }
+  }
+
+  // A saved v6 expedition keeps the Rafales on its quiet path after updating the game.
+  {
+    const previous = X.readExpeditionState({ ...atVitamins, version: 6 });
+    assert.ok(previous);
+    const battle = X.nextBattle(X.expeditionPlanOf(previous), previous, 'calm');
+    assert.equal(battle.run.caprice, 'course-petit');
+    const formerName = capriceById(battle.run.caprice).name;
+    const { page, errors } = await open(PHONE, { [KEYS.EXPEDITION_STORAGE_KEY]: log(previous) });
+    try {
+      await enter(page);
+      await page.locator('#exp-defi-calm').waitFor();
+      assert.equal(await text(page, '#exp-defi-calm'), formerName);
+      assert.equal(await page.locator('#exp-vitamins-tip').count(), 0);
+      assert.deepEqual(errors, []);
+      checks.push('vitamines reprise v6');
+    } finally {
+      await page.close();
+    }
+  }
 
   // Under way, « Une autre expédition » asks first; in English, the door has its words.
   {

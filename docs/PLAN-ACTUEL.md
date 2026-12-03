@@ -17,13 +17,22 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 | Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
 | Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
 
+## Candidat « Serpents Vitaminés »
+
+Dans la Grande Expédition v7, ce défi remplace Rafales de serpents sur le
+Chemin Tranquille de la troisième étape de la Vallée des Sifflements. Le
+parent a confirmé l’emplacement et le principe. Les serpents avancent 18 %
+plus vite et ont 10 % de vie en plus que leurs équivalents ordinaires. Le
+[bilan](BILAN-0.41.0.md#candidat--serpents-vitaminés) consigne les mesures et
+la recette. Le prochain défi à cadrer avec le créateur est Réveil Difficile.
+
 ## Candidat « Double Couronne »
 
 Le parent a confirmé que le jumeau de Madame Gloups arrive sur une autre voie
 à la fin de la dernière vague. La Grande Expédition v6 intègre cette rencontre
 sur la dernière étape du Marais. Les versions v1 à v5 rejouent leur plan d’origine.
 Le [bilan](BILAN-0.41.0.md#candidat--double-couronne) donne le réglage, les mesures
-et la recette. Le prochain défi à préparer avec le créateur est Serpents Vitaminés.
+et la recette.
 
 ## Lot « Les Ponts Mouillés »
 

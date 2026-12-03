@@ -529,6 +529,20 @@
   .exp-card[data-challenge-tip] .exp-go {
     align-self: center;
   }
+  /* Les deux chemins gardent leur bouton à côté du défi et laissent le camp visible. */
+  .exp-choices[data-vitamins] .exp-card {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 0.55fr);
+    grid-template-rows: auto auto;
+  }
+  .exp-choices[data-vitamins] .exp-card-head {
+    grid-column: 1 / -1;
+  }
+  .exp-choices[data-vitamins] .exp-body {
+    grid-template-columns: minmax(0, calc(var(--hu) * 5)) minmax(0, 1fr);
+  }
+  .exp-choices[data-vitamins] .exp-go {
+    align-self: center;
+  }
   .exp-guardian:not(:has(:not(.exp-king))) {
     display: none;
   }
