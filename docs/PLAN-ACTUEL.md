@@ -22,15 +22,18 @@ roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
 Le lot de démarrage prépare un accueil utilisable pendant que le rendu reste
 en attente du premier combat. Le contrôle du paquet protège cette séparation
 et mesure les dépendances du menu et du premier plateau. Le
-[bilan](BILAN-0.41.0.md#audit-du-démarrage-android) donne la comparaison et
-consigne les recommandations restantes.
+[bilan](BILAN-0.41.0.md#audit-du-démarrage-android) donne la comparaison.
+Le 3 décembre, le parent a confirmé que la recette sur le Galaxy S24 est
+passée avec l’APK de test du commit `180b25ae`. Les chronos natifs n’ont pas
+été communiqués. Le lot est documenté dans la
+[PR 180](https://github.com/zyclope0/snakeattak/pull/180).
 
 ## Qualification Android de Double Couronne et Serpents Vitaminés
 
 Les APK de test Double Couronne et Serpents Vitaminés sont qualifiés dans
 Chromium hors ligne avec les fichiers réellement embarqués. La mise à jour
 entre les deux conserve le profil actif, son camp et la partie v6 en cours.
-Le S24 reste à qualifier, y compris les temps d’accueil et du premier plateau.
+La recette des deux combats sur ces APK reste à documenter sur le S24.
 Le [bilan](BILAN-0.41.0.md#qualification-android--double-couronne-et-serpents-vitaminés)
 consigne aussi le contrôle renforcé des imports de démarrage.
 

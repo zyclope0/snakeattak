@@ -479,19 +479,16 @@ Au premier plateau, le volume cumulé est proche de la référence.
 
 Ces chronos proviennent d’un navigateur cloud chargé. Un parcours
 supplémentaire a dépassé la limite de vingt secondes. Le volume reçu
-avant le premier clic est reproductible. La durée du premier plateau
-reste à mesurer sur le Galaxy S24 en mode avion, avec un même camp
-comparé à la version de référence. Le lot retient le chargement au
-clic, ce qui permet de parcourir les menus sans initialiser Phaser.
+avant le premier clic est reproductible. Le lot retient le chargement
+au clic, ce qui permet de parcourir les menus sans initialiser Phaser.
 
 Sur les fichiers embarqués dans l’APK final `180b25ae`, trois essais
 appariés par langue en Canvas hors ligne ont lancé la première vague.
 Avant l’accueil, le JavaScript reçu passe de 1 864 557 à 299 464 octets
 en français et de 1 968 669 à 403 576 en anglais. En français, la médiane
 jusqu’à l’accueil passe de 396 à 158 ms et celle du clic au plateau de
-523 à 706 ms. Du chargement de la page jusqu’au plateau avec clic immédiat, la médiane
-passe de 1 146 à 861 ms. La recette S24 doit reproduire les deux intervalles
-avec le même camp.
+523 à 706 ms. Du chargement de la page jusqu’au plateau avec clic immédiat,
+la médiane passe de 1 146 à 861 ms.
 
 Les comparaisons à la graine 4242 en 780 × 360 ont gardé le même cadrage.
 Le plateau des Ponts Mouillés est identique pixel par pixel en Canvas
@@ -512,3 +509,11 @@ La recette bilingue compte 529 contrôles sans erreur. Aventure sans fin,
 Grande Expédition et Classic Snake ont été joués. Le test de cadence a
 dépassé son seuil sous charge concurrente. Rejoué seul, il passe, y compris
 la restauration WebGL du terrain, du refuge et de l’antre.
+
+### Retour de la recette sur Galaxy S24
+
+Le 3 décembre 2026, le parent confirme que tout est OK pour la recette du
+candidat `180b25ae` sur son Galaxy S24. Ce retour valide les essais de
+l’APK de test `0.41.0-test`, code 66. Les valeurs des deux chronos sur
+téléphone n’ont pas été communiquées. Les chiffres ci-dessus proviennent
+des mesures Chromium.
