@@ -236,6 +236,16 @@
 .orientation-notice {
   display: none;
 }
+body:has(> noscript a) .orientation-notice {
+  display: none;
+}
+body > noscript > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-inline: 12px;
+  text-decoration: underline;
+}
 @media (pointer: coarse) and (orientation: portrait) {
   body {
     overflow: hidden;

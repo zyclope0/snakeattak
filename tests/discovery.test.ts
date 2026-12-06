@@ -34,6 +34,7 @@ const assets = {
   touch: '/assets/site-touch-12345678.png',
   logo: '/assets/site-logo-12345678.png',
   hero: '/assets/site-hero-12345678.webp',
+  firstCamp: '/assets/site-first-camp-12345678.webp',
   characters: ['/assets/site-club-12345678.webp', '/assets/site-ninja-12345678.webp'],
 };
 
@@ -73,6 +74,7 @@ test('discovery has five genuine pages in both languages and reciprocal language
     assert.ok(html.includes(`<img src="${assets.logo}" alt="" width="48" height="48">`));
     assert.ok(html.includes(`<img class="hero" src="${assets.hero}"`));
     assert.equal(html.split(assets.share).length, 2, 'the shared picture is not on the page');
+    assert.equal(html.includes(assets.firstCamp), page.key === 'guide');
     assert.ok(html.includes(`property="og:image:width" content="${SHARE_PICTURE.width}"`));
     assert.ok(html.includes(`property="og:image:height" content="${SHARE_PICTURE.height}"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
@@ -219,6 +221,7 @@ test('only the Web gets public metadata and links; game markup and saves remain 
   assert.ok(html.includes(`rel="canonical" href="${SITE_ORIGIN}/"`));
   assert.match(html, /href="\/fr\/"/);
   assert.match(html, /href="\/en\/"/);
+  assert.match(html, /<noscript>.*href="\/fr\/".*href="\/en\/".*<\/noscript>/);
   assert.match(html, /id="career-status">Local/);
   assert.doesNotMatch(html, /data-support|localStorage|<script/);
 });

@@ -176,7 +176,7 @@ main,
 .test-android[aria-current='page'] {
   background: #e3f1ec;
 }
-/* The child's drawing, on the page of the story. */
+/* The first camp in the guide and the child's drawing in the story. */
 .drawing {
   margin: 0 0 32px;
 }

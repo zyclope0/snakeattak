@@ -452,6 +452,35 @@ seront pas ajoutées dans les remerciements. Sur S24, préserver l’espace de c
   `/confidentialite/` et sert la page. Le jeu n'a qu'une page, il n'y a pas d'autre adresse à
   actualiser.
 
+### Refus AdSense pour « Contenu à faible valeur informative » — 6 décembre 2026
+
+L’avis ne cite aucune URL et ne donne aucun score. L’aide AdSense demande un
+site opérationnel, du contenu original et utile, suffisamment développé, et
+une navigation claire. Les pages d’aide consultées ne fixent aucun nombre de
+pages, de mots ou de visites pour ce motif. L’aide inclut explicitement les
+jeux dans le contenu d’éditeur lorsqu’elle explique le ratio annonces/contenu.
+[Préparer son site](https://support.google.com/adsense/answer/7299563?hl=fr) ·
+[Motifs de non-approbation](https://support.google.com/adsense/answer/81904?hl=fr) ·
+[Contenu d’éditeur](https://support.google.com/adsense/answer/2660562?hl=fr)
+
+La règle de diffusion interdit les annonces sur les écrans sans contenu
+d’éditeur, à faible valeur, en construction ou servant à la navigation ou aux
+alertes. Elle s’appliquera à l’emplacement si la diffusion est activée.
+[Règlement Google pour les éditeurs](https://support.google.com/publisherpolicies/answer/11112688?hl=fr)
+
+Sur le site tel qu’il était servi lors du contrôle (`733319c1`), les seize URL
+du sitemap répondaient en HTTP 200. Le robots.txt autorisait l’exploration.
+La balise de vérification et l’ads.txt correspondaient au compte. Les pages de
+présentation et les guides FR/EN étaient déjà publics. L’avis ne permet pas de
+relier un défaut constaté au refus.
+
+Les guides expliquent désormais le premier camp avec une capture du jeu, les
+rôles des alliés et l’usage du miel. Les pages parents indiquent l’état de la
+publicité selon le build et donnent le parcours de sauvegarde et de test Android.
+Depuis la racine, les liens FR/EN restent accessibles sans JavaScript. Vérifier
+la version en production avant une éventuelle demande de réexamen.
+[Procédure de réexamen](https://support.google.com/adsense/answer/12176698?hl=fr)
+
 ## Réglé une fois par le parent (15 novembre 2026)
 
 Fait : site `snakeattacktd.com` créé sur l'hébergement (Apache, sans application), `www` en

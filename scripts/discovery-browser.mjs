@@ -44,6 +44,16 @@ try {
       assert.equal(response.status(), 200);
       await page.locator('h1').waitFor();
       assert.equal(await page.locator('html').getAttribute('lang'), item.lang);
+      if (item.key === 'guide') {
+        const camp = page.locator('main figure img');
+        await camp.scrollIntoViewIfNeeded();
+        await camp.evaluate((image) => image.decode());
+        assert.deepEqual(
+          await camp.evaluate((image) => [image.naturalWidth, image.naturalHeight]),
+          [Number(await camp.getAttribute('width')), Number(await camp.getAttribute('height'))],
+        );
+        assert.ok(await camp.getAttribute('alt'));
+      }
       const support = page.locator('[data-support]');
       // The payment link is on the parents page alone; the other footers lead to its block.
       assert.equal(await support.count(), item.key === 'parents' ? 1 : 0);
@@ -162,6 +172,13 @@ try {
     assert.equal(new URL(page.url()).pathname, '/en/characters/');
     await page.locator('main .play').click();
     assert.equal(new URL(page.url()).pathname, '/');
+    const fallback = page.locator('noscript a[href="/en/"]');
+    assert.ok(
+      await fallback.isVisible(),
+      'the game has a working way to the guide without JavaScript',
+    );
+    await fallback.click();
+    assert.equal(new URL(page.url()).pathname, '/en/');
     await context.close();
   }
   // Web discovery must not steal space from the compact game menus.
