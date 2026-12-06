@@ -310,6 +310,7 @@ try {
   await portrait.locator('#orientation-notice').waitFor({ state: 'hidden' });
   await showHomePage(portrait, 'missions');
   await portrait.locator('#home-play').click();
+  await portrait.locator('#mission-dialog').waitFor({ state: 'visible' });
   await onScreen(portrait.locator('#mission-launch'), portrait, 'Launch after rotation');
   await portrait.close();
   assert.deepEqual(errors, []);
