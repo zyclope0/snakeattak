@@ -10,7 +10,7 @@ import * as TEXT from '../texts/fr/capriceScreens.ts';
 
 /**
  * The window of the sticker book: its pages, its stickers, the arrows that turn them. A file of
- * its own, asked for as the game starts (`bindCapriceAlbums`): only the button of the home and
+ * its own, asked for when first opened (`bindCapriceAlbums`): only the button of the home and
  * the note of a result are loaded with the game.
  */
 

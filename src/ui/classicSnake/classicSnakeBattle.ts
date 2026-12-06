@@ -12,7 +12,7 @@ import { byId } from '../dom.ts';
 export type ClassicSnakePorts = {
   session: Session;
   /** The battle scene: the board Classic Snake is drawn on. */
-  scene: Phaser.Scene;
+  scene: () => Promise<Phaser.Scene>;
   /** Puts a battle aside on the board; `again` makes the next one, for « Rejouer ». */
   play: (game: Game, again: () => Game) => void;
 };
@@ -30,7 +30,8 @@ let drawing = false;
  * qui lance un combat. Si une image n'arrive pas, la promesse est rejetée : le bouton le dit.
  */
 export async function bindClassicSnake(ports: ClassicSnakePorts): Promise<() => void> {
-  const { scene, session } = ports;
+  const { session } = ports;
+  const scene = await ports.scene();
   await loadClassicSnakeArt(scene.textures);
   if (!drawing) {
     drawing = true;

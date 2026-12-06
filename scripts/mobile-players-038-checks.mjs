@@ -711,6 +711,7 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
     'the new player starts a fresh adventure: no star, nothing to resume',
   );
   await page.locator('#home-caprice-album').click();
+  await page.locator('#caprice-album-dialog[open]').waitFor();
   check(
     (await page.locator('[data-sticker][data-earned="true"]').count()) === 0,
     'the new player has an empty sticker book',
@@ -782,6 +783,7 @@ export async function checkPlayers({ browser, url, check, capture, portrait }) {
     "the first player's stars and mission come back",
   );
   await page.locator('#home-caprice-album').click();
+  await page.locator('#caprice-album-dialog[open]').waitFor();
   check(
     (await page.locator(`[data-sticker="${sticker}"]`).getAttribute('data-earned')) === 'true' &&
       (await page.locator('[data-sticker][data-earned="true"]').count()) === 1,

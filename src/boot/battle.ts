@@ -1,6 +1,6 @@
 import { bindBoardResize } from '../render/boardResize.ts';
 import { watchBoard } from '../failureWatch.ts';
-import { showFailure } from '../ui/failure/failureWindow.ts';
+import { BattleScene } from '../render/BattleScene.ts';
 import { BOARD_WIDTH, BOARD_HEIGHT, bindBoardResolution } from '../render/boardResolution.ts';
 import { visualSettings } from '../render/visualSettings.ts';
 import Phaser from 'phaser';
@@ -11,7 +11,12 @@ import { FRAME_RATE_TARGET } from '../render/frameRate.ts';
  * The board: Phaser and its battle scene, the canvas fitted to the screen, the window shown
  * when a frame stops it, and the advertising of the website beside it.
  */
-export function createPhaser(scene: Phaser.Scene): Phaser.Game {
+export function mountBattle(
+  attach: (game: Phaser.Game, invalidate: () => void) => void,
+  stopped: (detail: string) => void,
+  ...sceneArguments: ConstructorParameters<typeof BattleScene>
+): Promise<BattleScene> {
+  const scene = new BattleScene(...sceneArguments);
   const phaser = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
@@ -32,9 +37,8 @@ export function createPhaser(scene: Phaser.Scene): Phaser.Game {
   const invalidateBoard = bindBoardResize(phaser, byId('game'));
   // A frame that throws stops the board for good: the child is told, and offered to start again.
   const { loop } = phaser;
-  // The window comes with the page (`src/main.ts` holds its files): the day the board stops,
-  // nothing has to be fetched.
-  watchBoard({ frame: () => loop.frame, running: () => loop.running }, showFailure);
+  // The home supplies the window: the day the board stops, nothing has to be fetched.
+  watchBoard({ frame: () => loop.frame, running: () => loop.running }, stopped);
   if (import.meta.env.MODE === 'ads-preview') {
     let destroyed = false;
     let release: (() => void) | undefined;
@@ -46,11 +50,11 @@ export function createPhaser(scene: Phaser.Scene): Phaser.Game {
       if (!destroyed) release = bindWebAdPreview({ onBoardMoved: invalidateBoard });
     });
   }
-  // Advertising on the website: nothing of it is in the build while it is switched off.
-  if (__WEB_ADS__)
-    void import('../ui/webAds/delivery.ts').then(({ bindWebAds }) =>
-      bindWebAds({ onBoardMoved: invalidateBoard, scriptUrl: __WEB_AD_SCRIPT__ }),
-    );
   bindBoardResolution(phaser, () => visualSettings.light);
-  return phaser;
+  attach(phaser, invalidateBoard);
+  // Classic Snake uses the scene's textures and events while the home is still showing.
+  if (phaser.isRunning) return Promise.resolve(scene);
+  return new Promise((resolve) =>
+    phaser.events.once(Phaser.Core.Events.READY, () => resolve(scene)),
+  );
 }

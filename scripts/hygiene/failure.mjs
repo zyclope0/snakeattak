@@ -40,6 +40,64 @@ if (application)
     throw new Error('Le paquet du site manque : lancer aussi « npm run build ».');
   });
 
+// The renderer has its own first failure. The home and its controls are already available,
+// and the child only sees the failure if they open the board.
+{
+  const { browser, context, page } = await open({ dir });
+  let cut = true;
+  let requested = false;
+  await context.route('**/assets/phaser-*.js', (route) => {
+    requested = true;
+    return cut ? route.abort() : route.fallback();
+  });
+  try {
+    await page.goto(`${ORIGIN}/`);
+    await page.locator('#home-primary:visible, #start-dialog[open]').first().waitFor();
+    assert.equal(await page.locator('#home-primary:visible').count(), 1, 'home without Phaser');
+    assert.equal(requested, false, 'Phaser was not requested for the home');
+    assert.equal(await page.locator('#game canvas').count(), 0);
+    await page.locator('#home-primary').click();
+    await page.locator('#failure-dialog[open]').waitFor();
+    assert.equal(requested, true, 'the first battle requested Phaser');
+    assert.equal(await text(page, '#failure-dialog > p'), FR.relanceLeJeuPourContinuerAJouer);
+    cut = false;
+    await page.locator('#failure-button').click();
+    await page.locator('#home-primary').click();
+    await boardReady(page);
+    assert.equal(await page.locator('#game canvas').count(), 1);
+    checks.push('rendu absent : accueil intact, erreur à la demande, plateau après relance');
+  } finally {
+    await browser.close();
+  }
+}
+
+// A child can pause and go home while the renderer is still coming.
+{
+  const { browser, context, page } = await open({ dir });
+  let releaseBoard;
+  const heldBoard = new Promise((resolve) => (releaseBoard = resolve));
+  await context.route('**/assets/phaser-*.js', async (route) => {
+    await heldBoard;
+    await route.fallback();
+  });
+  try {
+    await start(page);
+    await page.locator('#home-primary').click();
+    await page.locator('#loading-overlay:visible').waitFor();
+    await page.locator('#pause').tap();
+    await page.locator('#pause-home').tap({ timeout: 5000 });
+    await page.locator('#home-primary:visible').waitFor();
+    releaseBoard();
+    await page.locator('#home-primary').click();
+    await boardReady(page);
+    assert.equal(await page.locator('#game canvas').count(), 1);
+    checks.push('plateau en chargement : retour tactile à l’accueil, puis reprise avec un canvas');
+  } finally {
+    releaseBoard();
+    await browser.close();
+  }
+}
+
 for (const viewport of SIZES) {
   const tag = `${viewport.width}x${viewport.height}`;
   // 1. The board stops in the middle of a wave.

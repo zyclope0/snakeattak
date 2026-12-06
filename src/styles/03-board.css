@@ -93,7 +93,8 @@
   display: grid;
   place-items: center;
   background: #102e29b8;
-  z-index: 4;
+  /* Keep the way home accessible while the board is loading. */
+  z-index: 7;
 }
 .pause-overlay > div {
   text-align: center;

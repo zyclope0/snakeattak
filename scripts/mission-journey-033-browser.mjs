@@ -348,6 +348,7 @@ try {
         const first = cards.first();
         await first.focus();
         await page.keyboard.press('Enter');
+        await page.locator('#mission-dialog[open]').waitFor();
         assert.equal(await page.locator('#mission-dialog').isVisible(), true);
         assert.equal(await page.locator('#mission-title').textContent(), 'Le refuge');
         await page.locator('#mission-close').click();
@@ -360,6 +361,7 @@ try {
           );
           await showHomePage(page, 'missions');
           await page.locator('#home-play').click();
+          await page.locator('#mission-dialog[open]').waitFor();
           assert.equal(await page.locator('#mission-title').textContent(), MISSIONS.at(-1).name);
           const run = JSON.parse(await page.locator('#mission-dialog').getAttribute('data-run'));
           assert.notEqual(run.layout, JSON.parse(raw).missions.lastRuns.carrefour.layout);
@@ -368,6 +370,7 @@ try {
       }
       if (!baseline && touch) {
         await cards.first().tap();
+        await page.locator('#mission-dialog[open]').waitFor();
         assert.equal(await page.locator('#mission-dialog').isVisible(), true);
         await page.locator('#mission-close').tap();
       }
