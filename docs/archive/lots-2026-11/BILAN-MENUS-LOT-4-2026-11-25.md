@@ -1,7 +1,7 @@
 # Bilan — les menus à l'allure du premier écran, lot 4 : la page Favoris (25 novembre 2026)
 
 Suite de « Continuer les menus » (parent, 24 novembre). Lots précédents :
-[lot 1](BILAN-MENUS-2026-11-24.md), [lot 2](BILAN-MENUS-LOT-2-2026-11-24.md),
+[lot 1](../../BILAN-MENUS-2026-11-24.md), [lot 2](../../BILAN-MENUS-LOT-2-2026-11-24.md),
 [lot 3](BILAN-MENUS-LOT-3-2026-11-25.md).
 
 ## Ce qui est fait

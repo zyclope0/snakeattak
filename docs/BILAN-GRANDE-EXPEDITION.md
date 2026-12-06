@@ -1,5 +1,8 @@
 # La Grande Expédition — compte rendu (20 novembre 2026)
 
+Ce bilan décrit la première livraison de novembre. Les travaux ouverts et les
+défis intégrés depuis sont dans le [plan actuel](PLAN-ACTUEL.md).
+
 Demande du parent : un voyage plus long, plus profond, avec une vraie gestion des cadeaux.
 Décisions, noms et mesures : [VOYAGE-LONG-PROPOSITION.md](VOYAGE-LONG-PROPOSITION.md).
 Architecture : [ARCHITECTURE.md](ARCHITECTURE.md), « La Grande Expédition ».

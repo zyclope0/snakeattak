@@ -39,10 +39,10 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
 - **24 novembre, suite** : relevé à 60 images par seconde confirmé, images ré-encodées
   (7 Mo de moins), site publié (n° 49). Décisions du jour :
   [DECISIONS-2026-11-24.md](../DECISIONS-2026-11-24.md).
-- **Petits restes** ([bilan](../BILAN-PETITS-RESTES-2026-11-24.md)) : « Recharge la page quand la connexion revient. » sur
+- **Petits restes** ([bilan](lots-2026-11/BILAN-PETITS-RESTES-2026-11-24.md)) : « Recharge la page quand la connexion revient. » sur
   les cinq boutons dont le fichier peut manquer ; bouton « retour » d'Android
   (`@capacitor/app`). **À essayer par le parent sur l'APK de test.**
-- **Nouvel accueil** ([bilan](../BILAN-ACCUEIL-2026-11-24.md)) : maquette D « la clairière »
+- **Nouvel accueil** ([bilan](lots-2026-11/BILAN-ACCUEIL-2026-11-24.md)) : maquette D « la clairière »
   retenue par le parent après un conseil de trois relecteurs ; décor calmé en dose légère ;
   pièces modelées avec Magnific (537 crédits sur 1 500), gardées par le parent. Le vrai écran
   est écrit, mesuré sur 36 cas dans Chromium, ses recettes mises à jour. **À essayer par le
@@ -64,7 +64,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   corrigés avant fusion (PR 148, `main` = `19e245a`). APK de test : seul le v14 a la version
   finale. Publié le 25 novembre avec les lots 3 et 4 (publication n° 52).
 - **25 novembre — troisième lot des menus : La Grande Expédition et le voyage**
-  ([bilan](../BILAN-MENUS-LOT-3-2026-11-25.md)) : le trait d'encre, l'ombre et le liseré miel de
+  ([bilan](lots-2026-11/BILAN-MENUS-LOT-3-2026-11-25.md)) : le trait d'encre, l'ombre et le liseré miel de
   la page Missions, sans rien déplacer (9 941 boîtes mesurées, toutes identiques). Deux
   défauts d'allure rattrapés par les relectures indépendantes avant la demande de fusion,
   invisibles pour une mesure de boîtes : une carte trop chère de la roulotte qui avait l'air
@@ -73,7 +73,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   Fusionné (PR 149, `main` = `4cd545b`). APK de test : le v15 a les lots 2 et 3 dans leur
   état final. Publié avec les lots 2 et 4 (publication n° 52).
 - **25 novembre — quatrième lot des menus : la page Favoris**
-  ([bilan](../BILAN-MENUS-LOT-4-2026-11-25.md)) : trait d'encre, ombre nette et coins ronds sur
+  ([bilan](lots-2026-11/BILAN-MENUS-LOT-4-2026-11-25.md)) : trait d'encre, ombre nette et coins ronds sur
   les cartes des alliés, boutons clairs du voyage, et un bouton « Précédents » ou
   « Suivants » qui pâlit quand il n'y a rien à tourner. Rien ne bouge (7 542 boîtes
   mesurées, toutes identiques). La relecture indépendante ne trouve aucune règle d'état
@@ -82,14 +82,14 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   avec les lots 2 et 3 (publication n° 52, mot du parent du 25 novembre)**. APK de test : le
   v16.
 - **25 novembre — cinquième lot des menus : « Pour les parents »**
-  ([bilan](../BILAN-MENUS-LOT-5-2026-11-25.md), mot du parent : « continue les menus ») : trait
+  ([bilan](lots-2026-11/BILAN-MENUS-LOT-5-2026-11-25.md), mot du parent : « continue les menus ») : trait
   d'encre et ombre posée sur les boutons de la page, champ du code d'aventure et
   « Retrouver » à l'allure du voyage ; les « ? » et un code faux gardent leur allure. Rien ne
   bouge (4 092 boîtes, application et site). Deux défauts rattrapés avant la demande de
   fusion (un « ? » encadré, l'anneau du clavier mangé par l'ombre d'un voisin) ; la
   relecture indépendante ne trouve rien de bloquant. Fusionné (PR 151, `main` = `a1ba90b`).
   Publié avec le lot 6 (publication n° 53).
-- **25 novembre — sixième lot des menus : les fenêtres** ([bilan](../BILAN-MENUS-LOT-6-2026-11-25.md)) :
+- **25 novembre — sixième lot des menus : les fenêtres** ([bilan](lots-2026-11/BILAN-MENUS-LOT-6-2026-11-25.md)) :
   trait d'encre sur le bord des fenêtres, croix de fermeture cernée d'encre, boutons clairs du
   voyage, cases des réglages à l'encre ; les couleurs de la pâte nommées pour toute la page.
   Les panneaux du combat et la fenêtre « Qui joue ? » gardent leur dessin. Rien ne bouge. La
@@ -108,7 +108,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   entier sur un téléphone. Le plateau ne change pas. Suivant : le catalogue « Tous les
   alliés ». Fusionné (PR 153, `main` = `c968143`) et **publié (publication n° 54, mot du
   parent du 25 novembre)**.
-- **25 novembre — huitième lot des menus : le catalogue des alliés** ([bilan](../BILAN-MENUS-LOT-8-2026-11-25.md)) :
+- **25 novembre — huitième lot des menus : le catalogue des alliés** ([bilan](lots-2026-11/BILAN-MENUS-LOT-8-2026-11-25.md)) :
   cadre et anneau du clavier à l'encre, onglets de la préparation, cartes à l'encre, carte
   choisie enfoncée avec la coche à l'encre, trop chère ou à découvrir à plat et sans miel,
   textes presque invisibles du pli « Conseils et outils » rendus lisibles. Décisions du
@@ -117,11 +117,11 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   avec une flèche. Fusionné avec la CI allégée (PR 154, `main` = `51554be`) et **publié
   (publication n° 55, mot du parent du 25 novembre)**.
 - **Nuit du 25 au 26 novembre — neuvième lot des menus : la fin d'une partie et la pause**
-  ([bilan](../BILAN-MENUS-LOT-9-2026-11-25.md)), fait seul à la demande du parent, dans la règle :
+  ([bilan](lots-2026-11/BILAN-MENUS-LOT-9-2026-11-25.md)), fait seul à la demande du parent, dans la règle :
   panneau du résultat à l'encre, boutons clairs, anneau du clavier à l'encre. Rien ne bouge.
   Avec le lot 10 (petits restes d'accessibilité) : PR 155, `main` = `e2e62b0`, **publié
   (publication n° 56, mot du parent du 26 novembre)**.
-- **26 novembre — lot 11** ([bilan](../BILAN-MENUS-LOT-11-2026-11-26.md)), trois décisions du
+- **26 novembre — lot 11** ([bilan](lots-2026-11/BILAN-MENUS-LOT-11-2026-11-26.md)), trois décisions du
   parent : le bouton en tête de la fin d'une mission toujours en miel ; la pâte miel à la fin
   d'une partie et à la pause quand le mot tient dedans ; la sauvegarde familiale chargée au
   premier toucher (paquet principal 193 358 octets sur 200 000). PR 156, `main` = `f0ddd06`,
@@ -470,4 +470,4 @@ Grande Expédition et les corrections de l'étape d'hygiène.
 
 [Architecture](../ARCHITECTURE.md) · [Site](../SITE.md) · [Testeurs et joueurs](../TESTEURS-ET-JOUEURS.md)
 · [Android](../ANDROID.md) · [Voyage](../VOYAGE.md) · [Caprices](../CAPRICES.md) ·
-[Passation](../PASSATION-CLAUDE-CODE.md) · règles du jeu : `GAME_DESIGN.md`, `AGENTS.md`.
+[Passation](lots-2026-11/PASSATION-CLAUDE-CODE.md) · règles du jeu : `GAME_DESIGN.md`, `AGENTS.md`.

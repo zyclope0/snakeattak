@@ -1,6 +1,6 @@
 # Confidentialité — la politique publiée et la fiche Play
 
-État au 29 novembre 2026. **Ce document ne rédige pas de politique.** La politique approuvée
+La politique approuvée
 par l'éditeur est publiée à **https://snakeattacktd.com/confidentialite** ; sa seule source est
 `src/i18n/privacyPolicy.ts`, en français et en anglais, qui sert aussi la fenêtre
 « Confidentialité » de l'application. Son texte ne se change pas ici : toute modification est
@@ -11,9 +11,10 @@ une décision de l'éditeur, dans les deux langues, avec une nouvelle date
 
 Résumé pour s'y retrouver ; le texte qui fait foi est celui de la page.
 
-- La page publique contrôlée au commit `9f39d9c` nomme le build 65. La fenêtre hors ligne de
-  l’application **0.41.0, build 66** nomme le build 66. Les deux textes bilingues approuvés
-  décrivent le même usage des données.
+- La page publique vérifiée le 6 décembre 2026 sur le commit Web `2f20f108`
+  nomme **0.41.0, build 66**, comme la fenêtre hors ligne du build 66. Ce
+  contrôle ne valide pas les déclarations pour un prochain paquet.
+  [Version publiée](https://snakeattacktd.com/confidentialite/)
 - On joue sans compte et sans connexion Internet pour les parties. Jusqu'à quatre profils
   locaux, avec un surnom facultatif. Progression, sauvegardes, autocollants, favoris et
   réglages restent sur l'appareil ; l'éditeur ne les reçoit pas par l'application.

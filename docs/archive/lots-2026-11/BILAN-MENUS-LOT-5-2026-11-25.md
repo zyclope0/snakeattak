@@ -1,7 +1,7 @@
 # Bilan — les menus à l'allure du premier écran, lot 5 : « Pour les parents » (25 novembre 2026)
 
 Suite de « Continuer les menus » (parent, 25 novembre, après la publication n° 52). Lots
-précédents : [1](BILAN-MENUS-2026-11-24.md), [2](BILAN-MENUS-LOT-2-2026-11-24.md),
+précédents : [1](../../BILAN-MENUS-2026-11-24.md), [2](../../BILAN-MENUS-LOT-2-2026-11-24.md),
 [3](BILAN-MENUS-LOT-3-2026-11-25.md), [4](BILAN-MENUS-LOT-4-2026-11-25.md).
 
 ## Ce qui est fait

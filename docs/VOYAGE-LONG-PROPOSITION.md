@@ -1,5 +1,9 @@
 # Le long voyage — proposition (20 novembre 2026)
 
+La proposition d’origine conserve les règles, les mesures et les idées du
+créateur pour la future Grande Expédition. L’état des défis livrés et l’ordre
+des suivants figurent dans le [plan actuel](PLAN-ACTUEL.md).
+
 Demande du parent, 20 novembre 2026 : « plancher sur un long voyage avec plusieurs tableaux de
 5 missions, avec des défis intéressants, originaux, une voie en plus par exemple ; un truc plus
 profond et une vraie gestion des bonus ». Les cadeaux sont ceux de l'aventure sans fin (choix
