@@ -19,6 +19,8 @@ export type DiscoveryAssets = {
   share: string;
   /** The child's drawing, on the page of the story once the parent has given it. */
   drawing?: string;
+  /** A capture of the first camp, on both versions of the guide. */
+  firstCamp: string;
   /** Browser tab, 48 px; a phone's home screen, 180 px; the logo beside the title. */
   tab: string;
   touch: string;
@@ -131,9 +133,11 @@ export function discoveryPageHtml(
   const testButton = test
     ? `<a class="test-android" href="${test.path}"${page.key === 'test' ? ' aria-current="page"' : ''}>${words.test}</a>`
     : '';
-  const drawing =
-    page.figure && assets.drawing
-      ? `<figure class="drawing"><img src="${assets.drawing}" width="${page.figure.width}" height="${page.figure.height}" alt="${escape(page.figure.alt)}" loading="lazy"><figcaption>${escape(page.figure.caption)}</figcaption></figure>`
+  const figure = page.figure;
+  const figureSrc = figure && assets[figure.asset];
+  const illustration =
+    figure && figureSrc
+      ? `<figure class="drawing"><img src="${figureSrc}" width="${figure.width}" height="${figure.height}" alt="${escape(figure.alt)}" loading="lazy"><figcaption>${escape(figure.caption)}</figcaption></figure>`
       : '';
   const cards =
     page.key === 'characters'
@@ -183,7 +187,7 @@ export function discoveryPageHtml(
 <nav class="site-nav" aria-label="${page.lang === 'fr' ? 'Découvrir le jeu' : 'Explore the game'}">${navigation}</nav>
 <main id="content">
 <section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.lead)}</p><a class="play" href="/">${words.play}<span aria-hidden="true"> →</span></a></div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
-${cards}${drawing}
+${cards}${illustration}
 <div class="stories">${page.blocks.map(story).join('\n')}</div>
 ${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}
 </main>
@@ -265,7 +269,7 @@ export const GAME_PAGE = {
 
 /**
  * What the website may add to the game page, in bytes: its names for search engines and
- * shared links, its icons, the link to the public pages and, once open, to the Android test
+ * shared links, its icons, the links to the public pages and, once open, to the Android test
  * (1 280 until 20 November 2026). The page of the game itself keeps its own limit
  * (`scripts/check-dist.mjs`); this one is counted apart, so that neither can grow by hiding
  * in the other.
@@ -276,7 +280,7 @@ export function webHeadBytes(
   pictures: { share: string; touch: string },
   pages: readonly DiscoveryPage[] = DISCOVERY_PAGES,
 ) {
-  const shell = '<head></head><nav class="parent-actions"></nav>';
+  const shell = '<head></head><body><nav class="parent-actions"></nav></body>';
   return Buffer.byteLength(augmentGamePage(shell, pictures, pages)) - Buffer.byteLength(shell);
 }
 
@@ -318,5 +322,9 @@ export function augmentGamePage(
   // Payments belong to the static public pages. Never ship a payment link into the game.
   return html
     .replace('</head>', meta + adSenseVerificationMeta() + '</head>')
-    .replace(anchor, (_, start, end) => start + links + end);
+    .replace(anchor, (_, start, end) => start + links + end)
+    .replace(
+      '</body>',
+      '<noscript><a href="/fr/">Le jeu et son guide</a> · <a href="/en/" lang="en">Game and guide</a></noscript></body>',
+    );
 }

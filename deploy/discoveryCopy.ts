@@ -4,7 +4,12 @@ import * as FR from '../src/texts/fr/page.ts';
 import * as EN from '../src/texts/en/page.ts';
 import * as ALLY_FR from '../src/texts/fr/allies.ts';
 import * as ALLY_EN from '../src/texts/en/allies.ts';
+import * as CAMPAIGN_FR from '../src/texts/fr/adventure.ts';
+import * as CAMPAIGN_EN from '../src/texts/en/adventure.ts';
+import * as CAMP_FR from '../src/texts/fr/camp.ts';
+import * as CAMP_EN from '../src/texts/en/camp.ts';
 import * as SNAKE_EN from '../src/texts/en/snakes.ts';
+import { WEB_AD_DELIVERY } from '../src/ui/webAds/contract.ts';
 import { NEWCOMERS } from '../src/waves.ts';
 import {
   PLAY_TEST_DAYS,
@@ -28,6 +33,7 @@ import {
 
 // « La Grande Expédition » took the voyage's place (decision of the parent, 21 November 2026).
 const TABLEAUX = EXPEDITION_TUNINGS[CURRENT_EXPEDITION_VERSION].tableaux.length;
+const FIRST_CAMP_FIGURE = { asset: 'firstCamp', width: 864, height: 487 } as const;
 
 /** Public editorial copy, independent from the game and its translation catalogue. */
 export type DiscoveryKey =
@@ -42,8 +48,14 @@ export type DiscoveryPage = {
   lead: string;
   /** A block may end with one link: to another page of the site, or to Google for the test. */
   blocks: readonly { heading: string; text: string; link?: { href: string; label: string } }[];
-  /** The child's drawing, on the page of the story only. */
-  figure?: { src: string; width: number; height: number; alt: string; caption: string };
+  /** A web-only illustration with its own localized description. */
+  figure?: {
+    asset: 'drawing' | 'firstCamp';
+    width: number;
+    height: number;
+    alt: string;
+    caption: string;
+  };
 };
 
 const BASE_PAGES: readonly DiscoveryPage[] = [
@@ -103,23 +115,35 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     description:
       'Prépare ton camp, recrute des alliés, observe les trois voies et utilise le miel. Les premiers pas dans La Conquête des Serpents.',
     heading: 'Prépare ton camp, puis lance la vague.',
-    lead: 'Tes alliés se battent tout seuls. Toi, tu choisis qui poser, et où.',
+    lead: `Sur téléphone, tourne l’écran en largeur. Si tu débutes, touche « ${FR.jouer} » pour entrer dans « ${CAMPAIGN_FR.leRefuge} ». Ton cristal doit tenir trois vagues.`,
+    figure: {
+      ...FIRST_CAMP_FIGURE,
+      alt: 'Plateau du Refuge. À gauche, seule la voie du milieu porte le signal des serpents. À droite, une massue tient cette voie, avec un archer derrière elle, près du cristal.',
+      caption:
+        'Le camp avant la première vague du Refuge. Les trois chemins sont visibles. L’indicateur jaune au centre montre par où les serpents arrivent.',
+    },
     blocks: [
       {
-        heading: '1. Regarde les dangers',
-        text: `Avant la vague, touche « ${FR.dangers} » : tu vois quels serpents arrivent, et quels chemins sont ouverts. Ils n’ont pas tous les mêmes talents : certains sont rapides, certains attaquent de loin, d’autres volent.`,
+        heading: '1. Repère le chemin attaqué',
+        text: `Ouvre « ${FR.dangers} » pour voir les serpents annoncés et les voies ouvertes. Au Refuge, la première vague arrive au centre. La deuxième ouvre un autre chemin, et la troisième en ouvre trois. Regarde les annonces entre deux vagues pour savoir où renforcer ton camp.`,
       },
       {
-        heading: '2. Recrute et place tes alliés',
-        text: `Touche un allié dans « ${FR.tesFavoris} », ou ouvre « ${FR.tousLesAllies} ». Pose-le dans ton camp quand tu as assez de pièces. Mélange-les : ceux qui tapent de près, les archers et les soigneurs n’arrêtent pas les mêmes serpents.`,
+        heading: '2. Essaie une massue et un archer',
+        text: `Ton héros et deux massues sont déjà au camp. Pour soutenir le centre, choisis « ${ALLY_FR.massue} » dans tes favoris et pose-la à droite du pont du milieu. Pose un « ${ALLY_FR.archer} » un peu en retrait, vers le cristal. La massue accueille les serpents au contact pendant que l’archer peut tirer de plus loin. Garde des pièces pour aider une autre voie à la vague suivante.`,
+        link: { href: '/fr/personnages/', label: 'Comparer les rôles des alliés' },
       },
       {
-        heading: '3. Surveille les trois chemins',
-        text: 'Lance la vague, puis regarde où ton camp tient et où les serpents passent. Tu peux acheter des alliés pendant la bataille. La pause te laisse le temps de regarder ; tes alliés repartent quand tu relances.',
+        heading: '3. Lance la vague et observe',
+        text: `Touche « ${FR.lancerLaVague} ». Tes alliés se déplacent et se battent tout seuls. Si des serpents passent, regarde par quel chemin ils ont atteint le cristal. Tu peux mettre le jeu en pause pour regarder le plateau et recruter d’autres alliés une fois la bataille reprise.`,
       },
       {
-        heading: '4. Reviens jouer autrement',
-        text: `Une victoire ouvre la mission suivante. Un caprice change les règles d’une mission ; « ${EXP_FR.laGrandeExpedition} » enchaîne ${EXPEDITION_BATTLES} étapes. Sur téléphone, tourne l’écran pour jouer en largeur.`,
+        heading: '4. Choisis ton miel pendant le combat',
+        text: `Si des serpents débordent la massue, choisis « ${CAMP_FR.ralentir} » puis touche le chemin attaqué pour freiner ceux qui traversent la flaque. « ${CAMP_FR.attirer} » aide plutôt quand plusieurs voies sont ouvertes et qu’une est mieux défendue. Il attire les gourmands vers cette voie au départ et aux jonctions. Tu as un pot par vague : choisis l’effet qui t’aide sur le moment.`,
+      },
+      {
+        heading: 'Reprendre ou partir ailleurs',
+        text: `Le jeu garde ton camp entre les vagues. Si tu fermes la page en plein combat, tu rejoueras la vague depuis le dernier camp préparé. Remporte « ${CAMPAIGN_FR.leRefuge} » pour débloquer la mission suivante. Plus tard, un caprice ajoute un défi à une mission et « ${EXP_FR.laGrandeExpedition} » enchaîne ${EXPEDITION_BATTLES} étapes.`,
+        link: { href: '/fr/parents/', label: 'Garder une copie de ton aventure' },
       },
     ],
   },
@@ -131,23 +155,35 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     description:
       'Prepare your camp, recruit allies, watch three lanes and use honey. Your first steps in the Snake Attack TD family defense game.',
     heading: 'Prepare your camp. Then start the wave.',
-    lead: 'Your allies fight on their own. You choose who to place, and where.',
+    lead: `Turn your phone sideways to play. If this is your first time, tap “${EN.jouer}” to enter “${CAMPAIGN_EN.leRefuge}”. Keep your crystal safe for three waves.`,
+    figure: {
+      ...FIRST_CAMP_FIGURE,
+      alt: `The Refuge board. On the left, the snake warning marks only the middle lane. On the right, a ${ALLY_EN.massue} stands in that lane with an ${ALLY_EN.archer} behind it, near the crystal.`,
+      caption:
+        'Your camp before the first wave of The Refuge. All three paths are visible. The yellow marker in the middle shows where the snakes will come from.',
+    },
     blocks: [
       {
-        heading: '1. Check the threats',
-        text: `Before a wave, tap “${EN.dangers}”: you see which snakes are coming, and which lanes are open. They have different talents: some are fast, some attack from a distance, and others fly.`,
+        heading: '1. Find the lane under attack',
+        text: `Open “${EN.dangers}” to see the snakes and open lanes. In The Refuge, the first wave comes through the middle. The second opens another lane, and the third opens all three. Check the warning between waves to see where your camp needs help.`,
       },
       {
-        heading: '2. Recruit and place your allies',
-        text: `Tap an ally in “${EN.tesFavoris}”, or open “${EN.tousLesAllies}”. Place it in your camp when you have enough coins. Mix them: close fighters, archers and healers do not stop the same snakes.`,
+        heading: `2. Try a ${ALLY_EN.massue} and an ${ALLY_EN.archer}`,
+        text: `Your hero and two ${ALLY_EN.massue}s are already in camp. To help defend the middle, choose “${ALLY_EN.massue}” from your favorites and place it to the right of the middle bridge. Place an “${ALLY_EN.archer}” a little farther back, toward the crystal. The ${ALLY_EN.massue} meets snakes up close while the ${ALLY_EN.archer} fires from a distance. Save a few coins to help a different lane in the next wave.`,
+        link: { href: '/en/characters/', label: 'Compare the allies’ roles' },
       },
       {
-        heading: '3. Watch all three paths',
-        text: 'Start the wave, then watch where your camp holds and where snakes get through. You can buy allies during the battle. Pause to take a look; your allies carry on when you resume.',
+        heading: '3. Start the wave and watch',
+        text: `Tap “${EN.lancerLaVague}”. Your allies move and fight on their own. If snakes get through, watch which path they took to the crystal. You can pause to take a look at the board and recruit more allies once you resume the fight.`,
       },
       {
-        heading: '4. Try a different adventure',
-        text: `A victory opens the next mission. A caprice changes the rules of a mission; “${EXP_EN.laGrandeExpedition}” strings ${EXPEDITION_BATTLES} stages together. Turn your phone sideways to play.`,
+        heading: '4. Choose your honey in battle',
+        text: `If snakes are slipping past your ${ALLY_EN.massue}, choose “${CAMP_EN.ralentir}” and tap the lane under attack to slow the snakes that cross the puddle. Try “${CAMP_EN.attirer}” when several lanes are open and one is better defended. It draws hungry snakes toward that lane where they enter or reach a junction. You get one pot per wave, so pick the effect you need now.`,
+      },
+      {
+        heading: 'Come back or try another adventure',
+        text: `The game saves your camp between waves. If you close the page during a fight, you’ll replay the wave from your last prepared camp. Win “${CAMPAIGN_EN.leRefuge}” to unlock the next mission. Later, a caprice adds a challenge to a mission and “${EXP_EN.laGrandeExpedition}” links ${EXPEDITION_BATTLES} stages.`,
+        link: { href: '/en/parents/', label: 'Keep a copy of your adventure' },
       },
     ],
   },
@@ -163,11 +199,11 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: 'Massues et ninjas',
-        text: 'Les combattants à massue défendent au contact. Les ninjas courent vite jusqu’aux serpents. L’endroit où tu les poses compte autant que leur nombre.',
+        text: 'Les massues défendent au contact. Pose-en une près d’un passage attaqué pour retenir les serpents. Les ninjas courent vite pour rejoindre une mêlée. Quand une seconde voie s’ouvre, essaie de placer un allié près de cette voie pour que la première ligne reste en place.',
       },
       {
         heading: 'Archers et soigneurs',
-        text: 'Les archers atteignent les ennemis à distance, y compris les volants. Les médecins et les infirmiers soignent les alliés blessés. Ils n’ont pas des bandages à l’infini : ils retournent en chercher à la base.',
+        text: 'Les archers atteignent les ennemis à distance, y compris les volants. Pose-les derrière tes combattants de mêlée pour les protéger. Un infirmier ou un médecin peut soigner ces combattants tant qu’ils sont debout. Quand ses bandages sont épuisés, il retourne au fort en chercher.',
       },
       {
         heading: 'Dragons, dinosaures et gros renforts',
@@ -175,7 +211,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
       },
       {
         heading: 'Sonnette, carapaces et trois têtes',
-        text: 'Le serpent à sonnette sème la confusion. Les carapaces encaissent les coups ; contre les serpents volants, il faut des alliés qui tirent loin. Dans l’aventure classique, King Snake, le roi à trois têtes, arrive avec ses gardes, dont un soigneur.',
+        text: 'Le serpent à sonnette fait hésiter les alliés proches. Les volants passent au-dessus des combattants de mêlée. Si « Dangers » en annonce, prépare un archer, un bébé dragon ou un tank selon les alliés débloqués. Dans l’aventure classique, King Snake, le roi à trois têtes, arrive avec ses gardes, dont un soigneur.',
       },
     ],
   },
@@ -190,11 +226,11 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: `${ALLY_EN.massue}s and ninjas`,
-        text: `${ALLY_EN.massue}s defend at close range. Ninjas run fast to reach the snakes. Where you place them matters as much as how many you have.`,
+        text: `${ALLY_EN.massue}s fight up close. Place one near a lane under attack to hold the snakes back. Ninjas run fast to join a fight. When a second lane opens, try placing an ally near that lane to keep your first line in place.`,
       },
       {
         heading: 'Archers and healers',
-        text: `Archers reach enemies at a distance, including flying snakes. ${ALLY_EN.medecin}s and ${ALLY_EN.infirmier}s heal injured allies. Their bandages run out: they go back to the base for more.`,
+        text: `Archers reach enemies at a distance, including flying snakes. Place them behind your close fighters to keep them safe. A ${ALLY_EN.medecin} or ${ALLY_EN.infirmier} can heal those fighters while they’re still standing. When they run out of bandages, they return to the fort for more.`,
       },
       {
         heading: 'Dragons, dinosaurs and bigger allies',
@@ -202,7 +238,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
       },
       {
         heading: `Rattles, ${SNAKE_EN.carapace}s and three heads`,
-        text: `The ${SNAKE_EN.serpentASonnette} causes confusion. ${SNAKE_EN.carapace}s soak up hits; against flying snakes, you need allies that shoot far. In the classic adventure, King Snake, the three-headed king, arrives with his guards, including a healer.`,
+        text: `The ${SNAKE_EN.serpentASonnette} makes nearby allies hesitate. Flying snakes pass over close fighters. If “${EN.dangers}” shows flyers, prepare an Archer, a Baby Dragon or a Tank, depending on which allies you’ve unlocked. In the classic adventure, King Snake, the three-headed king, arrives with his guards, including a healer.`,
       },
     ],
   },
@@ -216,6 +252,10 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     heading: 'Le camp continue de grandir.',
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
+      {
+        heading: '3 décembre 2026 · Deux nouveaux défis sur le Web',
+        text: `Dans une nouvelle expédition, « ${EXP_FR.doubleCouronne} » conclut « ${EXP_FR.leMaraisGlouglou} ». Le jumeau de ${EXP_FR.madameGloups} arrive sur une autre voie à la fin de la dernière vague. Garde des pièces pour renforcer ce passage. La troisième étape de « ${EXP_FR.laValleeDesSifflements} », sur « ${EXP_FR.leCheminTranquille} », accueille « ${EXP_FR.serpentsVitamines} ». Les serpents y avancent plus vite et tiennent plus longtemps. Surveille la distance qui les sépare du cristal avant de poser ton miel.`,
+      },
       {
         heading: EXP_FR.laGrandeExpedition,
         text: `${TABLEAUX} tableaux de ${BATTLES_PER_TABLEAU} étapes sur une route qui se sépare en deux : « ${EXP_FR.leCheminTranquille} » ou « ${EXP_FR.leCheminDesBraves} », avec un cadeau rare au bout. En chemin, des haltes : ${EXP_FR.leFeuDeCamp}, ${EXP_FR.laRoulotteDeMamiePistache}, ${EXP_FR.lOeufMystere}. Tes alliés encore debout te suivent d’une étape à l’autre, et tu gardes tes cadeaux jusqu’au bout. King Snake attend à la fin. Chaque étape a son défi, toujours le même : à toi de le connaître. Si tu perds une étape, tu la rejoues depuis le même camp.`,
@@ -260,6 +300,10 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     heading: 'The camp keeps growing.',
     lead: 'Here is what just arrived in the game. Many of the ideas come from the child who invented it.',
     blocks: [
+      {
+        heading: 'December 3, 2026 · Two new challenges on the web',
+        text: `On a new expedition, “${EXP_EN.doubleCouronne}” closes out ${EXP_EN.leMaraisGlouglou}. ${EXP_EN.madameGloups}’s twin arrives on a different lane at the end of the last wave. Save some coins to reinforce that lane. The third stage of “${EXP_EN.laValleeDesSifflements}” on “${EXP_EN.leCheminTranquille}” brings “${EXP_EN.serpentsVitamines}”. These snakes move faster and take longer to defeat. Watch how close they are to the crystal before using your honey.`,
+      },
       {
         heading: EXP_EN.laGrandeExpedition,
         text: `${TABLEAUX} lands of ${BATTLES_PER_TABLEAU} stages on a road that splits in two: “${EXP_EN.leCheminTranquille}” or “${EXP_EN.leCheminDesBraves}”, with a rare gift at the end. Along the way, stops: ${EXP_EN.leFeuDeCamp}, ${EXP_EN.laRoulotteDeMamiePistache}, ${EXP_EN.lOeufMystere}. Your allies still standing follow you from one stage to the next, and you keep your gifts to the very end. King Snake waits at the finish. Each stage has its own challenge, always the same: learn it. If you lose a stage, you play it again from the same camp.`,
@@ -306,15 +350,23 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: 'Jouer sans compte',
-        text: 'Le jeu est gratuit, sans achat intégré. Aucun compte n’est demandé pour jouer. Les profils et les sauvegardes restent sur l’appareil. Sur grand écran, le site peut afficher un seul encart publicitaire non personnalisé, que l’on peut couper dans « Pour les parents » du jeu. Aucune mesure d’audience ajoutée.',
+        text: `Le jeu est gratuit, sans achat intégré. Aucun compte n’est demandé pour jouer. Les profils et les sauvegardes restent sur l’appareil. ${WEB_AD_DELIVERY === 'enabled' ? 'Sur grand écran, le site peut afficher un seul encart publicitaire non personnalisé, que l’on peut couper dans « Pour les parents » du jeu.' : 'Le site ne diffuse actuellement aucune publicité.'} Aucune mesure d’audience ajoutée.`,
       },
       {
         heading: 'Sur le Web et sur Android',
-        text: 'L’application Android est en préparation ; elle n’est pas encore disponible. Le site reçoit les nouveautés dès leur publication. L’application embarquera ses fichiers pour jouer hors ligne et recevra les nouveautés lors d’une mise à jour. Une nouveauté ne change pas une partie déjà commencée : les anciennes sauvegardes et les anciens codes gardent leurs règles.',
+        text: 'Le site reçoit les nouveautés dès leur publication. L’application Android embarque ses fichiers pour jouer hors ligne et reçoit les nouveautés lors d’une mise à jour. Les anciennes sauvegardes et les anciens codes gardent les règles du départ.',
+      },
+      {
+        heading: 'Ce que contient le fichier familial',
+        text: 'Le navigateur et l’application Android gardent chacun leur propre sauvegarde. L’espace parents propose une sauvegarde familiale ; elle porte l’aventure du joueur en cours, avec son expédition, son voyage et ses records ; elle ne porte pas les autres joueurs.',
       },
       {
         heading: 'Conserver une aventure',
-        text: `Le navigateur et l’application Android auront des stockages distincts. Effacer les données du navigateur, changer d’adresse de site ou désinstaller l’application peut faire perdre la progression. L’espace parents propose une sauvegarde familiale ; elle porte l’aventure du joueur en cours, avec son expédition, son voyage et ses records ; elle ne porte pas les autres joueurs.`,
+        text: `Sur le Web, avant de changer de navigateur ou d’effacer ses données, choisis le joueur à sauvegarder. Depuis l’accueil, ouvre « ${FR.pourLesParents} », puis « ${FR.sauvegardeFamiliale} » et « ${FR.exporterMonAventure} ». Garde le fichier JSON dans un endroit où tu le retrouveras. Il contient aussi ton dernier camp préparé, tes favoris et tes autocollants. Fais une copie par joueur.`,
+      },
+      {
+        heading: 'Retrouver une aventure',
+        text: `Ouvre « ${FR.sauvegardeFamiliale} » dans le navigateur de destination et touche « ${FR.choisirUnFichier} ». Lis l’aperçu. Si tu veux remplacer l’aventure du joueur actif par celle du fichier, confirme avec « ${FR.remplacerMonAventure} ». Si une vague était en cours à l’export, elle repart de son début.`,
       },
       {
         heading: 'Lire les informations utiles',
@@ -339,15 +391,23 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: 'Play without an account',
-        text: 'The game is free, with no in-app purchases. No account is required to play. Profiles and saves stay on the device. On a large screen, the website may show a single non-personalised ad box, which can be turned off in “For parents” in the game. No audience analytics added.',
+        text: `The game is free, with no in-app purchases. No account is required to play. Profiles and saves stay on the device. ${WEB_AD_DELIVERY === 'enabled' ? 'On a large screen, the website may show a single non-personalised ad box, which can be turned off in “For parents” in the game.' : 'The website currently runs without ads.'} No audience analytics added.`,
       },
       {
         heading: 'On the Web and Android',
-        text: 'The Android app is being prepared; it is not available yet. The website gets updates as soon as they are published. The app will carry its files for offline play and will get updates through an app update. An update does not change a game already in progress: older saves and codes keep their own rules.',
+        text: 'The website gets updates as soon as they are published. The Android app includes the files needed to play offline, and new content arrives through app updates. Older saves and setup codes keep their original rules.',
+      },
+      {
+        heading: 'What the family file contains',
+        text: 'The browser and the Android app store their own saves. You can export a family save from “For parents”. The file holds the active player’s adventure, including their expedition, voyage and records. Each other player needs a separate file.',
       },
       {
         heading: 'Keep an adventure',
-        text: `The browser and the Android app will use separate storage. Clearing browser data, moving to another website address or uninstalling the app can lose progress. The parents’ area offers a family backup; it carries the current player’s adventure, with their expedition, voyage and records; it does not carry the other players.`,
+        text: `On the web, choose the player you want to back up before you switch browsers or clear browsing data. From the home screen, open “${EN.pourLesParents}”, then “${EN.sauvegardeFamiliale}” and “${EN.exporterMonAventure}”. Keep the JSON file somewhere you can find it. It also holds your last prepared camp, favorites and stickers. Make a copy for each player.`,
+      },
+      {
+        heading: 'Restore an adventure',
+        text: `Open “${EN.sauvegardeFamiliale}” in the destination browser and tap “${EN.choisirUnFichier}”. Read the preview. If you want to replace the active player’s adventure with the one in the file, confirm with “${EN.remplacerMonAventure}”. If a wave was in progress when you exported the file, it restarts from the beginning.`,
       },
       {
         heading: 'Read the useful information',
@@ -364,7 +424,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
 
 /** The page of the story: the child's drawing and his age, nothing else about him. */
 function storyPages(story: Story): DiscoveryPage[] {
-  const figure = { src: story.drawing, width: story.width, height: story.height };
+  const figure = { asset: 'drawing', width: story.width, height: story.height } as const;
   return [
     {
       key: 'story',
@@ -527,10 +587,27 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
 export function discoveryPages(features: SiteFeatures): readonly DiscoveryPage[] {
   const story = features.story ? storyPages(features.story) : [];
   const test = features.androidTest ? testPages(features.androidTest) : [];
+  const pages = BASE_PAGES.map((page) => {
+    const testPage = page.key === 'parents' && test.find((item) => item.lang === page.lang);
+    if (!testPage) return page;
+    const block =
+      page.lang === 'fr'
+        ? {
+            heading: 'Participer au test Android',
+            text: 'L’application est proposée sur Google Play dans le cadre d’un test fermé. La page du test explique comment rejoindre le groupe et demander l’accès.',
+            link: { href: testPage.path, label: 'Voir comment tester sur Android' },
+          }
+        : {
+            heading: 'Take part in the Android test',
+            text: 'The app is available on Google Play through a closed test. The test page explains how to join the group and request access.',
+            link: { href: testPage.path, label: 'See how to test on Android' },
+          };
+    return { ...page, blocks: [...page.blocks, block] };
+  });
   return [
-    ...BASE_PAGES.filter((p) => p.key === 'home'),
+    ...pages.filter((p) => p.key === 'home'),
     ...story,
-    ...BASE_PAGES.filter((p) => p.key !== 'home'),
+    ...pages.filter((p) => p.key !== 'home'),
     ...test,
   ];
 }

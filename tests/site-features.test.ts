@@ -29,6 +29,7 @@ const assets = {
   logo: '/assets/site-logo-12345678.png',
   hero: '/assets/site-hero-12345678.webp',
   drawing: '/assets/site-drawing-12345678.jpg',
+  firstCamp: '/assets/site-first-camp-12345678.webp',
   characters: [],
 };
 const pictures = { share: assets.share, touch: assets.touch };
@@ -61,7 +62,7 @@ test('aujourd’hui, le test Android et l’histoire sont ouverts', () => {
   for (const page of DISCOVERY_PAGES) {
     const html = discoveryPageHtml(page, assets);
     assert.match(html, /class="test-android"/, page.path);
-    assert.equal(html.includes('class="drawing"'), page.key === 'story', page.path);
+    assert.equal(html.includes(assets.drawing), page.key === 'story', page.path);
   }
   assert.match(
     augmentGamePage('<head></head><nav class="parent-actions"></nav>', pictures),
