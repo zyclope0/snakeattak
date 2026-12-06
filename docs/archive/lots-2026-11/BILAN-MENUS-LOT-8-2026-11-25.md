@@ -2,7 +2,7 @@
 
 Suite de « Continuer les menus ». Le parent : « publie et fusionne-le, fais le prochain lot »
 (lot 7 publié, publication n° 54). Le catalogue « Tous les alliés » était le dernier écran
-du camp resté au dessin d'avant ([lot 7](BILAN-MENUS-LOT-7-2026-11-25.md)).
+du camp resté au dessin d'avant ([lot 7](../../BILAN-MENUS-LOT-7-2026-11-25.md)).
 
 ## Comment les choix ont été faits
 

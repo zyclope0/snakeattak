@@ -3,7 +3,7 @@
 Suite de « Continuer les menus ». Demande du parent pour ce lot : « utilise tous les skills
 graphiques front end, challenge avec plusieurs skills, compare avec des best-sellers du
 domaine pour avoir un truc clean ». Lots précédents : [1](BILAN-MENUS-2026-11-24.md) à
-[6](BILAN-MENUS-LOT-6-2026-11-25.md).
+[6](archive/lots-2026-11/BILAN-MENUS-LOT-6-2026-11-25.md).
 
 ## Comment les choix ont été faits : trois regards, puis la synthèse
 

@@ -1,137 +1,65 @@
-# Plan actuel — 3 décembre 2026
+# Plan actuel — 6 décembre 2026
 
-Les vidéos de la recette S24 confirment la pose d’un renfort, l’ouverture des trois
-voies, le choix d’un caprice après une victoire et le déblocage par les étoiles.
-Les correctifs du [bilan S24](BILAN-RETOURS-S24-0.41.0.md) sont intégrés
-à `main` et au build 66. Le parent a validé sur son S24 le parcours du premier
-roi de l’Aventure sans fin v3, y compris le choix du cadeau et la reprise.
-[Retour S24](BILAN-0.41.0.md#retour-s24--premier-roi-de-laventure-sans-fin)
+Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
+La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
+preuves se retrouvent depuis [l’index documentaire](README.md).
 
-## État du projet
+## Où en sont les versions
 
-| Cible                    | Dernière preuve disponible                                                                                                                                                                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code et CI               | `main` à `6fd42187` (PR 176), avec 1 127 tests unitaires et la [CI complète verte](https://github.com/zyclope0/snakeattak/actions/runs/46988239976).                                                                                            |
-| Site public              | **0.41.0**, commit `31e70430` vérifié dans [build-info.json](https://snakeattacktd.com/build-info.json). [Publication Infomaniak verte](https://github.com/zyclope0/snakeattak/actions/runs/46749281856). Le site est sans publicité.           |
-| Android                  | **0.41.0 / build 66** construit dans le cloud depuis `87bee2d`, dérivé de `9f39d9c`, puis signé avec la clé d’envoi d’origine. [Preuves de construction et de signature](ANDROID.md#build-66--livraison-play). Recette native du 66 en attente. |
-| Google Play              | Le parent confirme la publication du build **66** le 29 novembre. Disponibilité de la mise à jour sur le S24 et état détaillé de la piste **Alpha** à confirmer.                                                                                |
-| Fiche et confidentialité | Dossier FR/EN prêt à relire avec des captures à remplacer. [Politique publique](https://snakeattacktd.com/confidentialite) bilingue, issue de la même source que l'écran hors ligne de l'application.                                           |
+| Cible                    | Dernière preuve                                                                                                                                                                                                                                                                                                   | Point ouvert                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Code de référence        | `main` à `2f20f108`, fusion de la [PR #181](https://github.com/zyclope0/snakeattak/pull/181). 1 140 tests unitaires et [neuf tâches de CI réussies](https://github.com/zyclope0/snakeattak/actions/runs/47639309262).                                                                                             | La [PR #180](https://github.com/zyclope0/snakeattak/pull/180) reste ouverte.                               |
+| Site public              | **0.41.0**, commit `2f20f108` servi par Infomaniak. Guides FR/EN illustrés, nouvelle page Parents, liens sans JavaScript et 16 URL du sitemap contrôlées. [Build en ligne](https://snakeattacktd.com/build-info.json) · [Publication](https://github.com/zyclope0/snakeattak/actions/runs/47640861609)            | Le parent prévoit de redemander l’examen AdSense. Son envoi et son résultat restent à confirmer.           |
+| Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                                                                   | Piste active, version effectivement installée depuis Play et recette de cette version sur S24 à confirmer. |
+| APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](https://github.com/zyclope0/snakeattak/blob/9f8694dfbbabbf04125d8d8bbd8e468b737afea8/docs/BILAN-0.41.0.md#audit-du-démarrage-android) | Intégration de #180 et compilation d’un prochain AAB. Les temps natifs n’ont pas été communiqués.          |
+| Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Les captures référencées datent de 0.30.1. [Dossier Play](publication/README.md)                                                                                                                | Préparer des captures du prochain build exact et rapprocher la fiche des données de la Console.            |
 
-## Qualification Android des candidats
+Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
+Play identifient chacune le commit et le canal auxquels leur recette s’applique.
 
-Les APK de test Double Couronne et Serpents Vitaminés sont qualifiés dans
-Chromium hors ligne avec les fichiers réellement embarqués. La mise à jour
-entre les deux conserve le profil actif, son camp et la partie v6 en cours.
-Le S24 reste à qualifier, y compris les temps d’accueil et du premier plateau.
-Le [bilan](BILAN-0.41.0.md#qualification-android--double-couronne-et-serpents-vitaminés)
-consigne aussi le contrôle renforcé des imports de démarrage.
+## Ce qui est jouable dans le code de référence
 
-## Candidat « Serpents Vitaminés »
+| Périmètre                     | Fonctionnalités disponibles                                                                                                                                                                                                                                         | Référence                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Six missions**              | Nouveau détachement et budget par mission, trois voies interconnectées, 18 configurations de départ possibles. Au Refuge, les attaques commencent au centre, s’ouvrent à une deuxième voie, puis aux trois.                                                         | [Missions](../src/missions.ts) · [Tutoriel](../src/tutorial.ts)                                              |
+| **Caprices**                  | Trois caprices et trois variantes du défi du créateur par mission. Déblocage par étoiles, annonce du fils, choix de copains quand le défi le demande et autocollants au carnet. Les cinq ajustements d’équilibrage sont versionnés.                                 | [Catalogue et mesures](CAPRICES.md) · [Progression](../src/capriceProgress.ts)                               |
+| **Aventure classique**        | Douze vagues, renforts et cadeaux, King Snake à trois têtes et sa garde. Serpent ninja, sauterelle, œufs supplémentaires selon la vague et Spinosaure sont intégrés. Les nouveaux départs utilisent la révision 8 avec distances stables.                           | [Révisions du moteur](../src/balanceRevision.ts) · [Bilan 0.41.0](BILAN-0.41.0.md)                           |
+| **Grande Expédition**         | Trois tableaux avec embranchements, haltes, cadeaux et reprise d’étape. Les nouveaux départs utilisent la v7, avec Les Ponts Mouillés, Double Couronne et Serpents Vitaminés. Les anciennes expéditions suivent leur propre plan.                                   | [Tables v1 à v7](../src/expeditionTuning.ts) · [Historique des lots](BILAN-0.41.0.md)                        |
+| **Aventure sans fin**         | Accessible après la victoire classique. Jouer au-delà du premier roi, choisir des cadeaux durables et conserver son record. Nouveaux départs en v3 et reprise des v1/v2. Premier roi, choix du cadeau et reprise v3 validés par le parent sur un APK de test.       | [Versions](../src/endless.ts) · [Recette S24](BILAN-0.41.0.md#retour-s24--premier-roi-de-laventure-sans-fin) |
+| **Classic Snake**             | Combat distinct débloqué en trouvant douze pommes en partie. Les pommes et le déblocage appartiennent au joueur local.                                                                                                                                              | [Bilan de livraison](BILAN-BOSS-CACHE-LOT-3-2026-11-26.md) · [Règles](../src/hiddenBoss.ts)                  |
+| **Interface et illustration** | Accueil compact, favoris et catalogue, index des serpents, bouton Dangers, puces de voie, guides, pause unique, retours de pose et carapaces retravaillées. Français et anglais, avec les noms et annonces protégés du fils en français.                            | [Retours S24](BILAN-RETOURS-S24-0.41.0.md) · [Direction artistique](../GAME_DESIGN.md#direction-artistique)  |
+| **Joueurs et sauvegardes**    | Quatre joueurs locaux au plus, chacun avec sa progression et ses carnets. Reprise depuis le dernier camp préparé, fichier familial du joueur actif, aperçu et copie de secours avant remplacement. Protection des onglets qui jouent le même profil.                | [Architecture](ARCHITECTURE.md) · [Preuves](BILAN-0.41.0.md)                                                 |
+| **Compatibilité Voyage**      | La Grande Expédition remplace l’ancien Voyage pour les nouveaux départs. Un voyage ancien déjà commencé et admissible à la reprise reste terminable. Les anciens codes de départ pris en charge gardent leurs règles. Les anciens codes `VOYAGE-…` ont été retirés. | [Porte de reprise](../src/ui/voyageDoor.ts) · [Ancien Voyage](VOYAGE.md)                                     |
+| **Site et application**       | Le site sert les pages publiques FR/EN et le soutien PayPal dans l’espace parents. L’encart AdSense est préparé et désactivé. Le paquet Android contient le jeu local et la confidentialité hors ligne.                                                             | [Guide du site](SITE.md) · [Guide Android](ANDROID.md)                                                       |
 
-Dans la Grande Expédition v7, ce défi remplace Rafales de serpents sur le
-Chemin Tranquille de la troisième étape de la Vallée des Sifflements. Le
-parent a confirmé l’emplacement et le principe. Les serpents avancent 18 %
-plus vite et ont 10 % de vie en plus que leurs équivalents ordinaires. Le
-[bilan](BILAN-0.41.0.md#candidat--serpents-vitaminés) consigne les mesures et
-la recette. Le prochain défi à cadrer avec le créateur est Réveil Difficile.
+## Ordre des prochains lots
 
-## Candidat « Double Couronne »
+1. **Intégrer l’optimisation de démarrage déjà qualifiée.** Traiter la [PR #180](https://github.com/zyclope0/snakeattak/pull/180) avec l’accord de fusion du parent. Réconcilier ses preuves et son état dans ce plan après intégration. Le candidat charge Phaser et le plateau au premier combat, puis certaines fenêtres à la demande. Le bilan compare les volumes HTML/JS et les chronos Chromium. Le plafond de 200 000 octets par fichier JS hors Phaser est conservé. **Terminé quand** le commit de fusion passe la CI complète et que le plan distingue clairement le candidat S24 du code fusionné.
+2. **Qualifier la distribution Play sur le vrai canal.** Identifier sur la Console et le S24 la piste et le code réellement distribués. Pour la prochaine mise à jour, construire un AAB signé depuis le commit retenu et valider sur l’APK release ou la piste de test l’accueil à froid, le premier plateau, une vague, la reprise, Retour, le fichier familial et le paysage. Confirmer la mise à jour Play avec sauvegarde conservée. **Terminé quand** le verdict indique code de version, source, piste, appareil, résultat et réserves. [Recette native](ANDROID.md#recette-native-avant-envoi)
+3. **Mettre la fiche Play au niveau du build qualifié.** Refaire les captures FR/EN et la bannière depuis ce build et intégrer l’icône retenue. Relire les textes, la tranche d’âge, la classification, le formulaire Sécurité des données et la liste Alpha avec les preuves du paquet exact. Les textes DE/IT du dossier sont des brouillons de fiche. **Terminé quand** le contrôle de préparation passe et que le parent a validé les déclarations et les visuels dans la Console. [Procédure Play](publication/PLAY-CONSOLE.md)
+4. **Observer les enfants sur une courte séance.** Priorité au Refuge et au premier caprice, puis à la compréhension du pont fermé, du deuxième gardien et des serpents vitaminés. Sur le sans-fin, relever les vagues qui menacent réellement le cristal après le premier roi. **Terminé quand** chaque gêne observée est rattachée à une version et à une manipulation. Reprendre alors les défauts d’interface, de lisibilité et de matière qui gênent réellement sur téléphone.
+5. **Cadrer Réveil Difficile avec le créateur.** C’est le prochain défi proposé de la Grande Expédition. Définir l’étape, la règle sur les alliés déjà blessés, l’effet sur les nouveaux renforts et le comportement au réessai. Comparer au défi existant avec le simulateur, puis faire valider la règle et les valeurs avant de coder une nouvelle version. **Terminé quand** le créateur reconnaît son idée, les consignes sont compréhensibles et les départs v1 à v7 gardent leurs règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
+6. **Entretenir la performance à partir de mesures.** Sur `2f20f108`, le build Android mesure 103 228 octets pour le bootstrap et 149 755 pour le plus gros fichier JS hors Phaser. La faible marge de 534 octets citée dans l’audit de #176 est historique. La mesure du démarrage distingue le poids avant l’accueil et la latence du premier plateau. Le candidat #180 a gardé esbuild après comparaison avec Terser. Rejouer les mesures de démarrage, WebKit et les traces à graine fixe si un écart le justifie. [Audit du démarrage et résultats](https://github.com/zyclope0/snakeattak/blob/9f8694dfbbabbf04125d8d8bbd8e468b737afea8/docs/BILAN-0.41.0.md#audit-du-démarrage-android)
 
-Le parent a confirmé que le jumeau de Madame Gloups arrive sur une autre voie
-à la fin de la dernière vague. La Grande Expédition v6 intègre cette rencontre
-sur la dernière étape du Marais. Les versions v1 à v5 rejouent leur plan d’origine.
-Le [bilan](BILAN-0.41.0.md#candidat--double-couronne) donne le réglage, les mesures
-et la recette.
+### Suivi indépendant du jeu
 
-## Lot « Les Ponts Mouillés »
+- **AdSense sur le Web.** Le traitement du refus « contenu à faible valeur informative » est publié. Le parent conduit le réexamen. Une éventuelle diffusion exige son accord, l’approbation Google et la recette de l’encart grand écran avec le traitement enfant, les réglages de consentement et les textes approuvés. [Décision sur la publicité Web](publication/PUBLICITE-WEB-PROPOSITION.md)
+- **Fréquentation du site.** Les statistiques Infomaniak constituent l’option légère évoquée. L’ajout d’une balise GA4 reste une possibilité à valider séparément, avec son périmètre et sa confidentialité. [Guide du site](SITE.md)
 
-La première étape du Marais Glouglou de la Grande Expédition v5 présente un
-pont submergé pendant ses deux premières vagues. Il rouvre au camp avant la
-troisième. Le même indicateur guide la collision, la carte et « Dangers ».
-La v5 remplace La tirelire sur cette étape et garde le même tirage de décor et
-de combat. Les expéditions commencées conservent leur version.
-[Bilan et recette S24](BILAN-0.41.0.md#candidat--les-ponts-mouillés)
+## Idées en attente de décision
 
-Le parent a validé le déroulement du défi sur le site. La finition graphique
-rend le tablier visible sous l’eau et élargit le courant autour du pont.
-[Bilan de la finition](BILAN-0.41.0.md#finition-graphique--les-ponts-mouillés)
+| Idée                                                                 | Arbitrage actuel                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rythme du sans-fin après le premier roi**                          | Observer avant de retoucher. L’objectif du parent sur les vagues 7 à 12 du deuxième tour demande une preuve en partie. Les tanks restent soumis à un accord explicite avant toute modification. [Décision du parent](DECISIONS-2026-11-24.md#le-27-novembre--aventure-sans-fin) |
+| **Les Ensorcelés, La Grande Frousse et nouveaux pouvoirs**           | Propositions à instruire une par une après Réveil Difficile. Chaque règle, son annonce et sa mesure doivent passer par le créateur et le parent. [Propositions](VOYAGE-LONG-PROPOSITION.md)                                                                                     |
+| **Autres dinosaures et rôles complémentaires**                       | Réserve d’idées du créateur. Le Spinosaure existe. Le jeu pierre-feuille-ciseaux attend un choix sur les nouvelles espèces et leur place. [Décision sur le Spinosaure](BILAN-REVISION-7.md)                                                                                     |
+| **Quatrième voie, nouvelle campagne, mode Facile et appel anticipé** | Projets reportés ou hors périmètre des lots actuels. Les garder en référence, sans les reconduire comme travaux promis. [Audit de novembre](passation/AUDIT-2026-11.md)                                                                                                         |
+| **Autres langues du jeu**                                            | Français et anglais livrés. Toute traduction supplémentaire dépend d’un choix de langues et d’une recette des textes et du paysage.                                                                                                                                             |
+| **Achats, publicité Android, serveur et profils en ligne**           | Hors du modèle actuel. L’ancien lot de monétisation Android est historique depuis le choix du jeu gratuit dans l’application. [Décision de monétisation](publication/MONETISATION.md)                                                                                           |
 
-## Lot « Lire, poser, lancer »
+## Maintenir ce plan
 
-La [PR 172](https://github.com/zyclope0/snakeattak/pull/172) publie la pause à position fixe,
-le retour après une pose refusée, les voies annoncées au camp et un dock plus étroit en petit paysage.
-Le [bilan du lot](BILAN-0.41.0.md#candidat--lire-poser-lancer) donne les mesures et
-la recette du S24.
-
-## Lot « Carapaces »
-
-Le [prototype du serpent jaune à lunettes](https://github.com/zyclope0/snakeattak/pull/173)
-est en ligne. La [PR 174](https://github.com/zyclope0/snakeattak/pull/174) décline
-sa coquille bombée sur les huit silhouettes
-protégées par le caprice **Les carapaces**, y compris celles des anciens départs.
-Le WebP transparent de 7 256 octets est partagé. L’appui tient compte du profil de
-chaque serpent, du côté et des deux poses du parapluie. Une petite coquille de même
-couleur apparaît pendant le chargement du WebP.
-
-Le parent a confirmé sur le S24 que les carapaces du vert et du jaune se repèrent
-en mouvement dans le groupe du Refuge. Le [bilan](BILAN-0.41.0.md#candidat--les-carapaces-sur-les-huit-silhouettes)
-rassemble les vérifications. La [provenance](../public/assets/illustrated/PROVENANCE.md)
-retrouve le modèle du prototype.
-
-## Lot « Lire la bataille »
-
-Le lot met la première consigne du Refuge sur le plateau, rapproche les repères
-de voie de leurs antres et ajuste le panneau « Dangers » en paysage. Le sans-fin
-affiche le même numéro de vague dans le briefing et dans « Dangers ». Un filet
-sombre sépare mieux les serpents qui se croisent. Le compte rendu et la recette
-du S24 figurent dans le [bilan du lot](BILAN-LISIBILITE-0.41.0.md).
-
-## Passation depuis le build 64
-
-- **Sauvegardes.** Camp récupérable si une partie du fichier est illisible, copies de secours et avertissement si le stockage échoue. Sur Android, le fichier passe par le partage natif après une question pour adulte. Le parent a essayé l'export vers Drive et la réimportation sur un APK de test.
-- **Interface et performance.** Accueil « la clairière », menus harmonisés, bouton Retour Android, images allégées et rendu limité à 60 images par seconde. Le parent a confirmé le plafond sur son S24 lors d'un essai antérieur.
-- **Jeu.** Le serpent volant et le roi à trois têtes suivent les dessins de l'enfant. Les pommes appartiennent au joueur actif et voyagent dans le fichier familial v7. Elles permettent de découvrir Classic Snake. [PR 157](https://github.com/zyclope0/snakeattak/pull/157)
-- **Aventure sans fin.** Cadeaux visibles au camp et pendant les vagues. La v2 adoptée par le parent s'applique aux nouvelles parties. Les anciennes sauvegardes gardent leur v1. Les simulations reproduisent le réglage approuvé, et l'objectif de menace sur les vagues 7 à 12 reste à mesurer en jeu. [PR 159](https://github.com/zyclope0/snakeattak/pull/159) · [PR 162](https://github.com/zyclope0/snakeattak/pull/162)
-- **Hygiène.** La croissance de la Grande Expédition utilise des multiplications répétées. Les empreintes historiques restent stables. La recette des missions est revenue en CI et 836 anciens rapports sont sortis du suivi Git. [PR 160](https://github.com/zyclope0/snakeattak/pull/160) · [PR 161](https://github.com/zyclope0/snakeattak/pull/161)
-
-## Feuille de route
-
-Le [lot « Distances stables »](BILAN-0.41.0.md#candidat--distances-stables)
-introduit un calcul commun aux nouveaux départs. Les 41 scénarios du banc
-concordent entre Chromium et WebKit pour les résultats et les voies. Le build
-66 publié garde ses règles. Le parent a validé la recette physique du sans-fin
-v3 sur l’APK de test `8f233cc2`.
-
-Le [lot « Cadeaux après le roi »](BILAN-0.41.0.md#candidat--cadeaux-après-le-roi)
-rend les cartes et la reprise accessibles en paysage avec les marges Android.
-Il s’appuie sur le candidat avec distances stables pour la prochaine recette S24.
-
-Les deux lots ci-dessus sont en ligne depuis le commit `4b1b8001`.
-Le [lot « Sauvegardes à deux onglets »](BILAN-0.41.0.md#candidat--sauvegardes-à-deux-onglets)
-protège les écritures du même profil. Les six scénarios sont verts en CI et le
-site public a repris le camp exact après fermeture du premier onglet. Le
-chargement des effets à la première bataille laisse 9 426 octets de marge
-dans `bootstrap` sur le site au commit `bf9d60b`.
-
-Le [lot « Étoiles et caprices »](BILAN-ETOILES-CAPRICES-0.41.0.md) indique la
-mission et le nombre d’étoiles à viser quand les seuls autocollants restants
-demandent un caprice encore fermé.
-
-| Ordre                                      | Travail et dépendances                                                                                                                                                                                 | Critère de fin                                                                                                                                                                         |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **P0 — Stabiliser**                        | Correctifs livrés dans le candidat. Revoir les défauts confirmés dans [l'audit du 28 novembre](AUDIT-2026-11-28.md), avec un test ciblé pour chaque régression corrigée.                               | `npm run verify`, `npm run test:browser`, recettes de sauvegarde et d'Android concernées vertes. Anciennes sauvegardes et anciens codes de départ compatibles.                         |
-| **P0 — Lire, poser, lancer**               | Recette du candidat sur S24. Comparer la lisibilité de la voie, le retour de pose et la pause au démarrage de la vague.                                                                                | Quatre gestes suffisent pour jouer après un recrutement. Les commandes restent en place et les marges du téléphone laissent le plateau visible.                                        |
-| **P0 — Qualifier le build 66**             | Suivre la [recette native](ANDROID.md#build-66--livraison-play) avec le build 66 sur le S24.                                                                                                           | Démarrage en mode avion, reprise après fermeture, export et import, Retour et paysage vérifiés. Sauvegardes conservées lors de la mise à jour Play.                                    |
-| **P1 — Confirmer Alpha**                   | Le parent a publié le 66. Vérifier la version distribuée et son installation depuis la piste de test.                                                                                                  | Le build 66 est visible et installable depuis le lien du groupe existant. Les testeurs voient les notes de version.                                                                    |
-| **P1 — Actualiser le dossier Play**        | Intégrer l'icône approuvée et refaire la bannière et les captures FR/EN à partir du jeu actuel. Relire le public cible, la classification et la Sécurité des données avec les éléments du build exact. | `npm run store:check -- --draft` sans erreur. Avant production, justificatifs et tâches obligatoires de la Console terminés. [Dossier Google Play](publication/README.md)              |
-| **P2 — Jouer sur le S24 avec les enfants** | Sur le Refuge, observer le départ, la lecture des entrées et le premier caprice. Essayer ensuite une pomme, le retour du combat spécial et la reprise du sans-fin v1 et v2.                            | Retours datés sur les commandes, la lisibilité de la pomme, le rythme après le premier roi et les pertes. Toute modification d'équilibrage reste soumise à mesure et accord du parent. |
-| **P3 — Réduire la dette restante**         | Le chargement à la demande des effets donne de la marge au lot multi-onglets. Rendre le banc Chromium/WebKit relançable et réexaminer Phaser séparément.                                               | Budgets vérifiés sur les variantes. Plateau, effets et résultat utilisables en développement et dans les distributions prévues.                                                        |
-
-## Mode d'emploi
-
-- Préserver les règles et la direction artistique. L'icône pâte à modeler et papier mâché reste la référence. Garder mot pour mot les noms et annonces choisis par le fils. [AGENTS.md](../AGENTS.md) · [GAME_DESIGN.md](../GAME_DESIGN.md)
-- Garder les règles déterministes, le rendu et l'interface séparés, ainsi que les données locales. [Architecture](ARCHITECTURE.md)
-- Publier le site sur Infomaniak via « Publier le site » sur un `main` vert. Android utilise son propre paquet hors ligne, sans publicité, achat ni contenu réservé au site. [Site](SITE.md) · [Android](ANDROID.md)
-- Faire relire les lots qui touchent aux sauvegardes, aux règles, à la CI ou à la publication. Sur les PR, jouer les recettes utiles localement. Après fusion, la CI complète vérifie `main`.
-
-Les décisions du parent restent dans [le relevé du 23](DECISIONS-2026-11-23.md), [celui du 24](DECISIONS-2026-11-24.md) et les bilans de [Classic Snake](BOSS-CACHE.md) et de [l'aventure sans fin](BILAN-INFINI-LOT-C-2026-11-27.md). Le [plan du 21 au 28 novembre](archive/PLAN-ACTUEL-2026-11-21-au-28.md) conserve la chronologie complète. La [passation du 10 novembre](PASSATION-CLAUDE-CODE.md) décrit l'état historique de la v0.36.2.
+Mettre à jour les preuves de la cible effectivement livrée, puis déplacer le travail terminé
+dans l’état du jeu ou le citer depuis son bilan. Garder les valeurs, les chronos détaillés
+et les recettes dans leurs documents de référence. Les décisions datées et l’ancien plan
+se retrouvent dans [l’historique documentaire](archive/README.md).

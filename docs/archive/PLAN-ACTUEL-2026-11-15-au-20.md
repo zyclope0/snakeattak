@@ -306,7 +306,7 @@ du jeu, trois pour un petit lot de textes ou de corrections.
 
 [Architecture](../ARCHITECTURE.md) · [Voyage](../VOYAGE.md) · [Site](../SITE.md) ·
 [Android](../ANDROID.md) · [Caprices](../CAPRICES.md) · [Bilan 0.38.0](../BILAN-0.38.0.md) ·
-[Passation](../PASSATION-CLAUDE-CODE.md) · règles du jeu : `GAME_DESIGN.md`, `AGENTS.md`.
+[Passation](lots-2026-11/PASSATION-CLAUDE-CODE.md) · règles du jeu : `GAME_DESIGN.md`, `AGENTS.md`.
 
 ## Soutien Web PayPal — accord du16novembre2026
 
@@ -347,7 +347,7 @@ Restent avant activation : approbation du domaine, consentement et paramètres d
 compte, puis confidentialité FR/EN approuvée. Pas de modification des règles,
 sauvegardes, codes de départ ou du numéro de build Android.
 
-Détail : [bilan de préparation](../BILAN-ADSENSE-PREPARATION-2026-11-16.md) et
+Détail : [bilan de préparation](lots-2026-11/BILAN-ADSENSE-PREPARATION-2026-11-16.md) et
 [plan](../superpowers/plans/2026-11-16-web-ad-placement-disabled.md).
 
 ## Fiabilisation Android — Codex, 19 novembre 2026

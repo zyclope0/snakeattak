@@ -1,27 +1,10 @@
 # Dossier Google Play — préparation, pas une publication
 
-État au 29 novembre 2026. Ce dossier prépare la fiche Google Play de l'application Android.
-Il n'envoie rien à Google : la Console reste entre les mains du parent.
-
-## Le modèle de l'application
-
-Décision du parent, les 17 et 18 novembre 2026 : **l'application Android est gratuite, sans
-publicité et sans achat.** La seule publicité du projet est l'encart du site Web, sur grand
-écran, non personnalisé, que l'on peut couper
-([PUBLICITE-WEB-PROPOSITION.md](PUBLICITE-WEB-PROPOSITION.md)) ; il ne concerne pas
-l'application.
-
-| Quoi               | Ce que dit le dépôt                                                                                                                                            |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application        | `com.conqueteserpents.famille`, version 0.41.0, versionCode 66 (`package.json`, `android/app/build.gradle`)                                                    |
-| Identifiant        | Fixé par Google Play : paquet accepté depuis le build 52 ([IDENTIFIANTS-APPLICATION.md](../IDENTIFIANTS-APPLICATION.md))                                       |
-| Test fermé         | Piste « Alpha » créée le 20 novembre. Le parent a confirmé la publication du 66 le 29 novembre. Sa disponibilité sur le S24 reste à vérifier.                  |
-| Build 66           | Construit dans le cloud et signé par le parent avec la clé d’envoi d’origine. [Preuves et recette native](../ANDROID.md#build-66--livraison-play).             |
-| Langues du jeu     | Français et anglais, au choix dans le jeu (`src/i18n/`). Les noms et annonces des 36 défis restent en français, même en anglais                                |
-| Modules natifs     | `@capacitor/app` (bouton retour), `@capacitor/filesystem` et `@capacitor/share` (export volontaire du fichier familial)                                        |
-| Permissions        | Le manifeste assemblé du 66 contient la permission interne de diffusion de l’application, sans permission `INTERNET`.                                          |
-| Pub, achat, compte | Aucun SDK publicitaire, de facturation ou de mesure ; aucun compte de joueur, aucun serveur                                                                    |
-| Confidentialité    | [Page publique](https://snakeattacktd.com/confidentialite) avec mention du build 65. La fenêtre hors ligne du 66 porte sa propre version. Même texte bilingue. |
+Ce dossier sert à préparer la fiche du paquet `com.conqueteserpents.famille`.
+L’application est gratuite, hors ligne, sans publicité ni achat intégré.
+Le [plan actuel](../PLAN-ACTUEL.md) donne le dernier build attesté et les travaux
+encore ouverts. Le [guide Android](../ANDROID.md) décrit la construction et
+la qualification du bundle signé.
 
 ## Utiliser ce dossier
 
@@ -52,10 +35,11 @@ Le contrôle lit les fichiers du dépôt, pas l'AAB envoyé : ni le manifeste fu
 trafic réseau, ni ce que Google ajoute à la distribution. C'est pour cela que ces points
 restent à faire à la main.
 
-## Captures : à refaire
+## Produire les visuels du build exact
 
-Les captures de `assets/` et `captures.json` datent de la **version 0.30.1** (8 novembre
-2026). Le contrôle le dit (`assets.stale`) et ne les compte pas. Pour les refaire :
+Relancer la capture depuis le commit du build à présenter, puis relire les images
+face à l’application. Le contrôle repère les captures d’une autre version avec
+`assets.stale`.
 
 ```sh
 npm run build

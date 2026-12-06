@@ -1,6 +1,6 @@
 # Bilan — petits restes du 24 novembre 2026
 
-Deux restes acceptés par le parent ([décisions](DECISIONS-2026-11-24.md)).
+Deux restes acceptés par le parent ([décisions](../../DECISIONS-2026-11-24.md)).
 
 ## Ce qui est fait
 

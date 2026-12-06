@@ -1,5 +1,9 @@
 # Trouver des joueurs pour le site et des testeurs pour Android — analyse du 19 novembre 2026
 
+Analyse datée et décisions du lancement des pages de test. Pour la piste active
+et le build attesté, voir le [plan actuel](PLAN-ACTUEL.md). Pour préparer un test
+fermé, suivre la [procédure Play](publication/PLAY-CONSOLE.md#5-test-fermé-puis-accès-à-la-production).
+
 Demande du parent, le soir du 19 novembre : il n'a pas de contacts particuliers et cherche (1) des
 gens qui jouent sur le site, (2) des testeurs pour l'application Android. Idées de départ : une
 campagne depuis l'adresse de contact `sulegnasdev@gmail.com`, et un bouton « Tester Android »

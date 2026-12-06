@@ -1,57 +1,71 @@
-# Instructions Codex — La Conquête des Serpents
+# Instructions du projet — La Conquête des Serpents
 
-## Mission
+## Avant de commencer
 
-Faire évoluer le prototype HTML V4 en jeu 2D Phaser 3 + TypeScript + Vite, simple à publier, jouable sur ordinateur et tablette. Le projet vient d'un jeu papier inventé par un enfant. Préserver ses règles, son ton ludique et son contrôle créatif.
+Lis le [plan actuel](docs/PLAN-ACTUEL.md) pour l’état des versions et l’ordre des lots,
+puis [la référence de conception](GAME_DESIGN.md) et, pour le code,
+[l’architecture](docs/ARCHITECTURE.md). L’[index](docs/README.md) mène aux procédures
+et aux preuves. Réponds au parent en français.
 
-## Source de vérité
+La Conquête des Serpents est un jeu de défense imaginé par un enfant et réalisé avec
+sa famille. Préserve le ton, les règles confirmées et le rôle du créateur. Le
+[prototype V4](public/prototype-v4.html), le dessin et les maquettes d’origine sont
+conservés. Le produit maintenu est le jeu Phaser 3, TypeScript et Vite.
 
-- `public/prototype-v4.html` : prototype jouable existant (ne pas le supprimer).
-- `public/references/dessin-original.jpg` : dessin de l'enfant.
-- `public/references/maquette-deux-zones.png` et `maquette-graphique.png` : inspirations visuelles, pas des captures de gameplay.
-- `GAME_DESIGN.md` : règles confirmées et idées non confirmées.
-- Direction artistique confirmée par le parent le 8 novembre 2026 : l'icône
-  Magnific `docs/resources-2026-11/assets/icone-source.png` fait foi pour tout
-  le projet, dans un style pâte à modeler / papier mâché. Lire la section
-  « Direction artistique » de `GAME_DESIGN.md` avant toute production visuelle.
+## Règles de contribution
 
-## Règles confirmées
+- Les règles restent déterministes et indépendantes de Phaser, du DOM et du réseau.
+  Aucun `Math.random` dans le moteur. Si une empreinte de
+  `tests/engine-traces.test.ts` change, vérifier la partie rejouée.
+- Préserver la lecture des anciennes sauvegardes et des codes de départ pris en
+  charge. Une nouvelle règle ou valeur d’équilibrage validée appartient à une
+  révision ou à une version de mode adaptée. Mesurer sur le vrai moteur
+  (`npm run balance:caprices`, `npm run balance:modes` ou le banc du mode).
+- Demander l’accord du parent avant toute modification de règles ou d’équilibrage,
+  fusion dans `main`, publication, dépense, ajout de SDK ou d’appel réseau,
+  décision d’identifiant d’application ou réécriture de l’historique Git. Les
+  changements qui touchent à la vision ou aux mots du créateur se décident aussi
+  avec lui. Garder mot pour mot les noms et les annonces des 36 défis du fils,
+  y compris dans l’interface anglaise.
+- Pas de prénom d’enfant imposé, de compte de joueur, de serveur de gameplay, de
+  hasard payant, de minuteur de retour, de récompense de connexion ou de
+  classement entre enfants. La distribution Android reste locale, gratuite, sans
+  publicité, sans achat et sans SDK de mesure d’audience. Le site a son propre
+  périmètre de [publicité Web](docs/publication/PUBLICITE-WEB-PROPOSITION.md).
+- Tenir les secrets hors de Git et des livraisons. Les recettes écrivent leurs
+  traces et captures dans `artifacts/`. Les observations de vrais joueurs, les
+  mesures de simulation et les relectures techniques ont des preuves distinctes.
+  Les conseils s’appuient sur des relectures et des sources identifiables, sans
+  retours de joueurs inventés.
 
-- Deux zones : antre des monstres à gauche, défense du joueur à droite.
-- Vagues de serpents; vagues parfois plus nombreuses, parfois plus puissantes; progression douce.
-- Les ennemis peuvent tuer les soldats; aucune résurrection.
-- Soldats 100 % autonomes, aucun ordre manuel de déplacement; pathfinding pour éviter les obstacles.
-- Le joueur achète des unités et des défenses avec des récompenses gagnées en combattant.
-- Départ : deux combattants à massue en bois; héros avec épée et bouclier.
-- Unités évoquées : ninjas, infirmiers, médecins, combattants à batte, chevaux/cavaliers, chevaliers à deux têtes, bébés dragons, tanks, petits dinosaures. Pas de licornes.
-- Œufs présents qui éclosent aléatoirement et ajoutent des monstres ; boss final.
-- Au moins trois voies interconnectées ; les monstres privilégient progressivement les voies moins défendues.
+## Interface
 
-## Priorités d'implémentation
+- Tutoyer, écrire court et conserver le vocabulaire du jeu. Les textes
+  d’interface passent par `src/texts/fr/` et `src/texts/en/`, puis par les outils
+  décrits dans [l’architecture](docs/ARCHITECTURE.md#textes-hors-du-code).
+  Les valeurs affichées viennent de leurs constantes. Contrôler
+  `npm run texts:build` et `npm run test:locale` après une évolution des textes.
+- Conserver la direction **pâte à modeler et papier mâché**. L’icône Magnific
+  est la référence. Contrôler les silhouettes, la distinction alliés et serpents,
+  les voies et la lisibilité du plateau. Consulter
+  [la direction artistique](GAME_DESIGN.md#direction-artistique) avant toute
+  production visuelle.
+- Vérifier la suite sur téléphone en paysage à 780×360 et 812×375 et sur ordinateur
+  à 1280×800. Les cibles tactiles d’interface visent au moins 48 px. Garder l’ordre
+  de cascade entre `src/styles/` et les vues assemblées dans `src/html/`.
+- Vérifier le service de génération et sa provenance avant usage, avec un essai
+  minimal dans le périmètre autorisé. Toute dépense exige l’accord du parent.
 
-1. Auditer V4 et dresser la liste des mécaniques fonctionnelles et des bugs.
-2. Migrer progressivement le gameplay dans `src/` avec scènes, entités, économie, vagues, HUD et tests.
-3. IA locale déterministe (FSM : rechercher cible, approcher, attaquer, soigner, se repositionner), A* sur grille et évitement simple entre unités; prévoir cache de chemins pour la performance.
-4. Ninjas nettement plus mobiles; médecins priorisent alliés blessés; soldats autonomes sans clic de déplacement.
-5. Courbe de difficulté lissée, récompenses légèrement plus généreuses; équilibrage configurable dans un fichier de données.
-6. Améliorer le style 2D/2.5D et les animations, avec licence claire pour chaque asset.
-7. Support tactile et publication statique (GitHub Pages ou itch.io).
+## Livraison
 
-## MCP et outils visuels
-
-Avant de choisir un générateur graphique, demander à l'utilisateur la sortie de `codex mcp list` (sans secrets), identifier les capacités réelles et tester une génération minimale. Ne pas présumer qu'un MCP est disponible. Ne jamais exposer de clés ou tokens dans le dépôt.
-
-## Qualité
-
-- `npm run build` doit réussir avant chaque livraison.
-- Ne pas casser le prototype V4; migrer fonction par fonction et comparer le comportement.
-- Pas de serveur ni d'API payante nécessaire au gameplay.
-- Expliquer clairement ce qui est implémenté et ce qui reste une maquette.
-- Ne pas transformer le jeu en FPS, en jeu de rôle ou en 3D complexe sans accord.
-
-## Architecture
-
-- Lire docs/ARCHITECTURE.md. Préserver le moteur indépendant du navigateur et du réseau.
-- src/main.ts choisit la langue puis charge src/bootstrap.ts, qui assemble les composants ; les règles restent dans game.ts, pas dans le rendu ou le HTML.
-- Build web normal dans dist/ ; export autonome optionnel dans dist-portable/. Ne pas réintégrer les images et le moteur dans le HTML web normal.
-- npm run verify et npm run test:browser avant livraison. Ne pas ajouter de serveur sans fonction qui en a besoin.
+1. Travailler sur une branche par lot et ouvrir une PR vers `main`.
+2. Passer `npm run verify` et `npm run test:browser` avant livraison. Jouer les
+   recettes de la [CI](.github/workflows/check.yml) qui couvrent les fichiers
+   touchés. Ajouter la recette Android ou de sauvegarde quand le lot la concerne.
+3. Résumer ce qui est livré, les preuves et les limites de la recette dans le
+   [plan actuel](docs/PLAN-ACTUEL.md) et, si nécessaire, le bilan de version.
+   Préciser les essais sur appareil physique et les observations des enfants.
+4. Publier le Web par [le workflow du site](docs/SITE.md#publier). Qualifier
+   Android avec [son guide dédié](docs/ANDROID.md) et mettre à jour ensemble
+   `package.json`, `android/app/build.gradle` et les métadonnées de version
+   associées quand le lot produit un nouvel AAB.

@@ -2,7 +2,7 @@
 
 Le parent trouvait l'accueil « très IA » et mal hiérarchisé. Il a retenu la maquette D après
 un conseil de trois relecteurs indépendants, puis demandé que le décor se détache de ce qui se
-touche ([décisions](DECISIONS-2026-11-24.md)). Ce bilan dit ce qui est écrit dans le jeu.
+touche ([décisions](../../DECISIONS-2026-11-24.md)). Ce bilan dit ce qui est écrit dans le jeu.
 
 ## Ce qui est fait
 
@@ -16,7 +16,7 @@ touche ([décisions](DECISIONS-2026-11-24.md)). Ce bilan dit ce qui est écrit d
   gardent leurs couleurs et portent une ombre. Aucun filtre ne tourne sur le téléphone.
 - **Pièces modelées avec Magnific** : le logo (français et anglais), le bouton, l'engrenage,
   l'étoile. 537 crédits dépensés sur les 1 500 accordés
-  ([provenance](../public/assets/illustrated/PROVENANCE-ACCUEIL-2026-11-24.md)).
+  ([provenance](../../../public/assets/illustrated/PROVENANCE-ACCUEIL-2026-11-24.md)).
 - **Quatre choses ont quitté cet écran** (décision du parent) : « Protège le cristal ! », le
   numéro de version et la ligne de sauvegarde (dans « Pour les parents »), « Ajouter un
   joueur » sous le nom (dans la fenêtre des joueurs).
@@ -91,4 +91,4 @@ Trois relecteurs ont mesuré le premier jet dans Chromium. Corrigé avant la dem
 - L'encart publicitaire du site (éteint, grand écran seulement) n'a pas été remesuré sur le
   nouvel écran : à faire avant de l'allumer.
 - Les anciennes règles de style du premier écran sont recouvertes, pas retirées : nettoyage
-  dans un lot à part ([architecture](ARCHITECTURE.md)).
+  dans un lot à part ([architecture](../../ARCHITECTURE.md)).

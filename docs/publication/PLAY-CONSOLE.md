@@ -1,14 +1,9 @@
 # Marche à suivre dans la Play Console — pour le parent
 
-État au 29 novembre 2026, pour l'application gratuite **sans publicité ni achat** (décision du
-parent, 17 et 18 novembre 2026). Rien de ce qui suit n'a été fait par Claude : aucun accès à la
-Console, aucun envoi, aucune attestation. Les intitulés de la Console changent parfois :
-suivre ceux qu'elle affiche, et relire les pages d'aide de Google au moment de remplir.
-
-Où on en est, d'après [PLAN-ACTUEL.md](../PLAN-ACTUEL.md) : compte développeur personnel
-actif ; piste de test fermé « Alpha » créée le 20 novembre (groupe `snakeattack-testeurs`) ;
-le parent a confirmé la publication du build 66 (0.41.0) le 29 novembre. Sa
-version distribuée et son installation sur le S24 restent à confirmer.
+Procédure pour l’application gratuite sans annonce ni achat intégré. Les intitulés
+peuvent changer dans la Console. Le parent vérifie les informations et valide les
+déclarations à partir du paquet exact. Le [plan actuel](../PLAN-ACTUEL.md) porte le
+suivi de la piste et des versions.
 
 ## 1. Compte et identité
 
@@ -23,7 +18,7 @@ version distribuée et son installation sur le S24 restent à confirmer.
 
 | Rubrique                                               | Réponse proposée, à confirmer par le parent                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Règles de confidentialité                              | URL : **https://snakeattacktd.com/confidentialite**. Comparer la mention publique au build 66 distribué. La page publique contrôlée indique encore 65 : voir [CONFIDENTIALITE.md](CONFIDENTIALITE.md)                                                                                                                                                                                                                 |
+| Règles de confidentialité                              | Vérifier l’URL publique et la mention de version par rapport au build proposé. [Confidentialité](CONFIDENTIALITE.md)                                                                                                                                                                                                                                                                                                  |
 | Annonces                                               | « Non, mon application ne contient pas d'annonces. » L'encart du site Web ne fait pas partie de l'application                                                                                                                                                                                                                                                                                                         |
 | Accès à l'application                                  | Tout est accessible sans identifiant ni compte. La question pour adulte avant l'export (une multiplication) n'est pas une connexion : la mentionner dans les instructions si la Console le demande                                                                                                                                                                                                                    |
 | Public cible et contenu                                | **Décision du parent.** Le jeu vise les 6 à 10 ans ; les tranches de la Console sont plus larges (par exemple 6–8 et 9–12). Avec un public d'enfants, le programme Familles de Google s'applique. Ne pas cocher d'autres âges pour l'éviter                                                                                                                                                                           |
@@ -60,16 +55,16 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
   vérifier la signature, le paquet, versionCode et versionName.
 - Relever le **manifeste fusionné** (permissions) et le **trafic réseau** du build exact, au
   premier lancement, en partie, à l'export : voir [SECURITE-DES-DONNEES-V2.md](SECURITE-DES-DONNEES-V2.md).
-- Essayer ce build sur un **téléphone physique** (recette de
-  [ANDROID-BUILD-65.md](../ANDROID-BUILD-65.md)).
+- Essayer ce build sur un **téléphone physique** selon la
+  [recette native](../ANDROID.md#recette-native-avant-envoi).
 - Puis `signedAabVerified`, `mergedManifestAndTrafficReviewed` et `physicalAndroidPassed` à
   `true` dans `review`.
 
 ## 5. Test fermé puis accès à la production
 
-D'après la page de Google consultée en novembre 2026 (à revérifier) : un compte **personnel**
-récent doit mener un test fermé avec **au moins 12 testeurs inscrits sans interruption
-pendant 14 jours** avant de demander la production. Google pose ensuite des questions sur le
+Pour un compte **personnel créé après le 13 novembre 2023**, Google demande un
+test fermé avec **au moins 12 testeurs inscrits pendant 14 jours sans interruption**
+avant la demande d’accès à la production. [Exigences Google Play](https://support.google.com/googleplay/android-developer/answer/14151465?hl=fr) Google pose ensuite des questions sur le
 test ; il peut refuser. Pas de testeurs payés ni de service « 12 testeurs »
 ([TESTEURS-ET-JOUEURS.md](../TESTEURS-ET-JOUEURS.md)). Quand c'est fait :
 `closedTestCompleted` à `true`.
@@ -85,26 +80,15 @@ test ; il peut refuser. Pas de testeurs payés ni de service « 12 testeurs »
 Envoyer ce message, lancer une piste ou demander la production : toujours une action du
 parent.
 
-## Ce qui reste à faire (les TODO de `npm run store:check -- --draft`)
+## Lire le contrôle de préparation
 
-1. `publisher` : nom de développeur, adresse publique, type de compte, vérification.
-2. `privacy` : la page en ligne nomme la version envoyée et dit la même chose que
-   l'application.
-3. `data-safety` : formulaire Sécurité des données.
-4. `audience` : public cible.
-5. `iarc` : questionnaire de classification.
-6. `copies` : relecture humaine des quatre fiches.
-7. `asset-review` : relecture des images face au build envoyé.
-8. `merged-manifest` : manifeste fusionné et trafic du build exact.
-9. `android-device` : essai sur téléphone physique.
-10. `aab` : AAB signé vérifié.
-11. `closed-test` : test fermé mené jusqu'au bout.
-12. `assets.stale` : captures à refaire pour la version envoyée.
-13. `icon` : icône 512×512 à ajouter au manifeste des captures.
+`npm run store:check -- --draft` liste les erreurs et les preuves encore manquantes
+dans le dossier du dépôt. Renseigner les champs à partir des justificatifs du build
+et de la Console. Le [plan actuel](../PLAN-ACTUEL.md) indique l’ordre des opérations
+restantes.
 
 Sources : [inscription](https://support.google.com/googleplay/android-developer/answer/6112435),
 [tests des nouveaux comptes](https://support.google.com/googleplay/android-developer/answer/14151465),
 [images et fiches](https://support.google.com/googleplay/android-developer/answer/1078870),
 [Sécurité des données](https://support.google.com/googleplay/android-developer/answer/10787469),
-[Familles](https://support.google.com/googleplay/android-developer/answer/9893335). Consultées
-en novembre 2026 pour l'ancien modèle ; à relire au moment de remplir.
+[Familles](https://support.google.com/googleplay/android-developer/answer/9893335). Relire les règles au moment de remplir la Console.
