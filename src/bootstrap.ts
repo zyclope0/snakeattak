@@ -5,7 +5,8 @@ import { createCapriceAlbumsController } from './capriceAlbums.ts';
 import { bindCapriceAlbums } from './ui/capriceAlbums.ts';
 import './ui/caprices.css';
 import { setText as setDisplayText } from './i18n/dom.ts';
-import { createPhaser } from './boot/phaser.ts';
+import { describeFailure } from './failureWatch.ts';
+import { showFailure } from './ui/failure/failureWindow.ts';
 import { createMissionProgressController } from './missionProgress.ts';
 import { createStickers } from './boot/stickers.ts';
 import { createGames } from './boot/games.ts';
@@ -57,10 +58,14 @@ import { bindHomePrimary } from './boot/homePrimary.ts';
 // part of the interface in its binding order. Each part lives in its own module; the few
 // steps named below are function declarations, written after the list that calls them.
 
-export function startGame(
-  { device, players, storage, runRemoval, rememberPlayer, watchConflict }: ProfileAccess,
-  BoardScene: typeof BattleScene,
-) {
+export function startGame({
+  device,
+  players,
+  storage,
+  runRemoval,
+  rememberPlayer,
+  watchConflict,
+}: ProfileAccess) {
   // --- What is stored. Every save goes through the active player's keys; player 1 keeps the
   // historical ones.
   const persistence = createPersistence(storage);
@@ -102,6 +107,7 @@ export function startGame(
   let voyage: ReturnType<typeof bindVoyageDoor> | undefined;
   let appleDoor: (() => void) | undefined;
   let boons: (() => void) | undefined;
+  let board: Promise<BattleScene> | undefined;
 
   // --- What is told and written after a step, which screen is shown, which game is on the board.
   const watchKeeping = createWatchKeeping(session, family, records, apples);
@@ -139,22 +145,12 @@ export function startGame(
     () => !!session.selected || !!session.selectedFeast,
     createRecruitmentReminder(session, createReminderMarkers(storage)),
   );
-  const battle = new BoardScene(session, refresh, soundFrame, battleNotices, {
-    has: apples.has,
-    collect: apples.add,
-    sound: soundFrame.apple,
-  });
-  screens.attach(createPhaser(battle));
-  boons = bindBoonDoor(session, battle, refresh);
   menu = bindMenu(session, career, {
     hasCamp: () => (session.game.mission ? !!missions.state.classicCamp : games.hasCamp),
     restore: games.restoreClassic,
     started: games.gameStarted,
     // Every way home goes through here: the den counts the apples found during the battle.
-    view: (home) => {
-      screens.show(home);
-      if (home) appleDoor?.();
-    },
+    view: showScreen,
     navigate: (page) => navigation.show(page),
     refresh,
     progressStatus: () => family.status,
@@ -188,11 +184,16 @@ export function startGame(
   bindPrivacyDoor();
   appleDoor = bindClassicSnakeDoor(() => apples.read().length, {
     session,
-    scene: battle,
+    scene: loadBattle,
     play: games.playAside,
   });
   appleDoor();
   bindFamilyFile(adventure, games, saving.recordGame, { home: () => menu!.showHome(), refresh });
+  // In the advertising build, parents can opt out before entering a first battle.
+  if (__WEB_ADS__)
+    void import('./ui/webAds/delivery.ts').then(({ bindWebAds }) =>
+      bindWebAds({ onBoardMoved: screens.onBoardMoved, scriptUrl: __WEB_AD_SCRIPT__ }),
+    );
   screens.show(true);
   menu.refresh();
   expeditions();
@@ -231,10 +232,37 @@ export function startGame(
     watchKeeping();
   }
 
+  /** All combat doors share one renderer, first requested when they need it. */
+  function loadBattle(): Promise<BattleScene> {
+    return (board ??= import('./boot/battle.ts')
+      .then(({ mountBattle }) =>
+        mountBattle(screens.attach, showFailure, session, refresh, soundFrame, battleNotices, {
+          has: apples.has,
+          collect: apples.add,
+          sound: soundFrame.apple,
+        }),
+      )
+      .then((scene) => {
+        boons = bindBoonDoor(session, scene, refresh);
+        boons();
+        return scene;
+      }));
+  }
+
+  function showScreen(home: boolean) {
+    screens.show(home);
+    if (home) appleDoor?.();
+    else
+      void loadBattle().catch((error: unknown) => {
+        // The child may have gone home while the board was still coming.
+        if (session.screen === 'battle') showFailure(describeFailure(error));
+      });
+  }
+
   /** The board, with the game just put on it. */
   function showBattle() {
     session.screen = 'battle';
-    screens.show(false);
+    showScreen(false);
     refresh();
   }
 }

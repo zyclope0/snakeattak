@@ -996,6 +996,7 @@ export async function checkVoyage({ browser, url, check, capture }) {
       `voyage ${where}: a stage won gives no star to its mission`,
     );
     await page.locator('#home-caprice-album').click();
+    await page.locator('#caprice-album-dialog[open]').waitFor();
     check(
       (await page.locator('#caprice-album-dialog .caprice-sticker[data-earned="true"]').count()) ===
         0,

@@ -72,6 +72,10 @@ async function pageAt(width = 1280, height = 800, locale = 'fr', controlledFamil
   return page;
 }
 const saved = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), familyKey);
+async function openAlbum(page, from = '#home-caprice-album') {
+  await page.locator(from).click();
+  await page.locator('#caprice-album-dialog[open]').waitFor();
+}
 async function shot(page, name) {
   const path = `${folder}/${name}.png`;
   await page.screenshot({ path });
@@ -355,14 +359,16 @@ try {
   const pauseBook = await fixturePage('honey');
   await pauseBook.locator('#pause').click();
   await pauseBook.locator('#menu-home').click();
-  // A standalone fixture supplies home(), so exercise modal pause from battle directly.
+  // Give this standalone battle fixture a visible book button to exercise its pause lease.
   await pauseBook.evaluate(() => {
     window.capricesFixture.session.screen = 'battle';
     document.getElementById('app').hidden = false;
     document.getElementById('home-screen').hidden = true;
+    document.getElementById('app').append(document.getElementById('home-caprice-album'));
     window.capricesFixture.refresh();
   });
   await pauseBook.locator('#home-caprice-album').evaluate((n) => n.click());
+  await pauseBook.locator('#caprice-album-dialog[open]').waitFor();
   await pauseBook.keyboard.press('Escape');
   check(
     await pauseBook.evaluate(() => window.capricesFixture.session.game.paused),
@@ -419,7 +425,7 @@ try {
       'new A expedition captures owner',
     );
     await page.locator('#menu-home').click();
-    await page.locator('#home-caprice-album').click();
+    await openAlbum(page);
     check((await page.locator('[data-sticker]').count()) === 36, '36 sticker slots');
     await page.locator('#caprice-album-profile').selectOption('child-2');
     await page.locator('#caprice-album-close').click();
@@ -475,7 +481,7 @@ try {
       'played caprice win counts the stickers left and offers another caprice',
     );
     await shot(page, 'production-A-win');
-    await page.locator('#result-caprice-album').click();
+    await openAlbum(page, '#result-caprice-album');
     check(
       (await page.locator('#caprice-album-profile').inputValue()) === 'child-1',
       'result opens owner book',
@@ -535,6 +541,7 @@ try {
   );
   await coded.locator('#departure-input').fill(hiddenCode);
   await coded.locator('#departure-form button[type=submit]').click();
+  await coded.locator('#mission-dialog[open]').waitFor();
   check(await coded.locator('#mission-dialog').isVisible(), 'parents form accepts that code');
   assert.deepEqual(
     JSON.parse(await coded.locator('#mission-dialog').getAttribute('data-run')),
@@ -606,7 +613,7 @@ try {
         );
       }
       await leaveBattle(p);
-      await p.locator('#home-caprice-album').click();
+      await openAlbum(p);
       check(
         (await p.locator('#caprice-album-hint').isVisible()) &&
           (await p.locator('#caprice-album-hint').innerText()) ===
@@ -631,7 +638,7 @@ try {
   // Production import/export and language actions; controlled valid file input.
   // The third book comes from the family's save: the notebook no longer creates any.
   const familyPage = await pageAt(1280, 800, 'fr', controlled(['Café <ami>']));
-  await familyPage.locator('#home-caprice-album').click();
+  await openAlbum(familyPage);
   check(
     (await familyPage
       .locator(
@@ -657,7 +664,7 @@ try {
     'notebook keyboard focus returns',
   );
   await chooseLanguage(familyPage, 'en');
-  await familyPage.locator('#home-caprice-album').click();
+  await openAlbum(familyPage);
   check(
     (await familyPage.locator('#caprice-album-profile option').last().innerText()) === 'Café <ami>',
     'local name remains raw in English',
@@ -703,7 +710,7 @@ try {
   );
   // A single book: nothing to choose in the notebook nor in the preparation.
   await showHomePage(familyPage, 'home');
-  await familyPage.locator('#home-caprice-album').click();
+  await openAlbum(familyPage);
   check(
     (await familyPage.locator('#caprice-album-profile').count()) === 1 &&
       (await familyPage.locator('.caprice-profile-tools').isHidden()),
@@ -712,6 +719,7 @@ try {
   await familyPage.locator('#caprice-album-close').click();
   await showHomePage(familyPage, 'missions');
   await familyPage.locator('[data-mission-card="refuge"]').click();
+  await familyPage.locator('#mission-dialog[open]').waitFor();
   check(
     (await familyPage.locator('[data-preparation="friends"]').isHidden()) &&
       (await familyPage.locator('#mission-caprice-profile').isHidden()) &&
@@ -734,7 +742,7 @@ try {
     'import of a file with several books keeps every book',
   );
   await showHomePage(familyPage, 'home');
-  await familyPage.locator('#home-caprice-album').click();
+  await openAlbum(familyPage);
   check(
     (await familyPage.locator('#caprice-album-profile').isVisible()) &&
       (await familyPage.locator('#caprice-album-profile option').count()) === 2,
@@ -743,6 +751,7 @@ try {
   await familyPage.locator('#caprice-album-close').click();
   await showHomePage(familyPage, 'missions');
   await familyPage.locator('[data-mission-card="refuge"]').click();
+  await familyPage.locator('#mission-dialog[open]').waitFor();
   check(
     await familyPage.locator('[data-preparation="friends"]').isVisible(),
     'several books show the friends tab for its book choice',

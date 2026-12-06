@@ -69,6 +69,10 @@ async function visit(viewport, touch = false) {
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   return { context, page, scripts };
 }
+async function enterReadyBattle(page) {
+  await enterBattle(page);
+  await page.locator('#game[aria-busy="false"]').waitFor();
+}
 const box = (page, selector) =>
   page.locator(selector).evaluate((node) => {
     const r = node.getBoundingClientRect();
@@ -83,6 +87,22 @@ try {
   }
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 
+  // A parent can refuse before opening the game on a first visit.
+  {
+    const { context, page, scripts } = await visit({ width: 1920, height: 1080 });
+    await showHomePage(page, 'parents');
+    await page.locator('#home-ads').click();
+    check(
+      'a parent can opt out before the first battle',
+      (await page.evaluate((key) => localStorage.getItem(key), ADS_OFF_KEY)) === '1',
+    );
+    await showHomePage(page, 'home');
+    await enterReadyBattle(page);
+    await delay(1500);
+    check('no mock ad after a first-visit opt-out', scripts.length === 0);
+    await context.close();
+  }
+
   // 1. A large screen with a mouse: one box, asked once, clear of the game.
   {
     const { context, page, scripts } = await visit({ width: 1920, height: 1080 });
@@ -90,7 +110,7 @@ try {
     await delay(1500);
     check('no ad box and no request on the home screen', scripts.length === 0);
     check('nothing in the page before a game', (await page.locator('#web-ad').count()) === 0);
-    await enterBattle(page);
+    await enterReadyBattle(page);
     await page.locator('#web-ad').waitFor({ state: 'visible', timeout: 8000 });
     await page.waitForFunction(() => window.__ads?.loads === 1);
     check('one request for the ad script', scripts.length === 1, String(scripts.length));
@@ -194,7 +214,7 @@ try {
       (await page.evaluate((key) => localStorage.getItem(key), ADS_OFF_KEY)) === '1',
     );
     const before = scripts.length;
-    await enterBattle(page);
+    await enterReadyBattle(page);
     await delay(3000);
     check('switched off: no ad box', (await page.locator('#web-ad').count()) === 0);
     check('switched off: no request for the ad script', scripts.length === before);
@@ -214,7 +234,7 @@ try {
     );
     await showHomePage(page, 'home');
     await chooseLanguage(page, 'en');
-    await enterBattle(page);
+    await enterReadyBattle(page);
     await page.locator('#web-ad').waitFor({ state: 'visible', timeout: 8000 });
     check(
       'the box is named in English',
@@ -230,7 +250,7 @@ try {
     [{ width: 812, height: 375 }, true, 'phone 812×375'],
   ]) {
     const { context, page, scripts } = await visit(viewport, touch);
-    await enterBattle(page);
+    await enterReadyBattle(page);
     await delay(3000);
     check(`${name}: no ad box`, (await page.locator('#web-ad').count()) === 0);
     check(`${name}: no request for the ad script`, scripts.length === 0);

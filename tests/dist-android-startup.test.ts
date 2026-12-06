@@ -7,7 +7,7 @@ import test, { type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const chunk = (name: string) => `${name}-12345678.js`;
-const startup = ['bootstrap', 'profileAccess', 'BattleScene', 'english', 'screenAwake'];
+const startup = ['bootstrap', 'profileAccess', 'english', 'screenAwake'];
 const androidImport = `import './${chunk('native')}';`;
 
 async function androidFixture(t: TestContext, omitted?: string) {
@@ -34,9 +34,9 @@ async function androidFixture(t: TestContext, omitted?: string) {
         `.then(() => import('./${chunk('backButton')}'));`,
         `export const rescue = () => import('./${chunk('adultGate')}');`,
       ].join('\n'),
-      bootstrap: `'relaunchedAfterFailure';`,
+      bootstrap: `'relaunchedAfterFailure'; export const openBattle = () => import('./${chunk('battle')}');`,
       profileAccess: '',
-      BattleScene: '',
+      battle: `import './${chunk('phaser')}';`,
       english: '',
       screenAwake: `'wakeLock';`,
       phaser: '',
@@ -69,18 +69,35 @@ for (const name of startup) {
   });
 }
 
-test('Android follows transitive static dependencies of the battle scene', async (t) => {
+test('Android keeps Phaser out of the home even through a transitive dependency', async (t) => {
   const { root, assets } = await androidFixture(t);
-  await writeFile(join(assets, chunk('BattleScene')), `export * from './${chunk('renderer')}';`);
+  await appendFile(join(assets, chunk('bootstrap')), `\nexport * from './${chunk('display')}';`);
+  await writeFile(join(assets, chunk('display')), `import './${chunk('phaser')}';`);
+  const result = check(root);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /Phaser and the battle are loaded on demand/);
+});
+
+test('Android requires the battle import to originate from the bootstrap', async (t) => {
+  const { root, assets } = await androidFixture(t);
+  await writeFile(join(assets, chunk('bootstrap')), "'relaunchedAfterFailure';");
+  const result = check(root);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /bootstrap must import exactly one battle chunk/);
+});
+
+test('Android follows transitive static dependencies of the deferred battle', async (t) => {
+  const { root, assets } = await androidFixture(t);
+  await appendFile(join(assets, chunk('battle')), `\nexport * from './${chunk('renderer')}';`);
   await writeFile(join(assets, chunk('renderer')), androidImport);
   const result = check(root);
   assert.equal(result.status, 1, result.stderr);
-  assert.match(result.stderr, /Capacitor is not loaded with Android startup modules/);
+  assert.match(result.stderr, /Capacitor is not loaded with Android startup modules or the battle/);
 });
 
 test('Android rejects a startup chunk that exists but is missing from the entry imports', async (t) => {
   const { root } = await androidFixture(t, 'profileAccess');
   const result = check(root);
   assert.equal(result.status, 1, result.stderr);
-  assert.match(result.stderr, /Android entry must import exactly one profileAccess chunk/);
+  assert.match(result.stderr, /Entry must import exactly one profileAccess chunk/);
 });

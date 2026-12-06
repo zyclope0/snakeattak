@@ -4,7 +4,7 @@ import type { Session } from '../session.ts';
 import { MISSIONS } from '../missions.ts';
 import { stickerResultNote } from './capriceResultNote.ts';
 import { pauseForDialog } from './dialogs.ts';
-import { make } from './dom.ts';
+import { dialogOpen, make } from './dom.ts';
 import type { AlbumBook } from './capriceBook.ts';
 import * as TEXT from '../texts/fr/capriceScreens.ts';
 
@@ -51,7 +51,7 @@ export function bindCapriceAlbums(
   let book: AlbumBook | undefined;
   let modal: ReturnType<typeof pauseForDialog> | undefined;
   const restoreFocus = () => returnFocus?.focus({ preventScroll: true });
-  /** The window, put in the page once: its file is asked for as the game starts. */
+  /** The window, put in the page once when a player asks to open a book. */
   function place(module: typeof import('./capriceBook.ts')) {
     const made = module.albumBook(albums);
     document.body.append(made.dialog);
@@ -71,17 +71,25 @@ export function bindCapriceAlbums(
   }
   let loading: Promise<void> | undefined;
   const load = () => (loading ??= import('./capriceBook.ts').then(place));
-  function open(owner?: string | null) {
+  function open(trigger: HTMLElement, owner?: string | null) {
+    const { game, screen } = session;
     load().then(
       () => {
-        // Two taps while the file arrived open the book once.
-        if (book!.dialog.open) return;
+        // The player can leave this button or open another window while the file arrives.
+        if (
+          !trigger.getClientRects().length ||
+          session.game !== game ||
+          session.screen !== screen ||
+          dialogOpen()
+        )
+          return;
         viewed = owner ?? null;
-        if (owner && session.game.mission) {
-          const index = MISSIONS.findIndex((m) => m.id === session.game.mission!.missionId);
+        const missionId = game.mission?.missionId;
+        if (owner && missionId) {
+          const index = MISSIONS.findIndex((m) => m.id === missionId);
           if (index >= 0) book!.pager.aim(index);
         }
-        returnFocus = document.activeElement as HTMLElement;
+        returnFocus = trigger;
         update(true);
         modal!.open();
         book!.close.focus();
@@ -92,8 +100,8 @@ export function bindCapriceAlbums(
       () => (loading = undefined),
     );
   }
-  home.onclick = () => open();
-  result.button.onclick = () => open(albums.state.campProfileId);
+  home.onclick = () => open(home);
+  result.button.onclick = () => open(result.button, albums.state.campProfileId);
   function update(force = false) {
     const state = albums.state;
     result.show(session.game, state.campProfileId ?? state.activeId);
@@ -105,6 +113,5 @@ export function bindCapriceAlbums(
     signature = next;
     book.show(state, viewed ?? state.activeId, saveStatus);
   }
-  void load().catch(() => (loading = undefined));
   return { refresh: () => update(), open };
 }

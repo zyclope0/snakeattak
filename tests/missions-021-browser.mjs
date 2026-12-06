@@ -46,6 +46,7 @@ try {
   await page.screenshot({ path: 'artifacts/missions-021-desktop.png', fullPage: true });
   await revealControl(page, '[data-mission-card="refuge"]');
   await page.locator('[data-mission-card="refuge"]').click();
+  await page.locator('#mission-dialog[open]').waitFor();
   const first = JSON.parse(await page.locator('#mission-dialog').getAttribute('data-run'));
   const map = await page.locator('#mission-map').innerHTML();
   await revealControl(page, '#mission-reroll');
@@ -163,6 +164,7 @@ try {
     'Les étoiles mission ne polluent pas le classique',
   );
   await page.locator('#mission-next').click();
+  await page.locator('#mission-dialog[open]').waitFor();
   assert.equal(await page.locator('#mission-title').innerText(), 'Les trois ponts');
   await revealControl(page, '#mission-launch');
   await page.locator('#mission-launch').click();
@@ -183,6 +185,7 @@ try {
     );
     await revealControl(page, '[data-mission-card="refuge"]');
     await page.locator('[data-mission-card="refuge"]').click();
+    await page.locator('#mission-dialog[open]').waitFor();
     assert.equal(
       await page.locator('#mission-dialog').evaluate((d) => d.scrollTop),
       0,

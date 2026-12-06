@@ -12,37 +12,48 @@ conserve la chronologie, les mesures et les anciennes sections citées dans les 
 
 ## Responsabilités
 
-| Modules                                                                 | Responsabilité                                                 |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `src/main.ts`                                                           | Langue, polices, chargement du jeu et secours de démarrage.    |
-| `src/bootstrap.ts`, `src/boot/`                                         | Assemblage des profils, sauvegardes, modes, écrans et Phaser.  |
-| `src/session.ts`, `src/game.ts`                                         | Commandes du joueur, horloge fixe et orchestration d'un pas.   |
-| `src/engine/`                                                           | Apparitions, mouvement, combats, soins et fin de vague.        |
-| `src/ai.ts`, `src/navigation.ts`                                        | Choix de voies, recherche de chemins et obstacles.             |
-| `src/data.ts`, `src/balanceRevision.ts`, `src/gameConstants.ts`         | Catalogue, révisions et valeurs communes des règles.           |
-| `src/expedition*.ts`, `src/endless.ts`, `src/voyage*.ts`                | Plans, progression et règles versionnées des modes.            |
-| `src/checkpoints.ts`, `src/familyBackup.ts`, `src/familyPersistence.ts` | Camps, fichier familial, validation et conservation locale.    |
-| `src/players.ts`, `src/storageKeys.ts`, `src/boot/profileAccess.ts`     | Profils, clés locales et protection entre onglets.             |
-| `src/render/`, `src/audio/`                                             | Phaser, images, effets et sons dérivés de l'état du jeu.       |
-| `src/ui/`, `src/html/`, `src/styles/`                                   | Commandes HTML, fenêtres, gabarits et présentation.            |
-| `src/texts/`, `src/i18n/`                                               | Textes sources, dictionnaire généré et liaisons linguistiques. |
-| `deploy/`, `vite.config.ts`                                             | Cibles de compilation, pages publiques et politiques HTTP.     |
-| `tests/`, `scripts/`, `.github/`                                        | Tests, recettes, mesures et automatisation de livraison.       |
+| Modules                                                                 | Responsabilité                                                             |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `src/main.ts`                                                           | Langue, polices, chargement du jeu et secours de démarrage.                |
+| `src/bootstrap.ts`, `src/boot/`                                         | Assemblage des profils, sauvegardes, modes et écrans.                      |
+| `src/boot/battle.ts`, `src/boot/screens.ts`                             | Initialisation différée du plateau et transitions entre accueil et combat. |
+| `src/session.ts`, `src/game.ts`                                         | Commandes du joueur, horloge fixe et orchestration d'un pas.               |
+| `src/engine/`                                                           | Apparitions, mouvement, combats, soins et fin de vague.                    |
+| `src/ai.ts`, `src/navigation.ts`                                        | Choix de voies, recherche de chemins et obstacles.                         |
+| `src/data.ts`, `src/balanceRevision.ts`, `src/gameConstants.ts`         | Catalogue, révisions et valeurs communes des règles.                       |
+| `src/expedition*.ts`, `src/endless.ts`, `src/voyage*.ts`                | Plans, progression et règles versionnées des modes.                        |
+| `src/checkpoints.ts`, `src/familyBackup.ts`, `src/familyPersistence.ts` | Camps, fichier familial, validation et conservation locale.                |
+| `src/players.ts`, `src/storageKeys.ts`, `src/boot/profileAccess.ts`     | Profils, clés locales et protection entre onglets.                         |
+| `src/render/`, `src/audio/`                                             | Phaser, images, effets et sons dérivés de l'état du jeu.                   |
+| `src/ui/`, `src/html/`, `src/styles/`                                   | Commandes HTML, fenêtres, gabarits et présentation.                        |
+| `src/texts/`, `src/i18n/`                                               | Textes sources, dictionnaire généré et liaisons linguistiques.             |
+| `deploy/`, `vite.config.ts`                                             | Cibles de compilation, pages publiques et politiques HTTP.                 |
+| `tests/`, `scripts/`, `.github/`                                        | Tests, recettes, mesures et automatisation de livraison.                   |
 
 ## Démarrage et chargement
 
-`main.ts` initialise la langue et les polices, puis importe `bootstrap.ts`,
-`boot/profileAccess.ts` et `render/BattleScene.ts`. Le profil est ouvert avant
-`startGame` : un onglet auquel le profil est refusé ne commence pas à lire l'aventure.
-`bootstrap.ts` relie les contrôleurs ; `boot/phaser.ts` crée le moteur de rendu.
+`main.ts` initialise la langue et les polices, puis charge `bootstrap.ts` et
+`boot/profileAccess.ts`. Le profil est ouvert avant `startGame`. Un onglet
+auquel le profil est refusé ne commence pas à lire l’aventure.
+
+L’accueil s’affiche sans Phaser. Au premier combat, `loadBattle` charge
+`boot/battle.ts` et conserve une promesse commune à tous les accès au plateau.
+`mountBattle` crée le canvas et la scène. Le lancement de la vague attend que
+le plateau soit prêt. Si le chargement échoue, l’écran de secours reste
+accessible et le camp préparé peut être repris après la relance.
+[Recette du démarrage](BILAN-0.41.0.md#audit-du-démarrage-android)
 
 La fenêtre de secours de démarrage est importée avec l'entrée. Elle ne doit pas
 avoir besoin des règles, de Phaser ou d'un autre module dont le chargement peut
 avoir échoué. `scripts/check-dist.mjs` parcourt les imports statiques du premier
 script : seul le petit module des clés peut l'accompagner. Le même contrôle vérifie
 les imports des modules de démarrage, y compris leurs dépendances transitives.
+Il confirme que Phaser arrive avec le plateau et mesure séparément les volumes
+de l’accueil FR, de l’accueil EN et du premier combat.
 
-Les fenêtres secondaires et leurs catalogues sont chargés à la demande. Sur le Web,
+La préparation détaillée des missions, le carnet des caprices et les opérations
+d’import et d’export familial sont chargés à la demande. La lecture du profil et
+la protection des sauvegardes restent disponibles à l’accueil. Sur le Web,
 un module absent du cache nécessite une connexion ; ce chargement ne constitue pas
 une garantie de fonctionnement hors ligne du site. Android embarque les fichiers.
 
@@ -82,7 +93,7 @@ indépendamment des 30 pas de simulation ; elle ne garantit pas ce débit sur ap
 
 ## Quand quelque chose casse
 
-`failureWatch.ts` détecte un plateau arrêté ; `ui/failure/` propose la relance
+`failureWatch.ts`, installé par `boot/battle.ts`, détecte un plateau arrêté ; `ui/failure/` propose la relance
 et l'accès aux fichiers gardés. Une relance retrouve le camp enregistré, sans
 promettre de récupérer le combat interrompu ou des écritures refusées.
 
