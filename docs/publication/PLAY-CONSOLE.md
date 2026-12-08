@@ -40,7 +40,7 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 - **Déclarations.** Aucune donnée collectée ni partagée, pas d'annonce, pas d'identifiant
   publicitaire, URL de confidentialité correcte.
 - **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans :
-  ajouter 6–8 ou garder ce choix est une **décision du parent**.
+  ajouter 6–8. Si le parent change l'âge visé, l'écrire d'abord dans le tableau ci-dessus.
 - **Classification.** Terminée le 14 novembre (PEGI 7). Un second questionnaire commencé et non
   envoyé garde la rubrique en « Attention requise ».
 - **Fiche en ligne.** FR et EN, avec les textes et les images du 14 novembre : deux captures de
