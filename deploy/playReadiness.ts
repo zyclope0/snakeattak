@@ -347,16 +347,13 @@ export function validatePlayPreparation(config: unknown, copies: unknown, eviden
     if (a.kind === 'feature' && (a.width !== 1024 || a.height !== 500))
       error('asset.feature', 'Bannière attendue : 1024×500.');
     if (
-      a.kind === 'phone' &&
+      (a.kind === 'phone' || a.kind === 'tablet') &&
       (a.width < 1920 || a.height < 1080 || Math.abs(a.width / a.height - 16 / 9) > 0.001)
     )
-      error('asset.phone', 'Choix qualité du kit : captures paysage au moins 1920×1080 en 16:9.');
-    if (
-      a.kind === 'tablet' &&
-      (Math.min(a.width, a.height) < 320 ||
-        Math.max(a.width, a.height) > 2 * Math.min(a.width, a.height))
-    )
-      error('asset.tablet', 'Dimensions tablette hors limites.');
+      error(
+        `asset.${a.kind}`,
+        `Captures paysage attendues en 16:9, au moins 1920×1080 : ${a.file}`,
+      );
     if (a.kind === 'icon' && (a.width !== 512 || a.height !== 512 || a.bytes > 1024 * 1024))
       error('asset.icon', 'Icône attendue : PNG 512×512, moins de 1 Mo.');
   }
