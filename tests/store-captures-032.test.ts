@@ -38,9 +38,8 @@ function realEvidence(manifest: Record<string, unknown> & { assets: { file: stri
   } satisfies PlayEvidence;
 }
 
-test('The dossier captures are older than the game: they are to be redone, not an error', () => {
-  const manifest = read('captures.json');
-  assert.notEqual(manifest.appVersion, version);
+test('Captures of another version are to be redone, not an error', () => {
+  const manifest = { ...read('captures.json'), appVersion: '0.0.0' };
   const result = validatePlayPreparation(
     read('configuration.json'),
     read('fiches.json'),
@@ -64,7 +63,23 @@ test('Actual store captures match their hashes and color formats; alpha images a
     result.blockers.some((i) => i.code.startsWith('assets.')),
     false,
   );
-  assert.ok(result.blockers.some((i) => i.code === 'icon'));
+  assert.equal(
+    result.blockers.some((i) => i.code === 'icon'),
+    false,
+  );
+  // The game is played in two languages: each listing has its own pictures.
+  for (const language of ['fr', 'en'])
+    for (const [kind, least] of [
+      ['phone', 4],
+      ['tablet', 2],
+      ['feature', 1],
+    ] as const)
+      assert.ok(
+        manifest.assets.filter(
+          (a: { kind: string; language?: string }) => a.kind === kind && a.language === language,
+        ).length >= least,
+        `${language} ${kind}`,
+      );
   const first = { ...evidence.files[0] };
   Object.assign(evidence.files[0], { format: 'png', channels: 4 });
   assert.ok(

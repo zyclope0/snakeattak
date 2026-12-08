@@ -46,9 +46,15 @@ npm run build
 npm run store:captures
 ```
 
-Puis relancer `npm run store:check -- --draft` et relire les images face à l'APK. L'icône
-512×512 est prête (`resources/android-icon/icon-512.png`) mais pas encore dans le manifeste
-des captures. `npm run store:dossier` régénère `index.html`, la page de relecture du dossier.
+La commande refait tout `assets/` : par langue (`fr`, `en`), six vues de téléphone, deux vues
+de tablette et la bannière, plus l'icône 512×512 commune. Les camps sont atteints par le vrai
+moteur (`scripts/lib/played-camps.mjs`). Les vues de téléphone montrent l'écran entier sous
+une accroche, écrite dans `captions` de `fiches.json` et à relire avec la fiche.
+
+Puis relancer `npm run store:check -- --draft` et relire les images face à l'APK.
+`npm run store:dossier` régénère `index.html`, la page de relecture du dossier. Sous Windows,
+cloner en fins de ligne LF (`git config core.autocrlf false`) : sinon le build dépasse son
+budget HTML et les empreintes changent.
 
 ## Contenu
 
@@ -62,7 +68,7 @@ des captures. `npm run store:dossier` régénère `index.html`, la page de relec
 - `configuration.json` : la checklist (schéma 2). Ce qui n'est pas prouvé dans le dépôt reste
   `null` ou `false` : identité de l'éditeur sur Play, public cible, classification IARC.
 - `fiches.json` : fiches FR, EN, DE et IT, **brouillons** (`draft-not-reviewed`).
-- `captures.json` et `assets/` : images du jeu, mesures et empreintes (version 0.30.1).
+- `captures.json` et `assets/` : images du jeu en FR et EN, mesures et empreintes (0.41.1).
 - `sources.json`, `sources-etape-4.json` : pages Google consultées en novembre 2026, pour
   l'ancien modèle. À reconsulter au moment de remplir la Console.
 - [PUBLICITE-WEB-PROPOSITION.md](PUBLICITE-WEB-PROPOSITION.md),

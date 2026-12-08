@@ -42,9 +42,10 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
   anglais ; mais son lanceur y affiche « La Conquête des Serpents » (seules les ressources FR
   par défaut et EN existent). **Choix du parent.**
 - Catégorie (Jeux, puis Stratégie ou Famille…) et adresse de contact : choix du parent.
-- Images : les captures du dossier datent de la version 0.30.1, **à refaire**
-  (`npm run build` puis `npm run store:captures`) ; bannière 1024×500 ; icône 512×512 prête
-  (`resources/android-icon/icon-512.png`). Relire chaque image face à l'APK envoyé.
+- Images, refaites pour la version 0.41.1 : envoyer `assets/fr/` sur la fiche française et
+  `assets/en/` sur la fiche anglaise (téléphone dans l'ordre des numéros, tablette, bannière
+  `feature-1024x500.jpg`), et `assets/icon-512.png` comme icône. Les fiches DE et IT, si elles
+  sont publiées, reprennent les images anglaises. Relire chaque image face à l'APK envoyé.
 - Une fois relues : `status: "reviewed"` dans chaque fiche, puis `localizedCopiesReviewed` et
   `assetsApproved` à `true`. Le contrôle refuse une fiche encore en brouillon si la relecture
   est cochée.
