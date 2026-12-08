@@ -12,6 +12,12 @@ const escape = (value: unknown) => {
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
   );
 };
+const PICTURE_ALT: Readonly<Record<string, string>> = {
+  combat: 'Combat de La Conquête des Serpents',
+  expedition: 'Carte de la Grande Expédition',
+  home: 'Accueil du jeu',
+  icon: 'Icône de la fiche',
+};
 const issues = (v: unknown) =>
   Array.isArray(v)
     ? v.map((i) => ({
@@ -62,7 +68,7 @@ export function renderStoreDossier(
         invalid++;
         return '';
       }
-      return `<figure><a href="${escape(a.file)}"><img src="${escape(a.file)}" alt="${escape(a.context === 'combat' ? 'Combat de La Conquête des Serpents' : 'Préparation du détachement')}"></a><figcaption>${escape(a.file)} · ${escape(a.width)}×${escape(a.height)} · ${escape(a.kind)}</figcaption></figure>`;
+      return `<figure><a href="${escape(a.file)}"><img src="${escape(a.file)}" alt="${escape(PICTURE_ALT[String(a.context)] ?? 'Préparation du détachement')}"></a><figcaption>${escape(a.file)} · ${escape(a.width)}×${escape(a.height)} · ${escape(a.kind)}</figcaption></figure>`;
     })
     .join('');
   if (invalid)
@@ -87,8 +93,8 @@ export function renderStoreDossier(
 <header><small>DOSSIER DE PRÉPARATION · ${escape(record(config.app).version)}</small><h1>La Conquête des Serpents</h1><p>Google Play : jeu gratuit, sans publicité ni achat dans l'application.</p></header>
 <main><section><span class="status">${blocked ? 'Préparation bloquée' : 'Relecture manuelle requise'}</span><p>${errors.length} erreur${errors.length === 1 ? '' : 's'} technique${errors.length === 1 ? '' : 's'} · ${blockers.length} point${blockers.length === 1 ? '' : 's'} à compléter. État : ${escape(blocked ? 'blocked' : 'manual-review-required')}.</p><p>Ce dossier prépare la fiche Play. Il ne publie rien et n'envoie rien à Google.</p><nav class="links"><a href="README.md">Lire d'abord</a><a href="PLAY-CONSOLE.md">Étapes Play Console</a><a href="SECURITE-DES-DONNEES-V2.md">Sécurité des données</a><a href="CONFIDENTIALITE.md">Confidentialité</a><a href="configuration.json">Checklist</a></nav></section>
 <section><h2>Contrôles techniques recalculés</h2>${errors.length ? `<ul>${errors.map((i) => `<li><code>${escape(i.code)}</code> : ${escape(i.message)}</li>`).join('')}</ul>` : '<p>0 erreur technique détectée dans les données et images actuelles.</p>'}<p>Ces contrôles locaux lisent le dépôt. Ils ne certifient ni le compte, ni le manifeste fusionné, ni le trafic réseau du build envoyé.</p></section><section><h2>Le modèle décidé</h2><ul><li>Jeu gratuit, sans publicité ni achat dans l'application (décision du parent, 17 et 18 novembre 2026).</li><li>Pas de compte de joueur, pas de serveur, pas d'outil de mesure.</li><li>Le jeu se joue en français et en anglais ; les noms des défis restent en français.</li><li>La seule publicité est celle du site Web, sur grand écran, et elle se coupe : elle ne concerne pas l'application.</li></ul><p class="muted">L'ancien modèle (publicité entre missions, achats) est abandonné : <a href="MONETISATION.md">document historique</a>.</p></section>
-<section><h2>Captures</h2><p>Captures de navigateur sur un build de production, avec un camp initial légal et des commandes normales. À comparer à l'APK avant usage public.</p>${captures.appVersion !== record(config.app).version ? `<p><strong>Ces captures viennent de la version ${escape(captures.appVersion)}, pas de la version ${escape(record(config.app).version)} : elles sont à refaire.</strong></p>` : ''}<div class="gallery">${images}</div><p class="muted">Version ${escape(captures.appVersion)} · SHA du build et des images dans <a href="captures.json">captures.json</a>. Pas de résultat Android physique déduit de ces images.</p></section>
-<section><h2>L'icône</h2><img class="icon" src="../resources-2026-11/assets/icone-source.png" alt="Icône HD fournie avec héros, serpent et cristal"><p>Source 2048×2048. Un export carré 512×512 sans coins blancs existe (<code>resources/android-icon/icon-512.png</code>) ; il n'est pas encore dans le manifeste des captures.</p></section>
+<section><h2>Captures</h2><p>Captures de navigateur sur un build de production, avec des camps atteints en jouant et des commandes normales. À comparer à l'APK avant usage public.</p>${captures.appVersion !== record(config.app).version ? `<p><strong>Ces captures viennent de la version ${escape(captures.appVersion)}, pas de la version ${escape(record(config.app).version)} : elles sont à refaire.</strong></p>` : ''}<div class="gallery">${images}</div><p class="muted">Version ${escape(captures.appVersion)} · SHA du build et des images dans <a href="captures.json">captures.json</a>. Pas de résultat Android physique déduit de ces images.</p></section>
+<section><h2>L'icône</h2><img class="icon" src="../resources-2026-11/assets/icone-source.png" alt="Icône HD fournie avec héros, serpent et cristal"><p>Source 2048×2048. L'export carré 512×512 sans coins blancs est parmi les captures ci-dessus.</p></section>
 <section><h2>Textes des fiches</h2><p>Quatre brouillons pour relecture humaine. Chaque fiche dit que le jeu est en français et en anglais.</p>${descriptions}</section>
 <section><h2>Prochaines décisions et vérifications</h2><ul>${blockers.map((i) => `<li>${escape(i.message)}</li>`).join('')}</ul><p>La décision finale appartient au parent et à la Play Console. Le contrôle local n'autorise aucune publication automatique.</p></section></main></body></html>`;
   return html;

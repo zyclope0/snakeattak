@@ -10,56 +10,16 @@ import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
-import { Game } from '../src/game.ts';
-import { encodeCheckpoint } from '../src/checkpoints.ts';
 import { CAMP_STORAGE_KEY } from '../src/storageKeys.ts';
 import { SHARE_PICTURE } from '../deploy/discovery.ts';
-
-import { CURRENT_BALANCE_REVISION } from '../src/balanceRevision.ts';
-import { LANES } from '../src/ai.ts';
-import { kinds } from '../src/data.ts';
+import { classicCamp } from './lib/played-camps.mjs';
 
 const url = 'http://127.0.0.1:4356';
 const { width, height } = SHARE_PICTURE;
 /** The wave the picture shows: late enough for dinosaurs, dragons and the new snakes. */
 const WAVE = 8;
 
-/**
- * A camp of the classic adventure reached by the rules: allies bought with the coins won,
- * waves fought by the engine, nothing set by hand. Returns the camp before `WAVE`, or
- * nothing when this start loses on the way.
- */
-function campBefore(seed) {
-  const game = new Game(seed, undefined, undefined, CURRENT_BALANCE_REVISION);
-  const big = Object.keys(kinds)
-    .filter((kind) => !['hero', 'wall'].includes(kind))
-    .sort((a, b) => kinds[b].cost - kinds[a].cost);
-  let lane = 0;
-  const buy = (kind) => {
-    if (!game.isUnlocked(kind) || game.gold < game.recruitCost(kind)) return false;
-    const rear = kinds[kind].range >= 100;
-    for (let turn = 0; turn < 3; turn++, lane = (lane + 1) % 3)
-      for (const x of rear ? [900, 852, 804, 756] : [660, 708, 756, 804])
-        for (const offset of [0, -48, 48])
-          if (game.recruit(kind, x, LANES[lane] + offset)) return ((lane = (lane + 1) % 3), true);
-    return false;
-  };
-  for (let wave = 1; wave < WAVE; wave++) {
-    for (let bought = 0; bought < 30 && big.some(buy); bought++);
-    for (let i = 0; i < 90; i++) game.step(1 / 30);
-    if (game.rewards?.pending != null && !game.chooseReward((game.rewardOffer ?? [])[0]))
-      game.skipReward?.();
-    if (!game.startWave()) return null;
-    const started = game.time;
-    while (game.status === 'fighting' && game.time - started < 300) game.step(1 / 30);
-    if (game.status === 'fighting' || game.status === 'lost') return null;
-  }
-  for (let bought = 0; bought < 30 && big.some(buy); bought++);
-  return game.wave === WAVE - 1 || game.wave === WAVE ? encodeCheckpoint(game) : null;
-}
-let camp = null;
-for (let seed = 20261117; !camp && seed < 20261157; seed++) camp = campBefore(seed);
-assert.ok(camp, 'No start reached the wave of the picture');
+const { camp } = classicCamp(WAVE);
 const dataUrl = async (path, type) =>
   `data:${type};base64,${(await readFile(path)).toString('base64')}`;
 let browser;
