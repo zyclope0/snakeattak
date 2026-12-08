@@ -70,9 +70,7 @@ export function defeatCopy(
     title: TEXT.onReessaie,
     subtitle:
       capriceById(game.mission?.caprice)?.announce ??
-      (game.mission
-        ? TEXT.reessaieCeMemeDepartOuChoisisUne
-        : TEXT.rejoueUneAventurePuisEssaieDAutres),
+      (game.mission ? TEXT.reessaieCeMemeDepartOuChoisisUne : TEXT.tonCampRevientCommeAvantLaVague),
   };
 }
 

@@ -77,8 +77,7 @@ export const laGrandeExpeditionTAttend = 'La Grande Expédition t’attend.';
 export const onReessaie = 'On réessaie ?';
 export const reessaieCeMemeDepartOuChoisisUne =
   'Recommence cette partie ou choisis une autre mission.';
-export const rejoueUneAventurePuisEssaieDAutres =
-  'Rejoue une aventure, puis essaie d’autres alliés.';
+export const tonCampRevientCommeAvantLaVague = 'Ton camp revient comme avant la vague.';
 export const cristalPlaqueN = 'CRISTAL · {0} %';
 export const cristalSurDeuxLignesN = 'CRISTAL\n{0} %';
 export const invalidCapacity = 'Invalid capacity';

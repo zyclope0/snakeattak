@@ -77,5 +77,5 @@ test('result readout uses earned mission minimum and completed classic chapter s
   classic.campaign.chapterStars = [3, 2, 1];
   assert.deepEqual(earnedStars(classic), { count: 6, maximum: 9 });
   assert.doesNotMatch(defeatCopy(classic).subtitle, /sauvegarde|reprendre/);
-  assert.match(defeatCopy(classic).subtitle, /Rejoue.*puis.*alliés/);
+  assert.match(defeatCopy(classic).subtitle, /camp revient.*avant la vague/);
 });

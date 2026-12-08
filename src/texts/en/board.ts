@@ -75,8 +75,7 @@ export const leVoyageSArreteIci = 'The voyage stops here';
 export const laGrandeExpeditionTAttend = 'The Great Expedition is waiting for you.';
 export const onReessaie = 'Try again?';
 export const reessaieCeMemeDepartOuChoisisUne = 'Restart this game or choose another mission.';
-export const rejoueUneAventurePuisEssaieDAutres =
-  'Start a new adventure, then try a different team.';
+export const tonCampRevientCommeAvantLaVague = 'Your camp is back as it was before the wave.';
 export const cristalPlaqueN = 'CRYSTAL · {0}%';
 export const cristalSurDeuxLignesN = 'CRYSTAL\n{0}%';
 export const invalidCapacity = 'Invalid capacity';

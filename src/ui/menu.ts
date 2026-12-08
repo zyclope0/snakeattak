@@ -168,7 +168,8 @@ export function bindMenu(session: Session, career: Career, actions: Actions) {
   );
   /** Starts another adventure, after a confirmation when one is under way. */
   const replace = (action: () => void) => {
-    if (begun(session)) askToReplace(action);
+    // A mission on the board is kept apart: only a classic camp set aside would be lost.
+    if (session.game.mission ? actions.hasCamp() : begun(session)) askToReplace(action);
     else action();
   };
   const resumeClassic = () => {

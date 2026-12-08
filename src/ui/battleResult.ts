@@ -9,6 +9,7 @@ import { starRow } from './gameParts.ts';
 import { battleOver } from './battleState.ts';
 import * as TEXT from '../texts/fr/battleScreens.ts';
 import { newRecords } from '../endlessRecords.ts';
+import * as HOME from '../texts/fr/home.ts';
 import * as PAGE from '../texts/fr/page.ts';
 import { fill } from '../texts/fill.ts';
 import { clayWhenRoom } from './clayFit.ts';
@@ -24,6 +25,12 @@ export function bindBattleResult(session: Session) {
   const restore = rememberPlaces([mission, classic]);
   const buttons = bindPrimaryButton();
   let observed: Game | null = null;
+  // The wave lost, tried again from the camp before it: the gesture of the classic page.
+  const retry = make('button', { id: 'end-retry', className: 'primary' });
+  retry.hidden = true;
+  content.before(retry);
+  setDisplayText(retry, HOME.reessayerLaVague);
+  forwardClick('end-retry', 'home-continue');
   forwardClick('end-home', 'menu-home');
   forwardClick('result-allies', 'reinforcements-toggle');
   /** The actions of the mode that was played move into the result; the others go home. */
@@ -47,10 +54,8 @@ export function bindBattleResult(session: Session) {
     // The same button plays the same kind of adventure again: it says which. A battle of its
     // own kind (Classic Snake) has its own words.
     const ending = game.ending;
-    setDisplayText(
-      classic,
-      ending?.again ?? (game.endless ? PAGE.laventureSansFin : PAGE.rejouerUneAventure),
-    );
+    const again = canRetryWave(game) ? TEXT.recommencerDepuisLeDebut : PAGE.rejouerUneAventure;
+    setDisplayText(classic, ending?.again ?? (game.endless ? PAGE.laventureSansFin : again));
     const summary = fill(TEXT.nSerpentsRepoussesCristalN, game.kills, Math.ceil(game.base));
     // An endless adventure that beat the player's own best says so; nobody else's counts.
     setDisplayText(
@@ -62,7 +67,7 @@ export function bindBattleResult(session: Session) {
   /** Once per finished battle: back to the top, focus on what comes next. */
   const present = (game: Game) => {
     panel.scrollTop = 0;
-    const target = followUp(game, classic);
+    const target = canRetryWave(game) ? retry : followUp(game, classic);
     clayWhenRoom(target);
     requestAnimationFrame(() => {
       if (session.game === game && resultOnScreen(panel, app)) focusOutcome(panel, target);
@@ -71,6 +76,11 @@ export function bindBattleResult(session: Session) {
   return () => {
     const game = session.game;
     const ended = session.screen === 'battle' && battleOver(game);
+    // One honey button at a time: the one that keeps the waves already won.
+    const retriable = ended && canRetryWave(game);
+    retry.hidden = !retriable;
+    classic.classList.toggle('primary', !retriable);
+    classic.classList.toggle('secondary', retriable);
     panel.hidden = !ended;
     app.classList.toggle('showing-result', ended);
     if (!ended) {
@@ -91,6 +101,13 @@ export function bindBattleResult(session: Session) {
     present(game);
   };
 }
+
+/**
+ * Only the great adventure tries a wave again: missions and stages have their own way back, the
+ * endless adventure never says « try again » and Classic Snake keeps no camp.
+ */
+const canRetryWave = (game: Game) =>
+  game.status === 'lost' && !game.mission && !game.stage && !game.endless && !game.ending;
 
 /** A stage won says so even under a caprice; a mission keeps « Bravo ! » or its caprice. */
 function victoryTitle(game: Game) {

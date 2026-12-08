@@ -140,7 +140,7 @@ export const remplacerMonAventure = 'Remplacer mon aventure';
 export const garderMonAventureEtRevenir = 'Garder mon aventure et revenir';
 export const remplacerLeCampActuel = 'Remplacer le camp actuel ?';
 export const lesMeilleuresEtoilesEtTesFavoris =
-  'Les meilleures étoiles et tes favoris sont conservées. Le camp courant sera remplacé par celui de l’aventure choisie.';
+  'Les meilleures étoiles et tes favoris sont conservés. Le camp courant sera remplacé par celui de l’aventure choisie.';
 export const garderMonCamp = 'Garder mon camp';
 export const recommencerIci = 'Recommencer ici';
 export const fermerLeGuide = 'Fermer le guide';

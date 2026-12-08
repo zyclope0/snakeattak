@@ -14,6 +14,7 @@ export const lesAlliesAgissentSeulsAToiDe =
 export const nSerpentsRepoussesCristalN = '{0} snakes defeated · Crystal {1}%';
 export const capriceReussi = 'Caprice completed!';
 export const bravo = 'Well done!';
+export const recommencerDepuisLeDebut = 'Start again from the beginning';
 export const nEtoilesGagneesSurN = 'Stars earned: {0} out of {1}';
 export const nALaBanqueNDisponibles = '{0} in the bank · {1} available';
 export const reprendsLaPartie = 'Resume the game.';
