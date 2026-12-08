@@ -30,7 +30,7 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 `configuration.json` (`dataSafetyCompleted`, `audienceApproved`, `iarcCompleted`), et y noter
 `targetAgeGroups` et `contentRating` tels que la Console les donne.
 
-### Relevé de la Console, 8 décembre 2026 (lecture seule)
+### Relevé de la Console, 8 décembre 2026
 
 - **Versions.** Build 67 (0.41.1) disponible sur la piste Alpha depuis le 7 décembre, dans cinq
   pays : Belgique, Canada, France, Luxembourg et Suisse. Le test interne est resté au build 63.
@@ -39,12 +39,15 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
   sans `INTERNET`. Le trafic de ce build n'a pas été mesuré.
 - **Déclarations.** Aucune donnée collectée ni partagée, pas d'annonce, pas d'identifiant
   publicitaire, URL de confidentialité correcte.
-- **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans :
-  ajouter 6–8. Si le parent change l'âge visé, l'écrire d'abord dans le tableau ci-dessus.
-- **Classification.** Terminée le 14 novembre (PEGI 7). Un second questionnaire commencé et non
-  envoyé garde la rubrique en « Attention requise ».
-- **Fiche en ligne.** FR et EN, avec les textes et les images du 14 novembre : deux captures de
-  téléphone et aucune de tablette. Les textes et les images du dépôt restent à y envoyer.
+- **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans. Le
+  parent veut ajouter 6–8, mais la Console le refuse tant que la classification ESRB est « 10 ans
+  et plus ».
+- **Classification.** Terminée le 14 novembre (PEGI 7, ESRB 10 ans et plus). Le parent juge
+  certaines réponses trop fortes : le questionnaire est à refaire avec lui, avec des réponses
+  exactes, puis l'âge cible à revoir selon le résultat.
+- **Fiche.** Textes FR et EN, bannières, six captures de téléphone et deux de tablette par langue
+  envoyés à l'examen de Google le 8 décembre. L'icône n'a pas changé. Le parent a choisi de
+  signaler l'icône et les bannières comme créées avec l'IA, pas les captures.
 
 ## 3. Fiche principale
 

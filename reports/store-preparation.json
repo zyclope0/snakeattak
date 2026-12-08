@@ -18,16 +18,8 @@
       "message": "Fiches FR, EN, DE et IT à relire par un humain."
     },
     {
-      "code": "asset-review",
-      "message": "Captures, bannière et icône à relire face au build envoyé."
-    },
-    {
       "code": "merged-manifest",
       "message": "Manifeste fusionné (permissions) et trafic réseau du build exact à relever."
-    },
-    {
-      "code": "android-device",
-      "message": "Essai du build exact sur un téléphone physique."
     },
     {
       "code": "aab",
@@ -41,7 +33,7 @@
   "state": "blocked",
   "automaticPublicationAuthorized": false,
   "appVersion": "0.41.1",
-  "checkedAt": "2026-12-08T11:14:37.162Z",
+  "checkedAt": "2026-12-08T13:22:01.494Z",
   "assetFilesChecked": 19,
   "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication"
 }
