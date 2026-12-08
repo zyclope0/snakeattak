@@ -31,6 +31,8 @@ export const VOYAGE_STORAGE_KEY = key('voyage');
 export const REMINDER_STORAGE_KEY = key('recruitment-reminder');
 /** The mark of the mission camp the child has won: the home does not offer to resume it. */
 export const MISSION_DONE_KEY = key('mission-done');
+/** The same mark for the great adventure: the camp from which King Snake was beaten. */
+export const CLASSIC_DONE_KEY = key('classic-done');
 /** The best endless adventures of a player: its own records, never compared with another's. */
 export const ENDLESS_RECORDS_KEY = key('endless-records');
 /** « La Grande Expédition » of a player: the one under way, and its record. */

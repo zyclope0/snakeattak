@@ -51,11 +51,11 @@ export function bindBattleResult(session: Session) {
     restore(mission);
     buttons.restore();
     if (classic.parentNode !== content) content.append(classic);
-    // The same button plays the same kind of adventure again: it says which. A battle of its
-    // own kind (Classic Snake) has its own words.
+    // The same button plays the same kind of adventure again. A battle of its own kind
+    // (Classic Snake) has its own words.
     const ending = game.ending;
     const again = canRetryWave(game) ? TEXT.recommencerDepuisLeDebut : PAGE.rejouerUneAventure;
-    setDisplayText(classic, ending?.again ?? (game.endless ? PAGE.laventureSansFin : again));
+    setDisplayText(classic, ending?.again ?? again);
     const summary = fill(TEXT.nSerpentsRepoussesCristalN, game.kills, Math.ceil(game.base));
     // An endless adventure that beat the player's own best says so; nobody else's counts.
     setDisplayText(
@@ -103,11 +103,11 @@ export function bindBattleResult(session: Session) {
 }
 
 /**
- * Only the great adventure tries a wave again: missions and stages have their own way back, the
- * endless adventure never says « try again » and Classic Snake keeps no camp.
+ * The great and the endless adventures try a wave again (decision of the parent, 8 December
+ * 2026, for the second): missions and stages have their own way back, Classic Snake has no camp.
  */
 const canRetryWave = (game: Game) =>
-  game.status === 'lost' && !game.mission && !game.stage && !game.endless && !game.ending;
+  game.status === 'lost' && !game.mission && !game.stage && !game.ending;
 
 /** A stage won says so even under a caprice; a mission keeps « Bravo ! » or its caprice. */
 function victoryTitle(game: Game) {

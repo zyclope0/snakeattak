@@ -9,7 +9,7 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Cible                    | Dernière preuve                                                                                                                                                                                                                                                           | Point ouvert                                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Code de référence        | Intégration de la [PR #180](https://github.com/zyclope0/snakeattak/pull/180) dans `main` au commit `7680ed48`. [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/47697007045)                                                                         | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
-| Site public              | **0.41.1**, commit `7c4be3ae`, publié et contrôlé en ligne le 8 décembre. La page de confidentialité nomme le build 67. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/48046417163)                                                                    | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
+| Site public              | **0.41.1**, commit `6956adb9`, publié et contrôlé en ligne le 8 décembre. La page de confidentialité nomme le build 67. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/48114699778)                                                                    | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
 | Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                           | Le **build 67** (0.41.1) est sur la piste Alpha depuis le 7 décembre, lu dans la Console. Le parent l’a essayé sur Galaxy S24 sans défaut. L’empreinte de l’AAB reste à consigner ici. |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
@@ -45,10 +45,22 @@ le coût du premier clic et la recette de secours.
 4. **Cadrer Réveil Difficile avec le créateur.** C’est le prochain défi proposé de la Grande Expédition. Définir l’étape, la règle sur les alliés déjà blessés, l’effet sur les nouveaux renforts et le comportement au réessai. Comparer au défi existant avec le simulateur, puis faire valider la règle et les valeurs avant de coder une nouvelle version. **Terminé quand** le créateur reconnaît son idée, les consignes sont compréhensibles et les départs v1 à v7 gardent leurs règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
 5. **Entretenir la performance à partir de mesures.** Sur `2f20f108`, le build Android mesure 103 228 octets pour le bootstrap et 149 755 pour le plus gros fichier JS hors Phaser. La faible marge de 534 octets citée dans l’audit de #176 est historique. La mesure du démarrage distingue le poids avant l’accueil et la latence du premier plateau. La PR #180 a gardé esbuild après comparaison avec Terser. Rejouer les mesures de démarrage, WebKit et les traces à graine fixe si un écart le justifie. [Audit du démarrage et résultats](BILAN-0.41.0.md#audit-du-démarrage-android)
 
-Corrigé après un essai complet au format téléphone, le 8 décembre, pas encore dans un AAB ni
-sur le site : une vague perdue de l’Aventure classique se réessaie depuis l’écran de défaite,
-qui ne met plus en avant le retour à la vague 1. La première Aventure classique lancée après
-une mission ne demande plus de remplacer un camp qui n’existe pas. Recette : `npm run test:journey`.
+Corrigé le 8 décembre, sur le site depuis `6956adb9` et pas encore dans un AAB : une vague
+perdue de l’Aventure classique se réessaie depuis l’écran de défaite, et la première Aventure
+classique lancée après une mission ne demande plus de remplacer un camp qui n’existe pas.
+
+Corrigé le même jour après une passe de recherche de défauts, pas encore dans un AAB ni sur le
+site. Recette des trois points : `npm run test:journey`.
+
+- L’Aventure classique gagnée n’est plus proposée à la reprise après la fermeture du jeu, et en
+  commencer une autre ne demande plus de remplacer son camp.
+- Une vague perdue de l’Aventure sans fin se réessaie depuis l’écran de défaite (décision du
+  parent). Le retour à la vague 1 est l’autre choix, nommé ainsi.
+- Sur téléphone, la fenêtre « Ton aventure, à garder » montre l’export, l’import et le retour
+  sans défiler.
+
+`npm audit` signale encore `tar` 7, utilisé par l’outil de ligne de commande de Capacitor et
+absent du jeu livré. Aucune version 7 corrigée n’existe ; à revoir quand Capacitor passera à `tar` 8.
 
 ### Suivi indépendant du jeu
 

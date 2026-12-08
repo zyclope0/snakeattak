@@ -25,7 +25,8 @@ export function createGames(
   showBattle: () => void,
   voyage: () => ReturnType<typeof bindVoyageDoor> | undefined,
 ) {
-  const { session, missions, persistence, campMemory, missionDone, albums, stickers } = adventure;
+  const { session, missions, persistence, campMemory, albums, stickers } = adventure;
+  const { missionDone, classicDone } = adventure;
   let hasCamp = !!saved;
   let classicGame: Game | undefined = saved && !saved.mission ? saved : undefined;
   let missionGame: Game | undefined = saved?.mission ? saved : undefined;
@@ -129,6 +130,16 @@ export function createGames(
       !missionDone.finished(missions.state.retryCamp)
     );
   }
+  /**
+   * A great or endless adventure waits to be continued, on the board or under a mission, unless
+   * King Snake was beaten from its camp: just now, or before the game was closed.
+   */
+  function classicWaits() {
+    const { mission, status } = session.game;
+    if (!mission && (!hasCamp || status === 'won')) return false;
+    const camp = mission ? missions.state.classicCamp : campMemory.raw();
+    return !!camp && !classicDone.finished(camp);
+  }
   /** Back to the mission under way, the classic adventure being set aside first. */
   function resumeMission() {
     if (!session.game.mission && hasCamp) {
@@ -170,6 +181,7 @@ export function createGames(
     playStage,
     missionCanResume,
     missionWaits,
+    classicWaits,
     resumeMission,
     /** After an import: the camp of the file is on the board, in its mode, or a new adventure. */
     useImported(game: Game | null, camp: string | null) {

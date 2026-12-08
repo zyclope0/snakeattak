@@ -11,6 +11,7 @@ import { createMissionProgressController } from './missionProgress.ts';
 import { createStickers } from './boot/stickers.ts';
 import { createGames } from './boot/games.ts';
 import { createMissionDone } from './missionDone.ts';
+import { CLASSIC_DONE_KEY } from './storageKeys.ts';
 import { bindExpeditions } from './ui/expeditions.ts';
 import { createCampMemory } from './campMemory.ts';
 import { createFamilyPersistence } from './familyPersistence.ts';
@@ -85,6 +86,7 @@ export function startGame({
   session.screen = 'home';
   const career = createCareer(storage, familySaved?.career);
   const missionDone = createMissionDone(storage);
+  const classicDone = createMissionDone(storage, CLASSIC_DONE_KEY);
   // A family file is the whole adventure, its camp included, even when one of its camps did
   // not read and was left out: the camp kept under its own key could be another adventure's.
   const saved = familySaved
@@ -123,6 +125,7 @@ export function startGame({
     missions,
     albums,
     missionDone,
+    classicDone,
     campMemory,
     stickers,
   };
@@ -146,7 +149,7 @@ export function startGame({
     createRecruitmentReminder(session, createReminderMarkers(storage)),
   );
   menu = bindMenu(session, career, {
-    hasCamp: () => (session.game.mission ? !!missions.state.classicCamp : games.hasCamp),
+    classicWaits: games.classicWaits,
     restore: games.restoreClassic,
     started: games.gameStarted,
     // Every way home goes through here: the den counts the apples found during the battle.

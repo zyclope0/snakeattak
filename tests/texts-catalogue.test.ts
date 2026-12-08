@@ -42,7 +42,7 @@ test('no displayed text is written in the code: every one lives in src/texts', a
   // The catalogue itself, the translator and the approved privacy policy hold words; no
   // other TypeScript source may. A new text goes into src/texts/fr and src/texts/en.
   const sources = (readdirSync('src', { recursive: true }) as string[])
-    .map((path) => `src/${path}`)
+    .map((path) => `src/${path.replaceAll('\\', '/')}`)
     .filter((file) => file.endsWith('.ts') && !/^src\/(texts|i18n|assets)\//.test(file));
   assert.ok(sources.length > 200);
   // A literal that is a French text of the catalogue is refused too, even a word in small

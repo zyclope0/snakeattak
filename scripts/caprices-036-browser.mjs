@@ -113,7 +113,7 @@ async function fixturePage(mode, width = 1280, height = 800, extra = '', locale 
 }
 try {
   await mkdir(folder, { recursive: true });
-  const built = spawnSync('npm', ['run', 'build'], { encoding: 'utf8' });
+  const built = spawnSync('npm run build', { encoding: 'utf8', shell: true });
   await writeFile(`${folder}/build.log`, built.stdout + built.stderr);
   assert.equal(built.status, 0, 'fresh production build');
   await writeFile(

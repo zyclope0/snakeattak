@@ -24,7 +24,8 @@ import { fill } from '../texts/fill.ts';
 
 type Career = ReturnType<typeof createCareer>;
 type Actions = {
-  hasCamp: () => boolean;
+  /** Whether a classic adventure waits to be continued: one already won does not. */
+  classicWaits: () => boolean;
   restore: () => Game | null;
   started: () => void;
   view: (home: boolean) => void;
@@ -105,8 +106,7 @@ function refreshMenu(session: Session, career: Career, actions: Actions) {
     ),
   );
   setDisplayText(byId('career-status'), actions.progressStatus());
-  byId<HTMLButtonElement>('home-continue').hidden =
-    !actions.hasCamp() || (!g.mission && g.status === 'won');
+  byId<HTMLButtonElement>('home-continue').hidden = !actions.classicWaits();
   setDisplayText(byId('home-continue'), continueLabel(g, actions.campIsEndless()));
   byId<HTMLButtonElement>('home-army').disabled = g.status === 'fighting';
   setDisplayTitle(
@@ -168,8 +168,9 @@ export function bindMenu(session: Session, career: Career, actions: Actions) {
   );
   /** Starts another adventure, after a confirmation when one is under way. */
   const replace = (action: () => void) => {
-    // A mission on the board is kept apart: only a classic camp set aside would be lost.
-    if (session.game.mission ? actions.hasCamp() : begun(session)) askToReplace(action);
+    // A mission on the board is kept apart: only a classic camp set aside would be lost. An
+    // adventure already won has nothing left to lose.
+    if (actions.classicWaits() && (session.game.mission || begun(session))) askToReplace(action);
     else action();
   };
   const resumeClassic = () => {

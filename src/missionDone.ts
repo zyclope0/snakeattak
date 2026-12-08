@@ -24,12 +24,13 @@ export function campMark(camp: string): string {
  * of the parent, 18 November 2026). The family file keeps the last camp of a mission, won or
  * not; without this mark, the home would offer « Reprendre » for a mission already finished
  * once the game was closed. Nothing else reads it: storage refused, blocked or damaged only
- * brings back the old behaviour, never an error.
+ * brings back the old behaviour, never an error. The great adventure leaves the same mark
+ * under a key of its own.
  */
-export function createMissionDone(storage?: StoragePort) {
+export function createMissionDone(storage?: StoragePort, key: string = MISSION_DONE_KEY) {
   const read = (): string | null => {
     try {
-      const raw = storage?.getItem(MISSION_DONE_KEY);
+      const raw = storage?.getItem(key);
       return typeof raw === 'string' && raw.length <= MARK_LENGTH_LIMIT ? raw : null;
     } catch {
       return null;
@@ -42,7 +43,7 @@ export function createMissionDone(storage?: StoragePort) {
     mark(camp: string | null | undefined) {
       if (!camp) return;
       try {
-        storage?.setItem(MISSION_DONE_KEY, campMark(camp));
+        storage?.setItem(key, campMark(camp));
       } catch {
         /* Without the mark, the home offers « Reprendre » as before. */
       }
@@ -50,7 +51,7 @@ export function createMissionDone(storage?: StoragePort) {
     /** The child goes back into that camp: it waits again to be continued. */
     clear() {
       try {
-        storage?.removeItem(MISSION_DONE_KEY);
+        storage?.removeItem(key);
       } catch {
         /* Nothing to undo. */
       }

@@ -13,7 +13,7 @@ export function createSaving(
   games: { readonly hasCamp: boolean; readonly aside?: boolean },
 ) {
   const { session, campMemory, persistence, career, missions, albums } = adventure;
-  const { stickers, records, missionDone, family } = adventure;
+  const { stickers, records, missionDone, classicDone, family } = adventure;
   /** The wave last written in the records for an endless game: each step is written once. */
   const endlessWritten = new WeakMap<Game, number>();
 
@@ -53,14 +53,28 @@ export function createSaving(
     if (!missionDone.finished(camp)) missionDone.mark(camp);
   }
 
+  /**
+   * The great adventure just won leaves its mark too. Played again with the same gestures, it
+   * comes back to the very same camp: on the board, that camp is under way, not won.
+   */
+  function markClassicDone() {
+    const game = session.game;
+    if (game.mission || !games.hasCamp) return;
+    const camp = campMemory.raw();
+    if (game.status === 'won') {
+      if (!classicDone.finished(camp)) classicDone.mark(camp);
+    } else if (session.screen === 'battle' && classicDone.finished(camp)) classicDone.clear();
+  }
+
   return {
     recordGame,
-    /** The game recorded, the family file written, the mark of a mission won left. */
+    /** The game recorded, the family file written, the mark of a mission or an adventure won left. */
     save() {
       if (games.aside) return;
       recordGame(true);
       family.sync(campMemory.raw(), career.state, missions.state, albums.state);
       markMissionDone();
+      markClassicDone();
     },
   };
 }

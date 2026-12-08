@@ -9,7 +9,10 @@ import {
   SCREENS,
 } from '../scripts/lib/recipe.mjs';
 import { Game } from '../src/game.ts';
+import { CURRENT_BALANCE_REVISION } from '../src/balanceRevision.ts';
 import { encodeCheckpoint } from '../src/checkpoints.ts';
+import { CURRENT_ENDLESS_VERSION, ENDLESS_RULES } from '../src/endless.ts';
+import { CLASSIC_DONE_KEY } from '../src/storageKeys.ts';
 import { laConqueteDesSerpents } from '../src/texts/fr/page.ts';
 const url = process.env.GAME_URL;
 assert.ok(url);
@@ -162,14 +165,28 @@ try {
   assert.ok((await seeded.p.locator('#home-stars').innerText()).includes('3'));
   await seeded.c.close();
   // A wave lost: the honey button tries it again from the camp before it, and starting from
-  // the first wave is the other choice, named as such.
+  // the first wave is the other choice, named as such. The endless adventure does the same.
   const weak = new Game(17);
   weak.wave = 9;
   weak.base = 1;
   const weakCamp = encodeCheckpoint(weak);
-  for (const screen of SCREENS) {
-    const { p, c } = await pageFor(weakCamp, screen);
-    const size = `${screen.width}x${screen.height}`;
+  const endless = new Game(
+    17,
+    undefined,
+    undefined,
+    CURRENT_BALANCE_REVISION,
+    undefined,
+    ENDLESS_RULES[CURRENT_ENDLESS_VERSION],
+  );
+  endless.wave = 9;
+  endless.base = 1;
+  const endlessCamp = encodeCheckpoint(endless);
+  for (const [screen, raw] of SCREENS.flatMap((screen) => [
+    [screen, weakCamp],
+    [screen, endlessCamp],
+  ])) {
+    const { p, c } = await pageFor(raw, screen);
+    const size = `${raw === endlessCamp ? 'sans-fin-' : ''}${screen.width}x${screen.height}`;
     await showHomePage(p, 'classic');
     await p.locator('#home-continue').click();
     const before = await camp(p);
@@ -194,6 +211,64 @@ try {
     await p.locator('#end-restart').click();
     await p.locator('#battle-result').waitFor({ state: 'hidden' });
     assert.equal(await p.locator('#wave').innerText(), '0', `${size}: from the beginning`);
+    assert.equal(!!(await camp(p)).endless, raw === endlessCamp, `${size}: the same adventure`);
+    await c.close();
+  }
+  // King Snake beaten: closed and opened again, the home does not offer to resume the adventure
+  // won, and a new one starts without asking to replace it. Its camp is under way again as soon
+  // as it is on the board.
+  {
+    const strong = new Game(17);
+    strong.wave = 11;
+    strong.gold = 100_000;
+    for (let x = 620; x <= 940; x += 40)
+      for (let y = 120; y <= 520; y += 40) strong.recruit(x < 740 ? 'tank' : 'dragon', x, y);
+    strong.gold = 100;
+    const { p, c } = await pageFor(encodeCheckpoint(strong), SCREENS[0]);
+    const mark = () => p.evaluate((key) => localStorage.getItem(key), CLASSIC_DONE_KEY);
+    const primary = () => p.locator('#home-primary').innerText();
+    assert.equal(await primary(), 'Reprendre');
+    await showHomePage(p, 'classic');
+    await p.locator('#home-continue').click();
+    await p.locator('#start').click();
+    assert.equal(await mark(), null, 'a wave under way is not won');
+    await p.waitForFunction(() => document.querySelector('#app').dataset.status === 'won', null, {
+      timeout: 180_000,
+    });
+    assert.ok(await mark(), 'the adventure won leaves its mark');
+    await p.reload();
+    await p.locator('#home-screen:not([hidden])').waitFor({ state: 'visible' });
+    assert.equal(await primary(), 'Jouer');
+    await showHomePage(p, 'classic');
+    assert.ok(await p.locator('#home-continue').isHidden());
+    await p.screenshot({ path: `${folder}/aventure-gagnee-rouverte.png` });
+    await p.locator('#home-new').click();
+    await p.locator('#app').waitFor({ state: 'visible' });
+    assert.ok(await p.locator('#journey-confirm').isHidden(), 'nothing left to replace');
+    assert.equal(await p.locator('#wave').innerText(), '0');
+    await p.evaluate(() => document.getElementById('menu-home').click());
+    assert.equal(await primary(), 'Reprendre', 'the new adventure waits');
+    await c.close();
+  }
+  // The family window, on every screen: the export, the import and the way back are in view before
+  // any scroll.
+  for (const screen of SCREENS) {
+    const { p, c } = await pageFor(undefined, screen);
+    await p.locator('#home-parents').click();
+    await p.locator('#home-family').click();
+    await p.locator('#family-dialog').waitFor({ state: 'visible' });
+    const size = `${screen.width}x${screen.height}`;
+    await p.screenshot({ path: `${folder}/famille-${size}.png` });
+    const frame = await p.locator('#family-dialog').boundingBox();
+    let above = frame.y;
+    for (const id of ['family-export', 'family-choose-file', 'family-close']) {
+      const box = await p.locator(`#${id}`).boundingBox();
+      assert.ok(box.height >= 48 && box.y >= above, `${size}: ${id} is not covered`);
+      above = box.y + box.height;
+    }
+    assert.ok(above <= frame.y + frame.height, `${size}: the way back is in view`);
+    await p.locator('#family-close').click();
+    assert.ok(await p.locator('#family-dialog').isHidden());
     await c.close();
   }
   // A mission, then a new classic adventure. Nobody is asked to replace a camp that does not
