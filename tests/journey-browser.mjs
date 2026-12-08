@@ -2,7 +2,12 @@ import { showHomePage } from './browser-entry.mjs';
 import { catalogueView, REMOVED_CATALOGUE_CONTROLS, revealControl } from './reveal-controls.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
-import { launchChromium, CAMP_STORAGE_KEY, CAREER_STORAGE_KEY } from '../scripts/lib/recipe.mjs';
+import {
+  launchChromium,
+  CAMP_STORAGE_KEY,
+  CAREER_STORAGE_KEY,
+  SCREENS,
+} from '../scripts/lib/recipe.mjs';
 import { Game } from '../src/game.ts';
 import { encodeCheckpoint } from '../src/checkpoints.ts';
 import { laConqueteDesSerpents } from '../src/texts/fr/page.ts';
@@ -156,6 +161,71 @@ try {
   assert.ok(await seeded.p.locator('#home-screen').isVisible());
   assert.ok((await seeded.p.locator('#home-stars').innerText()).includes('3'));
   await seeded.c.close();
+  // A wave lost: the honey button tries it again from the camp before it, and starting from
+  // the first wave is the other choice, named as such.
+  const weak = new Game(17);
+  weak.wave = 9;
+  weak.base = 1;
+  const weakCamp = encodeCheckpoint(weak);
+  for (const screen of SCREENS) {
+    const { p, c } = await pageFor(weakCamp, screen);
+    const size = `${screen.width}x${screen.height}`;
+    await showHomePage(p, 'classic');
+    await p.locator('#home-continue').click();
+    const before = await camp(p);
+    const lose = async () => {
+      await p.locator('#start').click();
+      await p.locator('#end-retry').waitFor({ state: 'visible', timeout: 90_000 });
+    };
+    await lose();
+    await p.screenshot({ path: `${folder}/defaite-${size}.png` });
+    assert.equal(await p.locator('#end-retry').innerText(), 'Réessayer la vague');
+    assert.equal(await p.locator('#end-restart').innerText(), 'Recommencer depuis le début');
+    assert.equal(await p.locator('#battle-result .primary:visible').count(), 1, size);
+    for (const id of ['end-retry', 'end-restart', 'end-home']) {
+      const box = await p.locator(`#${id}`).boundingBox();
+      assert.ok(box.height >= 48 && box.y + box.height <= screen.height, `${size}: ${id} in view`);
+    }
+    await p.locator('#end-retry').click();
+    await p.locator('#battle-result').waitFor({ state: 'hidden' });
+    assert.equal(await p.locator('#wave').innerText(), '9', `${size}: before the wave lost`);
+    assert.deepEqual((await camp(p)).units, before.units, `${size}: the same camp`);
+    await lose();
+    await p.locator('#end-restart').click();
+    await p.locator('#battle-result').waitFor({ state: 'hidden' });
+    assert.equal(await p.locator('#wave').innerText(), '0', `${size}: from the beginning`);
+    await c.close();
+  }
+  // A mission, then a new classic adventure. Nobody is asked to replace a camp that does not
+  // exist; a classic camp set aside under the mission is never replaced without asking. The
+  // mission waits in both cases.
+  for (const raw of [undefined, weakCamp]) {
+    const { p, c } = await pageFor(raw, SCREENS[0]);
+    const goHome = () => p.evaluate(() => document.getElementById('menu-home').click());
+    const launchRefuge = async () => {
+      await showHomePage(p, 'missions');
+      await p.locator('[data-mission-card="refuge"]').click();
+      await p.locator('#mission-launch').click();
+      await p.locator('#app').waitFor({ state: 'visible' });
+      assert.equal(await p.locator('#wave-total').innerText(), '3');
+    };
+    await launchRefuge();
+    await goHome();
+    await showHomePage(p, 'classic');
+    await p.locator('#home-new').click();
+    if (raw) {
+      assert.ok(await p.locator('#journey-confirm').isVisible(), 'a classic camp is set aside');
+      await p.screenshot({ path: `${folder}/remplacer-camp.png` });
+      await p.locator('#journey-replace').click();
+    }
+    await p.locator('#app').waitFor({ state: 'visible' });
+    assert.ok(await p.locator('#journey-confirm').isHidden());
+    assert.equal(await p.locator('#wave-total').innerText(), '12');
+    await goHome();
+    await showHomePage(p, 'missions');
+    assert.ok(await p.locator('#mission-continue').isVisible(), 'the mission still waits');
+    await c.close();
+  }
   for (const width of [390, 320, 844]) {
     const { p, c } = await pageFor(undefined, { width, height: width === 844 ? 390 : 844 });
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

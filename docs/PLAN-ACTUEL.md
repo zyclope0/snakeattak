@@ -45,6 +45,11 @@ le coût du premier clic et la recette de secours.
 4. **Cadrer Réveil Difficile avec le créateur.** C’est le prochain défi proposé de la Grande Expédition. Définir l’étape, la règle sur les alliés déjà blessés, l’effet sur les nouveaux renforts et le comportement au réessai. Comparer au défi existant avec le simulateur, puis faire valider la règle et les valeurs avant de coder une nouvelle version. **Terminé quand** le créateur reconnaît son idée, les consignes sont compréhensibles et les départs v1 à v7 gardent leurs règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
 5. **Entretenir la performance à partir de mesures.** Sur `2f20f108`, le build Android mesure 103 228 octets pour le bootstrap et 149 755 pour le plus gros fichier JS hors Phaser. La faible marge de 534 octets citée dans l’audit de #176 est historique. La mesure du démarrage distingue le poids avant l’accueil et la latence du premier plateau. La PR #180 a gardé esbuild après comparaison avec Terser. Rejouer les mesures de démarrage, WebKit et les traces à graine fixe si un écart le justifie. [Audit du démarrage et résultats](BILAN-0.41.0.md#audit-du-démarrage-android)
 
+Corrigé après un essai complet au format téléphone, le 8 décembre, pas encore dans un AAB ni
+sur le site : une vague perdue de l’Aventure classique se réessaie depuis l’écran de défaite,
+qui ne met plus en avant le retour à la vague 1. La première Aventure classique lancée après
+une mission ne demande plus de remplacer un camp qui n’existe pas. Recette : `npm run test:journey`.
+
 ### Suivi indépendant du jeu
 
 - **Communication.** Le premier Short français est public. Le Short anglais est en brouillon et le master de Noël V2 attend une écoute sur téléphone. Le relevé YouTube à 72 h guide la prochaine publication. [Plan, médias et mesure](publication/COMMUNICATION.md)

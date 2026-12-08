@@ -14,6 +14,7 @@ export const lesAlliesAgissentSeulsAToiDe =
 export const nSerpentsRepoussesCristalN = '{0} serpents repoussés · cristal {1} %';
 export const capriceReussi = 'Caprice réussi !';
 export const bravo = 'Bravo !';
+export const recommencerDepuisLeDebut = 'Recommencer depuis le début';
 export const nEtoilesGagneesSurN = '{0} étoiles gagnées sur {1}';
 export const nALaBanqueNDisponibles = '{0} à la banque · {1} disponibles';
 export const reprendsLaPartie = 'Reprends la partie.';
