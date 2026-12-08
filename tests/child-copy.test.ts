@@ -14,7 +14,7 @@ test('les sources et le HTML tutoient directement, y compris les impératifs san
     'index.html',
     ...readdirSync('src', { recursive: true })
       .filter((p) => /\.(ts|css|html|json|svg|txt)$/.test(String(p)))
-      .map((p) => 'src/' + p)
+      .map((p) => 'src/' + String(p).replaceAll('\\', '/'))
       // The privacy policy speaks to parents, in the words its publisher approved: « vous ».
       .filter((file) => file !== 'src/i18n/privacyPolicy.ts'),
   ];

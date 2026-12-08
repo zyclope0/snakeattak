@@ -30,7 +30,7 @@ export function createFamilyActions(
   { home, refresh }: { home: () => void; refresh: () => void },
 ): FamilyActions {
   const { session, storage, family, records, apples, career, missions, albums } = adventure;
-  const { missionDone, campMemory, stickers } = adventure;
+  const { missionDone, classicDone, campMemory, stickers } = adventure;
   /** True once a family file brought back an expedition, a voyage, records or apples. */
   let reloadAfterImport = false;
 
@@ -109,8 +109,9 @@ export function createFamilyActions(
     );
     career.replaceState(canonical.career);
     missions.replaceState('missions' in canonical ? canonical.missions! : createMissionProgress());
-    // The file brings its own camps: the mark of a mission won here says nothing about them.
+    // The file brings its own camps: the marks of what was won here say nothing about them.
     missionDone.clear();
+    classicDone.clear();
     games.useImported(game, canonical.camp);
     session.screen = 'home';
     return { ok: true, message: TEXT.aventureFamilialeRetrouvee };

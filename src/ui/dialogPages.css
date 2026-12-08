@@ -437,8 +437,9 @@
   white-space: nowrap;
 }
 
-/* ---- Help: the way back to the game stays in view while the text scrolls. ---- */
-#help-dialog #play-help {
+/* ---- Help, family file: the way back to the game stays in view while the text scrolls. ---- */
+#help-dialog #play-help,
+#family-dialog #family-close {
   position: sticky;
   bottom: 0;
   z-index: 1;

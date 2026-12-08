@@ -1,7 +1,7 @@
 import { createServer } from 'node:https';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve, join, extname } from 'node:path';
+import { resolve, join, extname, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { webHeaders, assetCache } from '../deploy/policy.ts';
 
@@ -49,7 +49,7 @@ try {
       try {
         const path = decodeURIComponent(new URL(req.url, 'https://localhost').pathname);
         const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
-        if (!file.startsWith(root + '/')) {
+        if (!file.startsWith(root + sep)) {
           res.writeHead(403);
           res.end();
           return;

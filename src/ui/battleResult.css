@@ -141,6 +141,12 @@
   #battle-result p {
     margin-bottom: 2px;
   }
+  /* A wave to try again: the two other ways share a row, so that the gifts of the endless
+     adventure leave all three in view. */
+  #end-retry:not([hidden]) ~ :is(#battle-result-content, #end-home) {
+    flex: 1 1 calc(50% - 5px);
+    width: auto;
+  }
   /* A mission that is won offers its caprices: up to four actions under a sentence. The
      pieces of the panel then flow as one wrapped row, so that everything stays in view: what
      was won and the sentence first, then the buttons two by two, in the order of the page.

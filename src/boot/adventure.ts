@@ -30,6 +30,7 @@ export type Adventure = {
   missions: ReturnType<typeof createMissionProgressController>;
   albums: ReturnType<typeof createCapriceAlbumsController>;
   missionDone: ReturnType<typeof createMissionDone>;
+  classicDone: ReturnType<typeof createMissionDone>;
   campMemory: ReturnType<typeof createCampMemory>;
   stickers: ReturnType<typeof createStickers>;
 };

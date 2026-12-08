@@ -38,6 +38,7 @@ test('les clés de stockage gardent leur valeur, au caractère près', () => {
       VOYAGE_STORAGE_KEY: 'conquete-serpents:voyage:v1',
       REMINDER_STORAGE_KEY: 'conquete-serpents:recruitment-reminder:v1',
       MISSION_DONE_KEY: 'conquete-serpents:mission-done:v1',
+      CLASSIC_DONE_KEY: 'conquete-serpents:classic-done:v1',
       ENDLESS_RECORDS_KEY: 'conquete-serpents:endless-records:v1',
       EXPEDITION_STORAGE_KEY: 'conquete-serpents:expedition:v1',
       APPLES_STORAGE_KEY: 'conquete-serpents:apples:v1',
@@ -50,10 +51,10 @@ test('les clés de stockage gardent leur valeur, au caractère près', () => {
       ADS_OFF_KEY: 'conquete-serpents:ads-off:v1',
     },
   );
-  assert.equal(new Set(Object.values(KEYS)).size, 19, 'deux clés ne se partagent pas une adresse');
+  assert.equal(new Set(Object.values(KEYS)).size, 20, 'deux clés ne se partagent pas une adresse');
 });
 
-test('effacer un joueur efface ses douze clés, dont son rappel, sa mission gagnée, ses records, son expédition, ses pommes, la sauvegarde mise de côté et les deux copies', () => {
+test('effacer un joueur efface ses treize clés, dont son rappel, sa mission et son aventure gagnées, ses records, son expédition, ses pommes, la sauvegarde mise de côté et les deux copies', () => {
   assert.deepEqual(
     [...PLAYER_KEYS],
     [
@@ -66,6 +67,7 @@ test('effacer un joueur efface ses douze clés, dont son rappel, sa mission gagn
       'conquete-serpents:recruitment-reminder:v1',
       'conquete-serpents:voyage:v1',
       'conquete-serpents:mission-done:v1',
+      'conquete-serpents:classic-done:v1',
       'conquete-serpents:endless-records:v1',
       'conquete-serpents:expedition:v1',
       'conquete-serpents:apples:v1',

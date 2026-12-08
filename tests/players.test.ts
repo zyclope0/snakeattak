@@ -1,5 +1,6 @@
 import test from 'node:test';
 import { createMissionDone } from '../src/missionDone.ts';
+import { CLASSIC_DONE_KEY } from '../src/storageKeys.ts';
 import assert from 'node:assert/strict';
 import { PLAYERS_KEY } from '../src/storageKeys.ts';
 import {
@@ -203,6 +204,7 @@ test('player 1 keeps the historical keys; players 2 to 4 get a suffix; device ke
     'conquete-serpents:recruitment-reminder:v1',
     'conquete-serpents:voyage:v1',
     'conquete-serpents:mission-done:v1',
+    'conquete-serpents:classic-done:v1',
     'conquete-serpents:endless-records:v1',
     'conquete-serpents:expedition:v1',
     'conquete-serpents:apples:v1',
@@ -223,7 +225,7 @@ test('player 1 keeps the historical keys; players 2 to 4 get a suffix; device ke
     for (const id of ['p1', 'p2', 'p3', 'p4'] as const) assert.equal(playerKey(key, id), key);
 });
 
-test('the persistence code only ever touches the twelve keys of its player', () => {
+test('the persistence code only ever touches the thirteen keys of its player', () => {
   for (const id of ['p1', 'p2', 'p4'] as const) {
     const device = memory();
     const storage = playerStorage(device, id);
@@ -240,6 +242,7 @@ test('the persistence code only ever touches the twelve keys of its player', () 
     createReminderMarkers(storage, []).mark('PONTS-1-0000-7X8R-A1');
     assert.equal(saveVoyageLog(storage, logVoyage(loadVoyageLog(storage), startVoyage(7)!)!), true);
     createMissionDone(storage).mark(encodeCheckpoint(game));
+    createMissionDone(storage, CLASSIC_DONE_KEY).mark(encodeCheckpoint(game));
     createRecordBook(storage).add({ wave: 9, kings: 0, rules: 1, run: 7 });
     assert.deepEqual(createAppleBook(storage).add('7:3'), { count: 1, added: true });
     const expedition = logExpedition(loadExpeditionLog(storage), startExpedition(7)!)!;

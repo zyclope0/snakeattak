@@ -18,8 +18,8 @@ const missionVictoryTitle = (game: Pick<Game, 'mission' | 'stage'>) => {
 
 type EndlessGame = Pick<Game, 'endless' | 'kings' | 'wave' | 'status'>;
 /**
- * The end of an endless adventure, when the camp falls: how far it went, never « try again »,
- * since there is no end to reach. (Going home after a king is no end: the game waits.)
+ * The end of an endless adventure, when the camp falls: its words say how far it went, since
+ * there is no end to reach; the wave lost can be tried again from its button. (Going home after a king is no end: the game waits.)
  */
 export function endlessCopy(game: EndlessGame) {
   return {
