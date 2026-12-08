@@ -29,8 +29,9 @@ const evidence = (): PlayEvidence => ({
 
 test('The current draft is valid but blocked: nothing authorizes an automatic publication', () => {
   const d = draft();
-  // The parent approved the real pictures: untick them here so their blocker stays covered.
-  d.review.assetsApproved = false;
+  // Some steps are already ticked in the real file: untick them so every blocker stays covered.
+  for (const section of ['legal', 'review'])
+    for (const [k, v] of Object.entries(d[section])) if (v === true) d[section][k] = false;
   const result = validatePlayPreparation(d, listings(), evidence());
   assert.deepEqual(result.errors, []);
   for (const code of [
@@ -253,15 +254,15 @@ test('Listings never announce the abandoned paid cosmetics and cannot hide a mis
   );
   const d = draft();
   d.legal.localizedCopiesReviewed = true;
+  const unreviewed = listings();
+  unreviewed.fr.status = 'draft-not-reviewed';
   assert.ok(
-    validatePlayPreparation(d, listings(), evidence()).errors.some(
+    validatePlayPreparation(d, unreviewed, evidence()).errors.some(
       (i) => i.code === 'copy.fr.status',
     ),
   );
-  for (const c of Object.values(listings()) as { status: string; fullDescription: string }[]) {
-    assert.equal(c.status, 'draft-not-reviewed');
+  for (const c of Object.values(listings()) as { fullDescription: string }[])
     assert.doesNotMatch(c.fullDescription, /cosm[eé]ti|kosmeti/i);
-  }
 });
 
 test('Capture manifest must match real files, build version, geometry and unique gameplay shots', () => {

@@ -30,6 +30,22 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 `configuration.json` (`dataSafetyCompleted`, `audienceApproved`, `iarcCompleted`), et y noter
 `targetAgeGroups` et `contentRating` tels que la Console les donne.
 
+### Relevé de la Console, 8 décembre 2026 (lecture seule)
+
+- **Versions.** Build 67 (0.41.1) disponible sur la piste Alpha depuis le 7 décembre, dans cinq
+  pays : Belgique, Canada, France, Luxembourg et Suisse. Le test interne est resté au build 63.
+- **Test fermé.** 1 testeur inscrit sur les 12 exigés. La production est inactive.
+- **Permissions du bundle 67.** `CHECK_LICENSE` et `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`,
+  sans `INTERNET`. Le trafic de ce build n'a pas été mesuré.
+- **Déclarations.** Aucune donnée collectée ni partagée, pas d'annonce, pas d'identifiant
+  publicitaire, URL de confidentialité correcte.
+- **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans :
+  ajouter 6–8 ou garder ce choix est une **décision du parent**.
+- **Classification.** Terminée le 14 novembre (PEGI 7). Un second questionnaire commencé et non
+  envoyé garde la rubrique en « Attention requise ».
+- **Fiche en ligne.** FR et EN, avec les textes et les images du 14 novembre : deux captures de
+  téléphone et aucune de tablette. Les textes et les images du dépôt restent à y envoyer.
+
 ## 3. Fiche principale
 
 - Textes : `fiches.json`, brouillons FR, EN, DE et IT, dans les limites de Google Play. **À

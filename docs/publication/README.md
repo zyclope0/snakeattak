@@ -67,7 +67,7 @@ budget HTML et les empreintes changent.
   l'application, et la cohérence à garder avec la fiche.
 - `configuration.json` : la checklist (schéma 2). Ce qui n'est pas prouvé dans le dépôt reste
   `null` ou `false` : identité de l'éditeur sur Play, public cible, classification IARC.
-- `fiches.json` : fiches FR, EN, DE et IT, **brouillons** (`draft-not-reviewed`).
+- `fiches.json` : fiches FR et EN validées par le parent (`reviewed`), DE et IT en **brouillon** (`draft-not-reviewed`).
 - `captures.json` et `assets/` : images du jeu en FR et EN, mesures et empreintes (0.41.1).
 - `sources.json`, `sources-etape-4.json` : pages Google consultées en novembre 2026, pour
   l'ancien modèle. À reconsulter au moment de remplir la Console.

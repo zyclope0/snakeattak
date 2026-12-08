@@ -13,11 +13,11 @@
     "gameLanguages": ["fr", "en"]
   },
   "publisher": {
-    "name": null,
+    "name": "zyclope",
     "email": null,
-    "accountType": null,
-    "accountVerified": false,
-    "note": "La politique publiée nomme un éditeur et une adresse de contact (src/i18n/privacyPolicy.ts, src/site.ts). Le nom de développeur, l'adresse publique et le type de compte affichés par Google Play restent à confirmer par le parent dans la Console."
+    "accountType": "personal",
+    "accountVerified": true,
+    "note": "La politique publiée nomme un éditeur et une adresse de contact (src/i18n/privacyPolicy.ts, src/site.ts). Nom, type de compte et identité validée lus dans la Console le 8 décembre 2026. L'adresse de contact publique reste à confirmer par le parent."
   },
   "model": {
     "kind": "free_no_ads_no_purchases",
@@ -36,16 +36,16 @@
   },
   "legal": {
     "privacyPublishedUrl": "https://snakeattacktd.com/confidentialite",
-    "privacyOnlineMatchesBuild": false,
-    "dataSafetyCompleted": false,
+    "privacyOnlineMatchesBuild": true,
+    "dataSafetyCompleted": true,
     "audienceApproved": false,
-    "targetAgeGroups": null,
+    "targetAgeGroups": ["9-12"],
     "iarcCompleted": false,
-    "contentRating": null,
+    "contentRating": "PEGI 7",
     "localizedCopiesReviewed": false
   },
   "review": {
-    "assetsApproved": true,
+    "assetsApproved": false,
     "mergedManifestAndTrafficReviewed": false,
     "physicalAndroidPassed": false,
     "signedAabVerified": false,

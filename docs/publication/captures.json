@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.41.1",
-  "sourceCommit": "eac627e5a104328d307bb2d9f8952f9205b0a51f",
+  "sourceCommit": "b3f1786d800c0462b104d1b970994b616c4a8ee4",
   "buildHtmlSha256": "8b6f8bf77d39aaa8b2ea94bc0a104dbae310058f55ddbd6f2bb5f1c6dbc185d7",
-  "captureScriptSha256": "14ea6152f2ec09ea7ccf08b6379dd7e66975bcde96fe54e2ebaf7539b9415497",
+  "captureScriptSha256": "6fe6b9874a5ab1d5cabd5a44d79e85bf915a86e99e4b207f562e835e09f05949",
   "sourceTreeDirtyAtCapture": false,
-  "createdAt": "2026-12-08T09:16:14.513Z",
+  "createdAt": "2026-12-08T11:13:56.032Z",
   "method": "production-browser-public-UI",
   "physicalAndroid": false,
-  "notes": "Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×800, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required.",
+  "notes": "Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×720, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required. Phone pictures, banners and icon are those the parent approved on 8 December 2026, taken from eac627e5a104328d307bb2d9f8952f9205b0a51f (same production HTML: true); only the tablet pictures were retaken from sourceCommit, in 16:9.",
   "seeds": {
     "battle": 20261117,
     "king": 20261132,
@@ -100,12 +100,12 @@
       "context": "preparation",
       "language": "fr",
       "width": 2560,
-      "height": 1600,
+      "height": 1440,
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 783476,
-      "sha256": "377ebdec80c5bc6cb49cc1442a07e890ac970aef4ccd9162c22dadf0c0a2a8a7"
+      "bytes": 738101,
+      "sha256": "85894da08c910be2c82d1aa394f25301be46c2fbae1d105d0fc92c1ad813ec3f"
     },
     {
       "file": "assets/fr/tablet/02-king-snake.jpg",
@@ -113,12 +113,12 @@
       "context": "combat",
       "language": "fr",
       "width": 2560,
-      "height": 1600,
+      "height": 1440,
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 756579,
-      "sha256": "15d92c362076eeec92c2705cf852709c717cd2bdf01922b3d55227c11e859390"
+      "bytes": 737694,
+      "sha256": "67cd4f44a798103693cbb2e5c406e40f44680209efdbb318f524a366348a5851"
     },
     {
       "file": "assets/fr/feature-1024x500.jpg",
@@ -217,12 +217,12 @@
       "context": "preparation",
       "language": "en",
       "width": 2560,
-      "height": 1600,
+      "height": 1440,
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 772958,
-      "sha256": "03edf2f08edad8ac53eab75e19d69bc6898381501ca92defae8bc20e4c47543b"
+      "bytes": 727191,
+      "sha256": "a78840ec1c65f561d9984022917dbe1f44198d81c3d2ca6cd7af8913f04978d3"
     },
     {
       "file": "assets/en/tablet/02-king-snake.jpg",
@@ -230,12 +230,12 @@
       "context": "combat",
       "language": "en",
       "width": 2560,
-      "height": 1600,
+      "height": 1440,
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 747404,
-      "sha256": "5894d2ea0ae0c2e779c83dc31c3fbf5a6c2fa7be89df46f23af8e3f0687f7eae"
+      "bytes": 727523,
+      "sha256": "e996c11e37c1c53c84f7d2d36cf9a74007c9c5710df610bb3355f206bae994d9"
     },
     {
       "file": "assets/en/feature-1024x500.jpg",

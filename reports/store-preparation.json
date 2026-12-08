@@ -6,14 +6,6 @@
       "message": "Nom de développeur, adresse de contact publique et type de compte Play à confirmer par le parent."
     },
     {
-      "code": "privacy",
-      "message": "Vérifier en ligne que la page de confidentialité nomme la version envoyée et dit la même chose que l’application."
-    },
-    {
-      "code": "data-safety",
-      "message": "Sécurité des données : à remplir par le parent dans la Console, après relevé du manifeste fusionné et du trafic du build exact."
-    },
-    {
       "code": "audience",
       "message": "Public cible (tranches d’âge) à choisir par le parent."
     },
@@ -24,6 +16,10 @@
     {
       "code": "copies",
       "message": "Fiches FR, EN, DE et IT à relire par un humain."
+    },
+    {
+      "code": "asset-review",
+      "message": "Captures, bannière et icône à relire face au build envoyé."
     },
     {
       "code": "merged-manifest",
@@ -45,7 +41,7 @@
   "state": "blocked",
   "automaticPublicationAuthorized": false,
   "appVersion": "0.41.1",
-  "checkedAt": "2026-12-08T10:43:55.075Z",
+  "checkedAt": "2026-12-08T11:14:37.162Z",
   "assetFilesChecked": 19,
   "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication"
 }
