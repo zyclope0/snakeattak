@@ -86,6 +86,16 @@ test('Actual store captures match their hashes and color formats; alpha images a
     validatePlayPreparation(config, copies, evidence).errors.some((i) => i.code === 'asset.format'),
   );
   Object.assign(evidence.files[0], first);
+  // The Console only takes 16:9 tablet pictures: a 16:10 one is refused here first.
+  const tablet = manifest.assets.find((a: { kind: string }) => a.kind === 'tablet');
+  const tabletFile = evidence.files.find((f) => f.file === tablet.file);
+  assert.ok(tabletFile);
+  const height = tablet.height;
+  tablet.height = tabletFile.height = 1600;
+  assert.ok(
+    validatePlayPreparation(config, copies, evidence).errors.some((i) => i.code === 'asset.tablet'),
+  );
+  tablet.height = tabletFile.height = height;
   evidence.buildHtmlSha256 = 'a-different-build';
   assert.ok(
     validatePlayPreparation(config, copies, evidence).errors.some((i) => i.code === 'assets.build'),

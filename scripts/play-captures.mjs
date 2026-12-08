@@ -34,7 +34,8 @@ const sourceTreeDirtyAtCapture = git('status', '--porcelain').length > 0;
 // 16:9 pictures: the height left above the screen holds one line of `fiches.json`.
 const PICTURE = { width: 1920, height: 1080 };
 const PHONE = { viewport: PHONE_SCREEN, deviceScaleFactor: PICTURE.width / PHONE_SCREEN.width };
-const TABLET = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
+// The Console refuses a tablet picture that is not 16:9.
+const TABLET = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
 const BANNER = { viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 };
 
 const battle = classicCamp(8);
@@ -282,7 +283,7 @@ try {
     method: 'production-browser-public-UI',
     physicalAndroid: false,
     notes:
-      'Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×800, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required.',
+      'Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×720, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required.',
     seeds: {
       battle: battle.seed,
       king: king.seed,
