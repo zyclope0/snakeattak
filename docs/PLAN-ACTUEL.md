@@ -47,6 +47,7 @@ le coût du premier clic et la recette de secours.
 
 ### Suivi indépendant du jeu
 
+- **Communication.** Le premier Short français est public. Le Short anglais est en brouillon et le master de Noël V2 attend une écoute sur téléphone. Le relevé YouTube à 72 h guide la prochaine publication. [Plan, médias et mesure](publication/COMMUNICATION.md)
 - **AdSense sur le Web.** Le traitement du refus « contenu à faible valeur informative » est publié. Le parent conduit le réexamen. Une éventuelle diffusion exige son accord, l’approbation Google et la recette de l’encart grand écran avec le traitement enfant, les réglages de consentement et les textes approuvés. [Décision sur la publicité Web](publication/PUBLICITE-WEB-PROPOSITION.md)
 - **Fréquentation du site.** Les statistiques Infomaniak constituent l’option légère évoquée. L’ajout d’une balise GA4 reste une possibilité à valider séparément, avec son périmètre et sa confidentialité. [Guide du site](SITE.md)
 
