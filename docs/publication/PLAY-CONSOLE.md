@@ -37,6 +37,8 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 - **Test fermé.** 1 testeur inscrit sur les 12 exigés. La production est inactive.
 - **Permissions du bundle 67.** `CHECK_LICENSE` et `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`,
   sans `INTERNET`. Le trafic de ce build n'a pas été mesuré.
+- **Contact public.** `sulegnasdev@gmail.com`, confirmé par le parent ; le même sur le site et dans la
+  politique de confidentialité.
 - **Déclarations.** Aucune donnée collectée ni partagée, pas d'annonce, pas d'identifiant
   publicitaire, URL de confidentialité correcte.
 - **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans. Le

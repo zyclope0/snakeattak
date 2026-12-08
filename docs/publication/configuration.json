@@ -14,10 +14,10 @@
   },
   "publisher": {
     "name": "zyclope",
-    "email": null,
+    "email": "sulegnasdev@gmail.com",
     "accountType": "personal",
     "accountVerified": true,
-    "note": "La politique publiée nomme un éditeur et une adresse de contact (src/i18n/privacyPolicy.ts, src/site.ts). Nom, type de compte et identité validée lus dans la Console le 8 décembre 2026. L'adresse de contact publique reste à confirmer par le parent."
+    "note": "La politique publiée nomme un éditeur et une adresse de contact (src/i18n/privacyPolicy.ts, src/site.ts). Nom, type de compte et identité validée lus dans la Console le 8 décembre 2026. Adresse de contact publique confirmée par le parent le même jour, identique dans la Console."
   },
   "model": {
     "kind": "free_no_ads_no_purchases",

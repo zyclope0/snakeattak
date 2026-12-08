@@ -2,10 +2,6 @@
   "errors": [],
   "blockers": [
     {
-      "code": "publisher",
-      "message": "Nom de développeur, adresse de contact publique et type de compte Play à confirmer par le parent."
-    },
-    {
       "code": "audience",
       "message": "Public cible (tranches d’âge) à choisir par le parent."
     },
@@ -33,7 +29,7 @@
   "state": "blocked",
   "automaticPublicationAuthorized": false,
   "appVersion": "0.41.1",
-  "checkedAt": "2026-12-08T13:22:01.494Z",
+  "checkedAt": "2026-12-08T14:00:13.815Z",
   "assetFilesChecked": 19,
   "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication"
 }

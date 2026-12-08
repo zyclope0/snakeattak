@@ -32,6 +32,7 @@ test('The current draft is valid but blocked: nothing authorizes an automatic pu
   // Some steps are already ticked in the real file: untick them so every blocker stays covered.
   for (const section of ['legal', 'review'])
     for (const [k, v] of Object.entries(d[section])) if (v === true) d[section][k] = false;
+  d.publisher.email = null;
   const result = validatePlayPreparation(d, listings(), evidence());
   assert.deepEqual(result.errors, []);
   for (const code of [
