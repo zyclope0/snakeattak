@@ -598,6 +598,8 @@ async function endlessKingCamp() {
       await page.evaluate(() => document.querySelector('[data-home-target="classic"]').click());
     if (await page.locator('#home-continue').isVisible()) await page.click('#home-continue');
     await page.locator('#reward-panel').waitFor({ state: 'visible' });
+    // The recap is provided by the shelf, which loads after the combat opens.
+    await page.locator('#reward-held').waitFor({ state: 'visible' });
     await page.locator('#reward-cards button:visible').first().click();
     await page.clock.runFor(500);
     assert.equal((await snapshot(page))[KEYS.ENDLESS_RECORDS_KEY], undefined, 'record refused');

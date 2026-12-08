@@ -13,6 +13,7 @@ datées gardent les preuves et le contexte de chaque lot.
 | Compiler et qualifier Android                                        | [Guide Android](ANDROID.md)                                                                            |
 | Publier le site, vérifier les fichiers publics ou revenir en arrière | [Guide du site](SITE.md)                                                                               |
 | Préparer un passage dans Google Play                                 | [Dossier Play](publication/README.md)                                                                  |
+| Produire les Shorts et suivre la communication                       | [Plan de communication](publication/COMMUNICATION.md)                                                  |
 | Retrouver les preuves de la version et les recherches passées        | [Bilans et archives](archive/README.md)                                                                |
 
 ### Ressources et licences
