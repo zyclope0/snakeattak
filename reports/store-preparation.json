@@ -44,21 +44,13 @@
     {
       "code": "closed-test",
       "message": "Test fermé à mener jusqu’au bout (testeurs et durée exigés par Google) avant la production."
-    },
-    {
-      "code": "assets.stale",
-      "message": "Captures de la version 0.30.1, jeu en 0.41.0 : à refaire (npm run build puis npm run store:captures)."
-    },
-    {
-      "code": "icon",
-      "message": "Icône 512×512 à ajouter au manifeste des captures (export prêt : resources/android-icon/icon-512.png)."
     }
   ],
   "state": "blocked",
   "automaticPublicationAuthorized": false,
-  "appVersion": "0.41.0",
-  "checkedAt": "2026-11-26T12:04:25.883Z",
-  "assetFilesChecked": 7,
+  "appVersion": "0.41.1",
+  "checkedAt": "2026-12-08T09:16:18.105Z",
+  "assetFilesChecked": 19,
   "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication",
   "draft": true
 }
