@@ -45,7 +45,7 @@
     "localizedCopiesReviewed": false
   },
   "review": {
-    "assetsApproved": false,
+    "assetsApproved": true,
     "mergedManifestAndTrafficReviewed": false,
     "physicalAndroidPassed": false,
     "signedAabVerified": false,

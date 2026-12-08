@@ -28,7 +28,10 @@ const evidence = (): PlayEvidence => ({
 });
 
 test('The current draft is valid but blocked: nothing authorizes an automatic publication', () => {
-  const result = validatePlayPreparation(draft(), listings(), evidence());
+  const d = draft();
+  // The parent approved the real pictures: untick them here so their blocker stays covered.
+  d.review.assetsApproved = false;
+  const result = validatePlayPreparation(d, listings(), evidence());
   assert.deepEqual(result.errors, []);
   for (const code of [
     'publisher',

@@ -26,10 +26,6 @@
       "message": "Fiches FR, EN, DE et IT à relire par un humain."
     },
     {
-      "code": "asset-review",
-      "message": "Captures, bannière et icône à relire face au build envoyé."
-    },
-    {
       "code": "merged-manifest",
       "message": "Manifeste fusionné (permissions) et trafic réseau du build exact à relever."
     },
@@ -49,8 +45,7 @@
   "state": "blocked",
   "automaticPublicationAuthorized": false,
   "appVersion": "0.41.1",
-  "checkedAt": "2026-12-08T09:16:18.105Z",
+  "checkedAt": "2026-12-08T10:43:55.075Z",
   "assetFilesChecked": 19,
-  "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication",
-  "draft": true
+  "scope": "Local source/artifact preparation only; no Play Console, SDK approval, policy certification or automatic publication"
 }
