@@ -37,16 +37,19 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
 - **Test fermé.** 1 testeur inscrit sur les 12 exigés. La production est inactive.
 - **Permissions du bundle 67.** `CHECK_LICENSE` et `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`,
   sans `INTERNET`. Le trafic de ce build n'a pas été mesuré.
+- **Contact public.** `sulegnasdev@gmail.com`, confirmé par le parent ; le même sur le site et dans la
+  politique de confidentialité.
 - **Déclarations.** Aucune donnée collectée ni partagée, pas d'annonce, pas d'identifiant
   publicitaire, URL de confidentialité correcte.
 - **Public cible.** Seule la tranche 9–12 est déclarée, alors que le jeu vise les 6 à 10 ans. Le
-  parent veut ajouter 6–8, mais la Console le refuse tant que la classification ESRB est « 10 ans
-  et plus ».
-- **Classification.** Terminée le 14 novembre (PEGI 7, ESRB 10 ans et plus). Le parent juge
-  certaines réponses trop fortes : le questionnaire est à refaire avec lui, avec des réponses
-  exactes, puis l'âge cible à revoir selon le résultat.
+  parent voulait ajouter 6–8, mais la Console le refuse avec une note ESRB « 10 ans et plus ».
+- **Classification.** Celle du 14 novembre donne PEGI 7 et ESRB 10 ans et plus. Un nouveau
+  questionnaire, relu avec le parent, est parti à l'examen le 8 décembre : combats fréquents en
+  plan éloigné contre des humains et des serpents, cadre fantastique, style enfantin, aucun sang,
+  rien d'effrayant. Le résumé annonce PEGI 3 ; l'ESRB reste à 10 ans et plus, donc 6–8 reste
+  bloqué.
 - **Fiche.** Textes FR et EN, bannières, six captures de téléphone et deux de tablette par langue
-  envoyés à l'examen de Google le 8 décembre. L'icône n'a pas changé. Le parent a choisi de
+  envoyés puis publiés par Google le 8 décembre. L'icône n'a pas changé. Le parent a choisi de
   signaler l'icône et les bannières comme créées avec l'IA, pas les captures.
 
 ## 3. Fiche principale
