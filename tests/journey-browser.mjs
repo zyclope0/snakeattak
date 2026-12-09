@@ -68,9 +68,11 @@ try {
     .getAttribute('data-roster-kind');
   await p.locator(`[data-roster-kind="${chosen}"]`).click();
   assert.ok(await p.locator('#roster-save').isDisabled());
-  await p.locator('#roster-page-next').click();
+  // A large screen shows every ally on one page; a smaller one turns to the next.
+  if (await p.locator('#roster-page-next').isEnabled())
+    await p.locator('#roster-page-next').click();
   const other = await p
-    .locator('[data-roster-kind][aria-pressed="false"]:visible')
+    .locator(`[data-roster-kind][aria-pressed="false"]:visible:not([data-roster-kind="${chosen}"])`)
     .first()
     .getAttribute('data-roster-kind');
   await p.locator(`[data-roster-kind="${other}"]`).click();
