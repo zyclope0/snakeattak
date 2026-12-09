@@ -103,11 +103,21 @@
   width: 52px;
   height: 30px;
   border-radius: 15px;
-  background: radial-gradient(circle at 15px 50%, #fffdf5 0 11px, transparent 12px) #a9a392;
+  /* Une bille de pâte claire, avec son ombre, dans un sillon creusé. */
+  background:
+    radial-gradient(circle at 13px 11px, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 15px 50%, #fffdf5 0 11px, transparent 12px),
+    radial-gradient(circle at 15px 60%, rgba(8, 20, 16, 0.35) 0 11px, transparent 12.5px) #a9a392;
+  box-shadow:
+    inset 0 3px 3px rgba(8, 20, 16, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
   transition: background-position 0.15s;
 }
 .setting-switch[aria-pressed='true']::after {
-  background: radial-gradient(circle at 37px 50%, #fffdf5 0 11px, transparent 12px) #2f7d4f;
+  background:
+    radial-gradient(circle at 35px 11px, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 37px 50%, #fffdf5 0 11px, transparent 12px),
+    radial-gradient(circle at 37px 60%, rgba(8, 20, 16, 0.35) 0 11px, transparent 12.5px) #2f7d4f;
 }
 @media (prefers-reduced-motion: reduce) {
   .setting-switch::after {
@@ -124,6 +134,14 @@
   border: 1px solid #b9c7a3;
   border-radius: 12px;
   color: #17362f;
+}
+/* Dans la fenêtre, chaque réglage est une carte de papier épais, comme les favoris. */
+#settings-dialog :is(.setting-switch, .language-picker, .visual-setting) {
+  border-color: var(--clearing-ink);
+  box-shadow:
+    inset 0 2px 0 #fffaf0,
+    inset 0 -4px 0 #e2d6b4,
+    0 4px 6px rgba(8, 20, 16, 0.3);
 }
 #pause-overlay button {
   vertical-align: middle;
