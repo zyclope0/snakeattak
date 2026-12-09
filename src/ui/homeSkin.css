@@ -389,32 +389,35 @@ body #home-screen .chapter-card:disabled .chapter-image::after {
 
 /* ---- Missions ----
    Les cartes gardent leur papier, leur taille et leur place : seuls le trait, l'ombre et les
-   couleurs changent. Trait d'encre et ombre posée comme sur le premier écran ; la mission à
-   jouer porte un liseré miel et une flèche sur un pain de miel, comme « Jouer ». */
+   couleurs changent. Trait d'encre et papier épais comme les cartes des favoris : éclairé en
+   haut, plus épais en bas, posé avec une ombre douce. La mission à jouer porte un liseré miel
+   et une flèche sur un pain de miel, comme « Jouer ». */
 body #home-screen #mission-cards .mission-card {
   border-color: var(--clearing-ink);
   box-shadow:
     inset 0 3px 0 #fffbea,
-    0 5px 0 rgba(20, 14, 6, 0.55);
+    inset 0 -4px 0 #e2d6b4,
+    0 5px 8px rgba(8, 20, 16, 0.45);
 }
 body #home-screen #mission-cards .mission-card[aria-current='step'] {
   border-color: var(--clearing-ink);
   box-shadow:
     inset 0 0 0 3px var(--clearing-honey),
-    0 5px 0 var(--clearing-wood);
+    inset 0 -6px 0 #e9b949,
+    0 5px 8px rgba(74, 44, 8, 0.55);
 }
 /* Une mission pas encore ouverte : le même trait, plus pâle, sans relief. */
 body #home-screen #mission-cards .mission-card:disabled {
   border-color: rgba(18, 48, 42, 0.5);
   box-shadow:
     inset 0 3px 0 #eeeede,
-    0 5px 0 rgba(20, 14, 6, 0.28);
+    0 4px 6px rgba(8, 20, 16, 0.25);
 }
 body #home-screen #mission-cards .mission-emblem {
   border-color: var(--clearing-ink);
   box-shadow:
     inset 0 3px 0 #e4e8be,
-    0 3px 0 rgba(20, 14, 6, 0.55);
+    0 3px 5px rgba(8, 20, 16, 0.45);
 }
 body #home-screen #mission-cards .mission-card:disabled .mission-emblem {
   border-color: rgba(18, 48, 42, 0.5);
@@ -424,12 +427,14 @@ body #home-screen #mission-cards .mission-status-badge {
   border-color: var(--clearing-ink);
   color: var(--clearing-ink);
   background: var(--clearing-paper);
-  box-shadow: 0 3px 0 rgba(20, 14, 6, 0.55);
+  box-shadow: 0 3px 5px rgba(8, 20, 16, 0.45);
 }
 body #home-screen #mission-cards [aria-current='step'] .mission-status-badge {
   color: var(--clearing-wood);
   background: var(--clearing-honey);
-  box-shadow: 0 3px 0 var(--clearing-wood);
+  box-shadow:
+    inset 0 -3px 0 #d9a53a,
+    0 3px 5px rgba(74, 44, 8, 0.55);
 }
 body #home-screen #mission-cards .mission-card:disabled .mission-status-badge {
   border-color: rgba(18, 48, 42, 0.5);
