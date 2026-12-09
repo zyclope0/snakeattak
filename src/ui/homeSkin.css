@@ -523,14 +523,23 @@ body #home-screen .army-editor :focus-visible {
    Mêmes règles que les autres pages : le trait, l'ombre et les couleurs, jamais une taille ni
    une place ; une règle par pièce ; un bouton éteint, un « ? » et un code faux gardent ce que
    leur donnent les feuilles du jeu. */
-/* Les quatre ou cinq boutons, posés sur le décor : ceux d'« Aventure classique ». */
+/* Les quatre ou cinq boutons, posés sur le décor : la plaque de bois des lieux de l'accueil,
+   comme les boutons de page des favoris. Elle est peinte par-dessus la bordure et le fond
+   (largeur de l'image seulement) : taille et place restent celles d'avant. */
 body #home-screen .parent-actions button:not(.help-point):not(:disabled) {
-  border-color: var(--clearing-ink);
-  box-shadow:
-    inset 0 0 0 calc(1.5 * var(--s)) var(--clearing-ink),
-    var(--clearing-lift);
+  border-image: url('../assets/home/clairiere-plaque.webp') 58 fill / calc(14 * var(--s)) stretch;
+  color: var(--clearing-paper);
+  text-shadow: 0 calc(1.2 * var(--s)) 0 rgba(8, 20, 16, 0.9);
+  box-shadow: var(--clearing-lift);
 }
 /* Le chemin vers les pages publiques (site seulement) : un trait de papier sur le décor. */
+/* Sur un grand écran, les boutons ne grandissent pas mais leurs mots si : le cadre s'amincit
+   pour laisser aux mots le milieu de la planche. */
+@media (min-height: 600px) {
+  body #home-screen .parent-actions button:not(.help-point):not(:disabled) {
+    border-image-width: 9px;
+  }
+}
 body #home-screen [data-home-page='parents'] .parent-actions .about {
   border-color: rgba(247, 241, 220, 0.6);
 }
