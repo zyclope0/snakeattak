@@ -12,7 +12,22 @@ import * as TEXT from '../texts/fr/guide.ts';
 import { fill } from '../texts/fill.ts';
 
 type Career = ReturnType<typeof createCareer>;
-const PAGE_SIZE = 6;
+/** On a phone one row of six fits; a larger screen shows as many rows as its sheet holds. */
+const ROW_SIZE = 6;
+
+/** How many allies the sheet shows at once: its full rows, never fewer than six, measured on screen. */
+function fittingCards(grid: HTMLElement) {
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length || ROW_SIZE;
+  const card = grid.querySelector<HTMLElement>('.roster-card:not([hidden])');
+  const sheet = grid.closest<HTMLElement>('.army-editor');
+  if (!card || !sheet) return columns;
+  const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+  const bottom =
+    sheet.getBoundingClientRect().bottom - parseFloat(getComputedStyle(sheet).paddingBottom);
+  const room = bottom - grid.getBoundingClientRect().top;
+  const rows = Math.floor((room + gap) / (card.getBoundingClientRect().height + gap));
+  return Math.max(ROW_SIZE, columns * rows);
+}
 
 /** One ally of the « Favoris » page: portrait, name, and the wave that brings it. */
 function rosterCard(kind: Kind) {
@@ -30,7 +45,7 @@ function rosterCard(kind: Kind) {
 }
 
 /**
- * The « Favoris » page: three groups of eight allies, shown six per page. The draft lives
+ * The « Favoris » page: three groups of eight allies, shown as many per page as fit. The draft lives
  * here until « Utiliser ces favoris »; nothing changes during a battle.
  */
 export function bindRosterEditor(
@@ -42,16 +57,17 @@ export function bindRosterEditor(
   const cards = new Map<Kind, HTMLButtonElement>();
   let draft: Kind[] = [],
     slot = 0,
-    page = 0;
+    page = 0,
+    pageSize = ROW_SIZE;
   const fighting = () => session.game.status === 'fighting';
 
   const update = () => {
     for (const [index, [kind, card]] of [...cards].entries()) {
-      card.hidden = Math.floor(index / PAGE_SIZE) !== page;
+      card.hidden = Math.floor(index / pageSize) !== page;
       card.setAttribute('aria-pressed', String(draft.includes(kind)));
       card.disabled = fighting();
     }
-    const pages = Math.ceil(cards.size / PAGE_SIZE);
+    const pages = Math.ceil(cards.size / pageSize);
     byId<HTMLButtonElement>('roster-page-previous').disabled = page === 0;
     byId<HTMLButtonElement>('roster-page-next').disabled = page >= pages - 1;
     setDisplayText(byId('roster-page-status'), `${page + 1} / ${pages}`);
@@ -71,7 +87,7 @@ export function bindRosterEditor(
   };
   const turnPage = (step: number) => {
     const next = page + step;
-    if (next >= 0 && next * PAGE_SIZE < cards.size) page = next;
+    if (next >= 0 && next * pageSize < cards.size) page = next;
     update();
   };
 
@@ -96,8 +112,12 @@ export function bindRosterEditor(
     if (fighting()) return;
     actions.open();
     page = 0;
+    pageSize = ROW_SIZE;
     select.value = String(career.state.activeRoster);
     loadSlot();
+    // The page is laid out once open: one row of cards is measured, then the sheet is filled.
+    pageSize = fittingCards(byId('roster-grid'));
+    update();
     select.focus();
   };
   // The allies on this page, their opponents one touch away.
@@ -108,6 +128,17 @@ export function bindRosterEditor(
       TEXT.lesSerpentsNeSontPasArrivesRecharge,
     ),
   );
+  // A turned phone or a resized window: the same first ally stays on the page shown.
+  addEventListener('resize', () => {
+    if (!cards.size || byId('roster-grid').offsetParent === null) return;
+    const first = page * pageSize;
+    pageSize = ROW_SIZE;
+    page = 0;
+    update();
+    pageSize = fittingCards(byId('roster-grid'));
+    page = Math.floor(first / pageSize);
+    update();
+  });
   byId('roster-back').onclick = actions.back;
   byId('roster-save').onclick = () => {
     if (fighting() || !career.setRoster(slot, draft)) return;

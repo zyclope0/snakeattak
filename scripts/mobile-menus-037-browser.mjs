@@ -343,12 +343,14 @@ try {
     check(await p.locator('#home-primary').isVisible(), 'Escape returns home');
     await showHomePage(p, 'home');
     await p.locator('#home-army').click();
-    check((await p.locator('.roster-card:visible').count()) === 6, 'six favorite cards');
+    // A phone shows one row of six favorites; a computer fills its sheet with more rows.
+    const shown = await p.locator('.roster-card:visible').count();
+    check(w < 1000 ? shown === 6 : shown > 6 && shown % 6 === 0, 'favorites fill the sheet');
     const first = await p
       .locator('.roster-card:visible')
       .evaluateAll((ns) => ns.map((n) => n.dataset.rosterKind));
     await p.locator('#roster-page-next').click();
-    check((await p.locator('.roster-card:visible').count()) === 6, 'favorites next page');
+    check((await p.locator('.roster-card:visible').count()) > 0, 'favorites next page');
     check(
       (
         await p

@@ -451,35 +451,58 @@ body #home-screen .army-editor:not(:focus-visible) {
   outline-offset: calc(-1 * max(2px, calc(2.5 * var(--s))));
   box-shadow: var(--clearing-lift);
 }
-/* Un allié : une carte aux coins ronds, posée sur la feuille. */
+/* Un allié : une carte de papier épais, aux coins un peu inégaux comme découpée à la main,
+   posée de travers sur la feuille avec une ombre douce. Pas de taille ni de place nouvelles :
+   la pente ne fait qu'un degré. */
 body #home-screen .roster-card {
-  border-radius: calc(var(--hu) * 1.2);
+  border-radius: calc(var(--hu) * 1.1) calc(var(--hu) * 1.4) calc(var(--hu) * 1)
+    calc(var(--hu) * 1.3);
+  rotate: -1deg;
 }
-/* Pas choisi : le trait d'encre. Sa bordure n'a qu'un pixel ; une ombre intérieure l'épaissit
-   sans prendre de place. */
+body #home-screen .roster-card:nth-child(even) {
+  rotate: 0.8deg;
+}
+/* Pas choisi : le papier et son trait d'encre, éclairé en haut, plus épais en bas. */
 body #home-screen .roster-card:not([aria-pressed='true']):not(:disabled) {
   border-color: var(--clearing-ink);
   box-shadow:
     inset 0 0 0 1px var(--clearing-ink),
-    0 4px 0 rgba(20, 14, 6, 0.55);
+    inset 0 calc(2 * var(--s)) #fffaf0,
+    inset 0 calc(-4 * var(--s)) #e2d6b4,
+    0 calc(5 * var(--s)) calc(8 * var(--s)) rgba(8, 20, 16, 0.45);
 }
 /* Choisi : il garde son vert et sa coche, qui disent « celui-ci vient avec moi ». */
 body #home-screen .roster-card[aria-pressed='true']:not(:disabled) {
-  box-shadow: 0 4px 0 rgba(20, 14, 6, 0.55);
+  box-shadow:
+    inset 0 calc(3 * var(--s)) #eef6df,
+    inset 0 calc(-4 * var(--s)) #a9c79a,
+    0 calc(5 * var(--s)) calc(8 * var(--s)) rgba(8, 20, 16, 0.45);
 }
-/* « Précédents », « Suivants », « Tous les serpents » et le choix de la composition : les
-   boutons clairs du voyage. */
-body #home-screen .roster-pagination button:not(:disabled),
+/* « Précédents », « Suivants », « Tous les serpents » : la plaque de bois des lieux de
+   l'accueil. Elle est peinte par-dessus la bordure et le fond du bouton (largeur de l'image
+   seulement) : sa taille et sa place restent celles des boutons clairs. */
+body #home-screen .roster-pagination button:not(:disabled) {
+  border-image: url('../assets/home/clairiere-plaque.webp') 58 fill / calc(14 * var(--s)) stretch;
+  color: var(--clearing-paper);
+  text-shadow: 0 calc(1.2 * var(--s)) 0 rgba(8, 20, 16, 0.9);
+  box-shadow: 0 calc(4 * var(--s)) calc(6 * var(--s)) rgba(8, 20, 16, 0.45);
+}
+/* Les plaques sont posées sur la feuille même, sans bande plus claire derrière elles. */
+body #home-screen .roster-pagination {
+  background: none;
+}
+/* Le choix de la composition : le bouton clair du voyage. */
 body #home-screen #roster-slot {
   border-color: var(--clearing-ink);
   box-shadow:
     inset 0 0 0 calc(1.5 * var(--s)) var(--clearing-ink),
     0 calc(3 * var(--s)) 0 rgba(20, 14, 6, 0.55);
 }
-/* Rien avant la première page, rien après la dernière : le bouton pâlit, il ne répond plus. */
+/* Rien avant la première page, rien après la dernière : la plaque pâlit, elle ne répond plus. */
 body #home-screen .roster-pagination button:disabled {
-  border-color: rgba(18, 48, 42, 0.4);
-  color: rgba(25, 63, 56, 0.5);
+  border-image: url('../assets/home/clairiere-plaque.webp') 58 fill / calc(14 * var(--s)) stretch;
+  color: var(--clearing-paper);
+  opacity: 0.45;
 }
 /* La pièce qui porte l'anneau passe devant ses voisines : au clavier, et aussi la liste des
    compositions, qui reçoit l'anneau dès l'ouverture de la page, même au doigt. Sinon l'ombre
