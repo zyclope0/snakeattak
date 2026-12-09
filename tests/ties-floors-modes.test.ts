@@ -14,6 +14,7 @@ const { closerTo } = await import('../src/engine/state.ts');
 const { ENDLESS_RULES, endlessStats } = await import('../src/endless.ts');
 const { CRYSTAL_WARD, REWARD_COINS } = await import('../src/gameConstants.ts');
 const X = await import('../src/expedition.ts');
+const { WALK_HP } = await import('../src/balanceRevision.ts');
 
 // Rules that no test ran on 22 November 2026 (docs/analyse-2026-11-22/D-audit.md, 2.1 and
 // 2.2): a tie between two targets, the floor of the coins after many kings, the snakes that
@@ -59,6 +60,8 @@ test('the snakes of La Grande Expédition grow with each battle won', () => {
   const start = X.startExpedition(4242)!;
   const plan = X.expeditionPlanOf(start)!;
   const stats = { hp: 100, damage: 10, reward: 5 };
+  // Version 8 adds the life of the snakes that face the allies of the fourth path rules.
+  const hp = 100 * WALK_HP.expedition;
   // Version 3: life ×1.07 and bite ×1.035 for each battle won, one on top of the other; the
   // coins never change. The whole road is walked: a growth that stops after the first battle,
   // or that adds instead of multiplying, gives other numbers further on.
@@ -74,10 +77,10 @@ test('the snakes of La Grande Expédition grow with each battle won', () => {
       assert.equal(won, battles);
       const game = X.createExpeditionGame(plan, state, 'calm')!;
       const met = game.strengthen(stats);
-      if (won === 0) assert.deepEqual(met, stats, 'the first battle is as written');
+      if (won === 0) assert.deepEqual(met, { ...stats, hp }, 'the first battle is as written');
       // Multiplied once per battle, never `**`, whose last digit differs from one JavaScript
       // engine to the next: the same road must be the same on every phone.
-      assert.equal(met.hp, 100 * timesOver(1.07, won), `life after ${won} battle(s)`);
+      assert.equal(met.hp, hp * timesOver(1.07, won), `life after ${won} battle(s)`);
       assert.equal(met.damage, 10 * timesOver(1.035, won), `bite after ${won} battle(s)`);
       assert.equal(met.reward, 5);
       game.status = 'won';

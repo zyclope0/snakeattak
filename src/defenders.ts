@@ -4,7 +4,7 @@ import { enemies } from './enemies.ts';
 import type { Kind } from './data.ts';
 import type { Entity } from './game.ts';
 import { fartherThan, nearestCampPoint } from './navigation.ts';
-import type { Point } from './navigation.ts';
+import type { PathRules, Point } from './navigation.ts';
 import type { Hypot } from './geometry.ts';
 import { levelForWave } from './levels.ts';
 import type { Level } from './levels.ts';
@@ -15,6 +15,7 @@ import {
   CAMP_RIGHT,
   CONTACT_RANGE,
   CRYSTAL_ALERT_X,
+  RIVER_LEFT_X,
 } from './boardLandmarks.ts';
 export type DefenseRole = 'guard' | 'ranged' | 'mobile' | 'support' | 'fixed';
 export function defenseRole(kind: Kind): DefenseRole {
@@ -42,6 +43,22 @@ export function canEngage(unit: Entity, enemy: Entity, hypot: Hypot = Math.hypot
     Math.abs(enemy.y - unit.homeY) <= 108
   );
 }
+/**
+ * The fourth path rules: a snake an ally holds on a bridge is fought like one in the camp, by
+ * its sector, by the mobile allies and by whoever already has it within `reach`. Before, the
+ * allies behind the one that fought stood and watched.
+ */
+export function canSupport(unit: Entity, enemy: Entity, reach: number, hypot: Hypot): boolean {
+  return (
+    enemy.hp > 0 &&
+    enemy.state === 'attack' &&
+    enemy.x >= RIVER_LEFT_X &&
+    enemy.x < CAMP_LEFT &&
+    (defenseRole(unit.kind as Kind) === 'mobile' ||
+      Math.abs(enemy.y - unit.homeY) <= 108 ||
+      hypot(unit.x - enemy.x, unit.y - enemy.y) <= reach)
+  );
+}
 function rangedThreat(unit: Entity, enemy: Entity, hypot: Hypot): boolean {
   return (
     enemy.x >= CAMP_FRONT_X &&
@@ -49,11 +66,14 @@ function rangedThreat(unit: Entity, enemy: Entity, hypot: Hypot): boolean {
     hypot(unit.x - enemy.x, unit.y - enemy.y) <= enemies[enemy.variant].range + 24
   );
 }
+/** How close to the bridges a helper goes: one step more, for the short weapons, since rules 4. */
+export const campFront = (rules: PathRules) => (rules === 4 ? CAMP_LEFT : CAMP_FRONT_X);
 export function defenseGoal(
   unit: Entity,
   enemy: Entity,
   level: Level = levelForWave(1),
   hypot: Hypot = Math.hypot,
+  rules: PathRules = 1,
 ): Point {
   const role = defenseRole(unit.kind as Kind);
   if (
@@ -62,15 +82,18 @@ export function defenseGoal(
     (role === 'guard' &&
       hypot(unit.x - enemy.x, unit.y - enemy.y) <= kinds[unit.kind as Kind].range + 72)
   )
-    return { x: Math.max(CAMP_FRONT_X, Math.min(CAMP_RIGHT, enemy.x)), y: enemy.y };
+    return { x: Math.max(campFront(rules), Math.min(CAMP_RIGHT, enemy.x)), y: enemy.y };
   const range = kinds[unit.kind as Kind].range;
   // A held front needs covering fire. A rear battery may approach a stopped
   // opponent far enough to shoot, while keeping its lane and weapon depth.
-  const advance = role === 'ranged' && enemy.state === 'attack' ? Math.max(48, range * 0.85) : 48;
+  // Fourth path rules: its whole range, or an archer at the back stops one step short.
+  const depth = rules === 4 ? range : range * 0.85;
+  const advance = role === 'ranged' && enemy.state === 'attack' ? Math.max(48, depth) : 48;
   const x =
     role === 'ranged'
       ? Math.max(unit.homeX - advance, Math.min(unit.homeX + 96, enemy.x + range * 0.75))
-      : Math.max(unit.homeX - 96, enemy.x);
+      : // Fourth path rules: a guard goes further to help an ally that holds a snake.
+        Math.max(unit.homeX - (rules === 4 && enemy.state === 'attack' ? 192 : 96), enemy.x);
   return nearestCampPoint(
     {
       x: Math.max(CAMP_LEFT, Math.min(CAMP_RIGHT, x)),

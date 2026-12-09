@@ -153,10 +153,12 @@ function popOpen(heap: OpenNode[]): OpenNode {
  * The rules of a path. The first ones join two neighbouring cells as soon as both centres are
  * free; a rock between them stopped the walker, who asked for the same path again and stood
  * there. The second ones (21 November 2026) also want the segment between the two centres
- * free. The third uses the same segment rule, with the new distance metric.
+ * free. The third uses the same segment rule, with the new distance metric. The fourth
+ * (8 December 2026) also walks straight wherever the way is free, up to the goal itself,
+ * spends the whole step, and brings the allies behind a bridge into its fight.
  * A game keeps the rules it started with: its departure code plays the same game.
  */
-export type PathRules = 1 | 2 | 3;
+export type PathRules = 1 | 2 | 3 | 4;
 /** The segment between two neighbouring cell centres is free: a walker can follow it. */
 function clearEdge(
   x: number,
@@ -269,6 +271,54 @@ export function findPath(
     }
   }
   return [];
+}
+
+/** A walker can go straight from `a` to `b`, with `margin` free on both sides. */
+function clearLine(a: Point, b: Point, level: Level, hypot: Hypot, margin: number): boolean {
+  const length = hypot(b.x - a.x, b.y - a.y);
+  if (length === 0) return true;
+  const steps = Math.ceil(length / 2),
+    sideX = (-(b.y - a.y) / length) * margin,
+    sideY = ((b.x - a.x) / length) * margin;
+  for (let i = 1; i <= steps; i++) {
+    const x = a.x + ((b.x - a.x) * i) / steps,
+      y = a.y + ((b.y - a.y) * i) / steps;
+    if (
+      blocked(x, y, level, hypot) ||
+      (margin > 0 &&
+        (blocked(x + sideX, y + sideY, level, hypot) ||
+          blocked(x - sideX, y - sideY, level, hypot)))
+    )
+      return false;
+  }
+  return true;
+}
+/** The fourth path rules: straight to the goal, or to the last point of the grid path in sight. */
+export function straightPath(from: Point, to: Point, level: Level, hypot: Hypot): Point[] {
+  const sees = (a: Point, b: Point) => clearLine(a, b, level, hypot, 1);
+  if (sees(from, to)) return [{ ...to }];
+  let path = findPath(from, to, level, 4, hypot);
+  if (!path.length) {
+    // Pushed into a cell whose centre is in a rock: leave by the nearest free cell in reach.
+    const cx = Math.floor(from.x / CELL),
+      cy = Math.floor(from.y / CELL);
+    const exits: Point[] = [];
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++) {
+        const p = { x: center(cx + dx), y: center(cy + dy) };
+        if (clearLine(from, p, level, hypot, 0)) exits.push(p);
+      }
+    const away = (p: Point) => hypot(p.x - from.x, p.y - from.y);
+    exits.sort((a, b) => away(a) - away(b) || a.y - b.y || a.x - b.x);
+    for (const exit of exits) {
+      path = [exit, ...findPath(exit, to, level, 4, hypot)];
+      if (clearLine(path.at(-1)!, to, level, hypot, 0)) break;
+      path = [];
+    }
+  }
+  if (path.length && clearLine(path.at(-1)!, to, level, hypot, 0)) path.push({ ...to });
+  for (let i = path.length - 1; i > 0; i--) if (sees(from, path[i])) return path.slice(i);
+  return path;
 }
 
 const campLegal = (p: Point, level: Level, cache: NavigationCache) =>

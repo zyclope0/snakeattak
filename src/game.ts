@@ -41,6 +41,7 @@ import {
   balanceRecruitPrice,
   isBalanceRevision,
   lateEggRule,
+  WALK_HP,
 } from './balanceRevision.ts';
 import type { BalanceRevision, LateEggRule } from './balanceRevision.ts';
 import { capriceBudget, capriceRules } from './caprices.ts';
@@ -222,7 +223,7 @@ export class Game {
       throw new RangeError(TEXT.revisionInvalide);
     this.#balanceRevision = balance ?? revision;
     this.#hypot =
-      this.#balanceRevision >= 8 || this.mission?.paths === 3 ? stableHypot : Math.hypot;
+      this.#balanceRevision >= 8 || (this.mission?.paths ?? 1) >= 3 ? stableHypot : Math.hypot;
     this.#lateEggs = this.mission ? null : lateEggRule(this.#balanceRevision);
     // The endless adventure is the great adventure of its own revision, played on.
     this.#endless = endless === undefined ? null : readEndlessRules(endless);
@@ -281,10 +282,10 @@ export class Game {
   /**
    * The rules the walkers plan their paths with: the second ones for a mission begun with
    * them. The maps of the great adventure have no rock between two neighbouring cells: it
-   * keeps the first ones, and every game of it stays the game it was.
+   * keeps the first ones up to its eighth revision, and takes the fourth from the ninth on.
    */
   get pathRules(): PathRules {
-    return this.mission?.paths ?? 1;
+    return this.mission?.paths ?? (this.#balanceRevision >= 9 ? 4 : 1);
   }
   get level() {
     if (this.mission)
@@ -347,10 +348,15 @@ export class Game {
   }
   /**
    * The numbers of a wave as this game meets them: stronger for each king beaten in the
-   * endless adventure, and as « La Grande Expédition » goes on (`StageRules.strength`). Every
-   * other game gets them exactly as they are.
+   * endless adventure, as « La Grande Expédition » goes on (`StageRules.strength`), and
+   * against the allies of the fourth path rules (`WALK_HP`). Every other game gets them
+   * exactly as they are.
    */
   strengthen<T extends { hp: number; damage: number; reward: number }>(stats: T): T {
+    if (this.pathRules === 4) {
+      const mode = this.#stage ? 'expedition' : this.mission ? 'mission' : 'adventure';
+      stats = { ...stats, hp: stats.hp * WALK_HP[mode] };
+    }
     if (this.#endless) return endlessStats(stats, this.#endless, this.kings);
     const strength = this.#stage?.strength;
     if (!strength) return stats;

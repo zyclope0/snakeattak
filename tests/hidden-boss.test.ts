@@ -85,7 +85,7 @@ test('un réglage d’essai est vérifié et la partie qui le joue n’a pas de 
     { startRings: 0 },
     { startRings: 2.5 },
     { maxRings: 3, startRings: 4 },
-    { balance: 9 },
+    { balance: 10 },
     { terrainWave: 0 },
     { honeyReach: undefined },
   ])

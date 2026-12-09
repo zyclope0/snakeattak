@@ -12,16 +12,23 @@ import * as TEXT from './texts/fr/battle.ts';
  *   6  the grasshopper snake leaps over the line of allies once (18 November 2026)
  *   7  the spinosaurus, a new ally of the great adventure (19 November 2026)
  *   8  the seventh revision with fixed distance arithmetic for new departures
+ *   9  the allies walk straight and help at the bridges (fourth path rules, 8 December 2026)
  */
-export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type BalanceRevision = (typeof BALANCE_REVISIONS)[number];
-export const CURRENT_BALANCE_REVISION: BalanceRevision = 8;
+export const CURRENT_BALANCE_REVISION: BalanceRevision = 9;
 export const isBalanceRevision = (value: unknown): value is BalanceRevision =>
   (BALANCE_REVISIONS as readonly unknown[]).includes(value);
 /** From the third on, a revision exists in the great adventure only: no expedition has it. */
 export type ClassicRevision = Exclude<BalanceRevision, 1 | 2>;
 export const isClassicRevision = (value: unknown): value is ClassicRevision =>
   isBalanceRevision(value) && value >= 3;
+/**
+ * The life of the snakes against allies that walk straight and help at the bridges (fourth
+ * path rules), measured so that each mode stays about as hard as it was
+ * (docs/BILAN-DEPLACEMENTS.md). The endless adventure takes the one of the great adventure.
+ */
+export const WALK_HP = Object.freeze({ mission: 1.1, expedition: 1.2, adventure: 1.2 });
 /** Historical prices remain the default for callers replaying an old departure. */
 export function balanceRecruitPrice(kind: Kind, revision: BalanceRevision = 1): number {
   if (!isBalanceRevision(revision)) throw new RangeError(TEXT.revisionInvalide);

@@ -55,15 +55,17 @@ export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
  *  16  an expedition with the second path rules (second balance revision)
  *  17  the eighth balance revision, in the great adventure only
  *  18  an expedition with the third path rules (second balance revision)
+ *  19  the ninth balance revision, in the great adventure only
+ *  20  an expedition with the fourth path rules (second balance revision)
  */
 const savesHomes = (version: number) => version !== 1;
 const savesRewards = (version: number) => version >= 3;
 const savesCampaign = (version: number) => version >= 4;
 const isModern = (version: number) => version >= 6;
 /** Camp formats for expeditions that name their path rules. */
-const VERSION_BY_PATHS = { 2: 16, 3: 18 } as const;
+const VERSION_BY_PATHS = { 2: 16, 3: 18, 4: 20 } as const;
 const pathsOf = (version: number) =>
-  version === VERSION_BY_PATHS[2] ? 2 : version === VERSION_BY_PATHS[3] ? 3 : undefined;
+  ([2, 3, 4] as const).find((paths) => VERSION_BY_PATHS[paths] === version);
 /** The second balance revision with any of the path rules. */
 const isSecondRevision = (version: number) => version === 9 || pathsOf(version) !== undefined;
 /** The allies chosen for a « copains » challenge are saved with the challenge only. */
@@ -94,10 +96,11 @@ const CLASSIC_VERSION: Readonly<Record<ClassicRevision, number>> = {
   6: 13,
   7: 14,
   8: 17,
+  9: 19,
 };
 /** The endless adventure, whatever revision its rules name. */
 const ENDLESS_VERSION = 15;
-const LATEST_VERSION = VERSION_BY_PATHS[3];
+const LATEST_VERSION = VERSION_BY_PATHS[4];
 /** The revision a version 10 or later was written for; null for an older version. */
 const classicRevisionOf = (version: number): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_VERSION).find(([, written]) => written === version);

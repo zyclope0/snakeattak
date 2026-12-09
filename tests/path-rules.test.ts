@@ -108,7 +108,7 @@ test('une mission garde ses règles de chemin : tirage, code de départ, sauvega
   assert.throws(() => createMissionRun('course', 77, null, undefined, 2));
   const { balance: _, ...first } = fresh;
   assert.equal(readMissionRun(first), null);
-  assert.equal(readMissionRun({ ...fresh, paths: 4 }), null);
+  assert.equal(readMissionRun({ ...fresh, paths: 5 }), null);
   assert.deepEqual(readMissionRun(fresh), fresh);
 
   // The departure code: a rule of its own; the old code keeps its exact text.
@@ -127,7 +127,7 @@ test('une mission garde ses règles de chemin : tirage, code de départ, sauvega
   assert.deepEqual(decodeDeparture(code.replace('-N0-', '-NO-')), decodeDeparture(code));
   assert.deepEqual(decodeDeparture(oldCode.replace('-N0-', '-NO-')), decodeDeparture(oldCode));
   // A rule this version does not know is « another version », never a code badly typed.
-  for (const rule of ['C', 'D', 'Z'])
+  for (const rule of ['E', 'F', 'Z'])
     assert.deepEqual(decodeDeparture(code.replace('VIFS-0-', `VIFS-${rule}-`)), {
       ok: false,
       reason: 'version',

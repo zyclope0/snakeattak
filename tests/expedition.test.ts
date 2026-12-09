@@ -244,7 +244,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 8 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 9 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -445,11 +445,22 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
   assert.equal(X.winBattle(currentPlan, next, pair), null);
 });
 
-test('Serpents Vitaminés remplace seulement les Rafales du troisième combat tranquille', () => {
+test('la version 8 garde les combats de la 7 avec la nouvelle marche des alliés', () => {
   const fresh = X.startExpedition(SEED)!;
-  assert.equal(fresh.version, 7);
+  assert.equal(fresh.version, 8);
+  assert.equal(X.createExpeditionGame(plan, fresh)!.pathRules, 4);
+  const old = X.readExpeditionState({ ...fresh, version: 7 })!;
+  const oldPlan = X.expeditionPlanOf(old);
+  assert.equal(X.createExpeditionGame(oldPlan, old)!.pathRules, 3);
+  assert.deepEqual(plan, {
+    ...JSON.parse(JSON.stringify(oldPlan).replaceAll('"paths":3', '"paths":4')),
+    version: 8,
+  });
+});
+
+test('Serpents Vitaminés remplace seulement les Rafales du troisième combat tranquille', () => {
   const old = X.planExpedition(SEED, 6)!;
-  for (const [tableau, steps] of plan.tableaux.entries()) {
+  for (const [tableau, steps] of X.planExpedition(SEED, 7)!.tableaux.entries()) {
     for (const [step, entry] of steps.entries()) {
       const before = old.tableaux[tableau][step];
       if (tableau === 0 && step === 3) {
@@ -471,7 +482,7 @@ test('les vitamines accélèrent les serpents et renforcent aussi ceux sortis de
     camp: { units: [], gold: 300, base: 100 },
   };
   const saved = X.readExpeditionState(JSON.parse(JSON.stringify(atFork)))!;
-  assert.equal(saved.version, 7);
+  assert.equal(saved.version, 8);
   const game = X.createExpeditionGame(plan, saved, 'calm')!;
   const retry = X.createExpeditionGame(X.expeditionPlanOf(saved), saved, 'calm')!;
   assert.equal(game.stage!.vitamins, true);

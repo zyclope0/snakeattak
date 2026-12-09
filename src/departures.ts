@@ -40,11 +40,13 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   0  an expedition of the second balance revision with the second path rules
  *   A  the eighth balance revision, in the great adventure
  *   B  an expedition of the second balance revision with the third path rules
+ *   C  the ninth balance revision, in the great adventure
+ *   D  an expedition of the second balance revision with the fourth path rules
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
- * missions. Versions 3, 4, 0 and B keep one more bit for the tutorial rules of the refuge.
+ * missions. Versions 3, 4, 0, B and D keep one more bit for the tutorial rules of the refuge.
  */
-/** The rules of an expedition with versioned paths, both written like rule 4. */
-const RULE_BY_PATHS = { 2: '0', 3: 'B' } as const;
+/** The rules of an expedition with versioned paths, all written like rule 4. */
+const RULE_BY_PATHS = { 2: '0', 3: 'B', 4: 'D' } as const;
 const RULES = [
   '1',
   '2',
@@ -58,9 +60,11 @@ const RULES = [
   RULE_BY_PATHS[2],
   'A',
   RULE_BY_PATHS[3],
+  'C',
+  RULE_BY_PATHS[4],
 ] as const;
 const pathsOf = (rule: string) =>
-  rule === RULE_BY_PATHS[2] ? 2 : rule === RULE_BY_PATHS[3] ? 3 : undefined;
+  ([2, 3, 4] as const).find((paths) => RULE_BY_PATHS[paths] === rule);
 /** The rule of each revision that exists in the great adventure only. */
 const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   3: '5',
@@ -69,6 +73,7 @@ const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   6: '8',
   7: '9',
   8: 'A',
+  9: 'C',
 };
 const classicRevisionOf = (rule: string): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_RULE).find(([, written]) => written === rule);

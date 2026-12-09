@@ -125,13 +125,13 @@ Ne pas confondre révision des règles, format du camp, code de départ et fichi
   mission utilisent cette révision et les règles de chemin courantes ; un ancien départ
   conserve ses valeurs. Les noms et annonces n’ont pas changé.
 - **Camp.** Le format 8 a introduit les caprices et `capriceKindsChosen`. Les camps de
-  révision 2 utilisent le format 9 ou, avec leurs règles de chemin, les formats 16 et 18.
-  Le lecteur accepte les formats 1 à 18 ; il ne réécrit pas leurs règles. Le format 18
-  porte les nouvelles missions aux distances stables. Voir `src/checkpoints.ts` et
+  révision 2 utilisent le format 9 ou, avec leurs règles de chemin, les formats 16, 18 et 20.
+  Le lecteur accepte les formats 1 à 20 ; il ne réécrit pas leurs règles. Le format 20
+  porte les nouvelles missions, où les alliés marchent droit et s’aident aux ponts. Voir `src/checkpoints.ts` et
   `tests/caprices-persistence-036.test.ts`, `tests/distance-revisions.test.ts`.
 - **Codes de départ.** Le code 3 a introduit le suffixe de caprice ; les codes 1/2 restent
   lisibles sans caprice. Les règles ultérieures sont nommées par leur propre code, dont
-  4 pour la révision 2 et B pour ses chemins actuels ; le lecteur conserve les codes
+  4 pour la révision 2 et D pour ses chemins actuels (B avant le 9 décembre) ; le lecteur conserve les codes
   antérieurs. Ce code décrit un départ, pas une armée sauvegardée. Voir
   `src/departures.ts` et `tests/departures-025.test.ts`.
 - **Joueurs et carnets.** Jusqu’à quatre joueurs locaux ont chacun leur aventure et leurs

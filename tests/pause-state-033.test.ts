@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Session } from '../src/session.ts';
 import { Game } from '../src/game.ts';
 import { pauseStateFor } from '../src/ui/pauseState.ts';
+import { CURRENT_BALANCE_REVISION } from '../src/balanceRevision.ts';
 
 test('une interruption survit à la fermeture de la pause temporaire', () => {
   const s = new Session(33),
@@ -65,7 +66,7 @@ test('les répétitions ne consomment pas de RNG et libérer deux fois est neutr
   release();
   assert.equal(JSON.stringify(s.game), before);
   const a = s.game,
-    b = new Game(33);
+    b = new Game(33, undefined, undefined, CURRENT_BALANCE_REVISION);
   a.startWave();
   b.startWave();
   for (let i = 0; i < 150; i++) {
