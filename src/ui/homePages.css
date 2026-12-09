@@ -256,7 +256,7 @@
   font-size: max(11px, calc(var(--hu) * 1.2));
 }
 #home-screen .roster-card small {
-  font-size: max(10px, calc(var(--hu) * 1));
+  font-size: max(12px, calc(var(--hu) * 1.1));
 }
 
 /* Classic adventure: title and start on one row, three chapter cards share the rest. */
