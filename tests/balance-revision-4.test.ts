@@ -250,7 +250,7 @@ test('le code de départ de la révision 4 porte la règle 6, pour la grande ave
   const forged = `${word}-6-${a}-${b}-${checkDigits(`${word}-6-${a}${b}`)}`;
   assert.deepEqual(decodeDeparture(forged), { ok: false, reason: 'setup' });
   // A sign no rule uses.
-  assert.deepEqual(decodeDeparture(code.replace('-6-', '-C-')), { ok: false, reason: 'version' });
+  assert.deepEqual(decodeDeparture(code.replace('-6-', '-E-')), { ok: false, reason: 'version' });
 });
 
 test('la sauvegarde familiale emporte un camp de la révision 4', () => {

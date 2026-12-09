@@ -59,6 +59,7 @@
 //                  BOONS : les cadeaux préférés des joueurs, dans l'ordre
 //   ENDLESS_FORMULA=v2  les règles sans fin version 2 telles que le jeu les joue (F1 codée
 //                  le 27 novembre 2026 ; la carte suit la vague du tour)
+//   ENDLESS_FORMULA=v3|v4  les versions 3 et 4 du jeu (4 : nouvelle marche des alliés)
 //   ENDLESS_FORMULA=v1|F1|F1b  mesure seulement (lot C, rien ne change pour les joueurs) :
 //                  F1 = dès le tour 2, la vague w se joue comme la vague min(11, 6 + ⌈w/2⌉)
 //                  (nombre, vie, morsure, vitesse, prime, spécialistes, nouveaux serpents,
@@ -180,7 +181,9 @@ const { CURRENT_BALANCE_REVISION } = await import(R + 'balanceRevision.ts');
 const REVISION = Number(process.env.REVISION ?? CURRENT_BALANCE_REVISION);
 const MISSION_REVISION = Math.min(REVISION, 2);
 // The path rules of the new departures; PATHS=1 plays again those of before 21 November 2026.
-const MISSION_PATHS = process.env.PATHS === '1' ? undefined : CURRENT_MISSION_PATHS;
+// PATHS=1…4 : the path rules of the missions (default: those of the new ones).
+const MISSION_PATHS =
+  process.env.PATHS === '1' ? undefined : Number(process.env.PATHS ?? CURRENT_MISSION_PATHS);
 const CLASSIC = Number(process.env.CLASSIC ?? 200);
 const DINO = process.env.DINO ?? 'spinosaurus';
 const { ENDLESS_RULES } = await import(R + 'endless.ts');
@@ -191,8 +194,8 @@ const BOON_TASTE = (process.env.BOONS ?? 'forge,armure,rente,marche,solide,vue,m
 );
 const ENDLESS_ROUNDS = Number(process.env.ENDLESS_ROUNDS ?? 15);
 const FORMULA = process.env.ENDLESS_FORMULA ?? 'v1';
-if (!['v1', 'v2', 'F1', 'F1b'].includes(FORMULA))
-  throw new Error('ENDLESS_FORMULA : v1, v2, F1 ou F1b');
+if (!['v1', 'v2', 'v3', 'v4', 'F1', 'F1b'].includes(FORMULA))
+  throw new Error('ENDLESS_FORMULA : v1, v2, v3, v4, F1 ou F1b');
 /** The formulas of the council report (lot C): the wave a wave of a later round plays. Only
  * F1 and F1b: the game plays v2 itself, and mapping it again would play the waves twice
  * as far (found on 27 November 2026, after the first measure of v2). */
@@ -214,7 +217,7 @@ const REAL_OFF = list('REAL_OFF');
 const CRYSTAL_BITE = process.env.CRYSTAL_BITE === '1';
 // v2: the rules of version 2 as the game plays them (formula F1, coded on 27 November 2026).
 const endlessRules = {
-  ...ENDLESS_RULES[FORMULA === 'v2' ? 2 : 1],
+  ...ENDLESS_RULES[/^v\d$/.test(FORMULA) ? Number(FORMULA[1]) : 1],
   ...(FORMULA === 'F1b' ? { hpStep: 0.35, biteStep: 0.15 } : {}),
   ...(process.env.ENDLESS_HP ? { hpStep: Number(process.env.ENDLESS_HP) } : {}),
   ...(process.env.ENDLESS_BITE ? { biteStep: Number(process.env.ENDLESS_BITE) } : {}),
@@ -922,7 +925,7 @@ const started = performance.now();
 const results = [];
 for (const j of mine) {
   const g = j.endless
-    ? new Game(j.seed, undefined, undefined, REVISION, undefined, endlessRules)
+    ? new Game(j.seed, undefined, undefined, endlessRules.balance, undefined, endlessRules)
     : j.classic
       ? new Game(j.seed, undefined, undefined, REVISION)
       : new Game(j.run.seed, undefined, j.run, MISSION_REVISION);

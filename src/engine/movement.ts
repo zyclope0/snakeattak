@@ -2,7 +2,7 @@ import { canHitFlying, isFlying } from '../flying.ts';
 import { lanePoint, junctionPoint, roadLeg, junctionLeg, routeJunctions } from '../routes.ts';
 import { decideTemptation, stickySpeed } from '../tactics.ts';
 import { LANES, laneDefense } from '../ai.ts';
-import { findPath, blocked, nearestCampPoint, CELL } from '../navigation.ts';
+import { findPath, straightPath, blocked, nearestCampPoint, CELL } from '../navigation.ts';
 import type { Point } from '../navigation.ts';
 import type { Entity } from './state.ts';
 import { nextRandom, addEffect, forgetPath } from './state.ts';
@@ -61,8 +61,15 @@ export function moveUnit(
     const goal = campGoal
       ? nearestCampPoint(target, game.level, undefined, game.hypot)
       : (nearestFreeCell(game, target) ?? e);
-    e.path = findPath(e, goal, game.level, game.pathRules, game.hypot);
+    e.path =
+      game.pathRules === 4
+        ? straightPath(e, goal, game.level, game.hypot)
+        : findPath(e, goal, game.level, game.pathRules, game.hypot);
     e.nav = REPLAN_INTERVAL;
+  }
+  if (game.pathRules === 4) {
+    walkStraight(game, e, speed, dt);
+    return;
   }
   const p = e.path[0];
   if (!p) {
@@ -83,6 +90,34 @@ export function moveUnit(
   e.y = y;
   e.state = 'move';
   if (e.kind === 'cavalry' || e.kind === 'triceratops')
+    e.charge = Math.min(1, e.charge + dt / CHARGE_BUILD_TIME);
+}
+/** The fourth path rules: the whole step is walked, through as many points as it reaches. */
+function walkStraight(game: Game, e: Entity, speed: number, dt: number) {
+  let left = speed * dt;
+  e.state = 'idle';
+  while (left > 0 && e.path.length) {
+    const p = e.path[0],
+      d = game.distance(e, p);
+    if (d < 0.01) {
+      e.path.shift();
+      continue;
+    }
+    const step = Math.min(d, left);
+    const x = e.x + ((p.x - e.x) / d) * step,
+      y = e.y + ((p.y - e.y) / d) * step;
+    if (blocked(x, y, game.level, game.hypot)) {
+      e.nav = 0;
+      break;
+    }
+    // A walk almost straight up or down keeps the side it was looking at.
+    if (Math.abs(x - e.x) > step * 0.2) e.facing = x > e.x ? 1 : -1;
+    e.x = x;
+    e.y = y;
+    e.state = 'move';
+    left -= step;
+  }
+  if (e.state === 'move' && (e.kind === 'cavalry' || e.kind === 'triceratops'))
     e.charge = Math.min(1, e.charge + dt / CHARGE_BUILD_TIME);
 }
 /** Centre of the free grid cell nearest to `target`, searched three cells around it. */

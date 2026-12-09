@@ -2,7 +2,14 @@ import { ensureMedical, consumeBandage, tickMedical } from '../healing.ts';
 import { canHitFlying, isFlying } from '../flying.ts';
 import { HERO_FORCE_FACTOR } from '../campaignRules.ts';
 import { umbrellaCover } from '../combatRules.ts';
-import { canEngage, defenseGoal, defenseRole, reliefTeams } from '../defenders.ts';
+import {
+  campFront,
+  canEngage,
+  canSupport,
+  defenseGoal,
+  defenseRole,
+  reliefTeams,
+} from '../defenders.ts';
 import { healAmount, attackDamage } from '../unitRules.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
@@ -167,11 +174,14 @@ function chooseTarget(
   relief: Relief,
   assignments: Assignments,
 ): Entity | undefined {
+  const reach = allyReach(game, u.kind as Kind);
   const candidates = game.enemies.filter(
     (e) =>
       e.hp > 0 &&
       (!isFlying(e) || canHitFlying(u.kind)) &&
-      (canEngage(u, e, game.hypot) || relief.get(e.id)?.has(u.id)),
+      (canEngage(u, e, game.hypot) ||
+        relief.get(e.id)?.has(u.id) ||
+        (game.pathRules === 4 && canSupport(u, e, reach, game.hypot))),
   );
   // A ninja hunts only the snakes at the crystal while there are some.
   const urgentOnly = u.kind === 'ninja' && candidates.some(atCrystal);
@@ -217,8 +227,8 @@ function huntsSpitter(game: Game, u: Entity, e: Entity) {
 /** Where to walk: straight to a blocked snake when sent as relief, else the unit's post. */
 function approachGoal(game: Game, u: Entity, target: Entity, relief: Relief): Point {
   return relief.get(target.id)?.has(u.id)
-    ? { x: Math.max(CAMP_FRONT_X, Math.min(CAMP_RIGHT, target.x)), y: target.y }
-    : defenseGoal(u, target, game.level, game.hypot);
+    ? { x: Math.max(campFront(game.pathRules), Math.min(CAMP_RIGHT, target.x)), y: target.y }
+    : defenseGoal(u, target, game.level, game.hypot, game.pathRules);
 }
 
 /** One attack: the blow or blast, then the cooldown and the effect the scene shows. */

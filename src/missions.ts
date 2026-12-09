@@ -102,11 +102,11 @@ export function missionById(id: unknown): MissionDefinition | null {
  * eggs. Their order is written in the departure codes: never reorder them.
  */
 export const MISSION_SETUPS = 18;
-/** Version 3 keeps paths 2 and fixes the arithmetic of distances. */
-export type MissionPathRevision = 2 | 3;
-export const CURRENT_MISSION_PATHS: MissionPathRevision = 3;
+/** Version 3 fixes the arithmetic of distances; version 4, the walk of the allies. */
+export type MissionPathRevision = 2 | 3 | 4;
+export const CURRENT_MISSION_PATHS: MissionPathRevision = 4;
 const isMissionPathRevision = (value: unknown): value is MissionPathRevision =>
-  value === 2 || value === 3;
+  value === 2 || value === 3 || value === 4;
 const layouts = [0, 1, 2] as const;
 const assaults = ['balanced', 'rush', 'escort'] as const;
 const nests = ['spread', 'clustered'] as const;

@@ -7,8 +7,8 @@ import type { MissionId, MissionRun } from './missions.ts';
  * version and is played with its table for good: the rules of a version never change once
  * played. New values, new version.
  */
-export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 7;
+export type ExpeditionVersion = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export const CURRENT_EXPEDITION_VERSION: ExpeditionVersion = 8;
 /** The gifts of the expedition follow the first table of gifts (boons.ts): places, levels, steps. */
 export const EXPEDITION_GIFT_RULES = BOON_RULES[1];
 
@@ -175,6 +175,8 @@ const VERSION_7: ExpeditionTuning = {
       : tableau,
   ),
 };
+/** Version 8 keeps the same expedition with the fourth path rules: the walk of the allies. */
+const VERSION_8: ExpeditionTuning = { ...VERSION_7, paths: 4 };
 export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTuning>> = {
   1: VERSION_1,
   2: VERSION_2,
@@ -183,4 +185,5 @@ export const EXPEDITION_TUNINGS: Readonly<Record<ExpeditionVersion, ExpeditionTu
   5: VERSION_5,
   6: VERSION_6,
   7: VERSION_7,
+  8: VERSION_8,
 };

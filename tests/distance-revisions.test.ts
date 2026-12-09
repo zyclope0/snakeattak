@@ -15,11 +15,12 @@ import { readFamilyBackup, writeFamilyBackup } from '../src/familyBackup.ts';
 import { createCareer } from '../src/progression.ts';
 import { createCapriceAlbums } from '../src/capriceAlbums.ts';
 
-test('un nouveau départ classique prend la révision 8 et les anciens gardent leur code et leur camp', () => {
+test('un nouveau départ classique prend la révision 9 et les anciens gardent leur code et leur camp', () => {
   const seed = 0xffffffff;
   for (const [game, revision, codeRule, campVersion] of [
     [new Game(seed, undefined, undefined, 7), 7, '9', 14],
-    [new Session(seed).game, 8, 'A', 17],
+    [new Game(seed, undefined, undefined, 8), 8, 'A', 17],
+    [new Session(seed).game, 9, 'C', 19],
   ] as const) {
     assert.equal(game.balanceRevision, revision);
     const departure = departureForGame(game)!;
@@ -37,10 +38,13 @@ test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la r
   const seed = 0xffffffff;
   const original = createMissionRun('refuge', seed, undefined, 2, 2);
   const fresh = createMissionRun('refuge', seed, undefined, 2, CURRENT_MISSION_PATHS);
-  assert.deepEqual(fresh, { ...original, paths: 3 });
+  const third = createMissionRun('refuge', seed, undefined, 2, 3);
+  assert.deepEqual(third, { ...original, paths: 3 });
+  assert.deepEqual(fresh, { ...original, paths: 4 });
   for (const [run, rule, version] of [
     [original, '0', 16],
-    [fresh, 'B', 18],
+    [third, 'B', 18],
+    [fresh, 'D', 20],
   ] as const) {
     const departure = { kind: 'mission', run: { ...run, caprice: 'refuge-petit' } } as const;
     const code = encodeDeparture(departure);
@@ -52,11 +56,11 @@ test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la r
     const resumed = decodeCheckpoint(camp)!;
     assert.deepEqual(resumed.mission, departure.run);
     assert.equal(encodeCheckpoint(resumed), camp);
-    const wrongVersion = version === 16 ? 18 : 16;
-    assert.equal(
-      decodeCheckpoint(JSON.stringify({ ...JSON.parse(camp), version: wrongVersion })),
-      null,
-    );
+    for (const wrongVersion of [16, 18, 20].filter((other) => other !== version))
+      assert.equal(
+        decodeCheckpoint(JSON.stringify({ ...JSON.parse(camp), version: wrongVersion })),
+        null,
+      );
     const progress = createMissionProgressController();
     assert.ok(progress.rememberCamp(game));
     const file = writeFamilyBackup(
@@ -72,23 +76,24 @@ test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la r
   }
 });
 
-test('le sans-fin version 3 reprend après le roi avec les règles et cadeaux de la version 2', () => {
+test('les versions 3 et 4 du sans-fin reprennent après le roi avec les règles et cadeaux de la version 2', () => {
   const session = new Session(7);
   session.restartEndless(7);
   const current = session.game;
-  assert.equal(current.endless?.version, 3);
-  assert.equal(current.balanceRevision, 8);
+  assert.equal(current.endless?.version, 4);
+  assert.equal(current.balanceRevision, 9);
   const two = ENDLESS_RULES[2];
-  const three = current.endless!;
-  assert.equal(BOON_RULES[three.version], BOON_RULES[two.version]);
-  for (const wave of [0, 1, 4, 8, TOTAL_WAVES])
-    assert.equal(playedWave(three, 2, wave), playedWave(two, 2, wave));
-  assert.equal(crystalDamage(three, 2, 9), crystalDamage(two, 2, 9));
-  assert.deepEqual(
-    endlessStats({ hp: 10, damage: 5, reward: 20 }, three, 2),
-    endlessStats({ hp: 10, damage: 5, reward: 20 }, two, 2),
-  );
-  for (const rules of [ENDLESS_RULES[1], two, three]) {
+  for (const later of [ENDLESS_RULES[3], current.endless!]) {
+    assert.equal(BOON_RULES[later.version], BOON_RULES[two.version]);
+    for (const wave of [0, 1, 4, 8, TOTAL_WAVES])
+      assert.equal(playedWave(later, 2, wave), playedWave(two, 2, wave));
+    assert.equal(crystalDamage(later, 2, 9), crystalDamage(two, 2, 9));
+    assert.deepEqual(
+      endlessStats({ hp: 10, damage: 5, reward: 20 }, later, 2),
+      endlessStats({ hp: 10, damage: 5, reward: 20 }, two, 2),
+    );
+  }
+  for (const rules of [ENDLESS_RULES[1], two, ENDLESS_RULES[3], current.endless!]) {
     const game = new Game(7, undefined, undefined, rules.balance, undefined, rules);
     game.wave = TOTAL_WAVES - 1;
     assert.ok(game.startWave());
