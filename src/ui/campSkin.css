@@ -413,3 +413,15 @@ body
 body #mission-dialog #mission-reroll:not(:disabled) {
   background-color: #dfebd7;
 }
+
+/* ---- Audit d'ergonomie (10 décembre 2026) ---- */
+/* Sur une tablette ou un ordinateur, le catalogue prend la hauteur de ses alliés plutôt que
+   tout l'écran, et les onglets gardent leur nom sur une ligne. */
+@media (min-height: 521px) {
+  body #app #reinforcements[open] {
+    height: fit-content;
+  }
+}
+body #app #reinforcements .shop-tabs button {
+  white-space: nowrap;
+}

@@ -52,7 +52,7 @@ body #home-screen:not([data-page='home']) {
 body #home-screen:not([data-page='home']) #home-back {
   min-width: 0;
   min-height: 48px;
-  padding: 0 calc(6 * var(--k));
+  padding: 0 calc(9 * var(--k));
   /* Le cadre est dessiné sur 15 unités ; le bord réel est plus mince, pour que les mots
      gardent leur place dans le bouton. */
   border: solid transparent;

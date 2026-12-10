@@ -547,7 +547,6 @@
   #home-screen:not([data-page='home']) .home-header {
     justify-content: space-between;
   }
-  #home-screen .expedition-map .eyebrow,
   #home-screen .expedition-map > p,
   #home-screen .journey-map .eyebrow,
   #home-screen .army-editor > p,
@@ -644,4 +643,14 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* Les pages se tournent ensemble à gauche ; « Tous les serpents », une autre porte, va à droite
+   (audit d'ergonomie du 10 décembre 2026). */
+#home-screen .roster-pagination {
+  justify-content: flex-start;
+  gap: calc(var(--hu) * 1);
+}
+#home-screen .roster-pagination #roster-all-snakes {
+  margin-left: auto;
 }

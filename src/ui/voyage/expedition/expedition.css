@@ -741,3 +741,12 @@
     row-gap: 4px;
   }
 }
+
+/* Sur un grand écran, « C'est parti ! » ne s'étire plus en baguette, comme au départ d'une
+   mission (décision du parent du 25 novembre 2026). Les haltes gardent leur bouton large. */
+@media (min-width: 921px) and (min-height: 521px) {
+  .exp-go:not(.exp-halt .exp-go) {
+    justify-self: center;
+    width: min(100%, calc(var(--hu) * 5.6 * 3.5));
+  }
+}

@@ -86,3 +86,14 @@ body #app .controls :is(#start, #encourage-quick):is(:disabled, [aria-disabled='
     flex-basis: 100%;
   }
 }
+@media (min-height: 521px) {
+  /* Sur un grand écran, « Lancer la vague » restait plus large que sa pâte. */
+  body #app .controls :is(#start, #encourage-quick) {
+    inline-size: clamp(150px, calc(var(--hu) * 11), 230px);
+    font-size: clamp(13px, calc(var(--hu) * 1.5), 19px);
+  }
+  /* Les petits mots de la barre (pièces, cristal, préparation) ne descendent pas sous 11 px. */
+  .dashboard :is(.resource small, .wave-stat > small) {
+    font-size: 11px;
+  }
+}
