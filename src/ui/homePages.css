@@ -651,10 +651,6 @@
   justify-content: flex-start;
   gap: calc(var(--hu) * 1);
 }
-#home-screen .roster-pagination #roster-page-next {
-  order: 1;
-}
 #home-screen .roster-pagination #roster-all-snakes {
-  order: 2;
   margin-left: auto;
 }

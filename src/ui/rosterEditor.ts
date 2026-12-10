@@ -121,7 +121,7 @@ export function bindRosterEditor(
     select.focus();
   };
   // The allies on this page, their opponents one touch away.
-  byId('roster-page-status').after(
+  byId('roster-page-next').after(
     snakeIndexDoor(
       'roster-all-snakes',
       TEXT.tousLesSerpents,
