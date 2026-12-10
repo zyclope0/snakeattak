@@ -19,6 +19,17 @@
   border-radius: 12px;
   align-self: start;
 }
+/* Sur ordinateur, la colonne des favoris descend jusqu’au bas du plateau. */
+@media (min-width: 1101px) {
+  .play-layout {
+    grid-template-rows: fit-content(100%);
+    align-content: start;
+  }
+  .battle-dock {
+    height: auto;
+    align-self: stretch;
+  }
+}
 #reinforcements {
   display: none;
 }
