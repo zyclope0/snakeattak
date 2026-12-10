@@ -65,7 +65,6 @@ export function bindReinforcementsDrawer(session: Session, refresh: () => void) 
   for (const control of [
     document.getElementById('mobile-home'),
     document.getElementById('menu-home'),
-    document.querySelector('#app .brand'),
   ])
     control?.addEventListener('click', () => hide());
   closeBeforeActions(panel, () => hide(true));
