@@ -184,10 +184,6 @@ export function bindMenu(session: Session, career: Career, actions: Actions) {
   const refresh = () => refreshMenu(session, career, actions);
 
   byId('menu-home').onclick = showHome;
-  document.querySelector<HTMLAnchorElement>('#app .brand')!.onclick = (e) => {
-    e.preventDefault();
-    showHome();
-  };
   byId('home-new').onclick = () =>
     replace(() => {
       session.restart();

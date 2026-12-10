@@ -1,18 +1,4 @@
 <div class="app" id="app" hidden>
-  <header class="app-header">
-    <a class="brand" href="./" aria-label="{{laConqueteDesSerpentsAccueil}}">
-      <span class="crest" aria-hidden="true"></span>
-      <h1>{{laConquete}} <small>{{desSerpents}}</small></h1>
-      <small class="build-version" data-app-version>v__APP_VERSION__</small></a
-    >
-    <span class="edition">{{aToiDeJouer}}</span>
-    <button class="quiet" id="menu-home" aria-label="{{retourALAccueil}}">
-      ← <span class="home-back-label">{{accueil}}</span>
-    </button>
-    <button class="quiet" id="help" aria-label="{{afficherLesRegles}}">
-      ? <span>{{commentJouer}}</span>
-    </button>
-  </header>
   <main>
     <section class="dashboard" aria-label="{{tonCamp}}">
       <div class="resource treasure-stat">
@@ -59,22 +45,6 @@
           Ⅱ
         </button>
         <button id="speed" class="square" aria-label="{{changerLaVitesse}}">×1</button>
-        <button
-          id="sound-toggle"
-          class="square sound-button"
-          aria-pressed="false"
-          title="{{activerOuCouperLesSons}}"
-        >
-          {{sonsCoupes}}
-        </button>
-        <button
-          id="display-toggle"
-          class="square display-button"
-          aria-pressed="false"
-          title="{{donnerPlusDePlaceAuPlateau}}"
-        >
-          ⛶ <span>{{agrandir}}</span>
-        </button>
         <button id="mobile-home" class="square mobile-home" aria-label="{{retourALAccueil}}">
           {{accueil}}
         </button>
@@ -97,6 +67,33 @@
         <button id="start" class="primary">{{lancerLaVague}}</button>
         <button id="endless-home" class="secondary" hidden>{{rentrerAvecMonRecord}}</button>
         <button id="encourage-quick" class="primary" hidden></button>
+        <button
+          id="sound-toggle"
+          class="square sound-button bar-tool"
+          aria-pressed="false"
+          title="{{activerOuCouperLesSons}}"
+        >
+          {{sonsCoupes}}
+        </button>
+        <button
+          id="display-toggle"
+          class="square display-button bar-tool"
+          aria-pressed="false"
+          aria-label="{{donnerPlusDePlaceAuPlateau}}"
+          title="{{donnerPlusDePlaceAuPlateau}}"
+        >
+          ⛶ <span>{{agrandir}}</span>
+        </button>
+        <button id="help" class="square bar-tool page-nav" aria-label="{{afficherLesRegles}}">
+          ? <span>{{commentJouer}}</span>
+        </button>
+        <button
+          id="menu-home"
+          class="square bar-tool page-nav"
+          aria-label="{{retourALAccueil}}"
+        >
+          ← <span class="home-back-label">{{accueil}}</span>
+        </button>
       </div>
     </section>
     <div class="play-layout">
