@@ -74,3 +74,15 @@ body #app .controls :is(#start, #encourage-quick):is(:disabled, [aria-disabled='
     display: none;
   }
 }
+/* Au camp après un roi du sans-fin, « Rentrer avec mon record » s'ajoute : les commandes
+   passent sur une deuxième ligne plutôt que de sortir de la barre. */
+@media (min-height: 521px) {
+  .dashboard:has(#endless-home:not([hidden])) {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 6px;
+  }
+  .dashboard:has(#endless-home:not([hidden])) .controls {
+    flex-basis: 100%;
+  }
+}
