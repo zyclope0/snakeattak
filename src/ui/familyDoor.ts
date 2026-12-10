@@ -17,7 +17,13 @@ export function bindFamilyDoor(loadActions: () => Promise<FamilyActions>) {
   const door = byId('home-family');
   // Page des parents : un « ? » à côté du bouton dit à quoi sert ce fichier.
   // The help beside the window says to keep the file: not where no file can be handed over.
-  if (canHandOver()) door.after(helpPoint('family'));
+  // Le « ? » se pose dans la plaque : il ne prend plus une case de la grille (10 décembre 2026).
+  if (canHandOver()) {
+    const spot = document.createElement('span');
+    spot.className = 'family-door';
+    door.replaceWith(spot);
+    spot.append(door, helpPoint('family'));
+  }
   let opening: Promise<() => void> | undefined;
   door.onclick = () => {
     opening ??= Promise.all([import('./familyControls.ts'), loadActions()]).then(

@@ -8,6 +8,7 @@ import { pauseForDialog } from './dialogs.ts';
 import { currentWaveThreats, threatAdvice } from './threatPreview.ts';
 import { renderThreatCards, renderThreatAdvice } from './threatCards.ts';
 import { byId, make } from './dom.ts';
+import { clayWhenRoom } from './clayFit.ts';
 import { snakeIndexDoor } from './snakeIndexDoor.ts';
 import * as TEXT from '../texts/fr/advice.ts';
 import {
@@ -38,6 +39,7 @@ export function bindThreatControls(session: Session, refresh: () => void) {
     byId('threat-title').focus({ preventScroll: true });
   };
   byId('threat-close').onclick = modal.close;
+  clayWhenRoom(byId('threat-close'));
   byId('threat-close').after(
     snakeIndexDoor(
       'threat-all-snakes',

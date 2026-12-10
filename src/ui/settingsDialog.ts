@@ -1,4 +1,5 @@
 import { make } from './dom.ts';
+import { clayWhenRoom } from './clayFit.ts';
 import './settingsDialog.css';
 import * as TEXT from '../texts/fr/settings.ts';
 
@@ -39,6 +40,7 @@ export function settingsDialog() {
   };
   const close = make('button', { id: 'settings-close', className: 'primary', text: TEXT.fermer });
   close.onclick = () => made.close();
+  clayWhenRoom(close);
   made.append(title, list, make('div', { className: 'dialog-actions' }, help, close));
   document.body.append(made);
   dialog = made;

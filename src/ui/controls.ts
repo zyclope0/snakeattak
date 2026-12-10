@@ -1,4 +1,5 @@
 import { bindBattleResult } from './battleResult.ts';
+import { clayWhenRoom } from './clayFit.ts';
 import { bindThreatControls } from './threatControls.ts';
 import { bindCampToolHelp } from './campToolHelp.ts';
 import { bindBattleDock } from './battleDock.ts';
@@ -126,4 +127,5 @@ function bindHelpDialog(session: Session, refresh: () => void) {
   byId('help').onclick = modal.open;
   byId('close-help').onclick = modal.close;
   byId('play-help').onclick = modal.close;
+  clayWhenRoom(byId('play-help'));
 }
