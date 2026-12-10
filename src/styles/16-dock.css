@@ -19,8 +19,9 @@
   border-radius: 12px;
   align-self: start;
 }
-/* Sur ordinateur, la colonne des favoris descend jusqu’au bas du plateau. */
-@media (min-width: 1101px) {
+/* Sur ordinateur, la colonne des favoris descend jusqu’au bas du plateau.
+   À partir de 1920 px, l’encart Web prévu se place sous elle : l’espace reste libre. */
+@media (min-width: 1101px) and (max-width: 1919px) {
   .play-layout {
     grid-template-rows: fit-content(100%);
     align-content: start;
