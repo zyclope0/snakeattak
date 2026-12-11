@@ -39,6 +39,14 @@ plateau se charge au premier combat. Le candidat a été validé sur S24 et le
 [bilan](BILAN-0.41.0.md#audit-du-démarrage-android) conserve les mesures Chromium,
 le coût du premier clic et la recette de secours.
 
+0. **Qualifier le candidat stable 0.42.0 / build 68.** Décision du parent du 11 décembre : on
+   ne livre plus de nouveauté, seulement les corrections trouvées en jouant. Le candidat réunit tout
+   ce qui est sur le site depuis le build 67, dont la révision 9 des déplacements d’alliés. Restent :
+   l’APK de test sur S24 et sur une tablette (le défaut des boutons d’accueil n’est pas reproduit en
+   captures), la mise à jour par-dessus le build 67 sans perte de progression, une courte séance des
+   enfants, puis l’AAB signé par le parent, son empreinte et l’étiquette Git du commit livré. Les
+   captures de la fiche Play datent de la 0.41.1 et sont à refaire puis à faire valider.
+   **Terminé quand** le build 68 est sur la piste Play choisie par le parent, avec ces preuves ici.
 1. **Consigner la qualification Play.** Le parent la déclare faite le 8 décembre : build 67, piste Alpha, Galaxy S24, aucun défaut. Restent l’empreinte de l’AAB et la mesure du trafic. **Terminé quand** le verdict écrit ici indique code de version, source, piste, appareil, résultat et réserves, et que les champs `review` de [la checklist](publication/configuration.json) suivent ces preuves. [Recette native](ANDROID.md#recette-native-avant-envoi)
 2. **Faire valider la fiche Play.** Le parent a validé les textes FR/EN, les captures, leurs accroches, les bannières et l’icône le 8 décembre. Google a publié la fiche le même jour. Restent la réponse de Google au nouveau questionnaire de classification (PEGI 3 annoncé ; la note ESRB bloque toujours la tranche 6–8) et les testeurs Alpha : 1 inscrit sur 12. [Relevé du 8 décembre](publication/PLAY-CONSOLE.md#relevé-de-la-console-8-décembre-2026) Les textes DE/IT sont des brouillons. **Terminé quand** le contrôle de préparation passe et que le parent a validé les déclarations et les visuels dans la Console. [Procédure Play](publication/PLAY-CONSOLE.md)
 3. **Observer les enfants sur une courte séance.** Priorité au Refuge et au premier caprice, puis à la compréhension du pont fermé, du deuxième gardien et des serpents vitaminés. Sur le sans-fin, relever les vagues qui menacent réellement le cristal après le premier roi. **Terminé quand** chaque gêne observée est rattachée à une version et à une manipulation. Reprendre alors les défauts d’interface, de lisibilité et de matière qui gênent réellement sur téléphone.
