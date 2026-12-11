@@ -160,7 +160,7 @@ composantes bleu pâle reliées aux bords inférieurs/latéraux des cellules.
 initial, retirer seulement les semi-transparents aurait laissé le fond bleu.
 Tous les pixels non sélectionnés restent identiques, cristal bleu compris.
 Original conservé ; export WebP sans perte, aucune licence/crédit d’origine
-remplacé. Reproduction : Pillow12.3.0 (`requirements-art.txt`), puis
+remplacé. Reproduction : Pillow12.3.0, puis 13.0.0 (`requirements-art.txt`) qui rend les mêmes pixels, puis
 `python scripts/clean-strongholds.py`; contrôle sans écriture : `--check`.
 Empreintes, seuils et composantes dans `reports/strongholds-cleanup-0.28.json`.
 Cette provenance est copiée dans `dist/asset-provenance.md` à la compilation.
