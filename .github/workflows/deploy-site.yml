@@ -37,7 +37,7 @@ jobs:
         run: |
           echo "La publication n'est pas confirmée : écrire PUBLIER dans le champ de confirmation."
           exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ inputs.ref }}
           # Tout l'historique : il faut savoir si le commit est dans main.
@@ -74,7 +74,7 @@ jobs:
           echo "Aucune CI complète verte sur main pour ce commit : rien n'est publié."
           echo "Attendre la fin de « Verify game » sur main, ou cocher « urgence » pour un retour arrière."
           exit 1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -94,11 +94,20 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
           SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+          # La ligne de known_hosts du serveur, relevée une fois (docs/SITE.md) : la connexion
+          # refuse alors un serveur qui présenterait une autre clé.
+          KNOWN_HOST: ${{ secrets.INFOMANIAK_KNOWN_HOSTS }}
         run: |
           test -n "$SSH_KEY" && test -n "$SSH_HOST" || { echo "Secrets INFOMANIAK_* absents : voir docs/SITE.md."; exit 1; }
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          ssh-keyscan -t ed25519 "$SSH_HOST" >> ~/.ssh/known_hosts
+          if [ -n "$KNOWN_HOST" ]; then
+            printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+          else
+            echo "::warning::Secret INFOMANIAK_KNOWN_HOSTS absent : la clé du serveur est acceptée sans être comparée (docs/SITE.md)."
+            ssh-keyscan -t ed25519 "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+          chmod 600 ~/.ssh/known_hosts
       - name: Envoyer le site
         env:
           SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
@@ -111,7 +120,7 @@ jobs:
           # encore ses anciens fichiers.
           rsync --recursive --links --times --compress --delay-updates \
             ${{ inputs.prune && '--delete-after --exclude=.well-known/ --exclude=.user.ini' || '' }} \
-            -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes" \
+            -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             dist/ "$SSH_USER@$SSH_HOST:$SITE_PATH/"
       - name: Vérifier le site en ligne
         run: node scripts/check-live-site.mjs https://snakeattacktd.com "$(git rev-parse HEAD)"

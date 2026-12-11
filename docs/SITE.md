@@ -70,17 +70,27 @@ déploiement avec une clé **ed25519**. Le dossier cible est celui configuré da
 le Manager. Les journaux d'accès et d'erreurs de l'hébergeur sont distincts des
 données locales du jeu ; leur traitement est décrit par la politique publiée.
 
-Le workflow attend ces quatre secrets GitHub Actions, sans valeur dans le dépôt :
+Le workflow attend ces secrets GitHub Actions, sans valeur dans le dépôt :
 
-| Nom                    | Usage                     |
-| ---------------------- | ------------------------- |
-| `INFOMANIAK_SSH_KEY`   | Clé privée de déploiement |
-| `INFOMANIAK_SSH_HOST`  | Hôte SSH de l'hébergement |
-| `INFOMANIAK_SSH_USER`  | Compte de déploiement     |
-| `INFOMANIAK_SITE_PATH` | Dossier distant du site   |
+| Nom                      | Usage                                           |
+| ------------------------ | ----------------------------------------------- |
+| `INFOMANIAK_SSH_KEY`     | Clé privée de déploiement                       |
+| `INFOMANIAK_SSH_HOST`    | Hôte SSH de l'hébergement                       |
+| `INFOMANIAK_SSH_USER`    | Compte de déploiement                           |
+| `INFOMANIAK_SITE_PATH`   | Dossier distant du site                         |
+| `INFOMANIAK_KNOWN_HOSTS` | Clé publique du serveur, ligne de `known_hosts` |
 
 La clé publique correspondante est autorisée sur l'hébergement. Ne pas placer
 la clé privée dans Git, les rapports ou les commandes de diagnostic partagées.
+
+`INFOMANIAK_KNOWN_HOSTS` fixe le serveur attendu : la publication refuse un serveur
+qui présenterait une autre clé. Le relever une fois, depuis un poste de confiance,
+avec `ssh-keyscan -t ed25519 <hôte>` où `<hôte>` est exactement la valeur de
+`INFOMANIAK_SSH_HOST`. Comparer l'empreinte (`ssh-keygen -lf <fichier>`) à celle
+qu'affiche le Manager Infomaniak ou sa documentation, puis coller la ligne entière
+dans le secret. Sans ce secret, la publication marche encore mais accepte la clé
+présentée et l'annonce par un avertissement. Si Infomaniak change la clé du serveur,
+la publication s'arrête : relever et vérifier la nouvelle ligne de la même façon.
 
 ## Publier
 
