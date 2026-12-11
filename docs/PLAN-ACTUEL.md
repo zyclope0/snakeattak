@@ -53,8 +53,14 @@ le coût du premier clic et la recette de secours.
    (`git switch --detach v0.42.0` puis `npm run android:package`) et non depuis la tête de
    `main`, qui peut porter de la documentation. Pendant le gel, `main` ne reçoit que de la
    documentation et des corrections de défauts trouvés en jouant ; une correction livrée
-   devient 0.42.1 / build 69 avec sa propre étiquette. L’empreinte SHA-256 de l’AAB se note
-   ici une fois le paquet construit.
+   devient 0.42.1 / build 69 avec sa propre étiquette. **Build 68 construit le 11 décembre**
+   dans l’environnement cloud du parent depuis `v0.42.0`, signé avec la clé d’envoi d’origine
+   (`ee50ed58…fa4f4`), R8 et mapping embarqués, sans permission `INTERNET`. Étiquette
+   `android/v0.42.0-build68`. SHA-256 : AAB
+   `d95d3c7085916fe3d7fb0fda44ec3c93aa257573422040c364c9ad16b1a6ce91`, APK
+   `36155279d447b060e9f7c8ec1722c03f53bd5709bea721a8d3e409d2b59d69ec`, mapping
+   `1777a11bc1ae9bc795ded938b27957bfc64e295b35aa0c7ae7e28fff6cd9ba69`. Restent l’essai natif,
+   l’envoi Alpha et la mise à jour 67 → 68.
    Les champs `review` de [la checklist](publication/configuration.json) repartent à `false` pour
    ce build. **Terminé quand** le build 68 est sur la piste Play choisie par le parent, avec ces
    preuves ici.
