@@ -82,9 +82,10 @@ Combat et ergonomie, sur le site depuis `0b5238dd` et pas encore dans un AAB (PR
 Vu en captures à 780×360, 812×375, 1280×800 et 1920×1080, pas encore sur un vrai téléphone.
 
 Observation rapportée par le parent : le fils a joué une heure sur le site, sans défaut ni
-nouveauté remarquée. Seul l’affichage partiel de boutons sur tablette (menu d’accueil) l’a gêné ;
-la barre de combat et l’audit y répondent, sans nouvel essai sur tablette depuis. La version
-exacte jouée n’a pas été consignée.
+nouveauté remarquée. Seul l’affichage partiel de boutons sur tablette l’a gêné, dans le « menu
+d’accueil » selon ses mots. La capture montrée ensuite était l’en-tête de combat, refait par
+#201 ; le menu d’accueil n’a pas été changé pour ce retour. Le défaut reste à revérifier sur
+tablette. La version exacte jouée n’a pas été consignée.
 
 `npm audit` signale encore `tar` 7, utilisé par l’outil de ligne de commande de Capacitor et
 absent du jeu livré. Aucune version 7 corrigée n’existe ; à revoir quand Capacitor passera à `tar` 8.
