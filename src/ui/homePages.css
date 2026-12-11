@@ -431,7 +431,8 @@
   position: absolute;
   top: 50%;
   right: 2px;
-  z-index: 1;
+  /* Above its plaque even when the plaque has the keyboard ring (z-index 2, homeSkin.css). */
+  z-index: 3;
   translate: 0 -50%;
 }
 /* Website only: the ways to the public pages, quieter than the plaques: underlined words on
