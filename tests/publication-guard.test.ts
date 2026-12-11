@@ -251,7 +251,7 @@ test('the guard is a step nothing switches off, before anything is installed or 
   assert.deepEqual(checkouts, [1]);
   assert.ok(checkouts[0] < guardAt);
   assert.deepEqual(said(steps[1]), [
-    'uses: actions/checkout@v4',
+    'uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0',
     'with:',
     'ref: ${{ inputs.ref }}',
     'fetch-depth: 0',
@@ -395,8 +395,8 @@ test('for a push, the scope of the CI answers « everything », whatever was cha
 // of reference: a change to either is a change to what publishes the site or to what judges
 // every commit. It is made here too, on purpose, after reading `docs/SITE.md`, « Publier ».
 const FINGERPRINTS = {
-  'deploy-site.yml': 'f355fe13b1aabfe21f9437fc0d0d347582dd5df1a9cc97e3d984327a3288f181',
-  'check.yml': '6a2ba8bf77ac8ff4d2305c0a116565d74ef9fae5285d9dc04282a50488f95bd1',
+  'deploy-site.yml': '245627da086c9be9d175a5164c0352ddf4cb4f0037de18e7103ae0a480922784',
+  'check.yml': '01f86bc5c768e2b62f11681788a48df1f39d5be77e3ff34c6985006df930f690',
 };
 
 test('the workflow that publishes and the one that judges are the ones that were read', () => {
