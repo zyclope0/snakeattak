@@ -1,4 +1,4 @@
-# Plan actuel — 9 décembre 2026
+# Plan actuel — 11 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -8,8 +8,8 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 
 | Cible                    | Dernière preuve                                                                                                                                                                                                                                                           | Point ouvert                                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code de référence        | Intégration de la [PR #180](https://github.com/zyclope0/snakeattak/pull/180) dans `main` au commit `7680ed48`. [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/47697007045)                                                                         | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
-| Site public              | **0.41.1**, commit `7a610002`, publié et contrôlé en ligne le 9 décembre. La page de confidentialité nomme le build 67. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/48336243206)                                                                    | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
+| Code de référence        | Intégration de la [PR #204](https://github.com/zyclope0/snakeattak/pull/204) dans `main` au commit `0b5238dd`. [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/48734243323)                                                                         | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
+| Site public              | **0.41.1**, commit `0b5238dd`, publié et contrôlé en ligne le 11 décembre. La page de confidentialité nomme le build 67. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/48736605881)                                                                   | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
 | Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                           | Le **build 67** (0.41.1) est sur la piste Alpha depuis le 7 décembre, lu dans la Console. Le parent l’a essayé sur Galaxy S24 sans défaut. L’empreinte de l’AAB reste à consigner ici. |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
@@ -68,6 +68,23 @@ Habillage bois et papier, sur le site depuis `7a610002` et pas encore dans un AA
 les Missions, les Parents et les Réglages reprennent la matière de la clairière (PR #193 à #197).
 Les Favoris montrent autant d’alliés que la feuille en contient : 6 sur téléphone, 12 ou plus
 sur ordinateur. Vu en captures à 780×360, 812×375 et 1280×800, pas encore sur un vrai téléphone.
+
+Combat et ergonomie, sur le site depuis `0b5238dd` et pas encore dans un AAB (PR #199 à #204) :
+
+- Le dock garde la hauteur du plateau et laisse la place de l’encart à 1920 px.
+- L’en-tête de combat tient sur une seule barre : mission, vague, ressources et lancement.
+- Un audit d’ergonomie corrige huit défauts d’alignement et de taille, dont l’ordre du clavier
+  de la pagination des favoris.
+- Décisions du parent du 11 décembre : le « ? » de la sauvegarde familiale dans sa plaque, des
+  liens discrets, les boutons principaux de Dangers, Réglages et Comment jouer en pâte, et le
+  résumé de préparation ajusté à son contenu sur ordinateur.
+
+Vu en captures à 780×360, 812×375, 1280×800 et 1920×1080, pas encore sur un vrai téléphone.
+
+Observation rapportée par le parent : le fils a joué une heure sur le site, sans défaut ni
+nouveauté remarquée. Seul l’affichage partiel de boutons sur tablette (menu d’accueil) l’a gêné ;
+la barre de combat et l’audit y répondent, sans nouvel essai sur tablette depuis. La version
+exacte jouée n’a pas été consignée.
 
 `npm audit` signale encore `tar` 7, utilisé par l’outil de ligne de commande de Capacitor et
 absent du jeu livré. Aucune version 7 corrigée n’existe ; à revoir quand Capacitor passera à `tar` 8.
