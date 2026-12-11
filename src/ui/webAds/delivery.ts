@@ -122,6 +122,8 @@ export function bindWebAds({ onBoardMoved, scriptUrl }: Options): void {
     watch();
   };
   tell();
-  byId('home-family').after(door);
+  // After the family save and its « ? », which share one box where a file can be handed over.
+  const family = byId('home-family');
+  (family.closest('.family-door') ?? family).after(door);
   watch();
 }

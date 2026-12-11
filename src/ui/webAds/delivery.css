@@ -16,11 +16,11 @@
   gap: 8px;
   z-index: 1;
 }
-/* The switch takes the row after the family save, its "?" and the link to the public
-   pages, whatever its place in the page. */
+/* The switch takes the row after the family save and the links to the public pages
+   (orders 1 and 2, homePages.css), as wide as the family save, whatever its place in the page. */
 #home-screen [data-home-page='parents'] .parent-actions #home-ads {
-  order: 1;
-  grid-column: 1 / -2;
+  order: 3;
+  grid-column: 1 / span 2;
 }
 #web-ad[hidden] {
   display: none;
