@@ -23,7 +23,7 @@ Porte d’entrée commune **snakeattacktd.com**. Le jeu est présenté comme un 
 | EN « Protect the crystal! \| Snake Attack TD »   | Brouillon vérifié dans Studio. Titre, description, langue anglaise et « conçu pour les enfants » enregistrés.                                                                               | À relire après le relevé du FR à 72 h                                                                                     |
 | Noël FR « Le cadeau du serpent » (titre proposé) | V2 livrée, en attente d’écoute sur téléphone. Le premier mix synthétique a été écarté après le retour du parent. La V2 associe un arrangement de Casse-Noisette et du bruitage synchronisé. | Valider le mix, puis importer en brouillon et contrôler les droits dans Studio                                            |
 | Windsor.ai                                       | Connexion et trois sources indiquées par le parent.                                                                                                                                         | Confirmer le compte, les noms des trois sources, la chaîne ou propriété filtrée, et le délai de remontée de chaque source |
-| Instagram et Facebook                            | Instagram envisagé en relais. Un examen a été signalé, dont l’issue reste à vérifier. La page Facebook reste à préparer.                                                                    | Vérifier les comptes et leurs droits avant de prévoir une diffusion                                                       |
+| Instagram et Facebook                            | Mis à jour le 12 décembre : voir [Point du 12 décembre](#point-du-12-décembre).                                                                                                             | Publications programmées dans Meta Business Suite                                                                         |
 
 Les trois masters durent 15 s, en 1080 × 1920 à 30 i/s, H.264 et AAC stéréo. Les rushs de jeu ont été capturés en FR et EN sur le Web à partir du commit `ed03b053`. Le FR et l’EN reprennent le même plan de fin Higgsfield. Noël commence par un plan Higgsfield distinct, suivi d’une vraie défense. Son image encodée est identique entre V1 et V2. Le mix V2 a été mesuré à −18,1 LUFS intégrés et −2,4 dBTP. La perception de la musique et des bruitages reste à valider sur haut-parleur de téléphone.
 
@@ -46,6 +46,36 @@ Le crédit des versions FR et EN est « Treasure Hunter », Bo Jingles, domaine 
 Pour Noël V2, crédit à reprendre sur chaque plateforme « Dance of the Sugar Plum Fairies », arrangement de Kevin MacLeod (incompetech.com), extrait raccourci et mixé, CC BY 3.0. Référence d’enregistrement `USUAN1100270`. [Source de l’enregistrement](<https://commons.wikimedia.org/wiki/File:Dance_of_the_Sugar_Plum_Fairies_(ISRC_USUAN1100270).mp3>) · [Licence](https://creativecommons.org/licenses/by/3.0/)
 
 Les bruitages de Noël V2 sont en CC0. [Clochettes de se2001](https://freesound.org/people/se2001/sounds/478601/) · [Clochette de Selector](https://freesound.org/people/Selector/sounds/369506/) · [Boîte de newagesoup](https://freesound.org/people/newagesoup/sounds/364740/) · [Tissu de khenshom](https://freesound.org/people/khenshom/sounds/481075/) · [Impacts Kenney](https://kenney.nl/assets/impact-sounds)
+
+## Point du 12 décembre
+
+Le plan de communication du 12 décembre au 7 février est rangé hors de Git, dans
+`artifacts/promotion/PLAN-COM-PUB-HONNETE.md`, avec les visuels et les légendes. Son objectif
+immédiat : réunir au moins 12 testeurs Android pour les 14 jours de test fermé exigés par Google.
+
+**Comptes**
+
+- La Page Facebook « Snake Attack TD » et l'Instagram professionnel `@snake_attacktd` sont reliés
+  dans Meta Business Suite.
+- Le compte publicitaire Meta a un moyen de paiement depuis le 12 décembre. Aucune pub n'est
+  lancée, et le plafond de dépense reste à régler.
+- Testeurs inscrits dans la Play Console : **1 sur 12**, relevé du 12 décembre.
+
+**Fiche Google Play.** Les descriptions courtes FR et EN de la PR #211 ont été copiées dans la
+Console et envoyées à l'examen le 12 décembre.
+
+**Publications programmées** (heure Europe/Zurich)
+
+| Date               | Réseaux               | Contenu                                                                    |
+| ------------------ | --------------------- | -------------------------------------------------------------------------- |
+| 13 décembre, 11:00 | Facebook              | Post 2                                                                     |
+| 14 décembre, 19:00 | Facebook et Instagram | « On cherche des familles testeuses », visuel 4:5                          |
+| 16 décembre, 19:00 | Facebook et Instagram | Reel « Protège le cristal ! » (Short FR V2)                                |
+| 19 décembre, 11:00 | Facebook et Instagram | Reel de Noël (Noël FR V2). Le contrôle des droits de Meta n'a rien trouvé. |
+
+**Point de contrôle du 19 décembre.** Sous 6 testeurs, une pub Meta de 30 CHF est proposée au
+parent. Elle vise des adultes de 25 à 50 ans, n'utilise ni pixel ni reciblage, et un plafond
+borne le compte. À 6 testeurs ou plus, on continue sans payer.
 
 ## Plan du 8 décembre au 7 janvier
 
