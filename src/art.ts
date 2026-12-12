@@ -31,10 +31,18 @@ import newSnakesUrl from './assets/illustrated/serpents-nouveaux.webp';
 import newSnakesAttackUrl from './assets/illustrated/serpents-nouveaux-attack.webp';
 import kingFlyerUrl from './assets/illustrated/serpents-roi-volant.webp';
 import kingFlyerAttackUrl from './assets/illustrated/serpents-roi-volant-attack.webp';
+import kingFlyerChristmasUrl from './assets/illustrated/serpents-roi-volant-noel.webp';
+import kingFlyerChristmasAttackUrl from './assets/illustrated/serpents-roi-volant-attack-noel.webp';
 import threeBridgesPropsUrl from './assets/illustrated/props-three-bridges.webp';
 import type { Kind } from './data.ts';
 import type { EnemyKind } from './enemies.ts';
 export type ArtFrame = { texture: string; frame: number };
+/**
+ * Christmas 2026 on the website only: King Snake wears three Santa hats
+ * (`scripts/noel/bonnets.py`). After the holidays, set this to false; the original sheets
+ * were never touched.
+ */
+const CHRISTMAS = !(typeof __APP_BUILD__ !== 'undefined' && __APP_BUILD__);
 /**
  * `attackUrl` is optional: a second sheet with the same cells and the same geometry,
  * shown for an instant when a fighter strikes. A sheet without it keeps its idle image.
@@ -129,10 +137,10 @@ export const ART_SHEETS = [
   // child's wish; PROVENANCE-ROI-VOLANT); the two lower cells are empty.
   {
     key: 'serpents-roi-volant',
-    url: kingFlyerUrl,
+    url: CHRISTMAS ? kingFlyerChristmasUrl : kingFlyerUrl,
     frameWidth: 512,
     frameHeight: 512,
-    attackUrl: kingFlyerAttackUrl,
+    attackUrl: CHRISTMAS ? kingFlyerChristmasAttackUrl : kingFlyerAttackUrl,
   },
 ] as const;
 export type SheetKey = (typeof ART_SHEETS)[number]['key'];
