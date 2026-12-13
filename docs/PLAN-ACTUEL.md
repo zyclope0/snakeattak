@@ -1,4 +1,4 @@
-# Plan actuel — 11 décembre 2026
+# Plan actuel — 13 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -9,7 +9,7 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Cible                    | Dernière preuve                                                                                                                                                                                                                                                           | Point ouvert                                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Code de référence        | **0.42.0 / build 68 figée** : étiquette `v0.42.0` sur le commit `66fce0df` (PR #206 et #207). [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/48768057553)                                                                                          | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
-| Site public              | **0.42.0**, commit `66fce0df`, publié et contrôlé en ligne le 11 décembre. La page de confidentialité nomme le build 68. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/48781564606)                                                                   | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
+| Site public              | **0.42.0 + thème de Noël**, commit `fe7fc7fe`, publié et contrôlé en ligne le 13 décembre. Le jeu est celui de `v0.42.0` ; s’y ajoutent le thème de Noël et de la documentation. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/49089270943)           | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
 | Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                           | Le **build 67** (0.41.1) est sur la piste Alpha depuis le 7 décembre, lu dans la Console. Le parent l’a essayé sur Galaxy S24 sans défaut. L’empreinte de l’AAB reste à consigner ici. |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
@@ -18,7 +18,8 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
 d’origine ne changent pas : les copies `-noel` et la bascule `CHRISTMAS` sont décrites dans
 [leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md), avec le
-retrait après les fêtes. L’application Android garde le roi couronné.
+retrait après les fêtes, prévu avec la prochaine version ([backlog 2.2](BACKLOG.md#2-prochaine-version-importante-0421--build-69)).
+L’application Android garde le roi couronné.
 
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.
@@ -40,6 +41,11 @@ Play identifient chacune le commit et le canal auxquels leur recette s’appliqu
 
 ## Ordre des prochains lots
 
+**Règle de livraison (13 décembre).** Le site et l’application ne sont publiés que pour une
+mise à jour importante, depuis une même étiquette Git. Le détail des tâches, leur responsable
+et leur critère de fin sont dans [le backlog](BACKLOG.md) ; cette section garde l’ordre et les
+preuves.
+
 Le démarrage à la demande est intégré par #180. L’accueil se passe de Phaser et le
 plateau se charge au premier combat. Le candidat a été validé sur S24 et le
 [bilan](BILAN-0.41.0.md#audit-du-démarrage-android) conserve les mesures Chromium,
@@ -53,7 +59,7 @@ le coût du premier clic et la recette de secours.
    build 67 au build 68 sans perte de progression (l’APK de test a son propre paquet et ne remplace
    pas l’application) ; courte séance des enfants ; empreinte de l’AAB et étiquette Git du commit
    livré. Les captures de la fiche Play datent de la 0.41.1 et sont à refaire puis à faire valider.
-   Le site sert déjà `66fce0df` et sa page de confidentialité nomme le build 68.
+   Le site a servi `66fce0df` le 11 décembre ; sa page de confidentialité nomme le build 68.
    **Gel de la version.** La source de la première version stable est l’étiquette `v0.42.0`
    (commit `66fce0df`). Le parent construit l’AAB depuis cette étiquette
    (`git switch --detach v0.42.0` puis `npm run android:package`) et non depuis la tête de
@@ -76,47 +82,30 @@ le coût du premier clic et la recette de secours.
 4. **Cadrer Réveil Difficile avec le créateur.** C’est le prochain défi proposé de la Grande Expédition. Définir l’étape, la règle sur les alliés déjà blessés, l’effet sur les nouveaux renforts et le comportement au réessai. Comparer au défi existant avec le simulateur, puis faire valider la règle et les valeurs avant de coder une nouvelle version. **Terminé quand** le créateur reconnaît son idée, les consignes sont compréhensibles et les départs v1 à v8 gardent leurs règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
 5. **Entretenir la performance à partir de mesures.** Sur `2f20f108`, le build Android mesure 103 228 octets pour le bootstrap et 149 755 pour le plus gros fichier JS hors Phaser. La faible marge de 534 octets citée dans l’audit de #176 est historique. La mesure du démarrage distingue le poids avant l’accueil et la latence du premier plateau. La PR #180 a gardé esbuild après comparaison avec Terser. Rejouer les mesures de démarrage, WebKit et les traces à graine fixe si un écart le justifie. [Audit du démarrage et résultats](BILAN-0.41.0.md#audit-du-démarrage-android)
 
-Corrigé le 8 décembre, sur le site depuis `6956adb9` et pas encore dans un AAB : une vague
-perdue de l’Aventure classique se réessaie depuis l’écran de défaite, et la première Aventure
-classique lancée après une mission ne demande plus de remplacer un camp qui n’existe pas.
+**Dans le build 68, pas encore chez les joueurs Play.** Ces changements sont sur le site et
+dans l’étiquette `v0.42.0` ; ils arriveront sur Play avec le build 68.
 
-Corrigé après une passe de recherche de défauts, sur le site depuis `ac8d0214` et pas encore dans
-un AAB. Recette des trois points : `npm run test:journey`.
+- Une vague perdue de l’Aventure classique ou sans fin se réessaie depuis l’écran de défaite
+  (décision du parent pour le sans-fin ; le retour à la vague 1 reste proposé).
+- La première Aventure classique lancée après une mission ne demande plus de remplacer un camp
+  absent, et une aventure gagnée n’est plus proposée à la reprise. Recette : `npm run test:journey`.
+- Sur téléphone, « Ton aventure, à garder » tient sans défiler.
+- Déplacements des alliés (révision 9) : ils marchent droit et viennent aider celui qui retient un
+  serpent sur un pont ; les serpents des nouvelles parties ont 10 ou 20 % de vie en plus. Simulé,
+  pas encore joué par un enfant. [Règles, mesures et limites](BILAN-DEPLACEMENTS.md)
+- Habillage bois et papier des Favoris, Missions, Parents et Réglages (PR #193 à #197).
+- Combat et ergonomie (PR #199 à #204) : dock à la hauteur du plateau, en-tête sur une barre,
+  huit défauts d’alignement corrigés, décisions du parent du 11 décembre.
 
-- L’Aventure classique gagnée n’est plus proposée à la reprise après la fermeture du jeu, et en
-  commencer une autre ne demande plus de remplacer son camp.
-- Une vague perdue de l’Aventure sans fin se réessaie depuis l’écran de défaite (décision du
-  parent). Le retour à la vague 1 est l’autre choix, nommé ainsi.
-- Sur téléphone, la fenêtre « Ton aventure, à garder » montre l’export, l’import et le retour
-  sans défiler.
-
-Déplacements des alliés, sur le site depuis `9712d995` et pas encore dans un AAB : quand un allié retient un serpent
-sur un pont, ceux de derrière viennent l’aider, et les alliés marchent droit. Les serpents des
-nouvelles parties ont 10 ou 20 % de vie en plus selon le mode pour compenser. Simulé, pas encore
-joué par un enfant. [Règles, mesures et limites](BILAN-DEPLACEMENTS.md)
-
-Habillage bois et papier, sur le site depuis `7a610002` et pas encore dans un AAB : les Favoris,
-les Missions, les Parents et les Réglages reprennent la matière de la clairière (PR #193 à #197).
-Les Favoris montrent autant d’alliés que la feuille en contient : 6 sur téléphone, 12 ou plus
-sur ordinateur. Vu en captures à 780×360, 812×375 et 1280×800, pas encore sur un vrai téléphone.
-
-Combat et ergonomie, sur le site depuis `0b5238dd` et pas encore dans un AAB (PR #199 à #204) :
-
-- Le dock garde la hauteur du plateau et laisse la place de l’encart à 1920 px.
-- L’en-tête de combat tient sur une seule barre : mission, vague, ressources et lancement.
-- Un audit d’ergonomie corrige huit défauts d’alignement et de taille, dont l’ordre du clavier
-  de la pagination des favoris.
-- Décisions du parent du 11 décembre : le « ? » de la sauvegarde familiale dans sa plaque, des
-  liens discrets, les boutons principaux de Dangers, Réglages et Comment jouer en pâte, et le
-  résumé de préparation ajusté à son contenu sur ordinateur.
-
-Vu en captures à 780×360, 812×375, 1280×800 et 1920×1080, pas encore sur un vrai téléphone.
+Ces écrans ont été vus en captures à 780×360, 812×375, 1280×800 et 1920×1080, pas encore sur
+un vrai téléphone.
 
 Observation rapportée par le parent : le fils a joué une heure sur le site, sans défaut ni
 nouveauté remarquée. Seul l’affichage partiel de boutons sur tablette l’a gêné, dans le « menu
 d’accueil » selon ses mots. La capture montrée ensuite était l’en-tête de combat, refait par
 #201 ; le menu d’accueil n’a pas été changé pour ce retour. Le défaut reste à revérifier sur
-tablette. La version exacte jouée n’a pas été consignée.
+tablette ([backlog 1.2](BACKLOG.md#1-qualifier-le-build-68-0420)). La version exacte jouée
+n’a pas été consignée.
 
 `npm audit` signale encore `tar` 7, utilisé par l’outil de ligne de commande de Capacitor et
 absent du jeu livré. Aucune version 7 corrigée n’existe ; à revoir quand Capacitor passera à `tar` 8.
