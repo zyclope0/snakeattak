@@ -14,6 +14,12 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
 
+**Thème de Noël, site seulement (13 décembre).** King Snake porte un bonnet sur chaque
+tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
+d’origine ne changent pas : les copies `-noel` et la bascule `CHRISTMAS` sont décrites dans
+[leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md), avec le
+retrait après les fêtes. L’application Android garde le roi couronné.
+
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.
 
