@@ -34,12 +34,19 @@ const HOME_IMAGE_BUDGET = 512_000;
  */
 const CLEARING = [
   { image: 'clairiere-decor', owner: '#home-screen', pseudo: '::before', fit: 'cover' },
-  { image: 'clairiere-antre', owner: '#home-classic', pseudo: '::before', fit: 'contain' },
+  // Christmas 2026 on the website: 21-noel.css serves King Snake in hats (remove after the holidays).
+  {
+    image: 'clairiere-antre',
+    owner: '#home-classic',
+    pseudo: '::before',
+    fit: 'contain',
+    file: 'src/assets/home/clairiere-antre-noel.webp',
+  },
   { image: 'clairiere-pont', owner: '#home-voyage', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-chateau', owner: '#home-expeditions', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-logo-fr', owner: '.home-intro h1', fit: 'contain' },
   { image: 'clairiere-bouton', owner: '#home-primary', fit: '100% 100%' },
-].map((part) => ({ ...part, file: `src/assets/home/${part.image}.webp` }));
+].map((part) => ({ file: `src/assets/home/${part.image}.webp`, ...part }));
 /** No image of the first screen is drawn smaller than this, in CSS pixels, on any screen. */
 const SMALLEST_PICTURE = 48;
 /** Nothing of the board, and no original in full size, is fetched before a game starts. */
