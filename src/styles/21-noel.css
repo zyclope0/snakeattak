@@ -1,23 +1,24 @@
 /* Noël 2026, site seulement (main.ts pose .noel) : King Snake en bonnets et neige sur
-   l'accueil. À retirer après les fêtes avec la classe et l'import dans style.css. */
+   la page d’accueil, arrêtée par « Effets légers » ou le mouvement réduit. À retirer après
+   les fêtes avec la classe noel (main.ts, ui/visualSettings.ts) et l’import dans style.css. */
 body.noel #home-screen[data-page='home'] :is(#home-classic, #home-apples) {
   --picture: url('../assets/home/clairiere-antre-noel.webp');
 }
-body.noel:has(#home-screen:not([hidden]))::after {
+body.noel:not(.effets-legers):has(#home-screen[data-page='home']:not([hidden]))::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 5;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 30px 40px, #fff 4px, transparent 5px),
-    radial-gradient(circle at 110px 150px, #fff 3px, transparent 4px),
-    radial-gradient(circle at 190px 70px, #fffbe8 5px, transparent 6px),
-    radial-gradient(circle at 250px 200px, #fff 3px, transparent 4px),
-    radial-gradient(circle at 70px 230px, #fff 4px, transparent 5px),
-    radial-gradient(circle at 160px 260px, #fffbe8 6px, transparent 7px);
+    radial-gradient(circle at 30px 40px, #fff 3px, transparent 4px),
+    radial-gradient(circle at 110px 150px, #fff 2px, transparent 3px),
+    radial-gradient(circle at 190px 70px, #fffbe8 4px, transparent 5px),
+    radial-gradient(circle at 250px 200px, #fff 2px, transparent 3px),
+    radial-gradient(circle at 70px 230px, #fff 3px, transparent 4px),
+    radial-gradient(circle at 160px 260px, #fffbe8 4px, transparent 5px);
   background-size: 280px 290px;
-  opacity: 0.85;
+  opacity: 0.75;
   animation: noel-neige 16s linear infinite;
 }
 @keyframes noel-neige {
@@ -26,7 +27,7 @@ body.noel:has(#home-screen:not([hidden]))::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.noel:has(#home-screen:not([hidden]))::after {
-    animation: none;
+  body.noel:not(.effets-legers):has(#home-screen[data-page='home']:not([hidden]))::after {
+    display: none;
   }
 }

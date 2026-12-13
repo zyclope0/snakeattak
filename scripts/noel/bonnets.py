@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'src/assets/illustrated'
 HOME = ROOT / 'src/assets/home'
 
-DROP = 32
+# La tête du milieu touche le haut de la case : le roi est réduit autour de ses pieds
+# (x 768, y 479), qui restent sur leur ombre, pour loger le bonnet sous le bord.
+SCALE, PIVOT = 0.93, (768, 479)
 # (centre x, bas du bord blanc y, largeur, rotation°) par tête, en pixels de la planche 1024.
 HEADS = {
     'serpents-roi-volant': [(622, 162, 78, 12), (800, 54, 80, -6), (938, 140, 72, 10)],
@@ -34,12 +36,13 @@ def main(hat_path: str) -> None:
     hat = clean_hat(hat_path)
     for name, heads in HEADS.items():
         sheet = Image.open(ART / f'{name}.webp').convert('RGBA')
-        # La tête du milieu touche le haut de la case : on descend le roi pour loger le bonnet.
-        king = sheet.crop((512, 0, 1024, 512 - DROP))
+        king = sheet.crop((512, 0, 1024, 512))
+        king = king.resize((round(512 * SCALE), round(512 * SCALE)), Image.LANCZOS)
         sheet.paste((0, 0, 0, 0), (512, 0, 1024, 512))
-        sheet.alpha_composite(king, (512, DROP))
+        px, py = PIVOT
+        sheet.alpha_composite(king, (round(px - (px - 512) * SCALE), round(py - py * SCALE)))
         for cx, bottom, width, angle in heads:
-            bottom += DROP
+            cx, bottom, width = round(px + (cx - px) * SCALE), round(py - (py - bottom) * SCALE), round(width * SCALE)
             h = hat.resize((width, round(hat.height * width / hat.width)), Image.LANCZOS)
             h = h.rotate(angle, resample=Image.BICUBIC, expand=True)
             assert bottom - h.height >= 0, f'{name} : bonnet coupé en haut'

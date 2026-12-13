@@ -39,8 +39,9 @@ import type { EnemyKind } from './enemies.ts';
 export type ArtFrame = { texture: string; frame: number };
 /**
  * Christmas 2026 on the website only: King Snake wears three Santa hats
- * (`scripts/noel/bonnets.py`). After the holidays, set this to false; the original sheets
- * were never touched.
+ * (`scripts/noel/bonnets.py`). After the holidays, set this to false and remove the `noel`
+ * class in main.ts and the 21-noel.css import in style.css; the original sheets were never
+ * touched.
  */
 const CHRISTMAS = !(typeof __APP_BUILD__ !== 'undefined' && __APP_BUILD__);
 /**
