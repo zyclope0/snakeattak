@@ -1,7 +1,8 @@
 # Documents du projet
 
 Commence par [le plan actuel](PLAN-ACTUEL.md) pour la version réellement publiée,
-les fonctionnalités disponibles, les travaux ouverts et leur ordre. Les
+les fonctionnalités disponibles, les travaux ouverts et leur ordre. Le [backlog](BACKLOG.md)
+détaille chaque tâche ouverte, son responsable et son critère de fin. Les
 procédures ci-dessous servent au travail quotidien. Les bilans et décisions
 datées gardent les preuves et le contexte de chaque lot.
 
