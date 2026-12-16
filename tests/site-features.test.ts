@@ -100,6 +100,13 @@ test('une fois ouvert, chaque page du site mène au test Android, qui mène à G
     const page = pages.find((p) => p.key === 'test' && p.lang === lang)!;
     const html = discoveryPageHtml(page, assets, null, pages);
     assert.ok(html.includes(`href="${links.group}"`) && html.includes(`href="${links.optIn}"`));
+    // The large button leads to the two steps, which come first, and never to the Web game.
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    assert.deepEqual(
+      [...main.matchAll(/<a class="play" href="([^"]+)"/g)].map((found) => found[1]),
+      ['#etapes', links.group, links.optIn],
+    );
+    assert.match(main, /id="etapes"><section class="story"><h2>1\. /);
     assert.ok(html.includes(String(PLAY_TESTERS)) && html.includes(String(PLAY_TEST_DAYS)));
     assert.ok(
       html.includes(

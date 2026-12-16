@@ -21,6 +21,12 @@ d’origine ne changent pas : les copies `-noel` et la bascule `CHRISTMAS` sont 
 retrait après les fêtes, prévu avec la prochaine version ([backlog 2.2](BACKLOG.md#2-prochaine-version-importante-0421--build-69)).
 L’application Android garde le roi couronné.
 
+**Parcours des testeurs Android (16 décembre).** Le grand bouton de la page « Tester » menait au
+jeu Web, et l’inscription se trouvait presque deux écrans plus bas sur téléphone. Il mène
+maintenant aux deux étapes, placées en premier, avec la consigne de se connecter à Google. La
+Console indique ce jour **1 testeur sur 12** et le **build 68 disponible en Alpha depuis le
+12 décembre**. L’inscription complète reste à essayer par une personne extérieure.
+
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.
 
