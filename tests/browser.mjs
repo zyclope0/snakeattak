@@ -111,13 +111,12 @@ await page.locator('#close-unit-guide').click();
 if ((await page.locator('#sound-toggle').getAttribute('aria-pressed')) !== 'true')
   throw Error('Le son devrait être activé au départ');
 await revealControl(page, '#sound-toggle');
+// Le bouton ne change qu’une fois le moteur audio arrêté ou relancé : on attend son état.
 await page.locator('#sound-toggle').click();
-if ((await page.locator('#sound-toggle').getAttribute('aria-pressed')) !== 'false')
-  throw Error('Son non coupé');
+await page.locator('#sound-toggle[aria-pressed="false"]').waitFor({ timeout: 5000 });
 await revealControl(page, '#sound-toggle');
 await page.locator('#sound-toggle').click();
-if ((await page.locator('#sound-toggle').getAttribute('aria-pressed')) !== 'true')
-  throw Error('Activation du son impossible');
+await page.locator('#sound-toggle[aria-pressed="true"]').waitFor({ timeout: 5000 });
 await revealControl(page, '[data-kind="ninja"]');
 await page.locator('[data-kind="ninja"]').click();
 await page.waitForFunction(() => document.getElementById('encounter').dataset.tone === 'place');

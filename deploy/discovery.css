@@ -226,6 +226,10 @@ main,
 .story .play {
   margin-top: 14px;
 }
+/* Steps to take in order: one under the other, never side by side. */
+.story:has(.play) {
+  grid-column: 1 / -1;
+}
 .story p {
   overflow-wrap: anywhere;
 }
