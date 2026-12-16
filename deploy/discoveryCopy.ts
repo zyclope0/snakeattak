@@ -47,7 +47,12 @@ export type DiscoveryPage = {
   heading: string;
   lead: string;
   /** A block may end with one link: to another page of the site, or to Google for the test. */
-  blocks: readonly { heading: string; text: string; link?: { href: string; label: string } }[];
+  blocks: readonly {
+    heading: string;
+    text: string;
+    /** `button`: a step to take, shown as large as the button to play. */
+    link?: { href: string; label: string; button?: true };
+  }[];
   /** A web-only illustration with its own localized description. */
   figure?: {
     asset: 'drawing' | 'firstCamp';
@@ -510,18 +515,18 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       lead: `Avant de sortir sur Google Play, l’application doit être essayée par au moins ${PLAY_TESTERS} familles pendant ${PLAY_TEST_DAYS} jours de suite. C’est gratuit, et ça nous aide beaucoup.`,
       blocks: [
         {
-          heading: 'Qui peut tester ?',
-          text: 'Un adulte avec un compte Google et un téléphone ou une tablette Android. Ton enfant joue sur ton appareil : il n’a pas besoin de compte.',
-        },
-        {
           heading: '1. Rejoins le groupe des testeurs',
-          text: 'Ouvre le groupe sur Google Groups et rejoins-le. Il sert seulement à t’ouvrir le test.',
-          link: { href: test.group, label: 'Rejoindre le groupe (Google Groups)' },
+          text: 'Connecte-toi d’abord à ton compte Google, de préférence dans Chrome. Ouvre ensuite le groupe et rejoins-le : il sert seulement à t’ouvrir le test. Si Google ne te montre pas le groupe, touche «\u00a0Connexion\u00a0» en haut de sa page.',
+          link: { href: test.group, label: 'Rejoindre le groupe (Google Groups)', button: true },
         },
         {
           heading: '2. Rejoins le test sur Google Play',
           text: 'Ensuite, ouvre la page du test et deviens testeur. Installe le jeu depuis le Play Store, avec le même compte Google.',
-          link: { href: test.optIn, label: 'Rejoindre le test (Google Play)' },
+          link: { href: test.optIn, label: 'Rejoindre le test (Google Play)', button: true },
+        },
+        {
+          heading: 'Qui peut tester ?',
+          text: 'Un adulte avec un compte Google et un téléphone ou une tablette Android. Ton enfant joue sur ton appareil : il n’a pas besoin de compte.',
         },
         {
           heading: `Pendant ${PLAY_TEST_DAYS} jours`,
@@ -548,18 +553,18 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       lead: `Before it comes out on Google Play, the app must be tried by at least ${PLAY_TESTERS} families for ${PLAY_TEST_DAYS} days in a row. It is free, and it helps us a lot.`,
       blocks: [
         {
-          heading: 'Who can test?',
-          text: 'An adult with a Google account and an Android phone or tablet. Your child plays on your device: they do not need an account.',
-        },
-        {
           heading: '1. Join the testers’ group',
-          text: 'Open the group on Google Groups and join it. It is only there to let you into the test.',
-          link: { href: test.group, label: 'Join the group (Google Groups)' },
+          text: 'First sign in to your Google account, in Chrome if you can. Then open the group and join it: it is only there to let you into the test. If Google does not show you the group, tap “Sign in” at the top of its page.',
+          link: { href: test.group, label: 'Join the group (Google Groups)', button: true },
         },
         {
           heading: '2. Join the test on Google Play',
           text: 'Then open the test page and become a tester. Install the game from the Play Store, with the same Google account.',
-          link: { href: test.optIn, label: 'Join the test (Google Play)' },
+          link: { href: test.optIn, label: 'Join the test (Google Play)', button: true },
+        },
+        {
+          heading: 'Who can test?',
+          text: 'An adult with a Google account and an Android phone or tablet. Your child plays on your device: they do not need an account.',
         },
         {
           heading: `For ${PLAY_TEST_DAYS} days`,

@@ -223,6 +223,9 @@ main,
 .story a {
   margin-top: 6px;
 }
+.story .play {
+  margin-top: 14px;
+}
 .story p {
   overflow-wrap: anywhere;
 }
