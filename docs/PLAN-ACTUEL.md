@@ -20,11 +20,12 @@ d’origine ne changent pas ; les copies `-noel` sont décrites dans
 [leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md).
 L’application Android garde le roi couronné.
 
-**Noël selon la date (17 décembre, dans le code, pas encore en ligne).** Le thème s’affiche du
+**Noël selon la date (17 décembre).** Le thème s’affiche du
 1er décembre au 6 janvier inclus, d’après l’horloge de l’appareil, puis s’éteint seul
 ([règle](../src/ui/christmas.ts)). Les trois images `-noel` ne sont plus dans le paquet Android.
-Recettes : `tests/christmas.test.ts` et `npm run test:mission-journey`. Une publication avant le
-6 janvier est nécessaire pour que le site en ligne s’éteigne seul cette année.
+Recettes : `tests/christmas.test.ts` et `npm run test:mission-journey`. Le parent a
+accordé la publication du 17 décembre, avec la phrase de la politique de confidentialité sur les
+publicités Facebook et Instagram ; le [SHA en production](https://snakeattacktd.com/build-info.json) fait foi.
 
 **Parcours des testeurs Android (16 décembre).** Le grand bouton de la page « Tester » menait au
 jeu Web, et l’inscription se trouvait presque deux écrans plus bas sur téléphone. Il mène
