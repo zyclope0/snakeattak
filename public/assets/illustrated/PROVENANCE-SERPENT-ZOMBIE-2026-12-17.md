@@ -16,5 +16,23 @@ au fil noir. Ils reprennent les carrés rouges et les zigzags noirs du dessin du
 
 Le soigneur relevé reprend la case 0 de la planche 1.
 
-Le Serpent zombie lui-même a pour l’instant l’image provisoire du serpent relevé. Sa figurine
-dessinée d’après le dessin du fils attend l’accord du parent sur la dépense.
+## Le Serpent zombie
+
+Fichiers : `src/assets/illustrated/serpent-zombie.webp` et `serpent-zombie-attack.webp`, le
+serpent dans la première case, les trois autres vides. Le parent a accordé le 17 décembre
+l’envoi du dessin du fils à Magnific et une dépense de 460 crédits au plus.
+
+Compte Magnific Premium, projet Personal, modèle Nano Banana Pro (75 crédits l’image),
+détourage à 3 crédits. Références : la photo du dessin du fils et une image de deux serpents
+du jeu (le cobra royal et le serpent relevé), pour le style.
+
+- Repos : deux variantes ; retenue [celle aux deux gros yeux sur la tête](https://www.magnific.com/app/creation/6AlcAZJiJO),
+  plus proche du dessin. L’autre : [variante à un œil](https://www.magnific.com/app/creation/gOH6O7CSXO).
+- Attaque : deux variantes depuis le repos retenu ; retenue
+  [celle qui avance la tête, l’œil fâché](https://www.magnific.com/app/creation/vQMKQTKa47).
+  L’autre : [variante](https://www.magnific.com/app/creation/dtGCtZWXSL).
+- Détourages : [repos](https://www.magnific.com/app/creation/rgfOgvqxtc) et
+  [attaque](https://www.magnific.com/app/creation/VX3mBKmMMU).
+
+Total : 306 crédits. Le script `scripts/assemble-zombie-snake.py` place les deux images dans
+leur planche avec le même cadrage.

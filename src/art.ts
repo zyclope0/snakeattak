@@ -21,6 +21,8 @@ import strongholdsUrl from './assets/illustrated/strongholds.webp';
 import tacticsUrl from './assets/illustrated/miels-parapluie.webp';
 import dinosaursUrl from './assets/illustrated/allies-dinosaurs.webp';
 import dinosaursAttackUrl from './assets/illustrated/allies-dinosaurs-attack.webp';
+import zombieUrl from './assets/illustrated/serpent-zombie.webp';
+import zombieAttackUrl from './assets/illustrated/serpent-zombie-attack.webp';
 import zombies1Url from './assets/illustrated/serpents-zombies-1.webp';
 import zombies1AttackUrl from './assets/illustrated/serpents-zombies-1-attack.webp';
 import zombies2Url from './assets/illustrated/serpents-zombies-2.webp';
@@ -143,6 +145,14 @@ export const ART_SHEETS = [
   },
   // The allies that got up as snakes (tenth revision): made from the sheets above by
   // `scripts/assemble-zombies.py`.
+  // The zombie snake of the child, drawn on 17 December 2026; the three other cells are empty.
+  {
+    key: 'serpent-zombie',
+    url: zombieUrl,
+    frameWidth: 512,
+    frameHeight: 512,
+    attackUrl: zombieAttackUrl,
+  },
   {
     key: 'serpents-zombies-1',
     url: zombies1Url,
@@ -251,7 +261,7 @@ export const ENEMY_ART: Record<EnemyKind, ArtFrame> = {
   rare: frame('serpents-nouveaux', 1),
   shadow: frame('serpents-nouveaux', 2),
   grasshopper: frame('serpents-nouveaux', 3),
-  zombie: frame('serpents-zombies-1', 0),
+  zombie: frame('serpent-zombie', 0),
 };
 /** An ally that got up as a snake: the zombie figure of its trade (`ZOMBIE_OF`). */
 export const RISEN_ART: Partial<Record<EnemyKind, ArtFrame>> = {

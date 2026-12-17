@@ -56,6 +56,6 @@ devient pas plus dur après le premier roi : c’est le lot des niveaux de diffi
 
 ## Reste à faire
 
-- La figurine du Serpent zombie d’après le dessin du fils (dépense Magnific à accorder).
+- La figurine dessinée est faite (306 crédits) ; reste à la faire reconnaître par le fils.
 - Faire jouer le fils : il doit reconnaître son serpent.
 - Le bloc de la page « Nouveautés », relu avant la publication.

@@ -58,7 +58,7 @@ Play identifient chacune le commit et le canal auxquels leur recette s’appliqu
 **Serpent zombie (17 décembre, branche `feat/serpent-zombie`).** Révision 10 et sans-fin v5 :
 un allié mordu par le serpent zombie peut se relever en serpent de sa classe. Règle validée par
 le parent, mesurée sur le vrai moteur, neuf serpents adaptés sans dépense
-([bilan](BILAN-REVISION-10.md)). Restent la figurine du serpent zombie, la séance du fils, la
+([bilan](BILAN-REVISION-10.md)). Figurine dessinée le 17 décembre (306 crédits). Restent la séance du fils, la
 fusion et la publication, chacune avec l’accord du parent.
 
 **Règle de livraison (13 décembre).** Le site et l’application ne sont publiés que pour une
