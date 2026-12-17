@@ -10,6 +10,7 @@ import {
   defenseRole,
   reliefTeams,
 } from '../defenders.ts';
+import { cureBite } from './zombie.ts';
 import { healAmount, attackDamage } from '../unitRules.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
@@ -118,6 +119,7 @@ function tendWounded(game: Game, healer: Entity, dt: number) {
   if (game.tuning.tacticalRulesEnabled && (!healer.medical || !consumeBandage(healer.medical)))
     return;
   injured.hp = Math.min(injured.maxHp, injured.hp + healAmount(healer.kind as Kind));
+  cureBite(injured);
   healer.cool = d.rate;
   healer.state = 'heal';
   addEffect(game, healer, injured, 'heal');

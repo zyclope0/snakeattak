@@ -16,6 +16,7 @@ import { addEffect } from './state.ts';
 import { landAt } from './landing.ts';
 import { ninjaTeleport } from '../balanceRevision.ts';
 import { standable } from './field.ts';
+import { markBite } from './zombie.ts';
 import { CRYSTAL_X } from '../boardLandmarks.ts';
 import type { Game } from '../game.ts';
 
@@ -105,6 +106,7 @@ export function damageAlly(
   damage: number,
   projectile: boolean,
 ) {
+  markBite(source, target);
   const guard = projectile ? coveringShield(game.units, target, game.hypot) : undefined;
   target.hp -=
     incomingDamage(

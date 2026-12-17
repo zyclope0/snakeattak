@@ -56,6 +56,8 @@ import { tickBosses } from './engine/court.ts';
 import { updateAllies, separateAllies } from './engine/allies.ts';
 import { updateConfusion, updateEnemies } from './engine/enemyTurn.ts';
 import { collectFallen, resolveWave } from './engine/outcome.ts';
+import { raiseZombies, tendZombies } from './engine/zombie.ts';
+import type { Rising } from './engine/zombie.ts';
 import * as TEXT from './texts/fr/battle.ts';
 import { fill } from './texts/fill.ts';
 export type { Entity, Egg, Effect } from './engine/state.ts';
@@ -169,6 +171,14 @@ export class Game {
   /** How many eggs the current wave has received for lasting; the board announces each one. */
   get lateEggsLaid(): number {
     return this.#lateEggsLaid;
+  }
+  /** Bitten allies about to get up as snakes. Private: older games' fingerprints never see it. */
+  #rising: Rising[] = [];
+  get rising(): Rising[] {
+    return this.#rising;
+  }
+  set rising(bodies: Rising[]) {
+    this.#rising = bodies;
   }
   /** Stage of a voyage this game plays; null for every other game. Never saved in a camp. */
   readonly #stage: StageRules | null;
@@ -624,6 +634,8 @@ export class Game {
     };
     updateEnemies(this, dt, stats);
     collectFallen(this);
+    raiseZombies(this, dt);
+    tendZombies(this, dt);
     separateAllies(this, dt);
     resolveWave(this, dt, stats);
   }

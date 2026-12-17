@@ -41,6 +41,7 @@ export type EndlessRules = Readonly<
       | (LaterRoundRules & { version: 2; balance: 7 })
       | (LaterRoundRules & { version: 3; balance: 8 })
       | (LaterRoundRules & { version: 4; balance: 9 })
+      | (LaterRoundRules & { version: 5; balance: 10 })
     )
 >;
 
@@ -74,17 +75,20 @@ const VERSION_2 = Object.freeze({
 const VERSION_3 = Object.freeze({ ...VERSION_2, version: 3, balance: 8 } as const);
 /** Version 4 keeps them too, with the walk of the allies of the ninth revision. */
 const VERSION_4 = Object.freeze({ ...VERSION_3, version: 4, balance: 9 } as const);
+/** Version 5 adds the zombie snake of the tenth revision. */
+const VERSION_5 = Object.freeze({ ...VERSION_4, version: 5, balance: 10 } as const);
 export const ENDLESS_RULES: Readonly<Record<EndlessRules['version'], EndlessRules>> = {
   1: VERSION_1,
   2: VERSION_2,
   3: VERSION_3,
   4: VERSION_4,
+  5: VERSION_5,
 };
 
 /**
  * The rules a new endless adventure is played by. A game keeps the version it began with.
  */
-export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 4;
+export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 5;
 /** True for a version of the endless adventure this game knows. */
 export const isEndlessVersion = (value: unknown): value is EndlessRules['version'] =>
   typeof value === 'number' && Object.hasOwn(ENDLESS_RULES, value);
@@ -120,7 +124,9 @@ export function readEndlessRules(raw: unknown): EndlessRules | null {
       ? ({ version: 2, balance: VERSION_2.balance } as const)
       : raw.version === 3
         ? ({ version: 3, balance: VERSION_3.balance } as const)
-        : ({ version: 4, balance: VERSION_4.balance } as const);
+        : raw.version === 4
+          ? ({ version: 4, balance: VERSION_4.balance } as const)
+          : ({ version: 5, balance: VERSION_5.balance } as const);
   return Object.freeze({
     ...identity,
     ...steps,

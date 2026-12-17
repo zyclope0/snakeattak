@@ -42,6 +42,11 @@ export type Entity = Point & {
   shell?: true;
   /** A ring of the hidden boss's body (`bossChain.ts`). Absent on every other fighter. */
   chainRing?: true;
+  /** An ally marked by a zombie snake until it is bandaged or the wave ends. */
+  bitten?: true;
+  /** A snake that was an ally (tenth revision), and its seconds to the next bandage. */
+  risen?: true;
+  healCool?: number;
   medical?: MedicalState;
   court?: CourtState;
   courtReleased?: boolean;

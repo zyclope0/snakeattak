@@ -13,10 +13,11 @@ import * as TEXT from './texts/fr/battle.ts';
  *   7  the spinosaurus, a new ally of the great adventure (19 November 2026)
  *   8  the seventh revision with fixed distance arithmetic for new departures
  *   9  the allies walk straight and help at the bridges (fourth path rules, 8 December 2026)
+ *  10  the zombie snake: an ally it has bitten may get up as a snake (17 December 2026)
  */
-export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 export type BalanceRevision = (typeof BALANCE_REVISIONS)[number];
-export const CURRENT_BALANCE_REVISION: BalanceRevision = 9;
+export const CURRENT_BALANCE_REVISION: BalanceRevision = 10;
 export const isBalanceRevision = (value: unknown): value is BalanceRevision =>
   (BALANCE_REVISIONS as readonly unknown[]).includes(value);
 /** From the third on, a revision exists in the great adventure only: no expedition has it. */
@@ -128,3 +129,29 @@ export const SPINOSAURUS: SpinosaurusRule = Object.freeze({
 });
 export const spinosaurusRule = (revision: BalanceRevision): SpinosaurusRule | null =>
   revision >= 7 ? SPINOSAURUS : null;
+
+/**
+ * The zombie snake of the tenth revision (idea of the child, rule and values agreed with the
+ * parent on 17 December 2026 after 1 800 simulated games): an ally it has bitten and that falls
+ * in the same wave gets up as a snake with this `chance`, `riseIn` seconds later, never within
+ * `crystalGap` of the crystal. A healer that has turned gives `heal` life to a snake within
+ * `healRange` every `healEvery` seconds.
+ */
+export type ZombieRule = Readonly<{
+  chance: number;
+  riseIn: number;
+  crystalGap: number;
+  heal: number;
+  healEvery: number;
+  healRange: number;
+}>;
+const ZOMBIE: ZombieRule = Object.freeze({
+  chance: 0.5,
+  riseIn: 2.5,
+  crystalGap: 60,
+  heal: 20,
+  healEvery: 3,
+  healRange: 110,
+});
+export const zombieRule = (revision: BalanceRevision): ZombieRule | null =>
+  revision >= 10 ? ZOMBIE : null;

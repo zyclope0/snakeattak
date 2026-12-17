@@ -162,10 +162,22 @@ export const enemies = {
     tint: 0x9ccf6a,
     scale: 1,
   },
+  // The newcomer of the tenth balance revision (idea of the child): an ally it has bitten may
+  // get up as a snake (`engine/zombie.ts`).
+  zombie: {
+    name: TEXT.serpentZombie,
+    hp: 1.5,
+    speed: 0.75,
+    damage: 1.5,
+    range: 44,
+    armor: 0,
+    tint: 0xa9c58a,
+    scale: 1.05,
+  },
 } as const;
 export type EnemyKind = keyof typeof enemies;
 
-/** The plate stays broken once health crosses half; enemies never receive healing. */
+/** The plate stays broken once health crosses half; no healer ever mends a clockwork snake. */
 export function enemyArmor(enemy: { variant: EnemyKind; hp: number; maxHp: number }): number {
   return enemy.variant === 'clockwork' && enemy.hp <= enemy.maxHp * 0.5
     ? 0.06

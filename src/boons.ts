@@ -37,7 +37,7 @@ const VERSION_1 = Object.freeze({
 });
 export type BoonRules = typeof VERSION_1;
 /**
- * The gift tables, by version of the endless adventure. Versions 2 to 4 keep the table of
+ * The gift tables, by version of the endless adventure. Versions 2 to 5 keep the table of
  * version 1.
  */
 export const BOON_RULES: Readonly<Record<EndlessRules['version'], BoonRules>> = Object.freeze({
@@ -45,6 +45,7 @@ export const BOON_RULES: Readonly<Record<EndlessRules['version'], BoonRules>> = 
   2: VERSION_1,
   3: VERSION_1,
   4: VERSION_1,
+  5: VERSION_1,
 });
 /** The places and the top level of version 1: what the tests and the measures name. */
 export const BOON_PLACES = VERSION_1.places;

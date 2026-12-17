@@ -85,6 +85,20 @@ export const NEWCOMERS = Object.freeze({
   /** One grasshopper snake per wave from this wave on, from the sixth revision. */
   grasshopper: { place: 9, fromWave: 7, revision: 6 },
 });
+/**
+ * The places of the zombie snake, wave by wave, from the tenth revision: one from wave 5, two
+ * from wave 8, three from wave 10. It takes a plain snake or, in waves 10 and 11, a spring one.
+ */
+export const ZOMBIE_PLACES: Readonly<Record<number, readonly number[]>> = Object.freeze({
+  5: [5],
+  6: [5],
+  7: [5],
+  8: [11, 5],
+  9: [15, 8],
+  10: [15, 14, 1],
+  11: [16, 15, 1],
+  12: [19, 15, 14],
+});
 const isPlain = (kind: EnemyKind) => kind === 'normal' || kind === 'runner' || kind === 'armored';
 function newcomer(wave: number, index: number, revision: BalanceRevision): EnemyKind | null {
   const { ninja, fang, rare, grasshopper } = NEWCOMERS;
@@ -101,6 +115,7 @@ function newcomer(wave: number, index: number, revision: BalanceRevision): Enemy
 }
 /** The snake of one place of a wave; before the fourth revision, exactly `historicVariant`. */
 export function variantFor(wave: number, index: number, revision: BalanceRevision = 1): EnemyKind {
+  if (revision >= 10 && ZOMBIE_PLACES[wave]?.includes(index)) return 'zombie';
   const base = historicVariant(wave, index);
   return revision >= 4 && isPlain(base) ? (newcomer(wave, index, revision) ?? base) : base;
 }

@@ -231,6 +231,7 @@ export const ENEMY_ART: Record<EnemyKind, ArtFrame> = {
   rare: frame('serpents-nouveaux', 1),
   shadow: frame('serpents-nouveaux', 2),
   grasshopper: frame('serpents-nouveaux', 3),
+  zombie: frame('enemies-organic', 0),
 };
 export const KING_ART = frame('serpents-roi-volant', 1);
 export const EGG_ART = frame('enemies-mechanical', 3);
