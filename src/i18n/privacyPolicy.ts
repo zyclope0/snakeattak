@@ -9,7 +9,8 @@ import type { Language } from './language.ts';
  * The words are legal commitments, taken as they were published on 14 November 2026
  * (tests/fixtures/confidentialite-publiee-2026-11-14.html, which a test compares them to),
  * with the website section approved that day and the optional Web support section
- * approved in both languages on 16 November 2026.
+ * approved in both languages on 16 November 2026. The sentences about our ads on Facebook and
+ * Instagram, in the website section, were approved in both languages on 17 December 2026.
  * They are not rewritten, shortened or translated here: a change is a decision of the
  * publisher, made in both languages, with a new date. The policy speaks to parents and
  * says « vous »; the rest of the game says « tu ».
@@ -67,7 +68,7 @@ export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
       ' · Éditeur ',
       { b: 'zyclope' },
     ],
-    updated: 'Mise à jour : 23 novembre 2026',
+    updated: 'Mise à jour : 17 décembre 2026',
     publicLink: `Lire cette politique sur ${SITE_HOST}`,
     sections: [
       {
@@ -117,7 +118,7 @@ export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
         heading: WEBSITE_HEADING.fr,
         paragraphs: [
           [
-            `Le site ${SITE_HOST} est hébergé par Infomaniak, en Suisse. Comme tout serveur Web, l’hébergeur enregistre dans des journaux techniques l’adresse IP, la date, la page demandée et le navigateur des visiteurs, pour faire fonctionner et protéger le service. Ces journaux sont conservés quelques jours par l’hébergeur. zyclope ne les utilise pas pour suivre les visiteurs et ne dépose aucun cookie. Lorsque l’encart publicitaire s’affiche, Google en dépose un : voir « Publicité sur le site Web ».`,
+            `Le site ${SITE_HOST} est hébergé par Infomaniak, en Suisse. Comme tout serveur Web, l’hébergeur enregistre dans des journaux techniques l’adresse IP, la date, la page demandée et le navigateur des visiteurs, pour faire fonctionner et protéger le service. Ces journaux sont conservés quelques jours par l’hébergeur. Si vous arrivez par l’une de nos publicités sur Facebook ou Instagram, l’adresse de la page indique de quelle publicité il s’agit, et Meta peut y ajouter un identifiant de clic. L’hébergeur enregistre cette adresse complète dans les mêmes journaux. zyclope s’en sert uniquement pour compter les visites par publicité et n’utilise pas l’identifiant de clic. zyclope ne les utilise pas pour suivre les visiteurs et ne dépose aucun cookie. Lorsque l’encart publicitaire s’affiche, Google en dépose un : voir « Publicité sur le site Web ».`,
           ],
         ],
       },
@@ -191,7 +192,7 @@ export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
       ' · Publisher ',
       { b: 'zyclope' },
     ],
-    updated: 'Last updated: November 23, 2026',
+    updated: 'Last updated: December 17, 2026',
     publicLink: `Read this policy on ${SITE_HOST}`,
     sections: [
       {
@@ -238,7 +239,7 @@ export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
         heading: WEBSITE_HEADING.en,
         paragraphs: [
           [
-            `The ${SITE_HOST} website is hosted by Infomaniak, in Switzerland. Like any web server, the host records visitors’ IP address, date, requested page, and browser in technical logs, to run and protect the service. The host keeps these logs for a few days. zyclope does not use them to track visitors and sets no cookies. When the ad box is shown, Google sets one: see “Advertising on the website”.`,
+            `The ${SITE_HOST} website is hosted by Infomaniak, in Switzerland. Like any web server, the host records visitors’ IP address, date, requested page, and browser in technical logs, to run and protect the service. The host keeps these logs for a few days. If you arrive from one of our ads on Facebook or Instagram, the page address shows which ad it was, and Meta may add a click identifier to it. The host records this full address in the same logs. zyclope uses it only to count visits per ad and does not use the click identifier. zyclope does not use them to track visitors and sets no cookies. When the ad box is shown, Google sets one: see “Advertising on the website”.`,
           ],
         ],
       },

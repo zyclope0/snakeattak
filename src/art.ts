@@ -34,16 +34,10 @@ import kingFlyerAttackUrl from './assets/illustrated/serpents-roi-volant-attack.
 import kingFlyerChristmasUrl from './assets/illustrated/serpents-roi-volant-noel.webp';
 import kingFlyerChristmasAttackUrl from './assets/illustrated/serpents-roi-volant-attack-noel.webp';
 import threeBridgesPropsUrl from './assets/illustrated/props-three-bridges.webp';
+import { CHRISTMAS } from './ui/christmas.ts';
 import type { Kind } from './data.ts';
 import type { EnemyKind } from './enemies.ts';
 export type ArtFrame = { texture: string; frame: number };
-/**
- * Christmas 2026 on the website only: King Snake wears three Santa hats
- * (`scripts/noel/bonnets.py`). After the holidays, set this to false and remove the `noel`
- * class in main.ts and the 21-noel.css import in style.css; the original sheets were never
- * touched.
- */
-const CHRISTMAS = !(typeof __APP_BUILD__ !== 'undefined' && __APP_BUILD__);
 /**
  * `attackUrl` is optional: a second sheet with the same cells and the same geometry,
  * shown for an instant when a fighter strikes. A sheet without it keeps its idle image.

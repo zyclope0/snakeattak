@@ -106,12 +106,12 @@ test('the section about the website says what the publisher approved, in both la
     )!;
   assert.deepEqual(section('fr').paragraphs, [
     [
-      'Le site snakeattacktd.com est hébergé par Infomaniak, en Suisse. Comme tout serveur Web, l’hébergeur enregistre dans des journaux techniques l’adresse IP, la date, la page demandée et le navigateur des visiteurs, pour faire fonctionner et protéger le service. Ces journaux sont conservés quelques jours par l’hébergeur. zyclope ne les utilise pas pour suivre les visiteurs et ne dépose aucun cookie. Lorsque l’encart publicitaire s’affiche, Google en dépose un : voir « Publicité sur le site Web ».',
+      'Le site snakeattacktd.com est hébergé par Infomaniak, en Suisse. Comme tout serveur Web, l’hébergeur enregistre dans des journaux techniques l’adresse IP, la date, la page demandée et le navigateur des visiteurs, pour faire fonctionner et protéger le service. Ces journaux sont conservés quelques jours par l’hébergeur. Si vous arrivez par l’une de nos publicités sur Facebook ou Instagram, l’adresse de la page indique de quelle publicité il s’agit, et Meta peut y ajouter un identifiant de clic. L’hébergeur enregistre cette adresse complète dans les mêmes journaux. zyclope s’en sert uniquement pour compter les visites par publicité et n’utilise pas l’identifiant de clic. zyclope ne les utilise pas pour suivre les visiteurs et ne dépose aucun cookie. Lorsque l’encart publicitaire s’affiche, Google en dépose un : voir « Publicité sur le site Web ».',
     ],
   ]);
   assert.deepEqual(section('en').paragraphs, [
     [
-      'The snakeattacktd.com website is hosted by Infomaniak, in Switzerland. Like any web server, the host records visitors’ IP address, date, requested page, and browser in technical logs, to run and protect the service. The host keeps these logs for a few days. zyclope does not use them to track visitors and sets no cookies. When the ad box is shown, Google sets one: see “Advertising on the website”.',
+      'The snakeattacktd.com website is hosted by Infomaniak, in Switzerland. Like any web server, the host records visitors’ IP address, date, requested page, and browser in technical logs, to run and protect the service. The host keeps these logs for a few days. If you arrive from one of our ads on Facebook or Instagram, the page address shows which ad it was, and Meta may add a click identifier to it. The host records this full address in the same logs. zyclope uses it only to count visits per ad and does not use the click identifier. zyclope does not use them to track visitors and sets no cookies. When the ad box is shown, Google sets one: see “Advertising on the website”.',
     ],
   ]);
   // Hosting comes after Google Play, then advertising; optional Web support precedes the
@@ -168,8 +168,8 @@ test('the public page stands alone: no script, no outside resource, its own addr
 });
 
 test('each language tells when its words last changed and where the public page is', () => {
-  assert.equal(PRIVACY_POLICY.fr.updated, 'Mise à jour : 23 novembre 2026');
-  assert.equal(PRIVACY_POLICY.en.updated, 'Last updated: November 23, 2026');
+  assert.equal(PRIVACY_POLICY.fr.updated, 'Mise à jour : 17 décembre 2026');
+  assert.equal(PRIVACY_POLICY.en.updated, 'Last updated: December 17, 2026');
   assert.equal(PRIVACY_POLICY.fr.publicLink, `Lire cette politique sur ${SITE_HOST}`);
   assert.equal(PRIVACY_POLICY.en.publicLink, `Read this policy on ${SITE_HOST}`);
   const page = privacyPageHtml();

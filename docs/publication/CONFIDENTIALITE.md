@@ -25,7 +25,7 @@ Résumé pour s'y retrouver ; le texte qui fait foi est celui de la page.
 - Google Play gère le téléchargement, les mises à jour et un contrôle de provenance de
   l'installation.
 - Le test Android passe par un groupe Google : l'éditeur voit l'adresse e-mail des membres.
-- Le site Web (hébergeur, encart publicitaire sur grand écran, soutien facultatif) a ses
+- Le site Web (hébergeur, arrivée par nos publicités Facebook ou Instagram, encart publicitaire sur grand écran, soutien facultatif) a ses
   propres paragraphes.
 
 ## À garder cohérent avant d'envoyer la fiche

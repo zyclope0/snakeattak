@@ -3,11 +3,11 @@ import { loadGameFonts } from './render/fonts.ts';
 // With the page itself, never fetched later: what is shown when the game cannot start must
 // not depend on a file that may not come either.
 import { showStartFailure } from './ui/failure/rescue.ts';
+import { CHRISTMAS } from './ui/christmas.ts';
 import './style.css';
 import * as TEXT from './texts/fr/boot.ts';
 
-// Christmas 2026 on the website: snow on the home screen (styles/21-noel.css). Remove after the holidays.
-if (!__APP_BUILD__) document.body.classList.add('noel');
+if (CHRISTMAS) document.body.classList.add('noel');
 const loading = document.createElement('div');
 loading.className = 'boot-loading';
 loading.setAttribute('role', 'status');
