@@ -26,7 +26,10 @@ const debutWave = (variant: EnemyKind) =>
 export function newSnakeBanner(game: Game, variant: EnemyKind) {
   if (game.mission || variant === 'normal' || debutWave(variant) !== game.snakeWave) return null;
   return {
-    title: fill(TEXT.nouveauSerpentN, enemies[variant].name),
+    title:
+      variant === 'zombie'
+        ? TEXT.ilYAUnNouveauSerpentZombie
+        : fill(TEXT.nouveauSerpentN, enemies[variant].name),
     subtitle: abilityOf(variant, game.balanceRevision),
   };
 }

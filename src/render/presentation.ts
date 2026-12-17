@@ -462,7 +462,7 @@ export class Presentation {
     if (e.x >= DEN_EDGE) this.sparks.push({ kind: 'egg', x: e.x, y: e.y });
     if (e.variant === 'rare') this.rares.add(e.id);
     // A snake met for the first time is named once, when its turn comes.
-    const banner = this.game && !e.boss ? newSnakeBanner(this.game, e.variant) : null;
+    const banner = this.game && !e.boss && !e.risen ? newSnakeBanner(this.game, e.variant) : null;
     if (banner && !this.debuted.has(e.variant)) {
       this.debuted.add(e.variant);
       this.waiting.push({

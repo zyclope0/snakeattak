@@ -89,6 +89,12 @@ export const THREAT_DETAILS: Record<ThreatKind, ThreatDetail> = {
     symbol: 'leap',
     priority: 64,
   },
+  zombie: {
+    name: enemies.zombie.name,
+    ability: TEXT.ilTransformeLesAlliesMordus,
+    symbol: 'zombie',
+    priority: 72,
+  },
   fang: {
     name: enemies.fang.name,
     ability: TEXT.sesGrandsCrocsFontTresMal,

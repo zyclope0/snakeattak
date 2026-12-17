@@ -33,7 +33,7 @@ const STURDY_HP_FACTOR = 1.6;
 const HATCHLING_HP_FACTOR = 0.75;
 const HATCHLING_SPACING = 12;
 
-function spawnSnake(
+export function spawnSnake(
   game: Game,
   x: number,
   y: number,

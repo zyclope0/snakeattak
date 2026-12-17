@@ -8,6 +8,7 @@ import { DOUBLE_CROWN_SLOTS, EXPEDITION_STAGE_VERSION } from '../voyageRules.ts'
 import { addEffect } from './state.ts';
 import { normalizeCamp } from './camp.ts';
 import { climbOut } from './swim.ts';
+import { cureBite, fallBitten } from './zombie.ts';
 import type { WaveNumbers } from './enemyTurn.ts';
 import type { Game } from '../game.ts';
 import * as TEXT from '../texts/fr/battle.ts';
@@ -27,6 +28,7 @@ export function collectFallen(game: Game) {
       game.kills++;
       addEffect(game, e, e, 'gold');
     }
+  for (const u of game.units) if (u.hp <= 0) fallBitten(game, u);
   game.units = game.units.filter((u) => u.hp > 0);
   game.enemies = game.enemies.filter((e) => e.hp > 0);
 }
@@ -39,22 +41,25 @@ export function resolveWave(game: Game, dt: number, stats: WaveNumbers) {
 }
 function loseCamp(game: Game) {
   game.status = 'lost';
+  game.rising = [];
   for (const e of game.enemies) cancelBossShot(e.bossState);
   game.feast = null;
   game.encouragementRemaining = 0;
   game.message = TEXT.leCampEstTombeUneAutreStrategie;
 }
-/** Every snake of the wave has entered and fallen, and no egg is left to hatch. */
+/** Every snake of the wave has entered and fallen; no egg is left to hatch, no ally to rise. */
 function waveCleared(game: Game): boolean {
   return (
     game.status === 'fighting' &&
     game.remaining === 0 &&
     game.enemies.length === 0 &&
-    game.eggs.length === 0
+    game.eggs.length === 0 &&
+    game.rising.length === 0
   );
 }
 function closeWave(game: Game, reward: number) {
   climbOut(game);
+  game.units.forEach(cureBite);
   game.feast = null;
   game.encouragementRemaining = 0;
   if (!game.mission && game.wave % WAVES_PER_CHAPTER === 0) {

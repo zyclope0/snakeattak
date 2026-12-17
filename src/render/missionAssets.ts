@@ -9,6 +9,8 @@ import {
   ART_SHEETS,
   ATTACK_SHEETS,
   ENEMY_ART,
+  enemyArt,
+  RISEN_ART,
   GROUND_ART,
   SCENERY_ART,
   KING_ART,
@@ -45,15 +47,18 @@ function fightingTextures(game: Game): Set<string> {
   const textures = new Set<string>();
   for (const unit of game.units) textures.add(ALLY_ART[unit.kind as Kind].texture);
   for (const enemy of game.enemies)
-    textures.add(enemy.boss ? KING_ART.texture : ENEMY_ART[enemy.variant].texture);
+    textures.add(enemy.boss ? KING_ART.texture : enemyArt(enemy).texture);
   if (!game.foretold) return textures;
   const local = Math.max(
     1,
     Math.min(game.totalWaves, game.wave + (game.status === 'preparing' ? 1 : 0)),
   );
   // The den signs use this same projection, including flyers and the king's court.
-  for (const { kind } of waveThreats(game, local).entries)
+  for (const { kind } of waveThreats(game, local).entries) {
     textures.add(kind === 'king' ? KING_ART.texture : ENEMY_ART[kind].texture);
+    // Any ally it bites may get up as a snake in the middle of the wave.
+    if (kind === 'zombie') for (const art of Object.values(RISEN_ART)) textures.add(art.texture);
+  }
   return textures;
 }
 const IMAGE_MISSING = TEXT.uneImageNAPasPuArriverReessaie;

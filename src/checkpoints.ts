@@ -97,10 +97,11 @@ const CLASSIC_VERSION: Readonly<Record<ClassicRevision, number>> = {
   7: 14,
   8: 17,
   9: 19,
+  10: 21,
 };
 /** The endless adventure, whatever revision its rules name. */
 const ENDLESS_VERSION = 15;
-const LATEST_VERSION = VERSION_BY_PATHS[4];
+const LATEST_VERSION = CLASSIC_VERSION[10];
 /** The revision a version 10 or later was written for; null for an older version. */
 const classicRevisionOf = (version: number): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_VERSION).find(([, written]) => written === version);

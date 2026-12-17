@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
-import { CURRENT_BALANCE_REVISION } from '../src/balanceRevision.ts';
 import { decodeCheckpoint, encodeCheckpoint } from '../src/checkpoints.ts';
 import { waveStats } from '../src/data.ts';
 import { enemies } from '../src/enemies.ts';
@@ -422,7 +421,7 @@ test('version 2 : la prévision du camp montre les serpents de la vague jouée',
   const game = endless2();
   clearWave(game, TOTAL_WAVES);
   game.skipReward();
-  const plainGame = new Game(7, undefined, undefined, CURRENT_BALANCE_REVISION);
+  const plainGame = new Game(7, undefined, undefined, RULES_2.balance);
   const fifth = waveThreats(plainGame, 5);
   const shown = waveThreats(game, 1);
   assert.equal(shown.local, 1, 'the wave of the round');
