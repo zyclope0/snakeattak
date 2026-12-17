@@ -34,19 +34,12 @@ const HOME_IMAGE_BUDGET = 512_000;
  */
 const CLEARING = [
   { image: 'clairiere-decor', owner: '#home-screen', pseudo: '::before', fit: 'cover' },
-  // Christmas 2026 on the website: 21-noel.css serves King Snake in hats (remove after the holidays).
-  {
-    image: 'clairiere-antre',
-    owner: '#home-classic',
-    pseudo: '::before',
-    fit: 'contain',
-    file: 'src/assets/home/clairiere-antre-noel.webp',
-  },
+  { image: 'clairiere-antre', owner: '#home-classic', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-pont', owner: '#home-voyage', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-chateau', owner: '#home-expeditions', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-logo-fr', owner: '.home-intro h1', fit: 'contain' },
   { image: 'clairiere-bouton', owner: '#home-primary', fit: '100% 100%' },
-].map((part) => ({ file: `src/assets/home/${part.image}.webp`, ...part }));
+].map((part) => ({ ...part, file: `src/assets/home/${part.image}.webp` }));
 /** No image of the first screen is drawn smaller than this, in CSS pixels, on any screen. */
 const SMALLEST_PICTURE = 48;
 /** Nothing of the board, and no original in full size, is fetched before a game starts. */
@@ -112,6 +105,8 @@ try {
         isMobile: touch,
       });
       page.on('pageerror', (e) => errors.push(e.message));
+      // The home of every day, whatever the day of the recipe: Christmas is checked below.
+      await page.clock.setFixedTime(new Date(2027, 0, 7, 12));
       // Every image the home asks for, from its first byte: a page of its own has an empty
       // cache, so each one is a real download.
       const answers = [];
@@ -393,6 +388,43 @@ try {
       await page.close();
     }
   }
+  // Christmas on the website: the hats and the snow arrive and leave with the date
+  // (src/ui/christmas.ts), without a new publication.
+  if (!baseline)
+    for (const [day, expected] of [
+      [new Date(2027, 10, 30, 12), false],
+      [new Date(2027, 11, 1, 12), true],
+      [new Date(2028, 0, 6, 12), true],
+      [new Date(2028, 0, 7, 12), false],
+    ]) {
+      const page = await browser.newPage({ viewport: { width: 780, height: 360 } });
+      page.on('pageerror', (e) => errors.push(e.message));
+      const pictures = [];
+      page.on('response', (answer) => pictures.push(answer.url()));
+      await page.clock.setFixedTime(day);
+      await page.goto(base);
+      await page.locator('#home-primary').waitFor();
+      await page.waitForLoadState('networkidle');
+      const where = day.toDateString();
+      assert.deepEqual(
+        await page.evaluate(() => [
+          getComputedStyle(
+            document.querySelector('#home-classic'),
+            '::before',
+          ).backgroundImage.includes('clairiere-antre-noel'),
+          getComputedStyle(document.body, '::after').animationName === 'noel-neige',
+        ]),
+        [expected, expected],
+        `Hats and snow on the home: ${expected} (${where})`,
+      );
+      assert.equal(
+        pictures.some((url) => url.includes('-noel-')),
+        expected,
+        `Christmas images fetched: ${expected} (${where})`,
+      );
+      await snap(page, `noel-${expected}-${day.getMonth() + 1}-${day.getDate()}`);
+      await page.close();
+    }
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

@@ -1,4 +1,4 @@
-# Backlog — 13 décembre 2026
+# Backlog — 17 décembre 2026
 
 Liste unique du travail ouvert, triée par priorité. Le [plan actuel](PLAN-ACTUEL.md) garde
 l’état des versions et les preuves ; ce backlog dit quoi faire ensuite. Une ligne terminée
@@ -9,7 +9,7 @@ quitte le backlog et sa preuve rejoint le plan ou le bilan du lot.
 Décision du parent du 13 décembre : le site et l’application ne sont publiés que pour une
 mise à jour importante. Entre deux versions, `main` reçoit les corrections et la
 documentation sans publication. Une version porte une étiquette Git ; le site et l’AAB
-partent de la même étiquette. Le retrait du thème de Noël rejoint la prochaine version.
+partent de la même étiquette.
 
 Légende : **P** parent, **C** créateur, **A** agent. Une ligne marquée P ou C attend une
 action ou une décision de leur part.
@@ -29,12 +29,11 @@ action ou une décision de leur part.
 
 À ouvrir seulement quand un défaut trouvé en jouant le justifie, ou début janvier pour Noël.
 
-| #   | Tâche                                                                                                                                                              | Qui | Terminé quand                                |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- | -------------------------------------------- |
-| 2.1 | Corriger les défauts trouvés en 1.1, 1.2 et pendant la séance des enfants (3.1)                                                                                    | A   | Chaque correction a sa recette               |
-| 2.2 | Retirer le thème de Noël : les quatre étapes de [la provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md), dont la recette `mission-journey-033` | A   | Site servi sans neige ni bonnet              |
-| 2.3 | Réduire le retrait de Noël à une seule bascule pour l’an prochain, et exclure les copies `-noel` du paquet Android                                                 | A   | Une constante active ou retire tout le thème |
-| 2.4 | Étiqueter la version, publier le site et construire l’AAB 69 depuis la même étiquette                                                                              | P A | Site et AAB servent le même commit           |
+| #   | Tâche                                                                                                           | Qui | Terminé quand                              |
+| --- | --------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------ |
+| 2.1 | Corriger les défauts trouvés en 1.1, 1.2 et pendant la séance des enfants (3.1)                                 | A   | Chaque correction a sa recette             |
+| 2.2 | Publier avant le 6 janvier le thème de Noël réglé par la date (7.1) : la version en ligne ne s’éteint pas seule | P A | Le site en ligne porte le réglage par date |
+| 2.4 | Étiqueter la version, publier le site et construire l’AAB 69 depuis la même étiquette                           | P A | Site et AAB servent le même commit         |
 
 ## 3. Observer et décider avec la famille
 
@@ -75,20 +74,17 @@ build 68, dans des versions importantes ; chaque règle ou valeur est mesurée s
 puis validée par le parent (et par le créateur quand l’idée est la sienne) avant d’être codée
 dans une nouvelle version de mode. Les parties commencées gardent leurs règles.
 
-| #   | Nouveauté                                                                                                                                                                         | Qui   | Version visée   | Terminé quand                                                         |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------- | --------------------------------------------------------------------- |
-| 7.1 | **Thèmes saisonniers par date** : Noël du 1er décembre au 6 janvier, d’autres saisons plus tard ; site seulement. Remplace 2.2 et 2.3                                             | A P   | 0.42.1          | Le thème s’allume et s’éteint seul, sans nouvelle publication         |
-| 7.2 | **Réveil Difficile** : fiche de questions pour le créateur, mesure au simulateur, puis règle validée (voir 3.2)                                                                   | C P A | 0.43.0          | Défi jouable, reconnu par le créateur                                 |
-| 7.3 | **Trois niveaux : Facile (le jeu actuel), Normal et Difficile**, dans les modes où c’est possible ; Normal et Difficile mesurés avant d’être proposés                             | P A   | 0.43.0          | Niveau choisi au départ, valeurs validées, anciennes parties intactes |
-| 7.4 | **Appel anticipé de la vague** : un bouton pendant la vague fait venir la suivante contre un bonus de pièces mesuré et versionné                                                  | P A   | 0.43.0          | Bonus validé, bouton lisible à 780×360                                |
-| 7.5 | **Sans-fin, vagues à thème après le premier roi** (ninjas, volants, œufs…), annoncées ; viser l’objectif « vagues 7 à 12 menaçantes » sans toucher aux tanks                      | P A   | 0.44.0          | Objectif atteint au simulateur, puis confirmé en partie               |
-| 7.6 | **Atelier du créateur** : un dessin du fils devient une figurine pâte à modeler (dépense Magnific accordée à chaque fois), mention « Inventé par le créateur » sans prénom        | C P A | une par version | Création jouable, validée par le créateur                             |
-| 7.7 | **Voix du créateur** : le fils enregistre quelques annonces (« KSSS », arrivée de King Snake, caprices), avec un réglage pour les couper                                          | C P A | 0.44.0          | Voix intégrées, coupables, accord du parent sur leur diffusion        |
-| 7.8 | **Défis suivants de l’Expédition**, un par version avec le créateur : Les Ensorcelés, La Grande Frousse, Le Tunnel Secret, Écailles d’Acier, Serpents Fantômes (noms provisoires) | C P A | une par version | Chaque défi reconnu par le créateur                                   |
-| 7.9 | **Nouveaux dinosaures et pierre-feuille-ciseaux**, par l’atelier du créateur ; le Spinosaure reste la meilleure unité                                                             | C P A | après 7.6       | Une espèce à la fois, rôle mesuré                                     |
-
-Pour que Noël s’éteigne seul cette année, 7.1 doit être en ligne avant le 6 janvier ; sinon le
-retrait de 2.2 se fait à la main et 7.1 sert à partir de décembre 2027.
+| #   | Nouveauté                                                                                                                                                                                                             | Qui   | Version visée   | Terminé quand                                                         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------- | --------------------------------------------------------------------- |
+| 7.1 | **Thèmes saisonniers par date** : Noël codé le 17 décembre, du 1er décembre au 6 janvier, site seulement ([preuves](PLAN-ACTUEL.md#où-en-sont-les-versions)). Reste la publication (2.2) ; d’autres saisons plus tard | A P   | 0.42.1          | Le thème s’allume et s’éteint seul, sans nouvelle publication         |
+| 7.2 | **Réveil Difficile** : fiche de questions pour le créateur, mesure au simulateur, puis règle validée (voir 3.2)                                                                                                       | C P A | 0.43.0          | Défi jouable, reconnu par le créateur                                 |
+| 7.3 | **Trois niveaux : Facile (le jeu actuel), Normal et Difficile**, dans les modes où c’est possible ; Normal et Difficile mesurés avant d’être proposés                                                                 | P A   | 0.43.0          | Niveau choisi au départ, valeurs validées, anciennes parties intactes |
+| 7.4 | **Appel anticipé de la vague** : un bouton pendant la vague fait venir la suivante contre un bonus de pièces mesuré et versionné                                                                                      | P A   | 0.43.0          | Bonus validé, bouton lisible à 780×360                                |
+| 7.5 | **Sans-fin, vagues à thème après le premier roi** (ninjas, volants, œufs…), annoncées ; viser l’objectif « vagues 7 à 12 menaçantes » sans toucher aux tanks                                                          | P A   | 0.44.0          | Objectif atteint au simulateur, puis confirmé en partie               |
+| 7.6 | **Atelier du créateur** : un dessin du fils devient une figurine pâte à modeler (dépense Magnific accordée à chaque fois), mention « Inventé par le créateur » sans prénom                                            | C P A | une par version | Création jouable, validée par le créateur                             |
+| 7.7 | **Voix du créateur** : le fils enregistre quelques annonces (« KSSS », arrivée de King Snake, caprices), avec un réglage pour les couper                                                                              | C P A | 0.44.0          | Voix intégrées, coupables, accord du parent sur leur diffusion        |
+| 7.8 | **Défis suivants de l’Expédition**, un par version avec le créateur : Les Ensorcelés, La Grande Frousse, Le Tunnel Secret, Écailles d’Acier, Serpents Fantômes (noms provisoires)                                     | C P A | une par version | Chaque défi reconnu par le créateur                                   |
+| 7.9 | **Nouveaux dinosaures et pierre-feuille-ciseaux**, par l’atelier du créateur ; le Spinosaure reste la meilleure unité                                                                                                 | C P A | après 7.6       | Une espèce à la fois, rôle mesuré                                     |
 
 Refusé le 13 décembre : le code pour partager une expédition.
 

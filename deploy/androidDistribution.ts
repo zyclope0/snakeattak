@@ -60,6 +60,7 @@ export function assertAndroidDistribution(root: string) {
   const files = fileInventory(root);
   assert.ok(files['index.html'], 'Android game page required');
   for (const name of Object.keys(files)) {
+    assert.doesNotMatch(name, /-noel-/, `Christmas image forbidden in Android: ${name}`);
     if (!/\.(?:html|js|css|json)$/.test(name)) continue;
     assert.doesNotMatch(
       readFileSync(join(root, name), 'utf8'),

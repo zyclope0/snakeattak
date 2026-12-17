@@ -1,4 +1,4 @@
-# Plan actuel — 16 décembre 2026
+# Plan actuel — 17 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -9,17 +9,22 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Cible                    | Dernière preuve                                                                                                                                                                                                                                                                            | Point ouvert                                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Code de référence        | **0.42.0 / build 68 figée** : étiquette `v0.42.0` sur le commit `66fce0df` (PR #206 et #207). [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/48768057553)                                                                                                           | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
-| Site public              | **0.42.0 + thème de Noël**, commit `54e8ef47`, publié et contrôlé en ligne le 16 décembre. Le jeu est celui de `v0.42.0` ; s’y ajoutent le thème de Noël, la page testeurs corrigée et de la documentation. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/49917584643) | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
+| Site public              | **0.42.0 + thème de Noël**, commit `4132118d`, publié et contrôlé en ligne le 17 décembre. Le jeu est celui de `v0.42.0` ; s’y ajoutent le thème de Noël, la page testeurs corrigée et de la documentation. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/49932014262) | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
 | Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                                            | Le **build 67** (0.41.1) est sur la piste Alpha depuis le 7 décembre, lu dans la Console. Le parent l’a essayé sur Galaxy S24 sans défaut. L’empreinte de l’AAB reste à consigner ici. |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                                    | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md)                  | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
 
 **Thème de Noël, site seulement (13 décembre).** King Snake porte un bonnet sur chaque
 tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
-d’origine ne changent pas : les copies `-noel` et la bascule `CHRISTMAS` sont décrites dans
-[leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md), avec le
-retrait après les fêtes, prévu avec la prochaine version ([backlog 2.2](BACKLOG.md#2-prochaine-version-importante-0421--build-69)).
+d’origine ne changent pas ; les copies `-noel` sont décrites dans
+[leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md).
 L’application Android garde le roi couronné.
+
+**Noël selon la date (17 décembre, dans le code, pas encore en ligne).** Le thème s’affiche du
+1er décembre au 6 janvier inclus, d’après l’horloge de l’appareil, puis s’éteint seul
+([règle](../src/ui/christmas.ts)). Les trois images `-noel` ne sont plus dans le paquet Android.
+Recettes : `tests/christmas.test.ts` et `npm run test:mission-journey`. Une publication avant le
+6 janvier est nécessaire pour que le site en ligne s’éteigne seul cette année.
 
 **Parcours des testeurs Android (16 décembre).** Le grand bouton de la page « Tester » menait au
 jeu Web, et l’inscription se trouvait presque deux écrans plus bas sur téléphone. Il mène
@@ -27,7 +32,7 @@ maintenant aux deux étapes, placées en premier, avec la consigne de se connect
 Console indique ce jour **1 testeur sur 12** et le **build 68 disponible en Alpha depuis le
 12 décembre**. L’inscription complète reste à essayer par une personne extérieure. Une relecture critique a
 ensuite précisé les textes (Chrome, choix du compte, groupe public, aide par courriel) et mis les
-deux étapes l’une sous l’autre ; ces changements attendent une publication.
+deux étapes l’une sous l’autre ; c’est en ligne depuis le 17 décembre.
 
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.

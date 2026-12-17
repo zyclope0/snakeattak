@@ -7,10 +7,9 @@ la couronne de la tête du milieu est cachée dessous. King Snake est réduit à
 L’accueil reçoit de même `src/assets/home/clairiere-antre-noel.webp`, posé par
 `styles/21-noel.css` ; la petite icône `menu-classique.webp` de l’expédition reste couronnée.
 
-**Les planches d'origine ne sont pas modifiées.** Le site affiche les copies tant que
-`CHRISTMAS` vaut vrai dans `src/art.ts` ; l'application Android garde les originales.
-Après les fêtes : `CHRISTMAS = false` (ou retirer les deux imports), retirer la classe `noel`
-de `src/main.ts` et l’import de `styles/21-noel.css` dans `src/style.css`. La neige s’arrête avec « Effets légers » (classe `effets-legers`, `src/ui/visualSettings.ts`) et ne s’affiche pas si le système demande moins d’animations.
+**Les planches d'origine ne sont pas modifiées.** Le site affiche les copies
+du 1er décembre au 6 janvier inclus, selon `src/ui/christmas.ts`, puis revient seul aux
+originales ; l'application Android garde les originales et n'embarque pas les copies. La neige s’arrête avec « Effets légers » (classe `effets-legers`, `src/ui/visualSettings.ts`) et ne s’affiche pas si le système demande moins d’animations.
 
 ## Comment
 
