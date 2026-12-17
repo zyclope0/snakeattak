@@ -16,6 +16,10 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   'classique r5': 'lost w12 b0 g54 k158 s13535 c9fddf06f42f2d9db877e231',
   'classique r6': 'won w12 b55 g427 k190 s16337 e98658da611e0a45c19ce252',
   'classique r7': 'won w12 b100 g374 k186 s13301 168d4dbb07a00f7c5c821c25',
+  // Ninth revision, recorded on 17 December 2026 and the same on the code before the tenth.
+  'classique r9': 'won w12 b100 g627 k205 s12938 c4cebafda89d0e8a7c72ddb9',
+  // Tenth revision: the same departure and player. With the zombie snake, this player falls.
+  'classique r10': 'lost w12 b0 g167 k192 s11655 7f5bf05ebda3eb6407abbc59',
   'classique r7 spinosaure': 'lost w12 b0 g78 k165 s15996 f6cf23e0cc93e24fb9827f39',
   'classique sans règles tactiques': 'won w12 b100 g567 k200 s13873 3eeda8696186b90a12ead3ce',
   // The endless adventure, rules version 1 (26 November 2026, lot A of the council report):
@@ -26,6 +30,8 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   // Version 2 (28 November 2026, « OK r4 b »): rounds start from the fifth wave, the crystal
   // feels the kings. The same fingerprint on Node 22 and Node 24.
   'sans fin v2': 'lost w11 rois3 b0 g23 k871 s68491 369aa34ffdd4dcd1ea8a3d3e',
+  // Version 5 (17 December 2026): the zombie snake of the tenth revision.
+  'sans fin v5': 'lost w6 rois7 b0 g5481 k1705 s93114 ea92314ec1597b63c413fef0',
   'mission refuge': 'won w3 b100 g323 k25 s1838 ba997879695c6fcf0aa1a91d',
   'défi refuge-moyen r2': 'won w3 b100 g401 k44 s2568 bc0c8fb2412a1402f1b8aae1',
   'défi refuge-createur-moyen r1': 'won w3 b100 g313 k25 s3276 27780a3d968e5a7921f42b10',

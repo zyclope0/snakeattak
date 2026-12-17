@@ -16,7 +16,7 @@ import { feastPoint, stickySpeed } from '../tactics.ts';
 import { actorSize, spriteFlip } from './actorLayout.ts';
 import {
   ALLY_ART,
-  ENEMY_ART,
+  enemyArt,
   KING_ART,
   EGG_ART,
   HONEY_ART,
@@ -25,6 +25,7 @@ import {
   SHEET,
 } from '../art.ts';
 import type { Egg, Entity, Game } from '../game.ts';
+import type { Rising } from '../engine/zombie.ts';
 import { enemySpeed } from '../enemies.ts';
 import type { Kind } from '../data.ts';
 import type { Arrival, Presentation } from './presentation.ts';
@@ -100,7 +101,7 @@ function idleArt(unit: Entity) {
   if (unit.chainRing) return undefined;
   if (unit.boss) return KING_ART;
   if (unit.variant === 'umbrella' && unit.state !== 'move') return UMBRELLA_CLOSED_ART;
-  return ENEMY_ART[unit.variant];
+  return enemyArt(unit);
 }
 /** A clockwork snake at half health or less has lost a gear. */
 function isCracked(unit: Entity): boolean {
@@ -174,6 +175,25 @@ function drawLostGear(unit: Entity, ink: Graphics) {
   ink.strokeCircle(unit.x + 23, unit.y - 17, 6);
   ink.lineBetween(unit.x + 20, unit.y - 20, unit.x + 26, unit.y - 14);
 }
+/**
+ * A bitten ally wears the tooth marks of the zombie snake: a pale tag with two black fangs. It
+ * stands on the other side of the head from the question mark of the rattlesnake.
+ */
+function drawBite(unit: Entity, size: number, ink: Graphics) {
+  const x = unit.x - 18,
+    y = unit.y - size * 0.68 - 10;
+  ink.fillStyle(0x2b3524, 0.96);
+  ink.fillRoundedRect(x - 10, y - 10, 20, 20, 6);
+  ink.fillStyle(0xd3eda4, 1);
+  ink.fillRoundedRect(x - 8, y - 8, 16, 16, 5);
+  ink.fillStyle(0x2b3524, 1);
+  ink.fillTriangle(x - 6, y - 5, x - 1, y - 5, x - 3.5, y + 5);
+  ink.fillTriangle(x + 1, y - 5, x + 6, y - 5, x + 3.5, y + 5);
+}
+/** The clay of a fallen ally turns pale green before it gets up; it shakes at the very end. */
+const RISING_TINT = 0xb9d48c;
+const RISING_SIZE = 62;
+const RISING_SHAKE = 0.8;
 export class Actors {
   private figurines: Figurines;
   /** The Canvas renderer cannot tint an image: it shows a prepared pale silhouette instead. */
@@ -248,6 +268,7 @@ export class Actors {
     this.shadows.clear();
     for (const unit of game.units) this.drawFighter(unit, game, presentation, ink, reduced);
     for (const unit of game.enemies) this.drawFighter(unit, game, presentation, ink, reduced);
+    for (const body of game.rising) this.drawRising(body, presentation.clock, reduced);
     for (const egg of game.eggs) this.drawEgg(egg, game.time, ink, reduced);
     if (game.feast) this.drawHoneyPot(game, game.feast);
     this.pieces.endFrame();
@@ -304,6 +325,7 @@ export class Actors {
       unit.boss ? 103 : size * 0.7 + (stance.flying ? flightLift : 0),
     );
     if (!enemy && unit.confusedFor > 0) this.confusion(unit, size, ink);
+    if (unit.bitten) drawBite(unit, size, ink);
     if (action) drawBlowMark(unit, action, ink, reduced);
     if (isCracked(unit)) drawLostGear(unit, ink);
   }
@@ -456,6 +478,20 @@ export class Actors {
     ink.beginPath();
     ink.arc(egg.x, egg.y + 5, 20, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
     ink.strokePath();
+  }
+  /** An ally lying where it fell, about to get up as a snake. */
+  private drawRising(body: Rising, clock: number, reduced: boolean) {
+    const shake = reduced || body.riseIn > RISING_SHAKE ? 0 : Math.sin(clock * 40) * 0.09;
+    this.piece(
+      `rising:${body.id}`,
+      this.figurines.image(ALLY_ART[body.kind], RISING_SIZE, RISING_SIZE),
+    )
+      .setOrigin(0.5)
+      .setPosition(body.x, body.y + 8)
+      .setDisplaySize(RISING_SIZE, RISING_SIZE)
+      .setRotation(-Math.PI / 2 + shake)
+      .setTint(RISING_TINT)
+      .setDepth(standingDepth(body.y));
   }
   private drawHoneyPot(game: Game, feast: NonNullable<Game['feast']>) {
     const pot = feastPoint(feast, game.level);

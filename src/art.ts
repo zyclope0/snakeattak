@@ -21,6 +21,10 @@ import strongholdsUrl from './assets/illustrated/strongholds.webp';
 import tacticsUrl from './assets/illustrated/miels-parapluie.webp';
 import dinosaursUrl from './assets/illustrated/allies-dinosaurs.webp';
 import dinosaursAttackUrl from './assets/illustrated/allies-dinosaurs-attack.webp';
+import zombies1Url from './assets/illustrated/serpents-zombies-1.webp';
+import zombies1AttackUrl from './assets/illustrated/serpents-zombies-1-attack.webp';
+import zombies2Url from './assets/illustrated/serpents-zombies-2.webp';
+import zombies2AttackUrl from './assets/illustrated/serpents-zombies-2-attack.webp';
 import spinosaurusUrl from './assets/illustrated/allies-spinosaure.webp';
 import spinosaurusAttackUrl from './assets/illustrated/allies-spinosaure-attack.webp';
 import serpentsUrl from './assets/illustrated/serpents-family.webp';
@@ -137,6 +141,22 @@ export const ART_SHEETS = [
     frameHeight: 512,
     attackUrl: CHRISTMAS ? kingFlyerChristmasAttackUrl : kingFlyerAttackUrl,
   },
+  // The allies that got up as snakes (tenth revision): made from the sheets above by
+  // `scripts/assemble-zombies.py`.
+  {
+    key: 'serpents-zombies-1',
+    url: zombies1Url,
+    frameWidth: 512,
+    frameHeight: 512,
+    attackUrl: zombies1AttackUrl,
+  },
+  {
+    key: 'serpents-zombies-2',
+    url: zombies2Url,
+    frameWidth: 512,
+    frameHeight: 512,
+    attackUrl: zombies2AttackUrl,
+  },
 ] as const;
 export type SheetKey = (typeof ART_SHEETS)[number]['key'];
 /**
@@ -231,8 +251,22 @@ export const ENEMY_ART: Record<EnemyKind, ArtFrame> = {
   rare: frame('serpents-nouveaux', 1),
   shadow: frame('serpents-nouveaux', 2),
   grasshopper: frame('serpents-nouveaux', 3),
-  zombie: frame('enemies-organic', 0),
+  zombie: frame('serpents-zombies-1', 0),
 };
+/** An ally that got up as a snake: the zombie figure of its trade (`ZOMBIE_OF`). */
+export const RISEN_ART: Partial<Record<EnemyKind, ArtFrame>> = {
+  normal: frame('serpents-zombies-1', 0),
+  courtHealer: frame('serpents-zombies-1', 0),
+  runner: frame('serpents-zombies-1', 1),
+  armored: frame('serpents-zombies-1', 2),
+  spitter: frame('serpents-zombies-1', 3),
+  fang: frame('serpents-zombies-2', 0),
+  shadow: frame('serpents-zombies-2', 1),
+  clockwork: frame('serpents-zombies-2', 2),
+  spring: frame('serpents-zombies-2', 3),
+};
+export const enemyArt = (snake: { variant: EnemyKind; risen?: true }): ArtFrame =>
+  (snake.risen && RISEN_ART[snake.variant]) || ENEMY_ART[snake.variant];
 export const KING_ART = frame('serpents-roi-volant', 1);
 export const EGG_ART = frame('enemies-mechanical', 3);
 export const HONEY_ART = frame('miels-parapluie', 2);

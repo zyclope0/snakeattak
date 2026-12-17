@@ -90,7 +90,10 @@ function play(
     }
     game.step(1 / 30);
     steps++;
-    if (seen) for (const effect of game.effects) seen.add(effect.kind);
+    if (seen) {
+      for (const effect of game.effects) seen.add(effect.kind);
+      if (game.enemies.some((e) => e.risen)) seen.add('risen');
+    }
     if (steps % 90 === 30)
       game.offerFeast(Math.floor(steps / 90 + salt) % 3, salt % 2 ? 'lure' : 'sticky');
     if (steps % 400 === 200) game.encourage();
@@ -120,6 +123,10 @@ function traces(): Record<string, string> {
   out['classique r6'] = play(new Game(16838, undefined, undefined, 6), 5);
   // And under the seventh: the spinosaurus can be recruited from wave 8.
   out['classique r7'] = play(new Game(16838, undefined, undefined, 7), 5);
+  // And under the ninth: the allies walk straight and help at the bridges.
+  out['classique r9'] = play(new Game(16838, undefined, undefined, 9), 5);
+  // And under the tenth: the allies a zombie snake has bitten may get up as snakes.
+  out['classique r10'] = play(new Game(16838, undefined, undefined, 10), 5);
   // A player who recruits the spinosaurus first: its bite, its sail and its swims.
   out['classique r7 spinosaure'] = play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus');
   out['classique sans règles tactiques'] = play(new Game(57, { tacticalRulesEnabled: false }), 2);
@@ -136,6 +143,14 @@ function traces(): Record<string, string> {
   // the second round the waves start from the seventh, the map keeps the wave of the round.
   out['sans fin v2'] = play(
     new Game(777, undefined, undefined, ENDLESS_RULES[2].balance, undefined, ENDLESS_RULES[2]),
+    5,
+    undefined,
+    undefined,
+    ENDLESS_STEPS,
+  );
+  // Version 5: the zombie snake of the tenth revision.
+  out['sans fin v5'] = play(
+    new Game(777, undefined, undefined, ENDLESS_RULES[5].balance, undefined, ENDLESS_RULES[5]),
     5,
     undefined,
     undefined,
@@ -185,6 +200,12 @@ test('la partie de référence du spinosaure le voit mordre, balayer et nager', 
   const seen = new Set<string>();
   play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus', seen);
   for (const kind of ['sail', 'splash']) assert.ok(seen.has(kind), kind);
+});
+
+test('la partie de référence de la révision 10 voit des alliés se relever en serpents', () => {
+  const seen = new Set<string>();
+  play(new Game(16838, undefined, undefined, 10), 5, undefined, seen);
+  assert.ok(seen.has('risen'));
 });
 
 test('les parties de référence se rejouent à l’identique', () => {

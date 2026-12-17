@@ -82,6 +82,8 @@ export const invalidCapacity = 'Invalid capacity';
 export const fpsPerComplete1000msActiveWindow =
   'FPS per complete >=1000ms active window; median/min of last 3600 windows; longest frame and active duration over whole recording. Partial window excluded from FPS.';
 export const nouveauSerpentN = 'New snake: {0}!';
+export const ilYAUnNouveauSerpentZombie =
+  'Il y a un nouveau serpent zombie qui transforme nos alliés. C’est trop fun.';
 export const nouvelAllieN = 'New ally: {0}!';
 export const nouveauxAlliesNEtN = 'New allies: {0} and {1}!';
 export const nouveauxAlliesNNEtN = 'New allies: {0}, {1} and {2}!';

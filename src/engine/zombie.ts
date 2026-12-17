@@ -75,6 +75,7 @@ export function raiseZombies(game: Game, dt: number) {
     const snake = spawnSnake(game, place.x, place.y, lane, hp, false, ZOMBIE_OF[body.kind]);
     snake.risen = true;
     landAt(game, snake, place.x, place.y);
+    addEffect(game, snake, snake, 'hit');
   }
   if (game.rising.length) game.rising = game.rising.filter((body) => body.riseIn > 0);
 }

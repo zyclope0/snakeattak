@@ -213,6 +213,61 @@ if (scenario === 'royal-guard') {
   addEffect(seventh, swimmer, swimmer, 'splash');
   addEffect(seventh, bank, seventh.enemies[1], 'sail');
   session.advance = () => {};
+} else if (scenario === 'zombie-arrivee') {
+  // The wave that brings the first zombie snake, played on: its announcement comes up.
+  game.wave = 4;
+  game.gold = 5000;
+  game.normalizeCamp();
+  game.startWave();
+  game.eggs = [];
+  game.remaining = 5;
+} else if (scenario === 'zombie') {
+  // The zombie snake, two allies it has bitten, one about to get up, and the nine risen ones.
+  game.wave = 11;
+  game.gold = 20000;
+  game.normalizeCamp();
+  game.units = [];
+  for (const [kind, x, y] of [
+    ['archer', 780, 324],
+    ['dino', 900, 420],
+    ['medic', 948, 324],
+    ['knight', 780, 156],
+  ] as const)
+    game.recruit(kind, x, y);
+  game.startWave();
+  game.step(1 / 30);
+  const template = game.enemies[0];
+  game.remaining = 0;
+  game.eggs = [];
+  const snakes = [
+    ['zombie', 700, 324, false],
+    ['zombie', 400, 324, false],
+    ['normal', 160, 170, true],
+    ['runner', 250, 170, true],
+    ['armored', 340, 170, true],
+    ['spitter', 430, 170, true],
+    ['fang', 160, 480, true],
+    ['shadow', 250, 480, true],
+    ['clockwork', 340, 480, true],
+    ['spring', 430, 480, true],
+    ['courtHealer', 270, 324, true],
+  ] as const;
+  game.enemies = snakes.map(([variant, x, y, risen], i) => ({
+    ...template,
+    id: 9001 + i,
+    variant,
+    x,
+    y,
+    hp: 900,
+    maxHp: 900,
+    path: [],
+    nav: 0,
+    facing: 1 as const,
+    ...(risen ? { risen } : {}),
+  }));
+  for (const unit of game.units.slice(0, 2)) unit.bitten = true;
+  game.rising.push({ id: 9100, kind: 'club', x: 850, y: 500, riseIn: 1.5 });
+  session.advance = () => {};
 } else if (scenario === 'allies') {
   game.wave = 11;
   game.gold = 20000;
