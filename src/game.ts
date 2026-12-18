@@ -7,6 +7,7 @@ import { campKey, chooseBoon, emptyLedger, restoreGifts, skipCard, takeCard } fr
 import { receiveCarriedCamp } from './campArrival.ts';
 import type { ArrivingCamp } from './campArrival.ts';
 import type { EndlessRules } from './endless.ts';
+import { DIFFICULTY_FACTORS, isDifficulty, type Difficulty } from './difficulty.ts';
 import type { Milestone, RewardState, RewardId } from './rewards.ts';
 import { freshCampaign, chapterIndex, chapterStars } from './campaignRules.ts';
 import type { CampaignState } from './campaignRules.ts';
@@ -185,6 +186,11 @@ export class Game {
   get stage(): StageRules | null {
     return this.#stage;
   }
+  /** The level chosen at the departure: 0 (Facile, every game before the levels), 1 or 2. */
+  readonly #difficulty: Difficulty;
+  get difficulty(): Difficulty {
+    return this.#difficulty;
+  }
   /** Rules of the endless adventure, or null for every other game. */
   readonly #endless: EndlessRules | null;
   get endless(): EndlessRules | null {
@@ -211,6 +217,7 @@ export class Game {
     balance?: BalanceRevision,
     stage?: StageRules,
     endless?: EndlessRules,
+    difficulty: Difficulty = 0,
   ) {
     this.mission = mission === undefined ? null : readMissionRun(mission);
     if (mission !== undefined && !this.mission) throw new RangeError(TEXT.expeditionInvalide);
@@ -242,6 +249,13 @@ export class Game {
       (!this.#endless || this.mission || this.#balanceRevision !== this.#endless.balance)
     )
       throw new RangeError(TEXT.revisionInvalide);
+    // The levels only exist in the classic adventure (and the endless one) of revision 10 on.
+    if (
+      !isDifficulty(difficulty) ||
+      (difficulty !== 0 && (this.mission || this.#stage || this.#balanceRevision < 10))
+    )
+      throw new RangeError(TEXT.revisionInvalide);
+    this.#difficulty = difficulty;
     if (this.mission) {
       seed = this.mission.seed;
       this.gold = capriceBudget(
@@ -363,6 +377,10 @@ export class Game {
    * exactly as they are.
    */
   strengthen<T extends { hp: number; damage: number; reward: number }>(stats: T): T {
+    if (this.difficulty) {
+      const level = DIFFICULTY_FACTORS[this.difficulty];
+      stats = { ...stats, hp: stats.hp * level.hp, damage: stats.damage * level.bite };
+    }
     if (this.pathRules === 4) {
       const mode = this.#stage ? 'expedition' : this.mission ? 'mission' : 'adventure';
       stats = { ...stats, hp: stats.hp * WALK_HP[mode] };

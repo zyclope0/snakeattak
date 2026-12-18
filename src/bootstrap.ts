@@ -169,7 +169,8 @@ export function startGame({
     {
       launch: games.launchMission,
       profileChanged: refresh,
-      launchClassic: (seed, revision) => menu!.startFromSeed(seed, revision),
+      launchClassic: (seed, revision, difficulty) =>
+        menu!.startFromSeed(seed, revision, difficulty),
       home: () => menu!.showHome(),
       showMissions: () => navigation.show('missions'),
       canResume: games.missionCanResume,

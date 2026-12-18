@@ -180,6 +180,15 @@ const SETS = Number(process.env.SETS ?? 12);
 const { CURRENT_BALANCE_REVISION } = await import(R + 'balanceRevision.ts');
 const REVISION = Number(process.env.REVISION ?? CURRENT_BALANCE_REVISION);
 const MISSION_REVISION = Math.min(REVISION, 2);
+// Niveau de l'aventure classique et sans fin (0 Facile, 1 Normal, 2 Difficile) ; LEVEL_HP et
+// LEVEL_BITE essaient d'autres facteurs pour ce niveau sans toucher au jeu.
+const LEVEL = Number(process.env.LEVEL ?? 0);
+const { DIFFICULTY_FACTORS } = await import(R + 'difficulty.ts');
+if (LEVEL && process.env.LEVEL_HP)
+  DIFFICULTY_FACTORS[LEVEL] = {
+    hp: Number(process.env.LEVEL_HP),
+    bite: Number(process.env.LEVEL_BITE ?? DIFFICULTY_FACTORS[LEVEL].bite),
+  };
 // The path rules of the new departures; PATHS=1 plays again those of before 21 November 2026.
 // PATHS=1…4 : the path rules of the missions (default: those of the new ones).
 const MISSION_PATHS =
@@ -892,6 +901,9 @@ if (extraPath) {
 } else if (ENDLESS) {
   modes.length = 0;
   modes.push({ mode: 'sans-fin', classic: true, endless: true });
+} else if (process.env.ONLY_CLASSIC === '1') {
+  modes.length = 0;
+  modes.push({ mode: 'grande-aventure', classic: true });
 } else modes.push({ mode: 'grande-aventure', classic: true });
 for (const m of modes) {
   if (m.classic) {
@@ -925,9 +937,9 @@ const started = performance.now();
 const results = [];
 for (const j of mine) {
   const g = j.endless
-    ? new Game(j.seed, undefined, undefined, endlessRules.balance, undefined, endlessRules)
+    ? new Game(j.seed, undefined, undefined, endlessRules.balance, undefined, endlessRules, LEVEL)
     : j.classic
-      ? new Game(j.seed, undefined, undefined, REVISION)
+      ? new Game(j.seed, undefined, undefined, REVISION, undefined, undefined, LEVEL)
       : new Game(j.run.seed, undefined, j.run, MISSION_REVISION);
   let out;
   try {

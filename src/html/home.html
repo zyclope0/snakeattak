@@ -86,6 +86,15 @@
     <h1 tabindex="-1">{{aventureClassique}}</h1>
     <div class="page-actions">
       <button id="home-continue" class="primary" hidden>{{reprendre}}</button>
+      <div id="level-picker" class="level-picker" role="radiogroup" aria-label="{{niveau}}">
+        <button type="button" id="level-0" class="secondary" role="radio" aria-checked="true">
+          {{facile}}</button
+        ><button type="button" id="level-1" class="secondary" role="radio" aria-checked="false">
+          {{normal}}</button
+        ><button type="button" id="level-2" class="secondary" role="radio" aria-checked="false">
+          {{difficile}}
+        </button>
+      </div>
       <button id="home-new" class="secondary">{{laGrandeAventure12Vagues}}</button>
       <button id="home-endless" class="secondary endless-door" disabled>
         <span>{{laventureSansFin}}</span

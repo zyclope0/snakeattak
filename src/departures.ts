@@ -17,7 +17,7 @@ import { checkDigits, codeDigits, codeNumber, readLookalikes, tidyCode } from '.
 import * as TEXT from './texts/fr/adventure.ts';
 
 export type Departure =
-  | Readonly<{ kind: 'classic'; seed: number; balance?: 2 | ClassicRevision }>
+  | Readonly<{ kind: 'classic'; seed: number; balance?: 2 | ClassicRevision; difficulty?: 1 | 2 }>
   | Readonly<{ kind: 'mission'; run: MissionRun }>;
 type Refusal = { ok: false; reason: 'format' | 'version' | 'checksum' | 'setup' };
 type Result = { ok: true; departure: Departure } | Refusal;
@@ -43,6 +43,8 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   C  the ninth balance revision, in the great adventure
  *   D  an expedition of the second balance revision with the fourth path rules
  *   E  the tenth balance revision, in the great adventure
+ * From the tenth revision on, a great adventure at Normal or Difficile ends with the suffix
+ * `L1` or `L2` before its check digits; Facile writes none, as every older code.
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
  * missions. Versions 3, 4, 0, B and D keep one more bit for the tutorial rules of the refuge.
  */
@@ -91,6 +93,9 @@ const SETUP_RANGE = 128;
 const TUTORIAL_BIT = 128;
 const seedFactor = (rule: string) => (hasTutorialBit(rule) ? 256 : SETUP_RANGE);
 const NO_CHALLENGE = 'N0';
+/** The rule whose great adventure can name a level (decision of the parent, 18 December). */
+const LEVEL_RULE = 'E';
+const LEVEL_SUFFIX = /^L[12]$/;
 
 const words = [
   TEXT.refuge,
@@ -137,7 +142,11 @@ function missionParts(raw: MissionRun): CodeParts {
     suffix: run.caprice ? challengeSuffix(run.caprice) : run.balance === 2 ? NO_CHALLENGE : '',
   };
 }
-function classicParts(departure: { seed: number; balance?: 2 | ClassicRevision }): CodeParts {
+function classicParts(departure: {
+  seed: number;
+  balance?: 2 | ClassicRevision;
+  difficulty?: 1 | 2;
+}): CodeParts {
   if (
     Object.hasOwn(departure, 'balance') &&
     departure.balance !== 2 &&
@@ -145,6 +154,9 @@ function classicParts(departure: { seed: number; balance?: 2 | ClassicRevision }
   )
     throw new RangeError(TEXT.revisionInvalide);
   const second = departure.balance === 2;
+  const level = departure.difficulty;
+  if (level !== undefined && ((level !== 1 && level !== 2) || departure.balance !== 10))
+    throw new RangeError(TEXT.revisionInvalide);
   return {
     word: TEXT.aventure,
     rule: isClassicRevision(departure.balance)
@@ -154,7 +166,7 @@ function classicParts(departure: { seed: number; balance?: 2 | ClassicRevision }
         : '1',
     seed: departure.seed,
     config: 0,
-    suffix: second ? NO_CHALLENGE : '',
+    suffix: second ? NO_CHALLENGE : level ? `L${level}` : '',
   };
 }
 export function encodeDeparture(departure: Departure): string {
@@ -186,7 +198,9 @@ function splitCode(raw: unknown): WrittenCode | Refusal {
   const suffix = typed && typed[0] + readLookalikes(typed[1]);
   if (!isOneOf(rule, RULES)) return refused('version');
   // The suffix comes with the versions that name a challenge, and only with them.
-  if (hasTutorialBit(rule) ? !suffix : !!suffix) return refused('format');
+  // A level is the one suffix of the tenth revision, and only of its great adventure.
+  const levelled = rule === LEVEL_RULE && LEVEL_SUFFIX.test(suffix);
+  if (hasTutorialBit(rule) ? !suffix : !!suffix && !levelled) return refused('format');
   const payload = readLookalikes(a + b);
   const value = codeNumber(payload);
   if (value === null || codeNumber(readLookalikes(check)) === null) return refused('format');
@@ -222,11 +236,12 @@ export function decodeDeparture(raw: unknown): Result {
     if (word !== TEXT.aventure || paths !== undefined) return refused('setup');
     const classic = classicRevisionOf(rule);
     const balance = classic ? { balance: classic } : rule === '4' ? { balance: 2 as const } : {};
-    return { ok: true, departure: Object.freeze({ kind: 'classic', seed, ...balance }) };
+    const level = rule === LEVEL_RULE && suffix ? { difficulty: Number(suffix[1]) as 1 | 2 } : {};
+    return { ok: true, departure: Object.freeze({ kind: 'classic', seed, ...balance, ...level }) };
   }
   // The third revision and the later ones have no expedition: such a code was not written
   // by the game.
-  if (classicRevisionOf(rule)) return refused('setup');
+  if (classicRevisionOf(rule) || suffix.startsWith('L')) return refused('setup');
   const slot = config - 1;
   const index = Math.floor(slot / MISSION_SETUPS);
   if (word !== words[index]) return refused('setup');
@@ -246,7 +261,8 @@ export function decodeDeparture(raw: unknown): Result {
 }
 /** A resumed legacy classic camp can have no recoverable initial seed. */
 export function departureForGame(
-  game: Pick<Game, 'mission' | 'initialSeed'> & Partial<Pick<Game, 'balanceRevision'>>,
+  game: Pick<Game, 'mission' | 'initialSeed'> &
+    Partial<Pick<Game, 'balanceRevision' | 'difficulty'>>,
 ): Departure | null {
   if (game.mission) {
     const run = readMissionRun(game.mission);
@@ -261,6 +277,7 @@ export function departureForGame(
           : game.balanceRevision === 2
             ? { balance: 2 as const }
             : {}),
+        ...(game.difficulty ? { difficulty: game.difficulty } : {}),
       })
     : null;
 }

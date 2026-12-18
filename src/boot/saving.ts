@@ -42,7 +42,15 @@ export function createSaving(
     if (!game.endless || !wave || endlessWritten.get(game) === wave) return;
     endlessWritten.set(game, wave);
     const run = game.initialSeed ?? 0;
-    if (records.add({ wave, kings: game.kings, rules: game.endless.version, run }))
+    if (
+      records.add({
+        wave,
+        kings: game.kings,
+        rules: game.endless.version,
+        run,
+        ...(game.difficulty ? { level: game.difficulty } : {}),
+      })
+    )
       newRecords.add(game);
   }
   /** A mission just won leaves its mark on the device, beside its last camp. */

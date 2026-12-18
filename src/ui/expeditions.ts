@@ -1,3 +1,4 @@
+import type { Difficulty } from '../difficulty.ts';
 import type { BalanceRevision } from '../balanceRevision.ts';
 import type { Kind } from '../data.ts';
 import type { AlbumsController } from './capriceAlbums.ts';
@@ -29,7 +30,7 @@ type MissionActions = {
   home: () => void;
   showMissions?: () => void;
   profileChanged?: () => void;
-  launchClassic: (seed: number, balanceRevision: BalanceRevision) => void;
+  launchClassic: (seed: number, balanceRevision: BalanceRevision, difficulty: Difficulty) => void;
 };
 
 /** Mission selection is separate from combat controls and never writes simulation rules. */

@@ -15,7 +15,16 @@ export type CareerState = {
   rosters: [Roster, Roster, Roster];
   activeRoster: 0 | 1 | 2;
   chapterCamps: [string | null, string | null];
+  /**
+   * The best stars of each chapter at Normal, then at Difficile (decision of the parent,
+   * 18 December 2026: one record per level). Absent until a level is played: `bestStars` stays
+   * those of Facile, as in every career written before the levels.
+   */
+  levelStars?: [Stars, Stars];
+  /** The level a new adventure starts at, the player's last choice; absent for Facile. */
+  level?: 1 | 2;
 };
+type Stars = [number, number, number];
 const PROFILE_LIMIT = 250000;
 const slotIndex = (slot: unknown): slot is 0 | 1 | 2 => slot === 0 || slot === 1 || slot === 2;
 const freshState = (): CareerState => ({
@@ -31,7 +40,15 @@ const copyState = (state: CareerState): CareerState => ({
   bestStars: [...state.bestStars],
   rosters: [[...state.rosters[0]], [...state.rosters[1]], [...state.rosters[2]]],
   chapterCamps: [...state.chapterCamps],
+  ...(state.levelStars
+    ? { levelStars: [[...state.levelStars[0]], [...state.levelStars[1]]] as [Stars, Stars] }
+    : {}),
+  ...(state.level ? { level: state.level } : {}),
 });
+const areLevelStars = (value: unknown) =>
+  value === undefined ||
+  (isArrayOfLength(value, 2, 2) &&
+    [...value].every((stars) => areStars(stars) && (stars as unknown[]).length === 3));
 /** A chapter camp is the camp of wave 4 (slot 0) or 8 (slot 1) with its reward still to choose. */
 function readCamp(raw: unknown, slot: number): Game | null {
   if (typeof raw !== 'string' || raw.length > CAMP_CHARACTER_LIMIT) return null;
@@ -65,7 +82,9 @@ function readCareer(value: unknown): CareerState | null {
     !areRosters(value.rosters) ||
     value.rosters.length !== 3 ||
     !slotIndex(value.activeRoster) ||
-    !isArrayOfLength(value.chapterCamps, 2, 2)
+    !isArrayOfLength(value.chapterCamps, 2, 2) ||
+    !areLevelStars(value.levelStars) ||
+    (Object.hasOwn(value, 'level') && value.level !== 1 && value.level !== 2)
   )
     return null;
   const chapterCamps = readChapterCamps(value.chapterCamps);
@@ -127,14 +146,25 @@ function startCareer(storage?: StoragePort, initialState?: CareerState): Start {
 /** Best stars only grow: a weaker replay never lowers them. */
 function recordChapterStars(state: CareerState, game: Game): void {
   const earned = game.campaign.chapterStars;
+  if (game.difficulty && !earned.some(isStarCount)) return;
+  const best = game.difficulty
+    ? (state.levelStars ??= [
+        [0, 0, 0],
+        [0, 0, 0],
+      ])[game.difficulty - 1]
+    : state.bestStars;
   for (const index of [0, 1, 2] as const) {
-    if (isStarCount(earned[index]))
-      state.bestStars[index] = Math.max(state.bestStars[index], earned[index]);
+    if (isStarCount(earned[index])) best[index] = Math.max(best[index], earned[index]);
   }
 }
+/** The best stars of the great adventure at a level: Facile's are `bestStars`. */
+export const starsAtLevel = (state: CareerState, level: 0 | 1 | 2): readonly number[] =>
+  level ? (state.levelStars?.[level - 1] ?? [0, 0, 0]) : state.bestStars;
 
 /** Keep the camp of a chapter's end as it stood before its reward was chosen. */
 function rememberChapterCamp(state: CareerState, game: Game): void {
+  // The chapters to play again are those of Facile, the game they were made for.
+  if (game.difficulty) return;
   if (game.status !== 'preparing' || !isMilestone(game.wave) || game.rewards.pending !== game.wave)
     return;
   const slot = game.wave === REWARD_WAVES[0] ? 0 : 1;
@@ -196,6 +226,12 @@ export function createCareer(storage?: StoragePort, initialState?: CareerState) 
       state.rosters[slot] = [...roster];
       persist();
       return true;
+    },
+    /** Keeps the level chosen for the next adventures. */
+    chooseLevel(level: 0 | 1 | 2) {
+      if (level === 1 || level === 2) state.level = level;
+      else delete state.level;
+      persist();
     },
     activateRoster(slot: number): boolean {
       if (!slotIndex(slot)) return false;

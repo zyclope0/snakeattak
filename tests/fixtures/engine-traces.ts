@@ -20,6 +20,9 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   'classique r9': 'won w12 b100 g627 k205 s12938 c4cebafda89d0e8a7c72ddb9',
   // Tenth revision: the same departure and player. With the zombie snake, this player falls.
   'classique r10': 'lost w12 b0 g167 k192 s11655 7f5bf05ebda3eb6407abbc59',
+  // The levels (18 December 2026): the same departure, sturdier snakes.
+  'classique r10 normal': 'lost w8 b0 g20 k88 s10674 a787d1bd355315e24a267ac7',
+  'classique r10 difficile': 'lost w8 b0 g38 k82 s10386 0c623bbd22a8cbc3cd3ed7fb',
   'classique r7 spinosaure': 'lost w12 b0 g78 k165 s15996 f6cf23e0cc93e24fb9827f39',
   'classique sans règles tactiques': 'won w12 b100 g567 k200 s13873 3eeda8696186b90a12ead3ce',
   // The endless adventure, rules version 1 (26 November 2026, lot A of the council report):

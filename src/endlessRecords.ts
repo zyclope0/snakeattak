@@ -12,7 +12,9 @@ import type { StoragePort } from './checkpoints.ts';
  */
 export const RECORDS_KEPT = 5;
 /** A stored list is never longer: anything beyond was not written by the game. */
-const RECORDS_CHARACTER_LIMIT = 2000;
+const RECORDS_CHARACTER_LIMIT = 6000;
+/** Five games at each of the three levels, at most. */
+const LINES_KEPT = RECORDS_KEPT * 3;
 
 /**
  * One game: the wave reached, counted from the first one, the kings beaten, the rules it was
@@ -24,7 +26,13 @@ export type EndlessRecord = Readonly<{
   kings: number;
   rules: EndlessRules['version'];
   run: number;
+  /** Normal (1) or Difficile (2); absent for Facile, as every record written before. */
+  level?: 1 | 2;
 }>;
+const levelOf = (r: EndlessRecord) => r.level ?? 0;
+/** The records of one level, best first: each level keeps its own (parent, 18 December). */
+export const recordsAtLevel = (records: EndlessRecords, level: 0 | 1 | 2): EndlessRecords =>
+  records.filter((r) => levelOf(r) === level);
 export type EndlessRecords = readonly EndlessRecord[];
 
 /** The best first: more waves, then more kings; for a tie, the earlier game stays first. */
@@ -38,10 +46,19 @@ function readRecord(raw: unknown): EndlessRecord | null {
     !isUint32(raw.run) ||
     !isIntegerIn(raw.kings, 0, KINGS_LIMIT) ||
     // A game stopped after a king keeps the wave of that king; one that falls, the wave lost.
-    !isIntegerIn(raw.wave, Math.max(1, raw.kings * TOTAL_WAVES), (raw.kings + 1) * TOTAL_WAVES)
+    !isIntegerIn(raw.wave, Math.max(1, raw.kings * TOTAL_WAVES), (raw.kings + 1) * TOTAL_WAVES) ||
+    (Object.hasOwn(raw, 'level') && raw.level !== 1 && raw.level !== 2) ||
+    (Object.hasOwn(raw, 'level') && (raw.rules as number) < 5)
   )
     return null;
-  return Object.freeze({ wave: raw.wave, kings: raw.kings, rules: raw.rules, run: raw.run });
+  const level = raw.level as 1 | 2 | undefined;
+  return Object.freeze({
+    wave: raw.wave,
+    kings: raw.kings,
+    rules: raw.rules,
+    run: raw.run,
+    ...(level ? { level } : {}),
+  });
 }
 
 /** The stored records, best first; an empty list for nothing stored or anything doubtful. */
@@ -49,12 +66,14 @@ export function readRecords(raw: string | null): EndlessRecords {
   if (!raw) return [];
   return (
     readBoundedJson(raw, RECORDS_CHARACTER_LIMIT, (data) => {
-      if (!isRecord(data) || data.version !== 1 || !isArrayOfLength(data.best, 0, RECORDS_KEPT))
+      if (!isRecord(data) || data.version !== 1 || !isArrayOfLength(data.best, 0, LINES_KEPT))
         return null;
       const best = data.best.map(readRecord);
       if (best.some((r) => r === null)) return null;
       const runs = new Set(best.map((r) => r!.run));
-      return runs.size === best.length ? [...(best as EndlessRecord[])].sort(better) : null;
+      const sorted = [...(best as EndlessRecord[])].sort(better);
+      const fits = [0, 1, 2].every((l) => recordsAtLevel(sorted, l as 0).length <= RECORDS_KEPT);
+      return runs.size === best.length && fits ? sorted : null;
     }) ?? []
   );
 }
@@ -71,8 +90,11 @@ export function addRecord(records: EndlessRecords, game: EndlessRecord) {
   const own = records.find((r) => r.run === game.run);
   if (own && !beats(game, own)) return { records, best: false };
   const others = records.filter((r) => r.run !== game.run);
-  const best = beats(game, records[0]);
-  return { records: [...others, game].sort(better).slice(0, RECORDS_KEPT), best };
+  const best = beats(game, recordsAtLevel(records, levelOf(game))[0]);
+  const all = [...others, game].sort(better);
+  // Each level keeps its five best: a Difficile game never pushes out a Facile one.
+  const kept = all.filter((r) => recordsAtLevel(all, levelOf(r)).indexOf(r) < RECORDS_KEPT);
+  return { records: kept, best };
 }
 
 /** The endless adventures, over, that set their player's new record: the result says so. */

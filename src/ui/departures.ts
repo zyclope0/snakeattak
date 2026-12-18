@@ -1,3 +1,4 @@
+import type { Difficulty } from '../difficulty.ts';
 import { setText as setDisplayText } from '../i18n/dom.ts';
 import {
   DEPARTURE_INPUT_LIMIT,
@@ -84,7 +85,7 @@ export function bindDepartureControls(
   actions: {
     unlocked: (run: MissionRun) => boolean;
     previewMission: (run: MissionRun) => void;
-    launchClassic: (seed: number, balanceRevision: BalanceRevision) => void;
+    launchClassic: (seed: number, balanceRevision: BalanceRevision, difficulty: Difficulty) => void;
   },
 ) {
   const input = byId<HTMLInputElement>('departure-input');
@@ -103,7 +104,8 @@ export function bindDepartureControls(
     byId<HTMLDialogElement>('departure-dialog'),
     byId('departure-cancel'),
     byId('departure-start'),
-    (departure) => actions.launchClassic(departure.seed, departure.balance ?? 1),
+    (departure) =>
+      actions.launchClassic(departure.seed, departure.balance ?? 1, departure.difficulty ?? 0),
   );
 
   /** A mission code opens its preparation; a classic one is confirmed in its own window. */
