@@ -127,6 +127,15 @@ function traces(): Record<string, string> {
   out['classique r9'] = play(new Game(16838, undefined, undefined, 9), 5);
   // And under the tenth: the allies a zombie snake has bitten may get up as snakes.
   out['classique r10'] = play(new Game(16838, undefined, undefined, 10), 5);
+  // The levels of 18 December 2026: the same departure at Normal and at Difficile.
+  out['classique r10 normal'] = play(
+    new Game(16838, undefined, undefined, 10, undefined, undefined, 1),
+    5,
+  );
+  out['classique r10 difficile'] = play(
+    new Game(16838, undefined, undefined, 10, undefined, undefined, 2),
+    5,
+  );
   // A player who recruits the spinosaurus first: its bite, its sail and its swims.
   out['classique r7 spinosaure'] = play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus');
   out['classique sans règles tactiques'] = play(new Game(57, { tacticalRulesEnabled: false }), 2);

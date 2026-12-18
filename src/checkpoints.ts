@@ -1,6 +1,7 @@
 import { isMilestone, readEndlessRewards, readRewards } from './rewards.ts';
 import { ENDLESS_RULES, KINGS_LIMIT, isEndlessVersion } from './endless.ts';
 import type { EndlessRules } from './endless.ts';
+import { isDifficulty } from './difficulty.ts';
 import { armourFactor, BOON_RULES, readBoons } from './boons.ts';
 import { freshCampaign, readCampaign, chapterIndex } from './campaignRules.ts';
 import type { CampaignState } from './campaignRules.ts';
@@ -149,6 +150,8 @@ function saveDocument(game: Game, version: number, units: unknown[]) {
         : isSecondRevision(version)
           ? { balance: 2 }
           : {}),
+    // Facile writes nothing: every camp saved before the levels reads back as Facile.
+    ...(game.difficulty ? { difficulty: game.difficulty } : {}),
     ...(isModern(version) && game.initialSeed !== null ? { initialSeed: game.initialSeed } : {}),
     ...(game.mission
       ? { mission: game.mission, missionMinBase: Math.min(game.missionMinBase, game.base) }
@@ -407,7 +410,22 @@ function readCheckpoint(data: unknown): Game | null {
       : undefined;
   const revision =
     endless?.balance ?? classicRevisionOf(data.version) ?? (isSecondRevision(data.version) ? 2 : 1);
-  const game = new Game(data.rng, undefined, mission ?? undefined, revision, undefined, endless);
+  const difficulty = Object.hasOwn(data, 'difficulty') ? data.difficulty : 0;
+  // A level is written only when it is not Facile, and only for a classic or endless camp.
+  if (
+    !isDifficulty(difficulty) ||
+    (Object.hasOwn(data, 'difficulty') && (difficulty === 0 || mission || revision < 10))
+  )
+    return null;
+  const game = new Game(
+    data.rng,
+    undefined,
+    mission ?? undefined,
+    revision,
+    undefined,
+    endless,
+    difficulty,
+  );
   if (endless) game.kings = data.kings as number;
   const kindsSaved = savesCapriceKinds(data.version, mission);
   if (kindsSaved && !restoreCapriceKinds(game, data.capriceKindsChosen)) return null;

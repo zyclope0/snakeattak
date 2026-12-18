@@ -632,3 +632,19 @@
 #home-screen .roster-pagination #roster-all-snakes {
   margin-left: auto;
 }
+
+/* The three levels (decision of the parent, 18 December 2026): one row of three buttons, the
+   level chosen lit like the main button. */
+#home-screen .level-picker {
+  display: inline-flex;
+  gap: 4px;
+}
+#home-screen .level-picker button {
+  min-width: 48px;
+  min-height: 48px;
+  padding-inline: 10px;
+}
+#home-screen .level-picker button[aria-checked='true'] {
+  background: var(--clearing-ink, #2d3a1f);
+  color: #fff;
+}

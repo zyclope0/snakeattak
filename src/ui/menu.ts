@@ -7,7 +7,9 @@ import {
 import type { Session } from '../session.ts';
 import type { Game } from '../game.ts';
 import { battleOver } from './battleState.ts';
-import type { createCareer } from '../progression.ts';
+import { starsAtLevel, type createCareer } from '../progression.ts';
+import { DIFFICULTIES, type Difficulty } from '../difficulty.ts';
+import { recordsAtLevel } from '../endlessRecords.ts';
 import { ROSTER_NAMES } from '../roster.ts';
 import { chapterIdentityForWave } from '../waves.ts';
 import { START_GOLD, START_TEAM_SIZE, TOTAL_WAVES, WAVES_PER_CHAPTER } from '../gameConstants.ts';
@@ -83,12 +85,18 @@ function bindChapters(career: Career, startFrom: (game: Game) => void) {
     };
   }
 }
+/** The level the next adventure starts at: the player's last choice. */
+const chosenLevel = (state: Career['state']): Difficulty => state.level ?? 0;
 function refreshChapters(state: Career['state']) {
+  const level = chosenLevel(state);
+  for (const level_ of DIFFICULTIES)
+    byId(`level-${level_}`).setAttribute('aria-checked', String(level_ === level));
   for (const i of CHAPTERS) {
-    const stars = state.bestStars[i];
+    const stars = starsAtLevel(state, level)[i];
     setDisplayText(byId(`chapter-stars-${i}`), starRow(stars));
     setDisplayAttribute(byId(`chapter-stars-${i}`), 'aria-label', fill(TEXT.nEtoilesSur3, stars));
-    const available = i === 0 || state.chapterCamps[i - 1] !== null;
+    // The camps to play a chapter again are those of Facile.
+    const available = i === 0 || (level === 0 && state.chapterCamps[i - 1] !== null);
     byId<HTMLButtonElement>(`chapter-${i}`).disabled = !available;
     setDisplayText(byId(`chapter-action-${i}`), chapterActionLabel(i, available));
   }
@@ -102,7 +110,7 @@ function refreshMenu(session: Session, career: Career, actions: Actions) {
     byId('home-stars'),
     fill(
       TEXT.n9Etoiles,
-      state.bestStars.reduce((a, b) => a + b, 0),
+      starsAtLevel(state, chosenLevel(state)).reduce((a, b) => a + b, 0),
     ),
   );
   setDisplayText(byId('career-status'), actions.progressStatus());
@@ -117,7 +125,14 @@ function refreshMenu(session: Session, career: Career, actions: Actions) {
   );
   setDisplayText(byId('home-active-team'), fill(TEXT.favorisN, ROSTER_NAMES[state.activeRoster]));
   refreshChapters(state);
-  refreshEndless(state.bestStars, actions.records());
+  // The endless adventure opens with King Snake beaten at any level; its record is the level's.
+  const kingBeaten = DIFFICULTIES.map((l) => starsAtLevel(state, l)).find((s) =>
+    endlessUnlocked(s),
+  );
+  refreshEndless(
+    kingBeaten ?? state.bestStars,
+    recordsAtLevel(actions.records(), chosenLevel(state)),
+  );
 }
 
 /**
@@ -186,14 +201,19 @@ export function bindMenu(session: Session, career: Career, actions: Actions) {
   byId('menu-home').onclick = showHome;
   byId('home-new').onclick = () =>
     replace(() => {
-      session.restart();
+      session.restart(undefined, undefined, chosenLevel(career.state));
       enter();
     });
   byId('home-endless').onclick = () =>
     replace(() => {
-      session.restartEndless();
+      session.restartEndless(undefined, chosenLevel(career.state));
       enter();
     });
+  for (const level of DIFFICULTIES)
+    byId(`level-${level}`).onclick = () => {
+      career.chooseLevel(level);
+      refresh();
+    };
   byId('home-continue').onclick = resumeClassic;
   bindChapters(career, (game) =>
     replace(() => {
@@ -221,9 +241,9 @@ export function bindMenu(session: Session, career: Career, actions: Actions) {
     refresh,
     showHome,
     resumeClassic,
-    startFromSeed(seed: number, balanceRevision: BalanceRevision = 1) {
+    startFromSeed(seed: number, balanceRevision: BalanceRevision = 1, difficulty: Difficulty = 0) {
       replace(() => {
-        session.restart(seed, balanceRevision);
+        session.restart(seed, balanceRevision, difficulty);
         enter();
       });
     },

@@ -4,6 +4,7 @@ import type { FeastFlavor } from './tactics.ts';
 import { CURRENT_BALANCE_REVISION, type BalanceRevision } from './balanceRevision.ts';
 import { START_TEAM_SIZE, TOTAL_WAVES } from './gameConstants.ts';
 import { CURRENT_ENDLESS_VERSION, ENDLESS_RULES } from './endless.ts';
+import type { Difficulty } from './difficulty.ts';
 
 const STEP = 1 / 30;
 /**
@@ -40,18 +41,26 @@ export class Session {
   get wonSinceStart(): boolean {
     return won(this.game) > (this.startedAt.get(this.game) ?? 0);
   }
-  restart(seed = freshSeed(), balanceRevision: BalanceRevision = CURRENT_BALANCE_REVISION) {
-    this.useGame(new Game(seed, undefined, undefined, balanceRevision));
+  restart(
+    seed = freshSeed(),
+    balanceRevision: BalanceRevision = CURRENT_BALANCE_REVISION,
+    difficulty: Difficulty = 0,
+  ) {
+    this.useGame(
+      new Game(seed, undefined, undefined, balanceRevision, undefined, undefined, difficulty),
+    );
   }
   /** A new endless adventure, by the latest rules of the endless adventure. */
-  restartEndless(seed = freshSeed()) {
+  restartEndless(seed = freshSeed(), difficulty: Difficulty = 0) {
     const rules = ENDLESS_RULES[CURRENT_ENDLESS_VERSION];
-    this.useGame(new Game(seed, undefined, undefined, rules.balance, undefined, rules));
+    this.useGame(new Game(seed, undefined, undefined, rules.balance, undefined, rules, difficulty));
   }
-  /** Starts again a game of the same kind as the current one: endless stays endless. */
+  /** Starts again a game of the same kind and level as the current one. */
   restartSame() {
-    if (this.game.endless) this.restartEndless();
-    else this.restart();
+    const level = this.game.mission ? 0 : this.game.difficulty;
+    if (this.game.endless) this.restartEndless(undefined, level);
+    // A level belongs to the current revision: an older adventure starts again at Facile.
+    else this.restart(undefined, CURRENT_BALANCE_REVISION, level);
   }
   #reset() {
     this.selectUnit(null);

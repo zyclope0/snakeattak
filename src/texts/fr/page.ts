@@ -258,6 +258,10 @@ export const retrouver = 'Retrouver';
 export const leCodeRetrouveLeTerrainEtLesVagues =
   'Le code retrouve le terrain et les vagues. Tu prépares de nouveaux alliés.';
 export const reprendre = 'Reprendre';
+export const niveau = 'Niveau';
+export const facile = 'Facile';
+export const normal = 'Normal';
+export const difficile = 'Difficile';
 export const laGrandeAventure12Vagues = `La grande aventure · ${TOTAL_WAVES} vagues`;
 export const choisirUnChapitre = 'Choisir un chapitre';
 export const taRouteDansLaVallee = 'Ta route dans la vallée';
