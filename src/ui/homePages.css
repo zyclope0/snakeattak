@@ -648,3 +648,13 @@
   background: var(--clearing-ink, #2d3a1f);
   color: #fff;
 }
+/* On narrow or low phones the three levels need the title's width: the title steps aside, as
+   when « Reprendre » is shown (still read aloud), and the page keeps two rows of buttons. */
+@media (max-width: 720px), (max-height: 420px) {
+  #home-screen [data-home-page='classic'] > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
