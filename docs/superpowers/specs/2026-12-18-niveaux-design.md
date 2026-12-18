@@ -37,7 +37,7 @@ plus durs, sans casser les anciennes parties.
 - Les trois niveaux sont ouverts dès le début (le fils a déjà battu King Snake).
 - Le sans-fin s’ouvre comme aujourd’hui, dès qu’un dernier chapitre est réussi à n’importe quel
   niveau.
-- Valeurs mesurées et codées (voir le [bilan](../../BILAN-NIVEAUX.md)) : Normal vie ×1,45 et
+- Valeurs mesurées, codées et validées par le parent le 18 décembre (voir le [bilan](../../BILAN-NIVEAUX.md)) : Normal vie ×1,45 et
   morsure ×1,05 ; Difficile vie ×1,6 et morsure ×1,2. Valeurs de départ à mesurer : Normal vie ×1,25 et morsure ×1,1 ; Difficile vie ×1,5 et
   morsure ×1,2. Elles seront ajustées par la mesure, puis soumises au parent avant le code final.
 - Textes : « Facile / Normal / Difficile », en anglais « Easy / Normal / Hard ».
