@@ -5,7 +5,13 @@ import { imageMetadata } from '../deploy/imageMetadata.ts';
 import { MISSIONS } from '../src/missions.ts';
 import { TOTAL_WAVES } from '../src/gameConstants.ts';
 import { EXPEDITION_BATTLES } from '../src/expedition.ts';
-import { CURRENT_BALANCE_REVISION, lateEggRule, ninjaTeleport } from '../src/balanceRevision.ts';
+import {
+  CURRENT_BALANCE_REVISION,
+  lateEggRule,
+  ninjaTeleport,
+  zombieRule,
+} from '../src/balanceRevision.ts';
+import { ZOMBIE_PLACES } from '../src/waves.ts';
 import { NINJA_DODGES } from '../src/enemyAbilities.ts';
 import { PLAYER_IDS } from '../src/players.ts';
 import * as FR from '../src/texts/fr/page.ts';
@@ -324,6 +330,19 @@ test('the public pages tell the game as it is', () => {
   assert.match(words('updates', 'fr'), /au premier coup, il disparaît et revient derrière/);
   assert.equal(PLAYER_IDS.length, 4);
   assert.match(words('updates', 'fr'), /jusqu’à quatre joueurs/);
+  // The zombie snake of the eleventh revision: the child's words, its first wave, the cure.
+  assert.equal(zombieRule(CURRENT_BALANCE_REVISION)?.chance, 1);
+  assert.ok(words('updates', 'fr').includes('« Il y a un nouveau serpent zombie qui transforme'));
+  assert.ok(words('updates', 'en').includes('“Il y a un nouveau serpent zombie qui transforme'));
+  assert.ok(ZOMBIE_PLACES[5] && !ZOMBIE_PLACES[4]);
+  assert.match(words('updates', 'fr'), /il arrive à la vague 5\./);
+  assert.match(words('updates', 'fr'), /un bandage efface la morsure/);
+  assert.match(words('home', 'fr'), /Un allié mordu peut se relever en serpent/);
+  // The three levels, by the names of their buttons.
+  for (const level of [FR.facile, FR.normal, FR.difficile])
+    assert.ok(words('updates', 'fr').includes(`« ${level} »`));
+  for (const level of [EN.facile, EN.normal, EN.difficile])
+    assert.ok(words('updates', 'en').includes(`“${level}”`));
   // The buttons a page names are the buttons of the game, in its own words.
   assert.ok(words('guide', 'fr').includes(`« ${FR.dangers} »`));
   assert.ok(words('guide', 'en').includes(`“${EN.dangers}”`));
