@@ -8,9 +8,12 @@ import * as CAMPAIGN_FR from '../src/texts/fr/adventure.ts';
 import * as CAMPAIGN_EN from '../src/texts/en/adventure.ts';
 import * as CAMP_FR from '../src/texts/fr/camp.ts';
 import * as CAMP_EN from '../src/texts/en/camp.ts';
+import * as SNAKE_FR from '../src/texts/fr/snakes.ts';
 import * as SNAKE_EN from '../src/texts/en/snakes.ts';
+// The child's words for the zombie snake, kept in French in every language.
+import { ilYAUnNouveauSerpentZombie as ZOMBIE_WORDS } from '../src/texts/fr/board.ts';
 import { WEB_AD_DELIVERY } from '../src/ui/webAds/contract.ts';
-import { NEWCOMERS } from '../src/waves.ts';
+import { NEWCOMERS, ZOMBIE_PLACES } from '../src/waves.ts';
 import {
   PLAY_TEST_DAYS,
   PLAY_TESTERS,
@@ -33,6 +36,7 @@ import {
 
 // « La Grande Expédition » took the voyage's place (decision of the parent, 21 November 2026).
 const TABLEAUX = EXPEDITION_TUNINGS[CURRENT_EXPEDITION_VERSION].tableaux.length;
+const FIRST_ZOMBIE_WAVE = Math.min(...Object.keys(ZOMBIE_PLACES).map(Number));
 const FIRST_CAMP_FIGURE = { asset: 'firstCamp', width: 864, height: 487 } as const;
 
 /** Public editorial copy, independent from the game and its translation catalogue. */
@@ -75,6 +79,10 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     lead: 'Un petit jeu imaginé avec un enfant : prépare tes alliés, surveille les serpents et protège ton cristal dans un monde de pâte à modeler et de papier mâché.',
     blocks: [
       {
+        heading: `Nouveau : le ${SNAKE_FR.serpentZombie.toLowerCase()}`,
+        text: `Inventé par l’enfant, il mord tes alliés. Un allié mordu peut se relever en serpent. Tu peux aussi choisir ton niveau : « ${FR.facile} », « ${FR.normal} » ou « ${FR.difficile} ».`,
+      },
+      {
         heading: 'Tu prépares, tes alliés agissent',
         text: 'Choisis tes alliés et pose-les dans ton camp. Ils marchent et se battent tout seuls. Les trois chemins se rejoignent : regarde par où les serpents passent, puis pose du miel pour les attirer ou les ralentir.',
       },
@@ -98,6 +106,10 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     heading: 'One crystal. Three paths. A whole team of friends.',
     lead: 'A small game imagined with a child: prepare your allies, watch the snakes and protect your crystal in a world of modelling clay and papier-mâché.',
     blocks: [
+      {
+        heading: `New: the ${SNAKE_EN.serpentZombie}`,
+        text: `Invented by the child, it bites your allies. A bitten ally can get up as a snake. You can also choose your level: “${EN.facile}”, “${EN.normal}” or “${EN.difficile}”.`,
+      },
       {
         heading: 'You prepare. Your allies take action.',
         text: 'Choose reinforcements and place them in your area. They move and fight on their own. The three lanes connect: watch the weak passages, then use honey to attract or slow the snakes.',
@@ -253,10 +265,18 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/fr/nouveautes/',
     title: 'Nouveautés du jeu — La Conquête des Serpents',
     description:
-      'Les nouveautés de La Conquête des Serpents : La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, des œufs en plus quand une vague dure, un joueur pour chacun.',
+      'Les nouveautés de La Conquête des Serpents : le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
     heading: 'Le camp continue de grandir.',
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
+      {
+        heading: `18 décembre 2026 : le ${SNAKE_FR.serpentZombie.toLowerCase()}`,
+        text: `« ${ZOMBIE_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_ZOMBIE_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} ». Un allié qu’il a mordu et qui tombe pendant la même vague se relève en serpent : un ${ALLY_FR.archer.toLowerCase()} devient un ${SNAKE_FR.cracheur.toLowerCase()}. Garde un soigneur près de tes alliés : un bandage efface la morsure. Le héros et la palissade ne se relèvent jamais.`,
+      },
+      {
+        heading: 'Choisis ton niveau',
+        text: `Sur la page « ${FR.aventureClassique} », choisis « ${FR.facile} », « ${FR.normal} » ou « ${FR.difficile} » avant de partir. Le niveau vaut pour la grande aventure et pour « ${FR.laventureSansFin} ». En « ${FR.normal} » et en « ${FR.difficile} », les serpents tiennent plus longtemps et mordent plus fort. Chaque niveau garde ses étoiles et ses records.`,
+      },
       {
         heading: '3 décembre 2026 · Deux nouveaux défis sur le Web',
         text: `Dans une nouvelle expédition, « ${EXP_FR.doubleCouronne} » conclut « ${EXP_FR.leMaraisGlouglou} ». Le jumeau de ${EXP_FR.madameGloups} arrive sur une autre voie à la fin de la dernière vague. Garde des pièces pour renforcer ce passage. La troisième étape de « ${EXP_FR.laValleeDesSifflements} », sur « ${EXP_FR.leCheminTranquille} », accueille « ${EXP_FR.serpentsVitamines} ». Les serpents y avancent plus vite et tiennent plus longtemps. Surveille la distance qui les sépare du cristal avant de poser ton miel.`,
@@ -301,10 +321,18 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/en/updates/',
     title: 'Game updates — Snake Attack TD',
     description:
-      'What is new in Snake Attack TD: The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, extra eggs when a wave runs long, a player for everyone.',
+      'What is new in Snake Attack TD: the Zombie Snake, three levels, The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, a player for everyone.',
     heading: 'The camp keeps growing.',
     lead: 'Here is what just arrived in the game. Many of the ideas come from the child who invented it.',
     blocks: [
+      {
+        heading: `December 18, 2026: the ${SNAKE_EN.serpentZombie}`,
+        text: `“${ZOMBIE_WORDS}” The child who invented this snake said it in French: there is a new zombie snake that transforms our allies, and it is so much fun. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_ZOMBIE_WAVE}. It also comes in “${EN.laventureSansFin}”. An ally it has bitten that falls in the same wave gets up as a snake: an ${ALLY_EN.archer} becomes a ${SNAKE_EN.cracheur}. Keep a healer near your allies: a bandage clears the bite. The hero and the palisade never get up.`,
+      },
+      {
+        heading: 'Choose your level',
+        text: `On the “${EN.aventureClassique}” page, choose “${EN.facile}”, “${EN.normal}” or “${EN.difficile}” before you set off. The level counts for the great adventure and for “${EN.laventureSansFin}”. In “${EN.normal}” and “${EN.difficile}”, snakes last longer and bite harder. Each level keeps its own stars and records.`,
+      },
       {
         heading: 'December 3, 2026 · Two new challenges on the web',
         text: `On a new expedition, “${EXP_EN.doubleCouronne}” closes out ${EXP_EN.leMaraisGlouglou}. ${EXP_EN.madameGloups}’s twin arrives on a different lane at the end of the last wave. Save some coins to reinforce that lane. The third stage of “${EXP_EN.laValleeDesSifflements}” on “${EXP_EN.leCheminTranquille}” brings “${EXP_EN.serpentsVitamines}”. These snakes move faster and take longer to defeat. Watch how close they are to the crystal before using your honey.`,
