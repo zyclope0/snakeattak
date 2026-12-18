@@ -61,10 +61,10 @@ le parent, mesurée sur le vrai moteur, neuf serpents adaptés sans dépense
 ([bilan](BILAN-REVISION-10.md)). Figurine dessinée le 17 décembre (306 crédits). Fusion et publication accordées
 par le parent. Restent la séance du fils et un AAB Android, avec la prochaine version groupée.
 
-**Trois niveaux (18 décembre, branche `feat/niveaux`).** Facile (le jeu actuel), Normal et
+**Trois niveaux (fusionnés le 18 décembre, PR #222).** Facile (le jeu actuel), Normal et
 Difficile dans l’aventure classique et le sans-fin : seuls les serpents deviennent plus
 solides. Codés et mesurés ([bilan](BILAN-NIVEAUX.md)) ; valeurs validées par le parent le 18 décembre ; restent
-la séance du fils, la fusion et la publication groupée.
+la séance du fils et la publication groupée.
 
 **Règle de livraison (13 décembre).** Le site et l’application ne sont publiés que pour une
 mise à jour importante, depuis une même étiquette Git. Le détail des tâches, leur responsable
