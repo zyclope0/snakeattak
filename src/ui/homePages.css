@@ -649,12 +649,23 @@
   color: #fff;
 }
 /* On narrow or low phones the three levels need the title's width: the title steps aside, as
-   when « Reprendre » is shown (still read aloud), and the page keeps two rows of buttons. */
+   when « Reprendre » is shown (still read aloud), and tighter buttons keep one row (two at
+   640 px), even inside Android's system margins. */
 @media (max-width: 720px), (max-height: 420px) {
   #home-screen [data-home-page='classic'] > h1 {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  #home-screen [data-home-page='classic'] > .page-actions {
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+  #home-screen [data-home-page='classic'] > .page-actions > button {
+    padding-inline: 10px;
+  }
+  #home-screen .level-picker button {
+    padding-inline: 7px;
   }
 }
