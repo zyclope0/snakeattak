@@ -15,13 +15,14 @@ import { readFamilyBackup, writeFamilyBackup } from '../src/familyBackup.ts';
 import { createCareer } from '../src/progression.ts';
 import { createCapriceAlbums } from '../src/capriceAlbums.ts';
 
-test('un nouveau départ classique prend la révision 10 et les anciens gardent leur code et leur camp', () => {
+test('un nouveau départ classique prend la révision 11 et les anciens gardent leur code et leur camp', () => {
   const seed = 0xffffffff;
   for (const [game, revision, codeRule, campVersion] of [
     [new Game(seed, undefined, undefined, 7), 7, '9', 14],
     [new Game(seed, undefined, undefined, 8), 8, 'A', 17],
     [new Game(seed, undefined, undefined, 9), 9, 'C', 19],
-    [new Session(seed).game, 10, 'E', 21],
+    [new Game(seed, undefined, undefined, 10), 10, 'E', 21],
+    [new Session(seed).game, 11, 'F', 22],
   ] as const) {
     assert.equal(game.balanceRevision, revision);
     const departure = departureForGame(game)!;
@@ -77,14 +78,14 @@ test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la r
   }
 });
 
-test('les versions 3 à 5 du sans-fin reprennent après le roi avec les règles et cadeaux de la version 2', () => {
+test('les versions 3 à 6 du sans-fin reprennent après le roi avec les règles et cadeaux de la version 2', () => {
   const session = new Session(7);
   session.restartEndless(7);
   const current = session.game;
-  assert.equal(current.endless?.version, 5);
-  assert.equal(current.balanceRevision, 10);
+  assert.equal(current.endless?.version, 6);
+  assert.equal(current.balanceRevision, 11);
   const two = ENDLESS_RULES[2];
-  for (const later of [ENDLESS_RULES[3], ENDLESS_RULES[4], current.endless!]) {
+  for (const later of [ENDLESS_RULES[3], ENDLESS_RULES[4], ENDLESS_RULES[5], current.endless!]) {
     assert.equal(BOON_RULES[later.version], BOON_RULES[two.version]);
     for (const wave of [0, 1, 4, 8, TOTAL_WAVES])
       assert.equal(playedWave(later, 2, wave), playedWave(two, 2, wave));
@@ -99,6 +100,7 @@ test('les versions 3 à 5 du sans-fin reprennent après le roi avec les règles 
     two,
     ENDLESS_RULES[3],
     ENDLESS_RULES[4],
+    ENDLESS_RULES[5],
     current.endless!,
   ]) {
     const game = new Game(7, undefined, undefined, rules.balance, undefined, rules);

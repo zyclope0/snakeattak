@@ -67,6 +67,11 @@ solides. Mesurés ([bilan](BILAN-NIVEAUX.md)) et valeurs validées par le parent
 Les PR #223 et #224 font tenir la page classique sur téléphone, barres d’Android comprises.
 Reste la séance du fils ; l’AAB attend la prochaine version groupée.
 
+**Zombie, révision 11 (18 décembre, souhait du fils).** Tout allié mordu qui tombe se relève en
+serpent, et le zombie a 2,5 fois la vie d’un serpent simple. Sans-fin version 6. Le parent a
+accepté un jeu plus dur ; mesures et décisions dans la
+[fiche](superpowers/specs/2026-12-18-zombie-11-design.md). Reste la séance du fils.
+
 **Règle de livraison (13 décembre).** Le site et l’application ne sont publiés que pour une
 mise à jour importante, depuis une même étiquette Git. Le détail des tâches, leur responsable
 et leur critère de fin sont dans [le backlog](BACKLOG.md) ; cette section garde l’ordre et les

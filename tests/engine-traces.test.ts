@@ -136,6 +136,12 @@ function traces(): Record<string, string> {
     new Game(16838, undefined, undefined, 10, undefined, undefined, 2),
     5,
   );
+  // And under the eleventh: every bitten ally that falls gets up, the zombie snake is sturdier.
+  out['classique r11'] = play(new Game(16838, undefined, undefined, 11), 5);
+  out['classique r11 difficile'] = play(
+    new Game(16838, undefined, undefined, 11, undefined, undefined, 2),
+    5,
+  );
   // A player who recruits the spinosaurus first: its bite, its sail and its swims.
   out['classique r7 spinosaure'] = play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus');
   out['classique sans règles tactiques'] = play(new Game(57, { tacticalRulesEnabled: false }), 2);
@@ -160,6 +166,14 @@ function traces(): Record<string, string> {
   // Version 5: the zombie snake of the tenth revision.
   out['sans fin v5'] = play(
     new Game(777, undefined, undefined, ENDLESS_RULES[5].balance, undefined, ENDLESS_RULES[5]),
+    5,
+    undefined,
+    undefined,
+    ENDLESS_STEPS,
+  );
+  // Version 6: the sturdier zombie snake of the eleventh revision.
+  out['sans fin v6'] = play(
+    new Game(777, undefined, undefined, ENDLESS_RULES[6].balance, undefined, ENDLESS_RULES[6]),
     5,
     undefined,
     undefined,

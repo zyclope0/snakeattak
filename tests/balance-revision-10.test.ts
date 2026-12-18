@@ -57,6 +57,7 @@ const wait = (game: Game, seconds: number) => {
 test('la révision 10 ne change que les places du serpent zombie', () => {
   assert.deepEqual(zombieRule(10), {
     chance: 0.5,
+    hp: 1.5,
     riseIn: 2.5,
     crystalGap: 60,
     heal: 20,

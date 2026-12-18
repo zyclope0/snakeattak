@@ -24,6 +24,7 @@ import { DEN_EXIT_X } from './field.ts';
 import { pickLane } from './movement.ts';
 import type { Game } from '../game.ts';
 import type { LateEggRule } from '../balanceRevision.ts';
+import { zombieRule } from '../balanceRevision.ts';
 import { DOUBLE_CROWN_SLOTS } from '../voyageRules.ts';
 import * as TEXT from '../texts/fr/battle.ts';
 
@@ -42,7 +43,12 @@ export function spawnSnake(
   boss: boolean,
   variant: EnemyKind = 'normal',
 ) {
-  const e = createEntity(game, 'snake', x, y, hp * (boss ? 1 : enemyTypes[variant].hp));
+  // The zombie snake's life follows the revision (sturdier from the eleventh).
+  const life =
+    variant === 'zombie'
+      ? (zombieRule(game.balanceRevision)?.hp ?? enemyTypes.zombie.hp)
+      : enemyTypes[variant].hp;
+  const e = createEntity(game, 'snake', x, y, hp * (boss ? 1 : life));
   e.variant = variant;
   const dodges = boss ? 0 : dodgesOf(variant);
   if (dodges) e.dodges = dodges;

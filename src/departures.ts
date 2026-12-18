@@ -43,6 +43,7 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   C  the ninth balance revision, in the great adventure
  *   D  an expedition of the second balance revision with the fourth path rules
  *   E  the tenth balance revision, in the great adventure
+ *   F  the eleventh balance revision, in the great adventure
  * From the tenth revision on, a great adventure at Normal or Difficile ends with the suffix
  * `L1` or `L2` before its check digits; Facile writes none, as every older code.
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
@@ -66,6 +67,7 @@ const RULES = [
   'C',
   RULE_BY_PATHS[4],
   'E',
+  'F',
 ] as const;
 const pathsOf = (rule: string) =>
   ([2, 3, 4] as const).find((paths) => RULE_BY_PATHS[paths] === rule);
@@ -79,6 +81,7 @@ const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   8: 'A',
   9: 'C',
   10: 'E',
+  11: 'F',
 };
 const classicRevisionOf = (rule: string): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_RULE).find(([, written]) => written === rule);
@@ -93,8 +96,8 @@ const SETUP_RANGE = 128;
 const TUTORIAL_BIT = 128;
 const seedFactor = (rule: string) => (hasTutorialBit(rule) ? 256 : SETUP_RANGE);
 const NO_CHALLENGE = 'N0';
-/** The rule whose great adventure can name a level (decision of the parent, 18 December). */
-const LEVEL_RULE = 'E';
+/** The rules whose great adventure can name a level (decision of the parent, 18 December). */
+const LEVEL_RULES: readonly string[] = ['E', 'F'];
 const LEVEL_SUFFIX = /^L[12]$/;
 
 const words = [
@@ -155,7 +158,10 @@ function classicParts(departure: {
     throw new RangeError(TEXT.revisionInvalide);
   const second = departure.balance === 2;
   const level = departure.difficulty;
-  if (level !== undefined && ((level !== 1 && level !== 2) || departure.balance !== 10))
+  if (
+    level !== undefined &&
+    ((level !== 1 && level !== 2) || !departure.balance || departure.balance < 10)
+  )
     throw new RangeError(TEXT.revisionInvalide);
   return {
     word: TEXT.aventure,
@@ -198,8 +204,8 @@ function splitCode(raw: unknown): WrittenCode | Refusal {
   const suffix = typed && typed[0] + readLookalikes(typed[1]);
   if (!isOneOf(rule, RULES)) return refused('version');
   // The suffix comes with the versions that name a challenge, and only with them.
-  // A level is the one suffix of the tenth revision, and only of its great adventure.
-  const levelled = rule === LEVEL_RULE && LEVEL_SUFFIX.test(suffix);
+  // A level is the one suffix of the tenth revision and later, and only of their great adventure.
+  const levelled = LEVEL_RULES.includes(rule) && LEVEL_SUFFIX.test(suffix);
   if (hasTutorialBit(rule) ? !suffix : !!suffix && !levelled) return refused('format');
   const payload = readLookalikes(a + b);
   const value = codeNumber(payload);
@@ -236,7 +242,8 @@ export function decodeDeparture(raw: unknown): Result {
     if (word !== TEXT.aventure || paths !== undefined) return refused('setup');
     const classic = classicRevisionOf(rule);
     const balance = classic ? { balance: classic } : rule === '4' ? { balance: 2 as const } : {};
-    const level = rule === LEVEL_RULE && suffix ? { difficulty: Number(suffix[1]) as 1 | 2 } : {};
+    const level =
+      LEVEL_RULES.includes(rule) && suffix ? { difficulty: Number(suffix[1]) as 1 | 2 } : {};
     return { ok: true, departure: Object.freeze({ kind: 'classic', seed, ...balance, ...level }) };
   }
   // The third revision and the later ones have no expedition: such a code was not written

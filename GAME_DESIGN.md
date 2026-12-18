@@ -52,8 +52,10 @@ la fréquence de cette nage reste limitée par son réglage approuvé. L’inten
 créateur est qu’il soit la meilleure unité du jeu ; son équilibrage reste mesuré.
 
 Le serpent zombie mord comme les autres. Un allié qu’il a mordu et qui tombe dans la même
-vague peut se relever en serpent de sa classe : un archer devient un cracheur. Un soin
-efface la morsure ; le héros et la palissade ne se relèvent jamais.
+vague se relève en serpent de sa classe : un archer devient un cracheur. Un soin
+efface la morsure ; le héros et la palissade ne se relèvent jamais. Depuis la révision 11
+(souhait du créateur, 18 décembre 2026), le relèvement est certain et le zombie a 2,5 fois la vie
+d’un serpent simple ; la révision 10 gardait une chance sur deux et une vie ×1,5.
 
 Les médecins et infirmiers ont un stock fini de bandages et retournent au fort se
 ravitailler. Ils soignent mais ne bloquent pas le passage. Les serpents volants passent

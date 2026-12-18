@@ -14,10 +14,11 @@ import * as TEXT from './texts/fr/battle.ts';
  *   8  the seventh revision with fixed distance arithmetic for new departures
  *   9  the allies walk straight and help at the bridges (fourth path rules, 8 December 2026)
  *  10  the zombie snake: an ally it has bitten may get up as a snake (17 December 2026)
+ *  11  the zombie snake turns every bitten ally that falls and has more life (18 December 2026)
  */
-export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 export type BalanceRevision = (typeof BALANCE_REVISIONS)[number];
-export const CURRENT_BALANCE_REVISION: BalanceRevision = 10;
+export const CURRENT_BALANCE_REVISION: BalanceRevision = 11;
 export const isBalanceRevision = (value: unknown): value is BalanceRevision =>
   (BALANCE_REVISIONS as readonly unknown[]).includes(value);
 /** From the third on, a revision exists in the great adventure only: no expedition has it. */
@@ -135,10 +136,13 @@ export const spinosaurusRule = (revision: BalanceRevision): SpinosaurusRule | nu
  * parent on 17 December 2026 after 1 800 simulated games): an ally it has bitten and that falls
  * in the same wave gets up as a snake with this `chance`, `riseIn` seconds later, never within
  * `crystalGap` of the crystal. A healer that has turned gives `heal` life to a snake within
- * `healRange` every `healEvery` seconds.
+ * `healRange` every `healEvery` seconds. The zombie snake has `hp` times the life of a plain one.
+ * In the eleventh revision (wish of the child, value chosen by the parent on 18 December 2026
+ * after 6 750 simulated games), every bitten ally that falls gets up and the zombie is sturdier.
  */
 export type ZombieRule = Readonly<{
   chance: number;
+  hp: number;
   riseIn: number;
   crystalGap: number;
   heal: number;
@@ -147,11 +151,13 @@ export type ZombieRule = Readonly<{
 }>;
 const ZOMBIE: ZombieRule = Object.freeze({
   chance: 0.5,
+  hp: 1.5,
   riseIn: 2.5,
   crystalGap: 60,
   heal: 20,
   healEvery: 3,
   healRange: 110,
 });
+const ZOMBIE_11: ZombieRule = Object.freeze({ ...ZOMBIE, chance: 1, hp: 2.5 });
 export const zombieRule = (revision: BalanceRevision): ZombieRule | null =>
-  revision >= 10 ? ZOMBIE : null;
+  revision >= 11 ? ZOMBIE_11 : revision === 10 ? ZOMBIE : null;
