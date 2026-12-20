@@ -10,7 +10,7 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Code de référence        | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232). [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059)                                                                                                                      | Le candidat Android suivant est la **0.43.1 / build 70**.                                               |
 | Site public              | **0.42.0**, commit `24e7e052` (PR #234), avec le nouveau nom, Noël, les trois niveaux, le serpent zombie et le parcours des testeurs en français et en anglais.                                                                                                           | [Version servie](https://snakeattacktd.com/build-info.json). Le lot Android 70 ne republie pas le site. |
-| Dernier AAB Play attesté | **0.43.0 / build 69**, disponible en test fermé Alpha depuis le 20 décembre à 14 h 43, dans cinq pays. La Console confirme la diffusion et le parent signale le lancement du jeu.                                                                                         | La 69 garde les visuels ordinaires. Le candidat suivant embarque Noël.                                  |
+| Dernier AAB Play attesté | **0.43.1 / build 70**, disponible en test fermé Alpha depuis le 20 décembre à 15 h 50, dans cinq pays (Console). Le build 69 l'a précédé à 14 h 43.                                                                                                                       | La 70 embarque Noël. Recette native 69 → 70 non consignée.                                              |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
 
@@ -22,7 +22,7 @@ l’identifiant `com.conqueteserpents.famille` ne changent pas. Site publié et 
 ligne le 20 décembre (commit `173a5413`, image de partage régénérée par la PR #231).
 
 **Android 0.43.0 / build 69 (20 décembre).** Le lanceur et le jeu ont le nouveau nom. Les trois
-niveaux et le serpent zombie sont inclus. Le titre français de la fiche Play reste à harmoniser.
+niveaux et le serpent zombie sont inclus. La fiche Play française porte le nouveau titre depuis le 20 décembre (voir plus bas).
 L’AAB signé depuis `v0.43.0` a pour SHA-256
 `753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91`.
 Sur Pixel 5 virtuel sous Android 15, la mise à jour des APK signés 68 → 69 conserve le camp.
@@ -39,6 +39,14 @@ La construction vérifie la présence des trois images. Les tests de dates et le
 La [recette native](ANDROID.md#recette-native-avant-envoi) sur les APK signés 69 → 70
 reste à consigner après la signature. Aucun essai du 70 sur téléphone physique ni aucune
 observation d’enfant à ce stade. Le parent autorise uniquement le test fermé Alpha.
+
+**Fiche Play renommée (20 décembre).** Le titre et la description française disent
+« Snake Attack TD » ; Google a publié ces deux changements le jour même. Les bannières et les
+captures FR/EN ont été refaites depuis `main` (PR #236) avec une date figée hors de Noël,
+puis envoyées à l’examen de Google le 20 décembre. L’accueil anglais n’avait pas changé et
+garde son fichier du build 67. Le parent a choisi de déclarer l’icône, les bannières et les
+captures comme créées avec l’IA (illustrations Magnific). La Console indique ce jour
+**3 testeurs sur 12**.
 
 **Parcours des testeurs Android (16 décembre).** Le grand bouton de la page « Tester » menait au
 jeu Web, et l’inscription se trouvait presque deux écrans plus bas sur téléphone. Il mène
