@@ -6,12 +6,56 @@ import { SUPPORT_URL } from '../deploy/discovery.ts';
 
 const folder = 'artifacts/web-discovery';
 
+async function tabTo(page, target, where, key = 'Tab') {
+  await page.keyboard.press(key);
+  assert.ok(await target.evaluate((node) => node === document.activeElement), where);
+}
+
+async function checkTouchTarget(target, where) {
+  const box = await target.boundingBox();
+  assert.ok(box && box.height >= 48 && box.width >= 48, where);
+}
+
+async function checkGroupHelp(page, step, group, where) {
+  assert.equal(await page.locator('details').count(), 1, where);
+  const help = step.locator('details');
+  const summary = help.locator(':scope > summary');
+  const fallback = help.locator('a');
+  assert.equal(await summary.count(), 1, where);
+  assert.ok((await summary.innerText()).trim(), where);
+  await checkTouchTarget(summary, `${where}: help touch target`);
+  assert.equal(await fallback.count(), 1, where);
+  assert.equal(await fallback.getAttribute('href'), group, where);
+  assert.equal(await fallback.getAttribute('target'), null, where);
+  assert.equal(await fallback.getAttribute('rel'), 'noreferrer', where);
+  assert.equal(await fallback.evaluate((link) => link.classList.contains('play')), false, where);
+  assert.equal(await help.evaluate((node) => node.open), false, where);
+  assert.equal(await fallback.isVisible(), false, where);
+  await tabTo(page, summary, `${where}: help follows the group button`);
+  for (const key of ['Enter', 'Space']) {
+    await page.keyboard.press(key);
+    assert.equal(await help.evaluate((node) => node.open), true, `${where}: ${key} opens help`);
+    assert.match(await help.innerText(), /snakeattack-testeurs/, where);
+    assert.ok(await fallback.isVisible(), where);
+    await checkTouchTarget(fallback, `${where}: fallback touch target`);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      `${where}: open help fits the screen`,
+    );
+    await tabTo(page, fallback, `${where}: same-tab link is reachable`);
+    await tabTo(page, summary, `${where}: return to help`, 'Shift+Tab');
+    await page.keyboard.press(key);
+    assert.equal(await help.evaluate((node) => node.open), false, `${where}: ${key} closes help`);
+    assert.equal(await fallback.isVisible(), false, where);
+  }
+  // The next Tab must now skip the hidden fallback and reach the Play invitation.
+}
+
 async function checkAndroidSteps(page, where) {
   const intro = page.locator('.intro a.play');
   assert.equal(await intro.getAttribute('href'), '#etapes', where);
   // Start at the skip link's destination. Only activate the local anchor.
-  await page.keyboard.press('Tab');
-  assert.ok(await intro.evaluate((link) => link === document.activeElement), where);
+  await tabTo(page, intro, where);
   await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash, '#etapes', where);
   assert.ok(
@@ -29,8 +73,8 @@ async function checkAndroidSteps(page, where) {
     assert.ok((await step.locator('h2').innerText()).startsWith(`${index + 1}. `), where);
     const link = step.locator('a.play');
     assert.equal(await link.getAttribute('href'), url, where);
-    await page.keyboard.press('Tab');
-    assert.ok(await link.evaluate((node) => node === document.activeElement), `${where}: ${url}`);
+    await tabTo(page, link, `${where}: ${url}`);
+    if (index === 0) await checkGroupHelp(page, step, group, where);
   }
 }
 
@@ -58,6 +102,7 @@ try {
       javaScriptEnabled: false,
       hasTouch: viewport.width < 1000,
     });
+    await context.route(/^https:\/\/(?:groups|play)\.google\.com\//, (route) => route.abort());
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => {
@@ -120,7 +165,10 @@ try {
       const reach = await page.evaluate((isTest) => {
         const box = (n) => n.getBoundingClientRect();
         const shown = (n) => box(n).width > 0 && box(n).height > 0;
-        const links = [...document.querySelectorAll('a:not(.skip)')].filter(shown);
+        // The hidden fallback is measured separately with the disclosure open.
+        const links = [...document.querySelectorAll('a:not(.skip)')].filter(
+          (n) => !n.closest('details:not([open])') && shown(n),
+        );
         return {
           primary: links.some(
             (n) =>

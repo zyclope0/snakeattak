@@ -51,14 +51,26 @@ export type DiscoveryPage = {
   title: string;
   description: string;
   heading: string;
+  /** Temporary reassurance for families who still see the former title. */
+  renameNotice?: string;
   lead: string;
   preparation?: string;
-  /** A block may end with one link: to another page of the site, or to Google for the test. */
   blocks: readonly {
     heading: string;
     text: string;
-    /** `button`: a step to take, shown as large as the button to play. */
-    link?: { href: string; label: string; button?: true; newTab?: true };
+    beforeLink?: string;
+    link?: {
+      href: string;
+      label: string;
+      button?: true;
+      /** New tabs always offer the same destination in the current tab as a fallback. */
+      newTab?: {
+        summary: string;
+        sameTabLabel: string;
+        returnTip: string;
+        accountTip: string;
+      };
+    };
     hint?: string;
   }[];
   /** A web-only illustration with its own localized description. */
@@ -541,8 +553,9 @@ function playCountries(language: DiscoveryPage['lang']): string {
   );
 }
 
-/** The page of the Android test: two links to Google, no form, nothing collected here. */
+/** Two Google destinations, no form, nothing collected here. */
 function testPages(test: AndroidTest): DiscoveryPage[] {
+  const groupName = new URL(test.group).pathname.match(/\/g\/([^/]+)/)?.[1] ?? test.group;
   return [
     {
       key: 'test',
@@ -552,29 +565,39 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       description:
         'Rejoins le groupe Google, puis accepte le test sur Google Play pour installer gratuitement Snake Attack TD sur Android.',
       heading: 'Teste le jeu sur Android',
-      lead: 'Le jeu est en test fermé. Tu ne le trouveras pas en le cherchant sur le Play Store. Suis ces deux étapes pour l’installer gratuitement.',
+      renameNotice:
+        'La Conquête des Serpents s’appelle maintenant Snake Attack TD. C’est le même jeu !',
+      lead: `Le jeu est gratuit. Pour ce test fermé, reste inscrit au moins ${PLAY_TEST_DAYS} jours. Le jeu n’apparaît pas dans la recherche du Play Store.`,
       preparation: `Depuis Facebook ou Instagram, ouvre cette page dans Chrome. Il te faut Android ${PLAY_MIN_ANDROID} ou plus récent et un compte adulte enregistré sur Google Play (${playCountries('fr')}).`,
       blocks: [
         {
           heading: '1. Rejoins le groupe Google',
-          text: 'Connecte-toi avec le compte Google de ton Play Store. Touche « Rejoindre le groupe » et confirme. Reviens ensuite dans cet onglet pour l’étape 2.',
+          text: 'Si besoin, touche « Connexion ». Utilise le compte Google de ton Play Store. Touche « Rejoindre le groupe » et confirme. Reviens ici pour l’étape 2.',
           link: {
             href: test.group,
             label: 'Ouvrir le groupe (nouvel onglet)',
             button: true,
-            newTab: true,
+            newTab: {
+              summary: 'Rien ne s’ouvre ou mauvais compte ?',
+              sameTabLabel: 'Ouvrir le groupe dans cet onglet',
+              returnTip:
+                'Une fois membre, utilise le bouton Retour de ton navigateur pour revenir ici.',
+              accountTip: `Dans Google Groupes, touche ta photo ou ton initiale et choisis le compte du Play Store. Si « Mes groupes » apparaît, reste dans cet onglet. Dans la recherche, choisis « Tous les groupes et messages » et cherche ${groupName}. Ouvre le groupe du jeu, puis « À propos ».`,
+            },
           },
-          hint: 'Tu vois « Quitter le groupe » ? Tu es déjà membre. Passe à l’étape 2. Si Google affiche la liste de tes groupes, rouvre le lien ci-dessus.',
+          hint: 'Tu vois « Quitter le groupe » ? Ce compte est déjà membre. Garde ton adhésion et passe à l’étape 2.',
         },
         {
           heading: '2. Accepte le test et installe le jeu',
-          text: 'Avec le même compte Google, touche « Devenir testeur » ou « Become a tester ». Une fois inscrit, suis le lien Google Play et touche « Installer ».',
+          text: 'Le groupe seul ne suffit pas. Sur la page du test, touche ta photo ou ton initiale pour vérifier le compte. Choisis celui du Play Store, puis « Devenir testeur » ou « Become a tester ».',
+          beforeLink:
+            '« You are a tester » ? Tu es inscrit. Touche le lien « download it on Google Play », puis « Installer ».',
           link: { href: test.optIn, label: 'Ouvrir le test Google Play', button: true },
-          hint: 'Jeu introuvable ? Vérifie que le groupe, Chrome et le Play Store utilisent le même compte. Réessaie ce bouton un peu plus tard.',
+          hint: 'Jeu introuvable ? Vérifie que le groupe, la page du test et le Play Store utilisent le même compte. Si tu viens de rejoindre le groupe, réessaie un peu plus tard.',
         },
         {
           heading: 'Tu préfères jouer sur le site ?',
-          text: 'Sur iPhone ou ordinateur, tu peux jouer dans le navigateur. Ton enfant peut jouer sur ton appareil sans compte de jeu.',
+          text: 'Si ton appareil ou ton pays Google Play ne permet pas le test, tu peux jouer dans le navigateur sur Android, iPhone ou ordinateur. Ton enfant peut jouer sans compte de jeu.',
           link: { href: '/', label: 'Jouer sur le site' },
         },
         {
@@ -583,12 +606,12 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
         },
         {
           heading: 'Un souci, un avis ?',
-          text: `Si ça bloque, indique l’étape et le message affiché à ${CONTACT_EMAIL}. Garde le prénom de ton enfant et tes codes de connexion pour toi.`,
+          text: `Depuis Facebook ou Instagram, copie l’adresse de cette page dans Chrome si rien ne s’ouvre. Si ça bloque encore, indique l’étape et le message affiché à ${CONTACT_EMAIL}. Garde le prénom de ton enfant et tes codes de connexion pour toi.`,
           link: { href: `mailto:${CONTACT_EMAIL}`, label: 'Nous écrire' },
         },
         {
           heading: 'Tes données',
-          text: 'Le groupe est public et géré par Google. Les autres membres ne voient pas ton adresse : seuls l’auteur du jeu et Google y ont accès. Elle sert uniquement à ce test. Tu peux quitter le groupe quand tu veux, et il sera supprimé après la sortie de l’application.',
+          text: 'Le parent qui publie le jeu, zyclope, voit ton adresse pour gérer le test et répondre à tes retours. Seuls les responsables du groupe voient la liste des membres et les conversations. Tu peux quitter le groupe quand tu veux. Il sera supprimé après la sortie de l’application.',
           link: { href: `/${PRIVACY_FOLDER}/`, label: 'Lire la politique de confidentialité' },
         },
       ],
@@ -601,24 +624,37 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       description:
         'Join the Google group, then accept the Google Play invitation to install Snake Attack TD for free on Android.',
       heading: 'Test the game on Android',
-      lead: 'The game is in closed testing, so it won’t show up in a Play Store search. Follow these two steps to install it for free.',
+      renameNotice: 'La Conquête des Serpents is now called Snake Attack TD. It’s the same game!',
+      lead: `The game is free. For this closed test, stay signed up for at least ${PLAY_TEST_DAYS} days. The game won’t appear in Play Store search results.`,
       preparation: `Coming from Facebook or Instagram? Open this page in Chrome. You’ll need Android ${PLAY_MIN_ANDROID} or later and an adult’s Google Play account registered in ${playCountries('en')}.`,
       blocks: [
         {
           heading: '1. Join the Google group',
-          text: 'Sign in with the Google account you use in the Play Store. Tap “Join group” and confirm. Then come back to this tab for step 2.',
-          link: { href: test.group, label: 'Open the group (new tab)', button: true, newTab: true },
-          hint: 'See “Leave group”? You’re already a member. Go to step 2. If Google shows a list of your groups, open the link above again.',
+          text: 'Tap “Sign in” if needed. Choose your Play Store account. Tap “Join group” and confirm. Come back here for step 2.',
+          link: {
+            href: test.group,
+            label: 'Open the group (new tab)',
+            button: true,
+            newTab: {
+              summary: 'Nothing opens or wrong account?',
+              sameTabLabel: 'Open the group in this tab',
+              returnTip: 'After joining, use your browser’s Back button to come back here.',
+              accountTip: `In Google Groups, tap your photo or initial and choose your Play Store account. If you see “My groups”, stay in that tab. In the search menu, choose “All groups and messages” and search for ${groupName}. Open the game’s group, then “About”.`,
+            },
+          },
+          hint: 'See “Leave group”? This account is already a member. Stay in the group and go to step 2.',
         },
         {
           heading: '2. Join the test and install the game',
-          text: 'Use the same Google account and tap “Become a tester”. Once you’re a tester, follow the Google Play link and tap “Install”.',
+          text: 'Joining the group is only the first step. On the test page, tap your photo or initial to check your account. Choose your Play Store account, then tap “Become a tester”.',
+          beforeLink:
+            'See “You are a tester”? You’re in. Tap “download it on Google Play”, then “Install”.',
           link: { href: test.optIn, label: 'Open the Google Play test', button: true },
-          hint: 'Can’t find the game? Check that you’re using the same account in Google Groups, Chrome and the Play Store. Try this button again later.',
+          hint: 'Can’t find the game? Check that Google Groups, the test page and the Play Store all show the same account. If you just joined the group, try again later.',
         },
         {
           heading: 'Prefer to play on the website?',
-          text: 'On an iPhone or computer, you can play in your browser. Your child can play on your device without a game account.',
+          text: 'If your device or Google Play country isn’t eligible for the test, you can play in your browser on Android, iPhone or a computer. Your child can play without a game account.',
           link: { href: '/', label: 'Play on the website' },
         },
         {
@@ -627,12 +663,12 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
         },
         {
           heading: 'Stuck, or any feedback?',
-          text: `If you get stuck, email ${CONTACT_EMAIL} with the step and the message you see. Keep your child’s name and your sign-in codes private.`,
+          text: `If nothing opens in Facebook or Instagram, copy this page’s address into Chrome. If you still need help, email ${CONTACT_EMAIL} with the step and the message you see. Keep your child’s name and your sign-in codes private.`,
           link: { href: `mailto:${CONTACT_EMAIL}`, label: 'Write to us' },
         },
         {
           heading: 'Your data',
-          text: 'The group is public and run by Google. Other members do not see your address: only the author of the game and Google have access to it. It is used for this test only. You can leave the group whenever you want, and it will be deleted once the app is out.',
+          text: 'The parent who publishes the game, zyclope, can see your email to manage the test and respond to feedback. Only group owners and managers can view the member list and conversations. You can leave at any time. The group will be deleted after release.',
           link: { href: `/${PRIVACY_FOLDER}/#en`, label: 'Read the privacy policy' },
         },
       ],

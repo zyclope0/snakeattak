@@ -50,6 +50,15 @@ avant les liens. La recette `test:discovery` couvre les deux langues et six form
 Un compte déjà inscrit a atteint la fiche installable. La première adhésion d’un tiers et
 l’installation sur téléphone physique restent à observer. Aucun essai avec un enfant.
 
+**Dépannage du test Android (20 décembre).** Les deux guides rappellent temporairement
+l’ancien nom du jeu et les 14 jours avant le premier bouton. Une aide repliée propose le
+même groupe dans l’onglet courant et explique comment rester sur le compte choisi. La
+seconde étape distingue adhésion au groupe, inscription au test et téléchargement.
+`test:discovery` vérifie le clavier, les cibles tactiles et les liens sans JavaScript.
+La simulation d’un navigateur qui interdit les nouveaux onglets se fait sur une copie locale.
+Le contrôle réel concerne deux comptes déjà membres. L’inscription d’une personne extérieure,
+l’installation sur téléphone physique et les essais avec des enfants restent sans observation.
+
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.
 

@@ -102,13 +102,24 @@ function supportLink(language: 'fr' | 'en', value: string | null) {
     : '';
 }
 
-function story(block: DiscoveryPage['blocks'][number]): string {
-  const { heading, text, link, hint } = block;
+type StoryBlock = DiscoveryPage['blocks'][number];
+
+function sameTabHelp(link: StoryBlock['link']): string {
+  if (!link?.newTab) return '';
+  const { summary, sameTabLabel, returnTip, accountTip } = link.newTab;
+  return `<details><summary>${escape(summary)}</summary>
+<a href="${escape(link.href)}" rel="noreferrer">${escape(sameTabLabel)}</a>
+<p>${escape(returnTip)}</p><p>${escape(accountTip)}</p></details>`;
+}
+
+function story(block: StoryBlock): string {
+  const { heading, text, beforeLink, link, hint } = block;
+  const guidance = beforeLink ? `<p class="hint">${escape(beforeLink)}</p>` : '';
   const action = link
     ? `<a${link.button ? ' class="play"' : ''} href="${escape(link.href)}"${link.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(link.label)}</a>`
     : '';
   const feedback = hint ? `<p class="hint">${escape(hint)}</p>` : '';
-  return `<section class="story"><h2>${escape(heading)}</h2><p>${escape(text)}</p>${action}${feedback}</section>`;
+  return `<section class="story"><h2>${escape(heading)}</h2><p>${escape(text)}</p>${guidance}${action}${feedback}${sameTabHelp(link)}</section>`;
 }
 
 export function discoveryPageHtml(
@@ -144,6 +155,9 @@ export function discoveryPageHtml(
   const testButton =
     test && !signingUp ? `<a class="test-android" href="${test.path}">${words.test}</a>` : '';
   const playButton = signingUp ? '' : `<a class="play small" href="/">${words.play}</a>`;
+  const notice = page.renameNotice
+    ? `<p class="lead"><strong>${escape(page.renameNotice)}</strong></p>`
+    : '';
   const preparation = page.preparation
     ? `<p id="etapes" class="preparation" tabindex="-1">${escape(page.preparation)}</p>`
     : '';
@@ -204,7 +218,7 @@ export function discoveryPageHtml(
 <header class="site-header"><a class="brand" href="/${page.lang}/"><img src="${assets.logo}" alt="" width="48" height="48">${words.title}</a><a class="language" lang="${equivalent.lang}" hreflang="${equivalent.lang}" href="${equivalent.path}">${equivalent.lang === 'en' ? 'English' : 'Français'}</a>${testButton}${playButton}</header>
 ${signingUp ? '' : nav}
 <main id="content">
-<section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.lead)}</p>${mainButton}</div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
+<section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1>${notice}<p class="lead">${escape(page.lead)}</p>${mainButton}</div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
 ${cards}${illustration}${preparation}
 <div class="stories">${page.blocks.map(story).join('\n')}</div>
 ${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}
