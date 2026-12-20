@@ -172,8 +172,7 @@ main,
   text-decoration: none;
   white-space: nowrap;
 }
-.test-android:hover,
-.test-android[aria-current='page'] {
+.test-android:hover {
   background: #e3f1ec;
 }
 /* The first camp in the guide and the child's drawing in the story. */
@@ -352,5 +351,60 @@ main,
 @media (max-height: 430px) and (min-width: 701px) {
   .hero {
     width: min(100%, 230px);
+  }
+}
+
+/* Keep the signed-in account instructions at the destination of the first tap. */
+.signup .intro {
+  padding-block: 8px 24px;
+  grid-template-columns: 2fr 1fr;
+}
+.signup .intro h1 {
+  max-width: none;
+  margin-block: 8px;
+}
+.signup .hero {
+  width: min(100%, 230px);
+}
+.signup .lead {
+  order: initial;
+  margin: 8px 0;
+}
+.preparation {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: #e3f1ec;
+  border-left: 4px solid #137967;
+  border-radius: 6px 14px 14px 6px;
+  scroll-margin-top: 12px;
+  font-weight: 700;
+}
+.signup .story p {
+  max-width: 70ch;
+}
+.signup .story .hint {
+  margin-top: 12px;
+  color: #315b50;
+  font-size: 1rem;
+}
+@media (max-width: 700px), (max-height: 430px) {
+  .signup .intro {
+    grid-template-columns: 1fr;
+    padding-block: 12px;
+  }
+  .signup .hero,
+  .signup .eyebrow {
+    display: none;
+  }
+  .signup .lead {
+    max-width: none;
+    font-size: 1rem;
+  }
+  .signup .play {
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .signup .story h2 {
+    margin-bottom: 8px;
   }
 }

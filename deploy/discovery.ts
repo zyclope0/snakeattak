@@ -53,7 +53,7 @@ const labels = {
     parents: 'Pour les parents',
     story: 'L’histoire',
     test: 'Tester sur Android',
-    joinTest: 'Devenir famille testeuse',
+    joinTest: 'Voir les 2 étapes',
     privacy: 'Confidentialité',
     support: 'Soutenir le développement',
     supportPay: 'Soutenir sur PayPal (nouvel onglet)',
@@ -77,7 +77,7 @@ const labels = {
     parents: 'For parents',
     story: 'The story',
     test: 'Test on Android',
-    joinTest: 'Become a test family',
+    joinTest: 'See both steps',
     privacy: 'Privacy policy',
     support: 'Support development',
     supportPay: 'Support the game on PayPal (new tab)',
@@ -102,6 +102,15 @@ function supportLink(language: 'fr' | 'en', value: string | null) {
     : '';
 }
 
+function story(block: DiscoveryPage['blocks'][number]): string {
+  const { heading, text, link, hint } = block;
+  const action = link
+    ? `<a${link.button ? ' class="play"' : ''} href="${escape(link.href)}"${link.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(link.label)}</a>`
+    : '';
+  const feedback = hint ? `<p class="hint">${escape(hint)}</p>` : '';
+  return `<section class="story"><h2>${escape(heading)}</h2><p>${escape(text)}</p>${action}${feedback}</section>`;
+}
+
 export function discoveryPageHtml(
   page: DiscoveryPage,
   assets: DiscoveryAssets,
@@ -121,9 +130,8 @@ export function discoveryPageHtml(
     support && page.key !== 'parents'
       ? `<a href="${parents.path}#${words.supportAnchor}">${words.support}</a>`
       : '';
-  const story = (b: DiscoveryPage['blocks'][number]) =>
-    `<section class="story"><h2>${escape(b.heading)}</h2><p>${escape(b.text)}</p>${b.link ? `<a${b.link.button ? ' class="play"' : ''} href="${escape(b.link.href)}">${escape(b.link.label)}</a>` : ''}</section>`;
-  // The Android test has its own button at the top of every page, not a place in this list.
+  const signingUp = page.key === 'test';
+  // Keep the rest of the site accessible below the sign-up instructions.
   const navigation = pages
     .filter((p) => p.lang === page.lang && p.key !== 'test')
     .map(
@@ -131,15 +139,18 @@ export function discoveryPageHtml(
         `<a href="${p.path}"${p.key === page.key ? ' aria-current="page"' : ''}>${words[p.key]}</a>`,
     )
     .join('');
+  const nav = `<nav class="site-nav" aria-label="${page.lang === 'fr' ? 'Découvrir le jeu' : 'Explore the game'}">${navigation}</nav>`;
   const test = pages.find((p) => p.key === 'test' && p.lang === page.lang);
-  const testButton = test
-    ? `<a class="test-android" href="${test.path}"${page.key === 'test' ? ' aria-current="page"' : ''}>${words.test}</a>`
+  const testButton =
+    test && !signingUp ? `<a class="test-android" href="${test.path}">${words.test}</a>` : '';
+  const playButton = signingUp ? '' : `<a class="play small" href="/">${words.play}</a>`;
+  const preparation = page.preparation
+    ? `<p id="etapes" class="preparation" tabindex="-1">${escape(page.preparation)}</p>`
     : '';
   // On the test page the large button leads to the two steps, not to the Web game.
-  const mainButton =
-    page.key === 'test'
-      ? `<a class="play" href="#etapes">${words.joinTest}<span aria-hidden="true"> ↓</span></a>`
-      : `<a class="play" href="/">${words.play}<span aria-hidden="true"> →</span></a>`;
+  const mainButton = signingUp
+    ? `<a class="play" href="#etapes">${words.joinTest}<span aria-hidden="true"> ↓</span></a>`
+    : `<a class="play" href="/">${words.play}<span aria-hidden="true"> →</span></a>`;
   const figure = page.figure;
   const figureSrc = figure && assets[figure.asset];
   const illustration =
@@ -188,16 +199,17 @@ export function discoveryPageHtml(
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
 </head>
-<body>
+<body${signingUp ? ' class="signup"' : ''}>
 <a class="skip" href="#content">${words.skip}</a>
-<header class="site-header"><a class="brand" href="/${page.lang}/"><img src="${assets.logo}" alt="" width="48" height="48">${words.title}</a><a class="language" lang="${equivalent.lang}" hreflang="${equivalent.lang}" href="${equivalent.path}">${equivalent.lang === 'en' ? 'English' : 'Français'}</a>${testButton}<a class="play small" href="/">${words.play}</a></header>
-<nav class="site-nav" aria-label="${page.lang === 'fr' ? 'Découvrir le jeu' : 'Explore the game'}">${navigation}</nav>
+<header class="site-header"><a class="brand" href="/${page.lang}/"><img src="${assets.logo}" alt="" width="48" height="48">${words.title}</a><a class="language" lang="${equivalent.lang}" hreflang="${equivalent.lang}" href="${equivalent.path}">${equivalent.lang === 'en' ? 'English' : 'Français'}</a>${testButton}${playButton}</header>
+${signingUp ? '' : nav}
 <main id="content">
 <section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.lead)}</p>${mainButton}</div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
-${cards}${illustration}
-<div class="stories"${page.key === 'test' ? ' id="etapes"' : ''}>${page.blocks.map(story).join('\n')}</div>
+${cards}${illustration}${preparation}
+<div class="stories">${page.blocks.map(story).join('\n')}</div>
 ${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}
 </main>
+${signingUp ? nav : ''}
 <footer class="site-footer"><p>© zyclope · ${words.title}</p><nav aria-label="${page.lang === 'fr' ? 'Informations' : 'Information'}"><a href="/">${words.back}</a><a href="/confidentialite/${page.lang === 'en' ? '#en' : ''}">${words.privacy}</a>${supportWay}</nav></footer>
 </body>
 </html>\n`;

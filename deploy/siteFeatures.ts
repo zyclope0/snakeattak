@@ -12,8 +12,8 @@ import { imageMetadata } from './imageMetadata.ts';
  * the website (« bouton partout »), never from the game or the application.
  */
 export const ANDROID_TEST = {
-  /** The Google Group of the testers, e.g. https://groups.google.com/g/<name>. */
-  group: 'https://groups.google.com/g/snakeattack-testeurs',
+  /** Conversations are private even for members. About shows the group and membership. */
+  group: 'https://groups.google.com/g/snakeattack-testeurs/about',
   /** Google Play's own page to join the test, e.g. https://play.google.com/apps/testing/<id>. */
   optIn: 'https://play.google.com/apps/testing/com.conqueteserpents.famille',
 };
@@ -24,6 +24,9 @@ export const ANDROID_TEST = {
  */
 export const PLAY_TESTERS = 12;
 export const PLAY_TEST_DAYS = 14;
+// Closed Alpha, 20 December 2026. Android 7.0 corresponds to minSdk 24.
+export const PLAY_MIN_ANDROID = 7;
+export const PLAY_COUNTRIES = ['BE', 'CA', 'FR', 'LU', 'CH'] as const;
 
 /**
  * The story of the game: the child's drawing and his age, nothing else about him (« juste le
