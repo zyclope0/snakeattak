@@ -1,5 +1,6 @@
 import { PRIVACY_POLICY } from '../src/i18n/privacyPolicy.ts';
 import { showHomePage } from '../tests/browser-entry.mjs';
+import { checkChristmasHome, checkSnow, christmasDates } from './lib/christmas-browser.mjs';
 import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -7,6 +8,7 @@ import { chromium } from '@playwright/test';
 import { Game } from '../src/game.ts';
 import { encodeCheckpoint, decodeCheckpoint } from '../src/checkpoints.ts';
 import { createMissionRun } from '../src/missions.ts';
+import { CAMP_STORAGE_KEY } from '../src/storageKeys.ts';
 // Supply only on-disk packaged files with the browser's network explicitly off.
 // This models Capacitor's bundled transport, not a PWA/service-worker cache.
 const origin = 'http://serpents-embedded.test';
@@ -29,6 +31,45 @@ const errors = [],
 const servedChunk = (name) =>
   [...served].some((p) => p.startsWith(`/assets/${name}-`) && p.endsWith('.js'));
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+
+async function checkAndroidChristmas(page) {
+  // Preparing the final wave loads the two King Snake sheets, including the optional attack pose.
+  const game = new Game(33);
+  game.wave = game.totalWaves - 1;
+  game.normalizeCamp();
+  const camp = encodeCheckpoint(game);
+  assert.ok(decodeCheckpoint(camp));
+  await page.addInitScript(
+    ([key, raw]) => {
+      localStorage.clear();
+      localStorage.setItem(key, raw);
+    },
+    [CAMP_STORAGE_KEY, camp],
+  );
+  for (const [day, christmas] of christmasDates.slice(-2)) {
+    await checkChristmasHome(page, origin, day, christmas);
+    await showHomePage(page, 'classic');
+    const sheets = [false, true].map(async (attack) => {
+      const response = await page.waitForResponse((candidate) => {
+        const path = new URL(candidate.url()).pathname;
+        return path.includes('/serpents-roi-volant-') && path.includes('-attack-') === attack;
+      });
+      const image = `serpents-roi-volant${attack ? '-attack' : ''}${christmas ? '-noel' : ''}`;
+      const original = await readFile(`src/assets/illustrated/${image}.webp`);
+      assert.ok(response.ok() && (await response.body()).equals(original), image);
+    });
+    await Promise.all([
+      ...sheets,
+      page.locator('#home-continue').click(),
+      page.locator('#game[aria-busy="false"]').waitFor(),
+    ]);
+    await checkSnow(page, false, 'No snow on the battlefield');
+    checks.push(
+      `${day.toDateString()}: ${christmas ? 'Christmas den, snow settings and hats' : 'ordinary den, no snow and crown'} on the home and both King Snake sheets offline`,
+    );
+  }
+}
+
 let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -307,6 +348,7 @@ try {
       `Classic Snake file served from disk: ${file}`,
     );
   checks.push('Classic Snake opens offline from its own package, with its three pictures');
+  if (android) await checkAndroidChristmas(page);
   assert.deepEqual(external, []);
   assert.deepEqual(missing, []);
   assert.deepEqual(errors, []);

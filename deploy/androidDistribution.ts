@@ -59,8 +59,15 @@ export function assertAndroidDistribution(root: string) {
     assert.ok(!existsSync(join(root, name)), `Web-only file is forbidden in Android: ${name}`);
   const files = fileInventory(root);
   assert.ok(files['index.html'], 'Android game page required');
-  for (const name of Object.keys(files)) {
-    assert.doesNotMatch(name, /-noel-/, `Christmas image forbidden in Android: ${name}`);
+  const names = Object.keys(files);
+  for (const image of ['clairiere-antre', 'serpents-roi-volant', 'serpents-roi-volant-attack']) {
+    const pattern = new RegExp(`^assets/${image}-noel-[\\w-]+\\.webp$`);
+    assert.ok(
+      names.some((name) => pattern.test(name)),
+      `Missing Christmas image: ${image}`,
+    );
+  }
+  for (const name of names) {
     if (!/\.(?:html|js|css|json)$/.test(name)) continue;
     assert.doesNotMatch(
       readFileSync(join(root, name), 'utf8'),

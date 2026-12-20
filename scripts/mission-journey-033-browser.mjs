@@ -1,4 +1,5 @@
 import { showHomePage } from '../tests/browser-entry.mjs';
+import { checkChristmasHome, christmasDates } from './lib/christmas-browser.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
@@ -388,40 +389,11 @@ try {
       await page.close();
     }
   }
-  // Christmas on the website: the hats and the snow arrive and leave with the date
-  // (src/ui/christmas.ts), without a new publication.
   if (!baseline)
-    for (const [day, expected] of [
-      [new Date(2027, 10, 30, 12), false],
-      [new Date(2027, 11, 1, 12), true],
-      [new Date(2028, 0, 6, 12), true],
-      [new Date(2028, 0, 7, 12), false],
-    ]) {
+    for (const [day, expected] of christmasDates) {
       const page = await browser.newPage({ viewport: { width: 780, height: 360 } });
       page.on('pageerror', (e) => errors.push(e.message));
-      const pictures = [];
-      page.on('response', (answer) => pictures.push(answer.url()));
-      await page.clock.setFixedTime(day);
-      await page.goto(base);
-      await page.locator('#home-primary').waitFor();
-      await page.waitForLoadState('networkidle');
-      const where = day.toDateString();
-      assert.deepEqual(
-        await page.evaluate(() => [
-          getComputedStyle(
-            document.querySelector('#home-classic'),
-            '::before',
-          ).backgroundImage.includes('clairiere-antre-noel'),
-          getComputedStyle(document.body, '::after').animationName === 'noel-neige',
-        ]),
-        [expected, expected],
-        `Hats and snow on the home: ${expected} (${where})`,
-      );
-      assert.equal(
-        pictures.some((url) => url.includes('-noel-')),
-        expected,
-        `Christmas images fetched: ${expected} (${where})`,
-      );
+      await checkChristmasHome(page, base, day, expected);
       await snap(page, `noel-${expected}-${day.getMonth() + 1}-${day.getDate()}`);
       await page.close();
     }
