@@ -8,8 +8,8 @@
     "packageId": "com.conqueteserpents.famille",
     "packageIdApproved": true,
     "packageIdSource": "docs/IDENTIFIANTS-APPLICATION.md : paquet accepté par Google Play depuis le build 52 ; il ne peut plus changer sans créer une autre application.",
-    "version": "0.43.0",
-    "versionCode": 69,
+    "version": "0.43.1",
+    "versionCode": 70,
     "gameLanguages": ["fr", "en"]
   },
   "publisher": {

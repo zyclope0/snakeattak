@@ -1,4 +1,4 @@
-/* Noël, site seulement, aux dates de ui/christmas.ts (main.ts pose .noel) : King Snake en
+/* Noël, aux dates de ui/christmas.ts (main.ts pose .noel) : King Snake en
    bonnets et neige sur la page d’accueil, arrêtée par « Effets légers » ou le mouvement réduit. */
 body.noel #home-screen[data-page='home'] :is(#home-classic, #home-apples) {
   --picture: url('../assets/home/clairiere-antre-noel.webp');

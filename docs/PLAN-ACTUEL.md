@@ -1,4 +1,4 @@
-# Plan actuel — 17 décembre 2026
+# Plan actuel — 20 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -6,38 +6,39 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 
 ## Où en sont les versions
 
-| Cible                    | Dernière preuve                                                                                                                                                                                                                                                                                                                                                                                           | Point ouvert                                                                                                                                                                           |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code de référence        | **0.42.0 / build 68 figée** : étiquette `v0.42.0` sur le commit `66fce0df` (PR #206 et #207). [CI de ce commit](https://github.com/zyclope0/snakeattak/actions/runs/48768057553)                                                                                                                                                                                                                          | La mise en ligne se vérifie par le commit servi sur le domaine public.                                                                                                                 |
-| Site public              | **0.42.0 + thème de Noël + trois niveaux + serpent zombie révision 11**, commit `841c97dd` (PR #226, nouveautés et accueil du site PR #228), publié et contrôlé en ligne le 18 décembre. Révision 11 de l’aventure classique et sans-fin v6, niveaux Facile, Normal et Difficile ; le reste du jeu est celui de `v0.42.0`. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/50395497453) | Le [SHA en production](https://snakeattacktd.com/build-info.json) indique la version actuellement servie. Le parent conduit le réexamen AdSense.                                       |
-| Dernier AAB Play attesté | **0.41.0 / build 66**, construit depuis `87bee2d` sur la base jeu `9f39d9c`, signé puis déclaré publié par le parent le 29 novembre. [Preuves du build 66](ANDROID.md#build-66--livraison-play)                                                                                                                                                                                                           | Le **build 67** (0.41.1) est sur la piste Alpha depuis le 7 décembre, lu dans la Console. Le parent l’a essayé sur Galaxy S24 sans défaut. L’empreinte de l’AAB reste à consigner ici. |
-| APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                                                                                                                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
-| Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md)                                                                                                                                 | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
+| Cible                    | Dernière preuve                                                                                                                                                                                                                                                           | Point ouvert                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Code de référence        | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232). [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059)                                                                                                                      | Le candidat Android suivant est la **0.43.1 / build 70**.                                               |
+| Site public              | **0.42.0**, commit `24e7e052` (PR #234), avec le nouveau nom, Noël, les trois niveaux, le serpent zombie et le parcours des testeurs en français et en anglais.                                                                                                           | [Version servie](https://snakeattacktd.com/build-info.json). Le lot Android 70 ne republie pas le site. |
+| Dernier AAB Play attesté | **0.43.0 / build 69**, disponible en test fermé Alpha depuis le 20 décembre à 14 h 43, dans cinq pays. La Console confirme la diffusion et le parent signale le lancement du jeu.                                                                                         | La 69 garde les visuels ordinaires. Le candidat suivant embarque Noël.                                  |
+| APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
+| Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
 
 **Le jeu s’appelle Snake Attack TD (20 décembre).** Le parent a renommé le jeu, en français
 aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les
-pages du site, la politique de confidentialité, les fiches Play et le nom du lanceur Android
+pages du site, la politique de confidentialité et le nom du lanceur Android
 disent « Snake Attack TD ». Les clés de sauvegarde, le nom des fichiers familiaux et
 l’identifiant `com.conqueteserpents.famille` ne changent pas. Site publié et contrôlé en
 ligne le 20 décembre (commit `173a5413`, image de partage régénérée par la PR #231).
-**Candidat Android 0.43.0 / build 69** (même jour, décision du parent) : il reprend tout ce
-qui est sur le site depuis le build 68, dont le nouveau nom, le serpent zombie et les trois
-niveaux. Le parent construit et signe l’AAB depuis l’étiquette `v0.43.0` avec
-`npm run android:package`, puis l’envoie sur la piste Alpha. Reste aussi le titre français
-de la fiche dans la Play Console.
 
-**Thème de Noël, site seulement (13 décembre).** King Snake porte un bonnet sur chaque
-tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
-d’origine ne changent pas ; les copies `-noel` sont décrites dans
-[leur provenance](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md).
-L’application Android garde le roi couronné.
+**Android 0.43.0 / build 69 (20 décembre).** Le lanceur et le jeu ont le nouveau nom. Les trois
+niveaux et le serpent zombie sont inclus. Le titre français de la fiche Play reste à harmoniser.
+L’AAB signé depuis `v0.43.0` a pour SHA-256
+`753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91`.
+Sur Pixel 5 virtuel sous Android 15, la mise à jour des APK signés 68 → 69 conserve le camp.
+Le thème de Noël, introduit le 13 décembre sur le site, était exclu du paquet Android.
 
-**Noël selon la date (17 décembre).** Le thème s’affiche du
-1er décembre au 6 janvier inclus, d’après l’horloge de l’appareil, puis s’éteint seul
-([règle](../src/ui/christmas.ts)). Les trois images `-noel` ne sont plus dans le paquet Android.
-Recettes : `tests/christmas.test.ts` et `npm run test:mission-journey`. Le parent a
-accordé la publication du 17 décembre, avec la phrase de la politique de confidentialité sur les
-publicités Facebook et Instagram ; le [SHA en production](https://snakeattacktd.com/build-info.json) fait foi.
+**Candidat Android 0.43.1 / build 70 (20 décembre).** Le parent souhaite le même thème sur
+Android et sur le site. Au lancement, l’[horloge locale](../src/ui/christmas.ts) active les
+bonnets de King Snake du 1er décembre au 6 janvier inclus. Les trois [illustrations de Noël](../public/assets/illustrated/PROVENANCE-NOEL-2026-12-13.md)
+sont embarquées pour jouer hors ligne. La neige est réservée à l’accueil et s’arrête avec
+les effets légers ou la réduction des animations. Aucune règle de jeu ne change.
+
+La construction vérifie la présence des trois images. Les tests de dates et les recettes
+`test:android-web` et `test:mission-journey` couvrent le changement de saison.
+La [recette native](ANDROID.md#recette-native-avant-envoi) sur les APK signés 69 → 70
+reste à consigner après la signature. Aucun essai du 70 sur téléphone physique ni aucune
+observation d’enfant à ce stade. Le parent autorise uniquement le test fermé Alpha.
 
 **Parcours des testeurs Android (16 décembre).** Le grand bouton de la page « Tester » menait au
 jeu Web, et l’inscription se trouvait presque deux écrans plus bas sur téléphone. Il mène
@@ -111,39 +112,26 @@ plateau se charge au premier combat. Le candidat a été validé sur S24 et le
 [bilan](BILAN-0.41.0.md#audit-du-démarrage-android) conserve les mesures Chromium,
 le coût du premier clic et la recette de secours.
 
-0. **Qualifier le candidat stable 0.42.0 / build 68.** Décision du parent du 11 décembre : on
-   ne livre plus de nouveauté, seulement les corrections trouvées en jouant. Le candidat réunit tout
-   ce qui est sur le site depuis le build 67, dont la révision 9 des déplacements d’alliés. Ordre :
-   APK de test sur S24 et sur une tablette (le défaut des boutons d’accueil n’est pas reproduit en
-   captures) ; AAB signé par le parent et envoyé sur la piste Alpha ; mise à jour par Play du
-   build 67 au build 68 sans perte de progression (l’APK de test a son propre paquet et ne remplace
-   pas l’application) ; courte séance des enfants ; empreinte de l’AAB et étiquette Git du commit
-   livré. Les captures de la fiche Play datent de la 0.41.1 et sont à refaire puis à faire valider.
-   Le site a servi `66fce0df` le 11 décembre ; sa page de confidentialité nomme le build 68.
-   **Gel de la version.** La source de la première version stable est l’étiquette `v0.42.0`
-   (commit `66fce0df`). Le parent construit l’AAB depuis cette étiquette
-   (`git switch --detach v0.42.0` puis `npm run android:package`) et non depuis la tête de
-   `main`, qui peut porter de la documentation. Pendant le gel, `main` ne reçoit que de la
-   documentation et des corrections de défauts trouvés en jouant ; une correction livrée
-   devient 0.42.1 / build 69 avec sa propre étiquette. **Build 68 construit le 11 décembre**
-   dans l’environnement cloud du parent depuis `v0.42.0`, signé avec la clé d’envoi d’origine
-   (`ee50ed58…fa4f4`), R8 et mapping embarqués, sans permission `INTERNET`. Étiquette
-   `android/v0.42.0-build68`. SHA-256 : AAB
+0. **Qualifier la 0.43.1 / build 70 pour l’Alpha.** Contrôler la conservation de la
+   progression depuis le 69 et l’affichage de Noël hors ligne. Vérifier la signature historique
+   et archiver les empreintes du paquet transmis. Garder les preuves de qualification sur
+   émulateur et sur appareil physique séparées.
+
+   **Historique du build 68.** La version `v0.42.0` (`66fce0df`, étiquette Android
+   `android/v0.42.0-build68`) a été construite le 11 décembre puis diffusée sur Alpha le
+   12 décembre. Elle contient la révision 9 des déplacements d’alliés. SHA-256 de l’AAB
    `d95d3c7085916fe3d7fb0fda44ec3c93aa257573422040c364c9ad16b1a6ce91`, APK
    `36155279d447b060e9f7c8ec1722c03f53bd5709bea721a8d3e409d2b59d69ec`, mapping
-   `1777a11bc1ae9bc795ded938b27957bfc64e295b35aa0c7ae7e28fff6cd9ba69`. Restent l’essai natif,
-   l’envoi Alpha et la mise à jour 67 → 68.
-   Les champs `review` de [la checklist](publication/configuration.json) repartent à `false` pour
-   ce build. **Terminé quand** le build 68 est sur la piste Play choisie par le parent, avec ces
-   preuves ici.
+   `1777a11bc1ae9bc795ded938b27957bfc64e295b35aa0c7ae7e28fff6cd9ba69`.
+   Le résultat d’une mise à jour 67 → 68 sur appareil physique reste à documenter.
+
 1. **Consigner la qualification Play.** Le parent la déclare faite le 8 décembre : build 67, piste Alpha, Galaxy S24, aucun défaut. Restent l’empreinte de l’AAB et la mesure du trafic. **Terminé quand** le verdict écrit ici indique code de version, source, piste, appareil, résultat et réserves, et que les champs `review` de [la checklist](publication/configuration.json) suivent ces preuves. [Recette native](ANDROID.md#recette-native-avant-envoi)
 2. **Faire valider la fiche Play.** Le parent a validé les textes FR/EN, les captures, leurs accroches, les bannières et l’icône le 8 décembre. Google a publié la fiche le même jour. Restent la réponse de Google au nouveau questionnaire de classification (PEGI 3 annoncé ; la note ESRB bloque toujours la tranche 6–8) et les testeurs Alpha : 1 inscrit sur 12. [Relevé du 8 décembre](publication/PLAY-CONSOLE.md#relevé-de-la-console-8-décembre-2026) Les textes DE/IT sont des brouillons. **Terminé quand** le contrôle de préparation passe et que le parent a validé les déclarations et les visuels dans la Console. [Procédure Play](publication/PLAY-CONSOLE.md)
 3. **Observer les enfants sur une courte séance.** Priorité au Refuge et au premier caprice, puis à la compréhension du pont fermé, du deuxième gardien et des serpents vitaminés. Sur le sans-fin, relever les vagues qui menacent réellement le cristal après le premier roi. **Terminé quand** chaque gêne observée est rattachée à une version et à une manipulation. Reprendre alors les défauts d’interface, de lisibilité et de matière qui gênent réellement sur téléphone.
 4. **Cadrer Réveil Difficile avec le créateur.** C’est le prochain défi proposé de la Grande Expédition. Définir l’étape, la règle sur les alliés déjà blessés, l’effet sur les nouveaux renforts et le comportement au réessai. Comparer au défi existant avec le simulateur, puis faire valider la règle et les valeurs avant de coder une nouvelle version. **Terminé quand** le créateur reconnaît son idée, les consignes sont compréhensibles et les départs v1 à v8 gardent leurs règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
 5. **Entretenir la performance à partir de mesures.** Sur `2f20f108`, le build Android mesure 103 228 octets pour le bootstrap et 149 755 pour le plus gros fichier JS hors Phaser. La faible marge de 534 octets citée dans l’audit de #176 est historique. La mesure du démarrage distingue le poids avant l’accueil et la latence du premier plateau. La PR #180 a gardé esbuild après comparaison avec Terser. Rejouer les mesures de démarrage, WebKit et les traces à graine fixe si un écart le justifie. [Audit du démarrage et résultats](BILAN-0.41.0.md#audit-du-démarrage-android)
 
-**Dans le build 68, pas encore chez les joueurs Play.** Ces changements sont sur le site et
-dans l’étiquette `v0.42.0` ; ils arriveront sur Play avec le build 68.
+**Depuis le build 68.** Ces changements figurent dans l’étiquette `v0.42.0` et sur Alpha.
 
 - Une vague perdue de l’Aventure classique ou sans fin se réessaie depuis l’écran de défaite
   (décision du parent pour le sans-fin ; le retour à la vague 1 reste proposé).

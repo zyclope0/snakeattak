@@ -2,9 +2,5 @@
 export function isChristmas(date: Date): boolean {
   return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
 }
-/**
- * On the website only, decided once as the page opens: King Snake in Santa hats (art.ts) and
- * snow on the home screen (styles/21-noel.css). The Android build ships none of its images.
- */
-export const CHRISTMAS =
-  !(typeof __APP_BUILD__ !== 'undefined' && __APP_BUILD__) && isChristmas(new Date());
+/** Pick the same season for the home screen and King Snake once, at launch, even offline. */
+export const CHRISTMAS = isChristmas(new Date());

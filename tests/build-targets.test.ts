@@ -60,6 +60,17 @@ test('a renamed website, an old sync and extra or modified files are rejected', 
     const writeInfo = (value: unknown) =>
       writeFileSync(join(root, 'build-info.json'), JSON.stringify(value));
     writeInfo(info);
+    const illustrations = [
+      'clairiere-antre',
+      'serpents-roi-volant',
+      'serpents-roi-volant-attack',
+    ].map((image) => join(root, 'assets', `${image}-noel-Ab_C-123.webp`));
+    for (const image of illustrations) writeFileSync(image, 'illustration');
+    for (const image of illustrations) {
+      rmSync(image);
+      assert.throws(() => assertAndroidDistribution(root), /Missing Christmas image/);
+      writeFileSync(image, 'illustration');
+    }
     assertAndroidDistribution(root);
     const expected = fileInventory(root);
     assertSameFiles(expected, fileInventory(root));

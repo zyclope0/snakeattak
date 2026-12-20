@@ -109,12 +109,6 @@ export default defineConfig(({ mode }) => {
             next();
           });
         },
-        // Christmas is the website's (src/ui/christmas.ts): the application never shows it.
-        generateBundle(_options, bundle) {
-          if (target.name !== 'android') return;
-          for (const file of Object.keys(bundle))
-            if (/-noel-[\w-]+\.webp$/.test(file)) delete bundle[file];
-        },
         closeBundle() {
           if (target.name !== 'android')
             copyFileSync('public/prototype-v4.html', `${outDir}/prototype-v4.html`);
