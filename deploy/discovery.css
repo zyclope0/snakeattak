@@ -27,7 +27,8 @@ a {
   color: inherit;
   text-underline-offset: 0.22em;
 }
-a:focus-visible {
+a:focus-visible,
+.signup summary:focus-visible {
   outline: 3px solid #137967;
   outline-offset: 5px;
   border-radius: 5px;
@@ -369,6 +370,31 @@ main,
 .signup .lead {
   order: initial;
   margin: 8px 0;
+}
+.signup .lead + .lead {
+  margin-bottom: 12px;
+}
+.signup .play,
+.signup summary,
+.signup details a {
+  scroll-margin-block: 10px;
+}
+.signup summary {
+  cursor: pointer;
+  font-weight: 800;
+  min-height: 48px;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.signup details a {
+  margin: 8px 0 14px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.signup details p + p {
+  margin-top: 10px;
 }
 .preparation {
   margin: 0 0 16px;

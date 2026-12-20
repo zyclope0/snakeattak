@@ -150,8 +150,33 @@ test('les étapes indiquent les conditions du test, puis le groupe et l’inscri
     ])
       assert.ok(beforeGroup.includes(word), `${page.path} · ${word}`);
     assert.ok(steps.includes(lang === 'fr' ? 'Quitter le groupe' : 'Leave group'), page.path);
-    assert.ok(steps.includes('Become a tester'), page.path);
-    assert.ok(main.includes(String(PLAY_TESTERS)) && main.includes(String(PLAY_TEST_DAYS)));
+    assert.ok(main.includes('La Conquête des Serpents'), page.path);
+    assert.ok(PLAY_TEST_DAYS >= 14);
+    const duration = new RegExp(`\\b${PLAY_TEST_DAYS}\\s+${lang === 'fr' ? 'jours' : 'days'}\\b`);
+    assert.match(main.slice(0, main.indexOf(group)), duration, page.path);
+    assert.ok(main.includes(String(PLAY_TESTERS)), page.path);
+    for (const label of ['Become a tester', 'You are a tester', 'download it on Google Play'])
+      assert.ok(steps.includes(label), `${page.path} · ${label}`);
+  }
+});
+
+test('le groupe propose un seul dépannage replié avec un lien dans le même onglet', () => {
+  const pages = discoveryPages(open);
+  for (const page of pages.filter((item) => item.key === 'test')) {
+    const html = discoveryPageHtml(page, assets, null, pages);
+    assert.equal(html.match(/<details\b/g)?.length, 1, page.path);
+    const group = html.slice(html.indexOf(`href="${links.group}"`)).split('</section>', 1)[0];
+    const help = group.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0];
+    assert.ok(help, page.path);
+    assert.ok(help.includes('example-testers'), page.path);
+    assert.doesNotMatch(help, /snakeattack-testeurs/, page.path);
+    assert.doesNotMatch(help, /<details\b[^>]*\sopen\b/, page.path);
+    assert.match(help, /^<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]+?<\/summary>/, page.path);
+    const fallback = help.match(/<a\b[^>]*>/g);
+    assert.ok(fallback && fallback.length === 1, page.path);
+    assert.ok(fallback[0].includes(`href="${links.group}"`), page.path);
+    assert.match(fallback[0], /\brel="noreferrer"/, page.path);
+    assert.doesNotMatch(fallback[0], /\btarget=|class="[^"]*\bplay\b/, page.path);
   }
 });
 
