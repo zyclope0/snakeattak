@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   ANDROID_TEST,
+  PLAY_MIN_ANDROID,
   PLAY_TEST_DAYS,
   PLAY_TESTERS,
   STORY,
@@ -19,7 +20,7 @@ import {
 import { SITE_ORIGIN } from '../src/site.ts';
 
 // Decisions of the parent, 20 November 2026: a public Google Group for the Android test, a
-// button on every page of the website, the child's drawing and his age and nothing else.
+// button leading to the instructions from other pages, the child's drawing and his age.
 // Each page waits for its values; until then the website does not change.
 const assets = {
   css: '/assets/discovery-12345678.css',
@@ -34,7 +35,7 @@ const assets = {
 };
 const pictures = { share: assets.share, touch: assets.touch };
 const links = {
-  group: 'https://groups.google.com/g/snakeattack-testeurs',
+  group: 'https://groups.google.com/g/example-testers/about',
   optIn: 'https://play.google.com/apps/testing/com.example.game',
 };
 // Any small picture stands for the drawing: only its size is read.
@@ -45,7 +46,7 @@ const open = siteFeatures(links, told, () => png);
 test('aujourd’hui, le test Android et l’histoire sont ouverts', () => {
   // The closed test « Alpha » created by the parent on 20 November 2026.
   assert.deepEqual(ANDROID_TEST, {
-    group: 'https://groups.google.com/g/snakeattack-testeurs',
+    group: 'https://groups.google.com/g/snakeattack-testeurs/about',
     optIn: 'https://play.google.com/apps/testing/com.conqueteserpents.famille',
   });
   assert.deepEqual(SITE_FEATURES.androidTest, ANDROID_TEST);
@@ -61,7 +62,7 @@ test('aujourd’hui, le test Android et l’histoire sont ouverts', () => {
   assert.equal(DISCOVERY_PAGES.length, 14);
   for (const page of DISCOVERY_PAGES) {
     const html = discoveryPageHtml(page, assets);
-    assert.match(html, /class="test-android"/, page.path);
+    assert.equal(html.includes('class="test-android"'), page.key !== 'test', page.path);
     assert.equal(html.includes(assets.drawing), page.key === 'story', page.path);
   }
   assert.match(
@@ -84,35 +85,23 @@ test('les réglages faux sont refusés avant d’arriver sur une page', () => {
   assert.deepEqual(open.androidTest, links);
 });
 
-test('une fois ouvert, chaque page du site mène au test Android, qui mène à Google', () => {
+test('les autres pages orientent vers le test Android dans la bonne langue', () => {
   const pages = discoveryPages(open);
   assert.equal(pages.length, 14);
   for (const page of pages) {
     const html = discoveryPageHtml(page, assets, null, pages);
     const target = pages.find((p) => p.key === 'test' && p.lang === page.lang)!;
-    assert.ok(html.includes(`class="test-android" href="${target.path}"`), page.path);
-    // A button at the top, not a place in the list of pages.
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)![0];
+    if (page.key === 'test') {
+      assert.ok(!html.includes(`href="${target.path}"`), page.path);
+      assert.doesNotMatch(header, /class="play\b/, page.path);
+      assert.ok(html.indexOf('class="site-nav"') > html.indexOf('</main>'), page.path);
+    } else {
+      assert.ok(header.includes(`class="test-android" href="${target.path}"`), page.path);
+    }
     const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)![0];
     assert.ok(!nav.includes(target.path), page.path);
     assert.doesNotMatch(html, /<form|<iframe/);
-  }
-  for (const lang of ['fr', 'en'] as const) {
-    const page = pages.find((p) => p.key === 'test' && p.lang === lang)!;
-    const html = discoveryPageHtml(page, assets, null, pages);
-    assert.ok(html.includes(`href="${links.group}"`) && html.includes(`href="${links.optIn}"`));
-    // The large button leads to the two steps, which come first, and never to the Web game.
-    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-    assert.deepEqual(
-      [...main.matchAll(/<a class="play" href="([^"]+)"/g)].map((found) => found[1]),
-      ['#etapes', links.group, links.optIn],
-    );
-    assert.match(main, /id="etapes"><section class="story"><h2>1\. /);
-    assert.ok(html.includes(String(PLAY_TESTERS)) && html.includes(String(PLAY_TEST_DAYS)));
-    assert.ok(
-      html.includes(
-        'aria-current="page">' + (lang === 'fr' ? 'Tester sur Android' : 'Test on Android'),
-      ),
-    );
   }
   const sitemap = discoverySitemap(pages);
   for (const path of ['/fr/tester-android/', '/en/test-android/', '/fr/histoire/', '/en/story/'])
@@ -123,6 +112,47 @@ test('une fois ouvert, chaque page du site mène au test Android, qui mène à G
     game.includes('href="/fr/tester-android/"') && game.includes('href="/en/test-android/"'),
   );
   assert.ok(webHeadBytes(pictures, pages) <= WEB_HEAD_BUDGET);
+});
+
+test('les étapes indiquent les conditions du test, puis le groupe et l’inscription Play', () => {
+  const pages = discoveryPages(open);
+  for (const lang of ['fr', 'en'] as const) {
+    const page = pages.find((p) => p.key === 'test' && p.lang === lang)!;
+    const html = discoveryPageHtml(page, assets, null, pages);
+    const main = html.match(/<main\b[\s\S]*?<\/main>/)![0];
+    const actions = [...main.matchAll(/<a\b[^>]*class="play"[^>]*>[\s\S]*?<\/a>/g)].map(
+      ([action]) => action,
+    );
+    assert.deepEqual(
+      actions.map((action) => action.match(/href="([^"]+)"/)?.[1]),
+      ['#etapes', links.group, links.optIn],
+      page.path,
+    );
+    const [intro, group, optIn] = actions;
+    assert.ok(intro.includes(lang === 'fr' ? 'Voir les 2 étapes' : 'See both steps'));
+    assert.match(group, /target="_blank"/);
+    assert.match(group, /rel="noopener noreferrer"/);
+    assert.match(group, lang === 'fr' ? /nouvel onglet/i : /new tab/i);
+    assert.doesNotMatch(optIn, /\btarget=/);
+    assert.doesNotMatch(html, /play\.google\.com\/store\//);
+    const steps = main.split('id="etapes"')[1];
+    assert.ok(steps?.includes(group) && steps.includes(optIn), page.path);
+    const beforeGroup = steps.slice(0, steps.indexOf(group));
+    const countries = lang === 'fr' ? ['Suisse', 'Belgique'] : ['Switzerland', 'Belgium'];
+    for (const word of [
+      `Android ${PLAY_MIN_ANDROID}`,
+      'Chrome',
+      'Play Store',
+      'France',
+      'Luxembourg',
+      'Canada',
+      ...countries,
+    ])
+      assert.ok(beforeGroup.includes(word), `${page.path} · ${word}`);
+    assert.ok(steps.includes(lang === 'fr' ? 'Quitter le groupe' : 'Leave group'), page.path);
+    assert.ok(steps.includes('Become a tester'), page.path);
+    assert.ok(main.includes(String(PLAY_TESTERS)) && main.includes(String(PLAY_TEST_DAYS)));
+  }
 });
 
 test('la page de l’histoire montre le dessin et l’âge, rien d’autre sur l’enfant', () => {

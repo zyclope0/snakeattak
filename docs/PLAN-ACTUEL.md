@@ -42,6 +42,14 @@ Console indique ce jour **1 testeur sur 12** et le **build 68 disponible en Alph
 ensuite précisé les textes (Chrome, choix du compte, groupe public, aide par courriel) et mis les
 deux étapes l’une sous l’autre ; c’est en ligne depuis le 17 décembre.
 
+**Inscription Android en français et en anglais (20 décembre).** La première étape ouvre
+la fiche « À propos » du groupe dans un autre onglet. Les conversations privées affichaient un
+refus, même pour un membre. La page explique le compte Play à choisir, le retour après connexion
+et le passage du groupe au test, puis à l’installation. Elle précise les pays et la version Android
+avant les liens. La recette `test:discovery` couvre les deux langues et six formats sans JavaScript.
+Un compte déjà inscrit a atteint la fiche installable. La première adhésion d’un tiers et
+l’installation sur téléphone physique restent à observer. Aucun essai avec un enfant.
+
 Un APK de test validé donne une preuve pour ce candidat. Les lignes Web, APK de test et
 Play identifient chacune le commit et le canal auxquels leur recette s’applique.
 

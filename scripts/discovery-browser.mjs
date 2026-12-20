@@ -1,10 +1,39 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { COMPUTER, PHONE, launchChromium, startPreview } from './lib/recipe.mjs';
+import { COMPUTER, PHONE, WIDE_PHONE, launchChromium, startPreview } from './lib/recipe.mjs';
 import { DISCOVERY_PAGES, SITE_FEATURES } from '../deploy/discoveryCopy.ts';
 import { SUPPORT_URL } from '../deploy/discovery.ts';
 
 const folder = 'artifacts/web-discovery';
+
+async function checkAndroidSteps(page, where) {
+  const intro = page.locator('.intro a.play');
+  assert.equal(await intro.getAttribute('href'), '#etapes', where);
+  // Start at the skip link's destination. Only activate the local anchor.
+  await page.keyboard.press('Tab');
+  assert.ok(await intro.evaluate((link) => link === document.activeElement), where);
+  await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash, '#etapes', where);
+  assert.ok(
+    await page.locator('#etapes').evaluate((node) => {
+      const { top } = node.getBoundingClientRect();
+      return node === document.activeElement && top >= -1 && top < innerHeight;
+    }),
+    `${where}: the eligibility instructions are in focus and on screen`,
+  );
+  const sections = page.locator('main .story:has(a.play)');
+  assert.equal(await sections.count(), 2, where);
+  const { group, optIn } = SITE_FEATURES.androidTest;
+  for (const [index, url] of [group, optIn].entries()) {
+    const step = sections.nth(index);
+    assert.ok((await step.locator('h2').innerText()).startsWith(`${index + 1}. `), where);
+    const link = step.locator('a.play');
+    assert.equal(await link.getAttribute('href'), url, where);
+    await page.keyboard.press('Tab');
+    assert.ok(await link.evaluate((node) => node === document.activeElement), `${where}: ${url}`);
+  }
+}
+
 await mkdir(folder, { recursive: true });
 const server = await startPreview({ port: 4188 });
 const origin = server.url;
@@ -18,6 +47,7 @@ try {
   for (const viewport of [
     COMPUTER,
     PHONE,
+    WIDE_PHONE,
     { width: 375, height: 812 },
     // The two tightest phones: a small one upright, a small one on its side.
     { width: 360, height: 640 },
@@ -53,6 +83,7 @@ try {
           [Number(await camp.getAttribute('width')), Number(await camp.getAttribute('height'))],
         );
         assert.ok(await camp.getAttribute('alt'));
+        await page.evaluate(() => scrollTo(0, 0));
       }
       const support = page.locator('[data-support]');
       // The payment link is on the parents page alone; the other footers lead to its block.
@@ -85,13 +116,18 @@ try {
         width.scroll <= width.client + 1,
         `${item.path}: horizontal overflow at ${viewport.width}`,
       );
-      // The way to the game is on the first screen, and a finger finds every link.
-      const reach = await page.evaluate(() => {
+      // On the Android pages, a shortcut to the Web game cannot stand in for the test.
+      const reach = await page.evaluate((isTest) => {
         const box = (n) => n.getBoundingClientRect();
         const shown = (n) => box(n).width > 0 && box(n).height > 0;
         const links = [...document.querySelectorAll('a:not(.skip)')].filter(shown);
         return {
-          play: links.some((n) => n.classList.contains('play') && box(n).bottom <= innerHeight),
+          primary: links.some(
+            (n) =>
+              n.matches(isTest ? '.intro a.play[href="#etapes"]' : '.play') &&
+              box(n).top >= 0 &&
+              box(n).bottom <= innerHeight,
+          ),
           small: links
             .filter((n) => box(n).height < 48 || box(n).width < 48)
             .map(
@@ -99,12 +135,13 @@ try {
                 `${n.textContent.trim()} ${Math.round(box(n).width)}×${Math.round(box(n).height)}`,
             ),
         };
-      });
+      }, item.key === 'test');
       const where = `${item.path} at ${viewport.width}×${viewport.height}`;
-      assert.ok(reach.play, `${where}: the button to play is on the first screen`);
+      assert.ok(reach.primary, `${where}: the primary action is on the first screen`);
       assert.deepEqual(reach.small, [], `${where}: every link is at least 48 px each way`);
       for (const img of await page.locator('img').all()) {
-        await img.scrollIntoViewIfNeeded();
+        // The compact signup view hides the nonessential illustration.
+        if (await img.isVisible()) await img.scrollIntoViewIfNeeded();
         assert.ok(
           await img.evaluate((n) => n.complete && n.naturalWidth > 0),
           `image in ${item.path}`,
@@ -116,9 +153,10 @@ try {
       await page.locator('.skip').focus();
       await page.keyboard.press('Enter');
       assert.equal(await page.evaluate(() => location.hash), '#content');
+      if (item.key === 'test') await checkAndroidSteps(page, where);
       assert.ok((await context.cookies()).length === 0);
-      results.push({ path: item.path, ...viewport });
-      if (item.key === 'home' || item.key === 'parents')
+      results.push({ key: item.key, path: item.path, ...viewport });
+      if (item.key === 'home' || item.key === 'parents' || item.key === 'test')
         await page.screenshot({
           path: `${folder}/${item.lang}-${item.key}-${viewport.width}.png`,
           fullPage: true,
@@ -238,7 +276,8 @@ try {
     errors,
     outside,
     failed,
-    support: 'active on static pages only; six keyboard actions locally intercepted, no payment',
+    androidTestPagesAndSizes: results.filter(({ key }) => key === 'test').length,
+    support: 'active on static pages only; keyboard actions locally intercepted, no payment',
   };
   await writeFile(`${folder}/browser-report.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report));

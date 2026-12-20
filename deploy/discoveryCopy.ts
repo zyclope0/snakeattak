@@ -15,6 +15,8 @@ import { ilYAUnNouveauSerpentZombie as ZOMBIE_WORDS } from '../src/texts/fr/boar
 import { WEB_AD_DELIVERY } from '../src/ui/webAds/contract.ts';
 import { NEWCOMERS, ZOMBIE_PLACES } from '../src/waves.ts';
 import {
+  PLAY_COUNTRIES,
+  PLAY_MIN_ANDROID,
   PLAY_TEST_DAYS,
   PLAY_TESTERS,
   siteFeatures,
@@ -50,12 +52,14 @@ export type DiscoveryPage = {
   description: string;
   heading: string;
   lead: string;
+  preparation?: string;
   /** A block may end with one link: to another page of the site, or to Google for the test. */
   blocks: readonly {
     heading: string;
     text: string;
     /** `button`: a step to take, shown as large as the button to play. */
-    link?: { href: string; label: string; button?: true };
+    link?: { href: string; label: string; button?: true; newTab?: true };
+    hint?: string;
   }[];
   /** A web-only illustration with its own localized description. */
   figure?: {
@@ -530,6 +534,13 @@ function storyPages(story: Story): DiscoveryPage[] {
   ];
 }
 
+function playCountries(language: DiscoveryPage['lang']): string {
+  const names = new Intl.DisplayNames(language, { type: 'region' });
+  return new Intl.ListFormat(language, { type: 'disjunction' }).format(
+    PLAY_COUNTRIES.map((code) => names.of(code) ?? code),
+  );
+}
+
 /** The page of the Android test: two links to Google, no form, nothing collected here. */
 function testPages(test: AndroidTest): DiscoveryPage[] {
   return [
@@ -538,32 +549,41 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       lang: 'fr',
       path: '/fr/tester-android/',
       title: 'Tester l’application Android — Snake Attack TD',
-      description: `Aide-nous à tester l’application Android avant sa sortie sur Google Play : il faut au moins ${PLAY_TESTERS} testeurs pendant ${PLAY_TEST_DAYS} jours.`,
-      heading: 'Teste l’application Android avant tout le monde.',
-      lead: `Avant de sortir sur Google Play, l’application doit être testée par au moins ${PLAY_TESTERS} personnes inscrites pendant ${PLAY_TEST_DAYS} jours de suite. C’est gratuit, et ça nous aide beaucoup.`,
+      description:
+        'Rejoins le groupe Google, puis accepte le test sur Google Play pour installer gratuitement Snake Attack TD sur Android.',
+      heading: 'Teste le jeu sur Android',
+      lead: 'Le jeu est en test fermé. Tu ne le trouveras pas en le cherchant sur le Play Store. Suis ces deux étapes pour l’installer gratuitement.',
+      preparation: `Depuis Facebook ou Instagram, ouvre cette page dans Chrome. Il te faut Android ${PLAY_MIN_ANDROID} ou plus récent et un compte adulte enregistré sur Google Play (${playCountries('fr')}).`,
       blocks: [
         {
-          heading: '1. Rejoins le groupe des testeurs',
-          text: 'Tu viens de Facebook ou d’Instagram ? Ouvre d’abord cette page dans Chrome. Choisis le compte Google de ton Play Store, puis rejoins le groupe : il sert seulement à t’ouvrir le test. Google dit que tu ne peux pas voir le groupe ? Touche «\u00a0Connexion\u00a0» en haut de sa page.',
-          link: { href: test.group, label: 'Rejoindre le groupe (Google Groups)', button: true },
+          heading: '1. Rejoins le groupe Google',
+          text: 'Connecte-toi avec le compte Google de ton Play Store. Touche « Rejoindre le groupe » et confirme. Reviens ensuite dans cet onglet pour l’étape 2.',
+          link: {
+            href: test.group,
+            label: 'Ouvrir le groupe (nouvel onglet)',
+            button: true,
+            newTab: true,
+          },
+          hint: 'Tu vois « Quitter le groupe » ? Tu es déjà membre. Passe à l’étape 2. Si Google affiche la liste de tes groupes, rouvre le lien ci-dessus.',
         },
         {
-          heading: '2. Rejoins le test sur Google Play',
-          text: 'Ensuite, ouvre la page du test et deviens testeur. Installe le jeu depuis le Play Store, avec le même compte Google. Le test ne s’ouvre pas ? Vérifie le compte, puis réessaie un peu plus tard.',
-          link: { href: test.optIn, label: 'Rejoindre le test (Google Play)', button: true },
+          heading: '2. Accepte le test et installe le jeu',
+          text: 'Avec le même compte Google, touche « Devenir testeur » ou « Become a tester ». Une fois inscrit, suis le lien Google Play et touche « Installer ».',
+          link: { href: test.optIn, label: 'Ouvrir le test Google Play', button: true },
+          hint: 'Jeu introuvable ? Vérifie que le groupe, Chrome et le Play Store utilisent le même compte. Réessaie ce bouton un peu plus tard.',
         },
         {
-          heading: 'Qui peut tester ?',
-          text: 'Un adulte avec un compte Google et un téléphone ou une tablette Android. Ton enfant joue sur ton appareil : il n’a pas besoin de compte. Sur iPhone ou ordinateur, le jeu est ouvert sur le site.',
+          heading: 'Tu préfères jouer sur le site ?',
+          text: 'Sur iPhone ou ordinateur, tu peux jouer dans le navigateur. Ton enfant peut jouer sur ton appareil sans compte de jeu.',
           link: { href: '/', label: 'Jouer sur le site' },
         },
         {
-          heading: `Pendant ${PLAY_TEST_DAYS} jours`,
-          text: 'Garde l’application installée et joue quelques fois par semaine. Si tu quittes le test avant la fin, tu ne comptes plus pour Google.',
+          heading: `Reste inscrit ${PLAY_TEST_DAYS} jours`,
+          text: `Google demande au moins ${PLAY_TESTERS} testeurs inscrits pendant ${PLAY_TEST_DAYS} jours de suite. Garde le jeu installé et joue quelques fois par semaine pour nous aider à l’améliorer.`,
         },
         {
           heading: 'Un souci, un avis ?',
-          text: `Ce qui plaît, ce qui coince : écris-nous à ${CONTACT_EMAIL}. N’écris pas le prénom de ton enfant.`,
+          text: `Si ça bloque, indique l’étape et le message affiché à ${CONTACT_EMAIL}. Garde le prénom de ton enfant et tes codes de connexion pour toi.`,
           link: { href: `mailto:${CONTACT_EMAIL}`, label: 'Nous écrire' },
         },
         {
@@ -578,32 +598,36 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       lang: 'en',
       path: '/en/test-android/',
       title: 'Test the Android app — Snake Attack TD',
-      description: `Help us test the Android app before it comes out on Google Play: it needs at least ${PLAY_TESTERS} testers for ${PLAY_TEST_DAYS} days.`,
-      heading: 'Try the Android app before everyone else.',
-      lead: `Before it comes out on Google Play, the app must be tested by at least ${PLAY_TESTERS} people who signed up, for ${PLAY_TEST_DAYS} days in a row. It is free, and it helps us a lot.`,
+      description:
+        'Join the Google group, then accept the Google Play invitation to install Snake Attack TD for free on Android.',
+      heading: 'Test the game on Android',
+      lead: 'The game is in closed testing, so it won’t show up in a Play Store search. Follow these two steps to install it for free.',
+      preparation: `Coming from Facebook or Instagram? Open this page in Chrome. You’ll need Android ${PLAY_MIN_ANDROID} or later and an adult’s Google Play account registered in ${playCountries('en')}.`,
       blocks: [
         {
-          heading: '1. Join the testers’ group',
-          text: 'Coming from Facebook or Instagram? Open this page in Chrome first. Choose the Google account of your Play Store, then join the group: it is only there to let you into the test. Google says you cannot view the group? Tap “Sign in” at the top of its page.',
-          link: { href: test.group, label: 'Join the group (Google Groups)', button: true },
+          heading: '1. Join the Google group',
+          text: 'Sign in with the Google account you use in the Play Store. Tap “Join group” and confirm. Then come back to this tab for step 2.',
+          link: { href: test.group, label: 'Open the group (new tab)', button: true, newTab: true },
+          hint: 'See “Leave group”? You’re already a member. Go to step 2. If Google shows a list of your groups, open the link above again.',
         },
         {
-          heading: '2. Join the test on Google Play',
-          text: 'Then open the test page and become a tester. Install the game from the Play Store, with the same Google account. The test does not open? Check the account, then try again a little later.',
-          link: { href: test.optIn, label: 'Join the test (Google Play)', button: true },
+          heading: '2. Join the test and install the game',
+          text: 'Use the same Google account and tap “Become a tester”. Once you’re a tester, follow the Google Play link and tap “Install”.',
+          link: { href: test.optIn, label: 'Open the Google Play test', button: true },
+          hint: 'Can’t find the game? Check that you’re using the same account in Google Groups, Chrome and the Play Store. Try this button again later.',
         },
         {
-          heading: 'Who can test?',
-          text: 'An adult with a Google account and an Android phone or tablet. Your child plays on your device: they do not need an account. On an iPhone or a computer, the game is open on the website.',
+          heading: 'Prefer to play on the website?',
+          text: 'On an iPhone or computer, you can play in your browser. Your child can play on your device without a game account.',
           link: { href: '/', label: 'Play on the website' },
         },
         {
-          heading: `For ${PLAY_TEST_DAYS} days`,
-          text: 'Keep the app installed and play a few times a week. If you leave the test before the end, you no longer count for Google.',
+          heading: `Stay in the test for ${PLAY_TEST_DAYS} days`,
+          text: `Google requires at least ${PLAY_TESTERS} testers to stay signed up for ${PLAY_TEST_DAYS} days in a row. Keep the game installed and play a few times a week to help us improve it.`,
         },
         {
           heading: 'Stuck, or any feedback?',
-          text: `What works, what gets stuck: write to us at ${CONTACT_EMAIL}. Please leave your child’s name out.`,
+          text: `If you get stuck, email ${CONTACT_EMAIL} with the step and the message you see. Keep your child’s name and your sign-in codes private.`,
           link: { href: `mailto:${CONTACT_EMAIL}`, label: 'Write to us' },
         },
         {
