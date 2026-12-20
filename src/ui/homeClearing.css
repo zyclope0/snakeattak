@@ -164,21 +164,16 @@ body #home-screen[data-page='home'] .home-intro h1 {
   grid-row: 1;
   justify-self: start;
   align-self: start;
-  width: calc(222 * var(--s));
-  aspect-ratio: 760 / 282;
+  width: calc(150 * var(--s));
+  aspect-ratio: 760 / 397;
   /* Plus haut que la rangée du haut : il descend sur la clairière sans la pousser. */
-  margin: calc(-4 * var(--s)) 0 calc(-44 * var(--s)) calc(-4 * var(--s));
+  margin: calc(-4 * var(--s)) 0 calc(-40 * var(--s)) calc(-4 * var(--s));
   overflow: hidden;
   color: transparent;
   font-size: 1px;
-  background: url('../assets/home/clairiere-logo-fr.webp') center / contain no-repeat;
+  /* Le jeu s'appelle Snake Attack TD dans les deux langues : un seul logo. */
+  background: url('../assets/home/clairiere-logo-en.webp') center / contain no-repeat;
   filter: drop-shadow(0 calc(4 * var(--s)) calc(4 * var(--s)) rgba(4, 12, 8, 0.55));
-}
-:root:lang(en) body #home-screen[data-page='home'] .home-intro h1 {
-  width: calc(150 * var(--s));
-  aspect-ratio: 760 / 397;
-  margin-bottom: calc(-40 * var(--s));
-  background-image: url('../assets/home/clairiere-logo-en.webp');
 }
 
 /* En haut à droite : les parents, le joueur, les réglages. */

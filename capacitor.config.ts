@@ -3,7 +3,7 @@ import { MIN_WEBVIEW_VERSION, OLD_WEBVIEW_PAGE } from './deploy/androidWebView.t
 
 const config: CapacitorConfig = {
   appId: 'com.conqueteserpents.famille',
-  appName: 'La Conquête des Serpents',
+  appName: 'Snake Attack TD',
   webDir: 'dist-android',
   // Below this WebView the game's page breaks: Android shows instead a page that says to
   // update it (deploy/androidWebView.ts).

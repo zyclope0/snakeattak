@@ -58,11 +58,10 @@ Après chaque rubrique terminée, cocher le drapeau correspondant de `legal` dan
   relire par un humain**, de préférence quelqu'un qui parle l'allemand et l'italien. Chaque
   fiche dit exactement que le jeu est en français et en anglais ; les fiches DE et IT disent
   en plus qu'il n'est pas traduit dans leur langue.
-- Titres : « La Conquête des Serpents » en français, « Snake Attack TD » en anglais, comme dans
-  le jeu et dans `android/app/src/main/res/values*/strings.xml`. Les fiches DE et IT
-  proposent « Snake Attack TD », parce qu'un appareil allemand ou italien ouvre le jeu en
-  anglais ; mais son lanceur y affiche « La Conquête des Serpents » (seules les ressources FR
-  par défaut et EN existent). **Choix du parent.**
+- Titre : « Snake Attack TD » dans toutes les langues, comme dans le jeu et dans
+  `android/app/src/main/res/values*/strings.xml`. Le parent a renommé le jeu le
+  20 décembre 2026 ; l'ancien titre français « La Conquête des Serpents » se remplace à la main
+  dans la Console, et le lanceur ne change qu'avec le prochain AAB. **Choix du parent.**
 - Catégorie (Jeux, puis Stratégie ou Famille…) et adresse de contact : choix du parent.
 - Images, refaites pour la version 0.41.1 : envoyer `assets/fr/` sur la fiche française et
   `assets/en/` sur la fiche anglaise (téléphone dans l'ordre des numéros, tablette, bannière
@@ -94,7 +93,7 @@ test ; il peut refuser. Pas de testeurs payés ni de service « 12 testeurs »
 
 ### Invitation prête à adapter — aucun envoi automatique
 
-> Bonjour ! Nous préparons La Conquête des Serpents, un petit jeu de défense né d'un jeu sur
+> Bonjour ! Nous préparons Snake Attack TD, un petit jeu de défense né d'un jeu sur
 > papier inventé par un enfant. Nous cherchons des adultes pour le test fermé Android, avec
 > leurs enfants s'ils le souhaitent, sous leur surveillance. Le jeu est gratuit, sans
 > publicité et sans achat. Il faut rester inscrit pendant toute la durée demandée par Google.

@@ -64,7 +64,7 @@ const labels = {
     alt: 'Un héros et un serpent en pâte à modeler, près du cristal',
     shareAlt:
       'Une bataille du jeu : des alliés défendent le cristal contre des serpents, sur trois chemins',
-    title: 'La Conquête des Serpents',
+    title: 'Snake Attack TD',
     family: 'Imaginé par un enfant, partagé en famille.',
     back: 'Retour au jeu',
   },
@@ -261,13 +261,12 @@ export function discoveryRobots(): string {
 }
 
 /**
- * The game page as search engines and shared links describe it. The game writes its title
- * in the player's language (« La Conquête des Serpents », "Snake Attack TD"); a search
- * engine states no language and may read either, so the description holds both.
+ * The game page as search engines and shared links describe it. The game is called
+ * Snake Attack TD in both languages; a search engine states no language and may read
+ * either, so the description holds both.
  */
 export const GAME_PAGE = {
-  /** A shared link names the game in both languages, as its picture does. */
-  title: 'Snake Attack TD — La Conquête des Serpents',
+  title: 'Snake Attack TD',
   /** What the shared picture shows, for who cannot see it: short, in both languages. */
   shareAlt: 'Une bataille du jeu contre les serpents. A battle against the snakes.',
   description:

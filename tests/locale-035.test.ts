@@ -35,7 +35,7 @@ test('English changes displayed copy, preserving canonical states and departure 
   assert.equal(copy('Massue'), 'Massue');
   await setLanguage('en');
   assert.equal(getLanguage(), 'en');
-  assert.equal(copy('La Conquête des Serpents'), 'Snake Attack TD');
+  assert.equal(copy('Snake Attack TD'), 'Snake Attack TD');
   assert.equal(copy('Massue'), 'Clubber');
   assert.match(copy('Vague 3 : défends le camp !'), /Wave 3/);
   assert.match(copy('CRISTAL · 82 %'), /CRYSTAL.*82/);

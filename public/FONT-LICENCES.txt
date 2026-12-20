@@ -1,4 +1,4 @@
-La Conquête des Serpents — polices auto-hébergées
+Snake Attack TD — polices auto-hébergées
 
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 

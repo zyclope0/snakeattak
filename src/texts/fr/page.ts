@@ -10,13 +10,13 @@ import {
   TOTAL_WAVES,
 } from '../../gameConstants.ts';
 
-export const laConqueteDesSerpents = 'La Conquête des Serpents';
+export const laConqueteDesSerpents = 'Snake Attack TD';
 export const tourneTonTelephone = 'Tourne ton téléphone';
 export const lesTroisCheminsOntBesoinDePlace = 'Les trois chemins ont besoin de place.';
 export const tiensTonTelephoneALHorizontalePour = 'Tiens ton téléphone à l’horizontale pour jouer.';
 export const allerAuPlateau = 'Aller au plateau';
-export const laConquete = 'La Conquête';
-export const desSerpents = 'des Serpents';
+export const laConquete = 'Snake Attack';
+export const desSerpents = 'TD';
 export const retourALAccueil = 'Retour à l’accueil';
 export const accueil = 'Accueil';
 export const afficherLesRegles = 'Afficher les règles';

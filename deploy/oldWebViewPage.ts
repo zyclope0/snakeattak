@@ -1,7 +1,6 @@
 import * as FR from '../src/texts/fr/oldWebView.ts';
 import * as EN from '../src/texts/en/oldWebView.ts';
 import * as PAGE_FR from '../src/texts/fr/page.ts';
-import * as PAGE_EN from '../src/texts/en/page.ts';
 
 /**
  * The page Android shows instead of the game when the phone's WebView is too old
@@ -57,7 +56,7 @@ export function oldWebViewPageHtml(): string {
 <style>${STYLE}</style>
 </head>
 <body>
-<p class="name">${text(PAGE_FR.laConqueteDesSerpents)} · <span lang="en">${text(PAGE_EN.laConqueteDesSerpents)}</span></p>
+<p class="name">${text(PAGE_FR.laConqueteDesSerpents)}</p>
 <main>
 ${half(FR, 'fr')}
 ${half(EN, 'en')}

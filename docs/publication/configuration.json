@@ -3,7 +3,7 @@
   "status": "draft",
   "decision": "Décision du parent des 17 et 18 novembre 2026 : ni publicité ni achat dans l'application Android. La seule publicité est celle du site Web, sur grand écran, et elle se coupe.",
   "app": {
-    "title": "La Conquête des Serpents",
+    "title": "Snake Attack TD",
     "titleEnglish": "Snake Attack TD",
     "packageId": "com.conqueteserpents.famille",
     "packageIdApproved": true,

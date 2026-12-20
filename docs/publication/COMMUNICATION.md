@@ -1,10 +1,10 @@
-# Communication de La Conquête des Serpents
+# Communication de Snake Attack TD
 
 État établi le 8 décembre 2026. Le [plan actuel](../PLAN-ACTUEL.md) suit la livraison du jeu. Ce document suit les contenus, leur diffusion et les résultats utiles pour la suite.
 
 ## Ce qu’on veut faire découvrir
 
-**La Conquête des Serpents / Snake Attack TD** est un jeu gratuit de défense sur trois voies, en français et en anglais, imaginé en famille. Les vidéos montrent une décision que le joueur peut prendre et son résultat sur le plateau. Les figurines et les décors reprennent la pâte à modeler et le papier mâché de l’icône approuvée. [Vision et direction artistique](../../GAME_DESIGN.md)
+**Snake Attack TD** est un jeu gratuit de défense sur trois voies, en français et en anglais, imaginé en famille. Les vidéos montrent une décision que le joueur peut prendre et son résultat sur le plateau. Les figurines et les décors reprennent la pâte à modeler et le papier mâché de l’icône approuvée. [Vision et direction artistique](../../GAME_DESIGN.md)
 
 | Public                     | Promesse et preuve à l’écran                                                                                           | Action proposée                                        |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -37,7 +37,7 @@ Les masters ont été livrés en téléchargement dans la discussion de producti
 
 ### Textes et crédits
 
-- **FR de lancement.** « Place tes alliés et repousse les serpents sur trois voies dans un monde de pâte à modeler et de papier mâché. La Conquête des Serpents se joue gratuitement en français ou en anglais. Le lien pour jouer est sur le profil de la chaîne. »
+- **FR de lancement.** « Place tes alliés et repousse les serpents sur trois voies dans un monde de pâte à modeler et de papier mâché. Snake Attack TD se joue gratuitement en français ou en anglais. Le lien pour jouer est sur le profil de la chaîne. »
 - **EN de lancement.** “Place your allies, hold three lanes and fend off snakes in a world of modelling clay and papier-mâché. Play Snake Attack TD for free in English or French. The link to play is on our channel profile.”
 - **Noël FR proposé.** « Le serpent a ouvert son cadeau un peu trop tôt. Un clin d’œil de Noël suivi d’une vraie défense du cristal. Joue gratuitement en français ou en anglais via le lien du profil. »
 

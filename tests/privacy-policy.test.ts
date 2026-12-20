@@ -46,6 +46,10 @@ const approvedBuild64: Record<'fr' | 'en', { replaced: [string, string][] }> = J
 const approvedBuild65: Record<'fr' | 'en', { replaced: [string, string][] }> = JSON.parse(
   readFileSync('tests/fixtures/politique-approuvee-build-65-2026-11-23.json', 'utf8'),
 );
+/** Decided on 20 December 2026: the game is called Snake Attack TD in French too. */
+const approvedName: Record<'fr' | 'en', { replaced: [string, string][] }> = JSON.parse(
+  readFileSync('tests/fixtures/nom-snake-attack-td-approuve-2026-12-20.json', 'utf8'),
+);
 const published = readFileSync('tests/fixtures/confidentialite-publiee-2026-11-14.html', 'utf8');
 /** What a reader sees of a piece of page: its markup, without the spaces between its tags. */
 const tight = (html: string) => html.replace(/>\s+</g, '><').replace(/\s+/g, ' ').trim();
@@ -55,13 +59,15 @@ const between = (html: string, open: string, close: string) =>
  * The page without what the publisher added to the words first published: the date of the
  * last change, the website section, the separately approved support section, the
  * advertising section and the two sentences it reworded, the section about the Android
- * test, then the paragraph about the family save file and its wordings for builds 64 and 65. The
- * latest wording is taken back first: each pair leads to the one approved before it.
+ * test, then the paragraph about the family save file and its wordings for builds 64 and 65,
+ * and the title that names only Snake Attack TD. The latest wording is taken back first: each pair leads to the one approved before it.
  */
 const asFirstPublished = (html: string) =>
   [...Object.values(WEBSITE_HEADING), ...Object.values(ANDROID_TEST_HEADING)].reduce(
     (page, heading) => page.replace(new RegExp(`<h[23]>${heading}</h[23]>\\s*<p>[^<]*</p>`), ''),
     [
+      approvedName.fr,
+      approvedName.en,
       approvedBuild65.fr,
       approvedBuild65.en,
       approvedBuild64.fr,

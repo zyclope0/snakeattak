@@ -37,7 +37,7 @@ const CLEARING = [
   { image: 'clairiere-antre', owner: '#home-classic', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-pont', owner: '#home-voyage', pseudo: '::before', fit: 'contain' },
   { image: 'clairiere-chateau', owner: '#home-expeditions', pseudo: '::before', fit: 'contain' },
-  { image: 'clairiere-logo-fr', owner: '.home-intro h1', fit: 'contain' },
+  { image: 'clairiere-logo-en', owner: '.home-intro h1', fit: 'contain' },
   { image: 'clairiere-bouton', owner: '#home-primary', fit: '100% 100%' },
 ].map((part) => ({ ...part, file: `src/assets/home/${part.image}.webp` }));
 /** No image of the first screen is drawn smaller than this, in CSS pixels, on any screen. */

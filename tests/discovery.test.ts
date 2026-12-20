@@ -162,14 +162,12 @@ test('the parents page says who made the game, with the contact of the policy', 
   assert.doesNotMatch(home.split('<div class="stories">')[1].split('</main>')[0], /<a /);
 });
 
-test('each home page names the game in the other language once, and says who it is for', () => {
+test('each home page is named Snake Attack TD, and says who it is for', () => {
   const fr = DISCOVERY_PAGES.find((p) => p.key === 'home' && p.lang === 'fr')!;
   const en = DISCOVERY_PAGES.find((p) => p.key === 'home' && p.lang === 'en')!;
   assert.match(fr.title, /tower defense gratuit pour enfants/);
   assert.match(en.title, /free tower defense game for kids/);
-  const words = (page: typeof fr) => [page.lead, ...page.blocks.map((b) => b.text)].join(' ');
-  assert.equal(words(fr).split('Snake Attack TD').length, 2);
-  assert.equal(words(en).split('La Conquête des Serpents').length, 2);
+  for (const page of [fr, en]) assert.match(page.title, /^Snake Attack TD/);
 });
 
 test('support rejects unsafe URLs, credentials, and unsafe HTML payloads', () => {
@@ -205,8 +203,7 @@ test('only the Web gets public metadata and links; game markup and saves remain 
   assert.match(html, /property="og:site_name" content="Snake Attack TD"/);
   // A shared link to the game shows the wide picture, named in both languages.
   assert.ok(html.includes(`property="og:title" content="${GAME_PAGE.title}"`));
-  assert.match(GAME_PAGE.title, /Snake Attack TD/);
-  assert.match(GAME_PAGE.title, /La Conquête des Serpents/);
+  assert.equal(GAME_PAGE.title, 'Snake Attack TD');
   assert.ok(html.includes(`property="og:image:width" content="${SHARE_PICTURE.width}"`));
   assert.ok(html.includes(`property="og:image:height" content="${SHARE_PICTURE.height}"`));
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));

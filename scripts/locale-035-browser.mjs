@@ -220,10 +220,10 @@ try {
             });
           await page.goto(root);
           await ready(page, language);
-          const expected = language === 'en' ? 'Snake Attack TD' : 'La Conquête des Serpents';
+          const expected = 'Snake Attack TD';
           check(`${name}: document brand`, (await page.title()) === expected, await page.title());
-          // The first screen writes the name of the game as a logo modelled in clay, one for
-          // each language (homeClearing.css): the title of the screen carries the words, and
+          // The first screen writes the name of the game as a logo modelled in clay, the same
+          // in both languages (homeClearing.css): the title of the screen carries the words, and
           // its picture the letters a child sees. The line of the old header is not shown.
           const brand = await page
             .locator('#home-screen .home-intro h1')
@@ -244,7 +244,7 @@ try {
             `${name}: visible brand`,
             brand.shown &&
               brand.served &&
-              brand.picture.includes(`clairiere-logo-${language}`) &&
+              brand.picture.includes('clairiere-logo-en') &&
               brand.box[2] - brand.box[0] >= 120 &&
               brand.box[0] >= -1 &&
               brand.box[1] >= (safe ? 24 : 0) - 1 &&
@@ -481,7 +481,7 @@ try {
       await ready(page, 'fr');
       check(
         'stored French beats English system preference',
-        (await page.title()) === 'La Conquête des Serpents',
+        (await page.title()) === 'Snake Attack TD',
       );
     } finally {
       await context.close();

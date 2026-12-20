@@ -53,7 +53,7 @@ try {
     button.addEventListener('click', () => clicks++);
     button.focus();
     const focused = document.activeElement;
-    dom.setTitle(document, 'La Conquête des Serpents');
+    dom.setTitle(document, 'Aller au plateau');
     await setLanguage('en');
     check(
       'markup translates leaf text and linguistic attributes',
@@ -91,7 +91,7 @@ try {
       'raw report data stays untouched while its accessible label translates',
       area.value === rawArea && area.getAttribute('aria-label') === 'Report to copy',
     );
-    check('document title changes', document.title === 'Snake Attack TD');
+    check('document title changes', document.title === 'Go to the board');
     dom.bindCopyTree(root);
     const text = document.createElement('p');
     root.append(text);
@@ -138,7 +138,7 @@ try {
     );
     check(
       'title and accessible attributes restore canonical source',
-      document.title === 'La Conquête des Serpents' &&
+      document.title === 'Aller au plateau' &&
         button.title === 'Massue' &&
         button.getAttribute('aria-label') === 'Choisis un allié.',
     );

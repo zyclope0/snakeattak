@@ -1,0 +1,19 @@
+{
+  "approuve": "Décidé par le parent le 20 décembre 2026 : le jeu s’appelle Snake Attack TD, en français aussi. Le titre de la politique ne nomme plus que Snake Attack TD, dans les deux langues. Le reste du texte ne change pas.",
+  "fr": {
+    "replaced": [
+      [
+        "Politique de confidentialité de La Conquête des Serpents / Snake Attack TD",
+        "Politique de confidentialité de Snake Attack TD"
+      ]
+    ]
+  },
+  "en": {
+    "replaced": [
+      [
+        "Privacy Policy for Snake Attack TD / La Conquête des Serpents",
+        "Privacy Policy for Snake Attack TD"
+      ]
+    ]
+  }
+}

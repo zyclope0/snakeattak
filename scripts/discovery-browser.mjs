@@ -196,7 +196,7 @@ try {
     );
     assert.equal(await page.locator('.home-footer a').count(), 0, 'no link in the footer');
     // The title stays the name of the game in the player's language.
-    assert.equal(await page.title(), 'La Conquête des Serpents');
+    assert.equal(await page.title(), 'Snake Attack TD');
     await page.locator('#home-parents').click();
     const footer = await page.locator('.home-footer').boundingBox();
     assert.ok(footer && footer.height <= 20, 'discovery keeps the game footer on one line');

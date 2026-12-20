@@ -13,7 +13,7 @@ const escape = (value: unknown) => {
   );
 };
 const PICTURE_ALT: Readonly<Record<string, string>> = {
-  combat: 'Combat de La Conquête des Serpents',
+  combat: 'Combat de Snake Attack TD',
   expedition: 'Carte de la Grande Expédition',
   home: 'Accueil du jeu',
   icon: 'Icône de la fiche',
@@ -89,8 +89,8 @@ export function renderStoreDossier(
       return `<details ${locale === 'fr' ? 'open' : ''}><summary>${escape(label)} — brouillon à relire</summary><h3>${escape(c.title)}</h3><p><strong>${escape(c.shortDescription)}</strong></p><pre>${escape(c.fullDescription)}</pre></details>`;
     })
     .join('');
-  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dossier Google Play — La Conquête des Serpents</title><link rel="stylesheet" href="publication.css"></head><body>
-<header><small>DOSSIER DE PRÉPARATION · ${escape(record(config.app).version)}</small><h1>La Conquête des Serpents</h1><p>Google Play : jeu gratuit, sans publicité ni achat dans l'application.</p></header>
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dossier Google Play — Snake Attack TD</title><link rel="stylesheet" href="publication.css"></head><body>
+<header><small>DOSSIER DE PRÉPARATION · ${escape(record(config.app).version)}</small><h1>Snake Attack TD</h1><p>Google Play : jeu gratuit, sans publicité ni achat dans l'application.</p></header>
 <main><section><span class="status">${blocked ? 'Préparation bloquée' : 'Relecture manuelle requise'}</span><p>${errors.length} erreur${errors.length === 1 ? '' : 's'} technique${errors.length === 1 ? '' : 's'} · ${blockers.length} point${blockers.length === 1 ? '' : 's'} à compléter. État : ${escape(blocked ? 'blocked' : 'manual-review-required')}.</p><p>Ce dossier prépare la fiche Play. Il ne publie rien et n'envoie rien à Google.</p><nav class="links"><a href="README.md">Lire d'abord</a><a href="PLAY-CONSOLE.md">Étapes Play Console</a><a href="SECURITE-DES-DONNEES-V2.md">Sécurité des données</a><a href="CONFIDENTIALITE.md">Confidentialité</a><a href="configuration.json">Checklist</a></nav></section>
 <section><h2>Contrôles techniques recalculés</h2>${errors.length ? `<ul>${errors.map((i) => `<li><code>${escape(i.code)}</code> : ${escape(i.message)}</li>`).join('')}</ul>` : '<p>0 erreur technique détectée dans les données et images actuelles.</p>'}<p>Ces contrôles locaux lisent le dépôt. Ils ne certifient ni le compte, ni le manifeste fusionné, ni le trafic réseau du build envoyé.</p></section><section><h2>Le modèle décidé</h2><ul><li>Jeu gratuit, sans publicité ni achat dans l'application (décision du parent, 17 et 18 novembre 2026).</li><li>Pas de compte de joueur, pas de serveur, pas d'outil de mesure.</li><li>Le jeu se joue en français et en anglais ; les noms des défis restent en français.</li><li>La seule publicité est celle du site Web, sur grand écran, et elle se coupe : elle ne concerne pas l'application.</li></ul><p class="muted">L'ancien modèle (publicité entre missions, achats) est abandonné : <a href="MONETISATION.md">document historique</a>.</p></section>
 <section><h2>Captures</h2><p>Captures de navigateur sur un build de production, avec des camps atteints en jouant et des commandes normales. À comparer à l'APK avant usage public.</p>${captures.appVersion !== record(config.app).version ? `<p><strong>Ces captures viennent de la version ${escape(captures.appVersion)}, pas de la version ${escape(record(config.app).version)} : elles sont à refaire.</strong></p>` : ''}<div class="gallery">${images}</div><p class="muted">Version ${escape(captures.appVersion)} · SHA du build et des images dans <a href="captures.json">captures.json</a>. Pas de résultat Android physique déduit de ces images.</p></section>
