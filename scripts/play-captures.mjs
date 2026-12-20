@@ -37,6 +37,7 @@ const PHONE = { viewport: PHONE_SCREEN, deviceScaleFactor: PICTURE.width / PHONE
 // The Console refuses a tablet picture that is not 16:9.
 const TABLET = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
 const BANNER = { viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 };
+const OUT_OF_SEASON = new Date(2027, 5, 15, 12);
 
 const battle = classicCamp(8);
 const king = classicCamp(12, { firstSeed: 20261132 });
@@ -65,6 +66,8 @@ async function open(language, screen, stored = {}) {
   });
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
+  // The listing stays all year: no Christmas hats, whatever the day of the capture.
+  await page.clock.setFixedTime(OUT_OF_SEASON);
   await page.addInitScript(
     (entries) => entries.forEach(([key, value]) => localStorage.setItem(key, value)),
     Object.entries({ [LANGUAGE_KEY]: language, ...stored }),
