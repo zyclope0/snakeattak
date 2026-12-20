@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "appVersion": "0.41.1",
-  "sourceCommit": "b3f1786d800c0462b104d1b970994b616c4a8ee4",
-  "buildHtmlSha256": "8b6f8bf77d39aaa8b2ea94bc0a104dbae310058f55ddbd6f2bb5f1c6dbc185d7",
-  "captureScriptSha256": "6fe6b9874a5ab1d5cabd5a44d79e85bf915a86e99e4b207f562e835e09f05949",
+  "appVersion": "0.43.1",
+  "sourceCommit": "7c5cab692c1c140903a1a3e697354f7955517eab",
+  "buildHtmlSha256": "2b4f6a14b535ca23677f211da36f670eef3fa9f46bf304e4c022fee6f3777744",
+  "captureScriptSha256": "e7f43d709b08f907a44b8f3a6f47341164c0a5bbd8b5407bcdd10cd057b43682",
   "sourceTreeDirtyAtCapture": false,
-  "createdAt": "2026-12-08T11:13:56.032Z",
+  "createdAt": "2026-12-20T20:03:52.995Z",
   "method": "production-browser-public-UI",
   "physicalAndroid": false,
-  "notes": "Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×720, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required. Phone pictures, banners and icon are those the parent approved on 8 December 2026, taken from eac627e5a104328d307bb2d9f8952f9205b0a51f (same production HTML: true); only the tablet pictures were retaken from sourceCommit, in 16:9.",
+  "notes": "Camps reached by the real engine from the seeds below, then normal recruitment/start controls; no private combat/result mutations. Timing depends on rendering: hashes attest this capture set, not deterministic pixels. Phone viewport 780×360 shown whole under one line of fiches.json; tablet 1280×720, DPR 2. Banner: battle of the game under the icon and the listing title. Actual APK review still required.",
   "seeds": {
     "battle": 20261117,
     "king": 20261132,
@@ -26,8 +26,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 415832,
-      "sha256": "37dba5b2a2e208bd815f4e9c2a1cf5c351bfad9926c0cb387fef9044f84bf53c"
+      "bytes": 416497,
+      "sha256": "626e7e8871f937ca003a3fdd6891b7f0560abb7cc8d1d2b8303f52c453f6a8cf"
     },
     {
       "file": "assets/fr/phone/02-king-snake.jpg",
@@ -39,8 +39,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 471832,
-      "sha256": "ad0f4780d4b411a156794c8c7e52163cdaca1506776c4b18eac1d1b41f07da0d"
+      "bytes": 460556,
+      "sha256": "f3b76aff3ccddd1eaf43ceb3a37608281aec5b3145f6be0094631741125a3e08"
     },
     {
       "file": "assets/fr/phone/03-allies.jpg",
@@ -52,8 +52,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 333841,
-      "sha256": "283a64cf9ee91e330f071cf8fb6684b2cb6ba90e1e0d529a2cc4e98dd362dd52"
+      "bytes": 333882,
+      "sha256": "75d2e62802a26312d82b32e40a62159a304cecd8c3a5bf00d61f82f43a2f228f"
     },
     {
       "file": "assets/fr/phone/04-expedition.jpg",
@@ -65,8 +65,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 307549,
-      "sha256": "f9a33f2512fcb2b5f3bd423ab23232412f3714c67c363f1c30abed913b3f78be"
+      "bytes": 305397,
+      "sha256": "8b6afeb19b2bb75abed269fa1095b874fa3cff42ead31e72503763edf7d2d6f5"
     },
     {
       "file": "assets/fr/phone/05-ponts-mouilles.jpg",
@@ -78,8 +78,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 436785,
-      "sha256": "58f820eb87538af94c27b7a3a2c5bfe1bb7a632190f03eecdeb181cce113d97d"
+      "bytes": 436001,
+      "sha256": "00e41868f83dc2e634fd6f1af7c27d8fa407112ef0bf692935f314c1b131cae4"
     },
     {
       "file": "assets/fr/phone/06-accueil.jpg",
@@ -91,8 +91,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 484254,
-      "sha256": "1025031b3362724727d1667481be16814189623b7d510c5148ce8021277d6cb7"
+      "bytes": 473745,
+      "sha256": "1535ec990ba71921f09ef15a8e8a9e2386ad50ebc8f60048b18c6c79cdd7e745"
     },
     {
       "file": "assets/fr/tablet/01-preparation.jpg",
@@ -104,8 +104,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 738101,
-      "sha256": "85894da08c910be2c82d1aa394f25301be46c2fbae1d105d0fc92c1ad813ec3f"
+      "bytes": 769556,
+      "sha256": "677057d728cc278e9deaaad6e712e5c2ecc751473fe49d1b5cfd55768b983656"
     },
     {
       "file": "assets/fr/tablet/02-king-snake.jpg",
@@ -117,8 +117,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 737694,
-      "sha256": "67cd4f44a798103693cbb2e5c406e40f44680209efdbb318f524a366348a5851"
+      "bytes": 726850,
+      "sha256": "f14aa70675d4a9aa5ba765ecd89096e5b79f4e62ca0ba9b78d83b1a01be987da"
     },
     {
       "file": "assets/fr/feature-1024x500.jpg",
@@ -130,8 +130,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 124901,
-      "sha256": "359b120a02a4735ff5645f9b05145287ea673efe4bae57847999675f1751ae5c"
+      "bytes": 121949,
+      "sha256": "c5b1dd5eac5f65423c1ca791e35d9782c93a2ec096ebc68ea6acb3d8414f85c8"
     },
     {
       "file": "assets/en/phone/01-bataille.jpg",
@@ -143,8 +143,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 415351,
-      "sha256": "78793bed6c3cd3cebb17476dc35781f22723b9e4a8564802c61dd2a949638e72"
+      "bytes": 416646,
+      "sha256": "4d562b7865bc91e845a95705b59e7ef8f9727ed78d1ba64174e80b8d565fb5cd"
     },
     {
       "file": "assets/en/phone/02-king-snake.jpg",
@@ -156,8 +156,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 468399,
-      "sha256": "430075a50f447a7c3a247a1045d95ea8b2fc00fdf5723e40b7055f2f814f895d"
+      "bytes": 458365,
+      "sha256": "6db1da27358001492ebde8803a1f9104523d118b46051a66100d7926e4234e70"
     },
     {
       "file": "assets/en/phone/03-allies.jpg",
@@ -169,8 +169,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 332452,
-      "sha256": "fa0c2ee3a5aa0369c3178f88d8519b7fc647f85ec72e2944f74ea2a1a7e5172a"
+      "bytes": 332876,
+      "sha256": "75f21be8a12c1037668f9a9cf9c6167a39981ef3938a4693063cdc75b88ad2ca"
     },
     {
       "file": "assets/en/phone/04-expedition.jpg",
@@ -182,8 +182,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 302306,
-      "sha256": "6bf0d001c87354778c7ef46ca89f275270682e2e237924aa4a9e35a9fe319698"
+      "bytes": 299332,
+      "sha256": "07a16448b595849d2f7cae3587463863688a13b1925b6f35f8646577d26e6eb1"
     },
     {
       "file": "assets/en/phone/05-ponts-mouilles.jpg",
@@ -195,8 +195,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 439604,
-      "sha256": "5a526786977965bb9c94dcefde8067c51290cd3e9ff0c81ce7be003ba781e8e1"
+      "bytes": 438959,
+      "sha256": "c97044be0eb86f66e59fcd8d23d04d11925259901c828cc2d675d0388382090e"
     },
     {
       "file": "assets/en/phone/06-accueil.jpg",
@@ -221,8 +221,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 727191,
-      "sha256": "a78840ec1c65f561d9984022917dbe1f44198d81c3d2ca6cd7af8913f04978d3"
+      "bytes": 762292,
+      "sha256": "27250d82849f9609fb5d6ef6b9fe7ea57e40d94fa509710370c701cfa50990fd"
     },
     {
       "file": "assets/en/tablet/02-king-snake.jpg",
@@ -234,8 +234,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 727523,
-      "sha256": "e996c11e37c1c53c84f7d2d36cf9a74007c9c5710df610bb3355f206bae994d9"
+      "bytes": 718122,
+      "sha256": "61416ad09db4b492d3b901a1440dc0aea5d9b9c176264214b06d591982cc5b67"
     },
     {
       "file": "assets/en/feature-1024x500.jpg",
@@ -247,8 +247,8 @@
       "format": "jpeg",
       "bitDepth": 8,
       "channels": 3,
-      "bytes": 120687,
-      "sha256": "473f9d99391117fab675eeb72a3146cec2dcbd0125e13ac27bba3977b2167e68"
+      "bytes": 120381,
+      "sha256": "f618e17d3efef1250c3a3ef2f4509952053e1720f1e9c6145b8f343c5b8548bd"
     },
     {
       "file": "assets/icon-512.png",
