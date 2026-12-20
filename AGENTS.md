@@ -1,4 +1,4 @@
-# Instructions du projet — La Conquête des Serpents
+# Instructions du projet — Snake Attack TD
 
 ## Avant de commencer
 
@@ -7,7 +7,7 @@ puis [la référence de conception](GAME_DESIGN.md) et, pour le code,
 [l’architecture](docs/ARCHITECTURE.md). L’[index](docs/README.md) mène aux procédures
 et aux preuves. Réponds au parent en français.
 
-La Conquête des Serpents est un jeu de défense imaginé par un enfant et réalisé avec
+Snake Attack TD est un jeu de défense imaginé par un enfant et réalisé avec
 sa famille. Préserve le ton, les règles confirmées et le rôle du créateur. Le
 [prototype V4](public/prototype-v4.html), le dessin et les maquettes d’origine sont
 conservés. Le produit maintenu est le jeu Phaser 3, TypeScript et Vite.

@@ -14,6 +14,13 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                                                                                                                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.                                                                                              |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md)                                                                                                                                 | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                                                                                                |
 
+**Le jeu s’appelle Snake Attack TD (20 décembre).** Le parent a renommé le jeu, en français
+aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les
+pages du site, la politique de confidentialité, les fiches Play et le nom du lanceur Android
+disent « Snake Attack TD ». Les clés de sauvegarde, le nom des fichiers familiaux et
+l’identifiant `com.conqueteserpents.famille` ne changent pas. Restent à faire à la main :
+le titre français de la fiche dans la Play Console et un prochain AAB pour le lanceur.
+
 **Thème de Noël, site seulement (13 décembre).** King Snake porte un bonnet sur chaque
 tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
 d’origine ne changent pas ; les copies `-noel` sont décrites dans

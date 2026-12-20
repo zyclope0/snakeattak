@@ -86,7 +86,7 @@ background:linear-gradient(#173e37 60%,#173e3700)}
 h1{margin:2px 0 0;color:#fff8df;font-size:54px;line-height:.98;font-weight:700;text-shadow:0 3px 0 #0c2823}
 p{margin:8px 0 0;color:#ffd866;font-size:28px;line-height:1;font-weight:600;text-shadow:0 2px 0 #0c2823}
 </style><img class="battle" src="data:image/png;base64,${battle.toString('base64')}" alt="">
-<div class="band"><img src="${icon}" alt=""><div><h1>La Conquête<br>des Serpents</h1><p>Snake Attack TD</p></div></div>`);
+<div class="band"><img src="${icon}" alt=""><div><h1>Snake Attack TD</h1></div></div>`);
   await board.evaluate(() => document.fonts.ready);
   const picture = await board.screenshot({
     type: 'jpeg',

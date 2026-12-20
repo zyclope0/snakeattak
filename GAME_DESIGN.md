@@ -1,4 +1,7 @@
-# Game design — La Conquête des Serpents
+# Game design — Snake Attack TD
+
+Le jeu s’appelle Snake Attack TD dans les deux langues depuis le 20 décembre 2026,
+anciennement « La Conquête des Serpents » en français.
 
 Référence stable des règles et de la direction approuvées. Le travail en cours et les
 idées à décider sont dans [le plan actuel](docs/PLAN-ACTUEL.md), sans second backlog ici.

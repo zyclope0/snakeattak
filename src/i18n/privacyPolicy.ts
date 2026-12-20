@@ -62,7 +62,7 @@ export const WEB_ADS_HEADING = {
 
 export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
   fr: {
-    title: 'Politique de confidentialité de La Conquête des Serpents / Snake Attack TD',
+    title: 'Politique de confidentialité de Snake Attack TD',
     scope: [
       { b: `Application Android ${POLICY_APP.version}, build ${POLICY_APP.build}` },
       ' · Éditeur ',
@@ -186,7 +186,7 @@ export const PRIVACY_POLICY: Readonly<Record<Language, PolicyText>> = {
     ],
   },
   en: {
-    title: 'Privacy Policy for Snake Attack TD / La Conquête des Serpents',
+    title: 'Privacy Policy for Snake Attack TD',
     scope: [
       { b: `Android app ${POLICY_APP.version}, build ${POLICY_APP.build}` },
       ' · Publisher ',

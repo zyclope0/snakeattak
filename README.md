@@ -1,8 +1,9 @@
-# La Conquête des Serpents · Snake Attack TD
+# Snake Attack TD
 
 Un jeu familial de défense imaginé sur papier par un enfant. Prépare un camp,
 protège le cristal sur trois voies interconnectées, puis regarde tes alliés
 combattre et se soigner de façon autonome. Le jeu se joue en français ou en anglais.
+Il s’appelait « La Conquête des Serpents » en français jusqu’au 20 décembre 2026.
 
 [Jouer](https://snakeattacktd.com/) · [Guide du jeu](https://snakeattacktd.com/fr/comment-jouer/)
 · [Plan actuel et versions livrées](docs/PLAN-ACTUEL.md) · [Documentation](docs/README.md)

@@ -72,7 +72,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     key: 'home',
     lang: 'fr',
     path: '/fr/',
-    title: 'La Conquête des Serpents — tower defense gratuit pour enfants',
+    title: 'Snake Attack TD, tower defense gratuit pour enfants',
     description:
       'Protège le cristal avec des ninjas, des dinosaures et des bébés dragons. Un jeu de tower defense gratuit pour enfants, à jouer en famille dans le navigateur.',
     heading: 'Un cristal. Trois chemins. Toute une bande de copains.',
@@ -92,7 +92,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
       },
       {
         heading: 'Un jeu à partager en famille',
-        text: 'Les figurines ont l’air faites à la main ; les ninjas, les soigneurs et les petits dinosaures ont chacun leur rôle. Le jeu se joue sans compte, en français ou en anglais : là, il s’appelle Snake Attack TD.',
+        text: 'Les figurines ont l’air faites à la main ; les ninjas, les soigneurs et les petits dinosaures ont chacun leur rôle. Le jeu se joue sans compte, en français ou en anglais.',
       },
     ],
   },
@@ -120,7 +120,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
       },
       {
         heading: 'Made to share with your family',
-        text: 'The figures look handmade. Ninjas, healers and little dinosaurs each have a role. Play without an account, in English or in French, where the game is called La Conquête des Serpents.',
+        text: 'The figures look handmade. Ninjas, healers and little dinosaurs each have a role. Play without an account, in English or in French.',
       },
     ],
   },
@@ -128,9 +128,9 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     key: 'guide',
     lang: 'fr',
     path: '/fr/comment-jouer/',
-    title: 'Comment jouer — La Conquête des Serpents',
+    title: 'Comment jouer — Snake Attack TD',
     description:
-      'Prépare ton camp, recrute des alliés, observe les trois voies et utilise le miel. Les premiers pas dans La Conquête des Serpents.',
+      'Prépare ton camp, recrute des alliés, observe les trois voies et utilise le miel. Les premiers pas dans Snake Attack TD.',
     heading: 'Prépare ton camp, puis lance la vague.',
     lead: `Sur téléphone, tourne l’écran en largeur. Si tu débutes, touche « ${FR.jouer} » pour entrer dans « ${CAMPAIGN_FR.leRefuge} ». Ton cristal doit tenir trois vagues.`,
     figure: {
@@ -208,7 +208,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     key: 'characters',
     lang: 'fr',
     path: '/fr/personnages/',
-    title: 'Alliés, dinosaures et serpents — La Conquête des Serpents',
+    title: 'Alliés, dinosaures et serpents — Snake Attack TD',
     description:
       'Découvre les alliés et les serpents du jeu : massues, ninjas, archers, soigneurs, dinosaures et roi à trois têtes, dans un univers fait main.',
     heading: 'Des copains très différents. Des serpents pleins d’idées.',
@@ -263,9 +263,9 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     key: 'updates',
     lang: 'fr',
     path: '/fr/nouveautes/',
-    title: 'Nouveautés du jeu — La Conquête des Serpents',
+    title: 'Nouveautés du jeu — Snake Attack TD',
     description:
-      'Les nouveautés de La Conquête des Serpents : le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
+      'Les nouveautés de Snake Attack TD : le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
     heading: 'Le camp continue de grandir.',
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
@@ -375,7 +375,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     key: 'parents',
     lang: 'fr',
     path: '/fr/parents/',
-    title: 'Pour les parents — La Conquête des Serpents',
+    title: 'Pour les parents — Snake Attack TD',
     description:
       'Un jeu familial sans compte ni achat intégré. Comprendre les sauvegardes locales et accompagner les premiers pas.',
     heading: 'Une petite aventure à découvrir ensemble.',
@@ -463,7 +463,7 @@ function storyPages(story: Story): DiscoveryPage[] {
       key: 'story',
       lang: 'fr',
       path: '/fr/histoire/',
-      title: 'L’histoire du jeu — La Conquête des Serpents',
+      title: 'L’histoire du jeu — Snake Attack TD',
       description: `Un enfant de ${story.age} ans a dessiné ce jeu sur papier. Ses règles, ses alliés et ses serpents sont devenus un jeu gratuit, construit en famille.`,
       heading: 'Un jeu né sur une feuille de papier.',
       lead: `Un enfant de ${story.age} ans a dessiné ce jeu au feutre : l’antre des serpents, les chemins et le camp à défendre. On l’a construit en famille, en gardant ses règles.`,
@@ -537,7 +537,7 @@ function testPages(test: AndroidTest): DiscoveryPage[] {
       key: 'test',
       lang: 'fr',
       path: '/fr/tester-android/',
-      title: 'Tester l’application Android — La Conquête des Serpents',
+      title: 'Tester l’application Android — Snake Attack TD',
       description: `Aide-nous à tester l’application Android avant sa sortie sur Google Play : il faut au moins ${PLAY_TESTERS} testeurs pendant ${PLAY_TEST_DAYS} jours.`,
       heading: 'Teste l’application Android avant tout le monde.',
       lead: `Avant de sortir sur Google Play, l’application doit être testée par au moins ${PLAY_TESTERS} personnes inscrites pendant ${PLAY_TEST_DAYS} jours de suite. C’est gratuit, et ça nous aide beaucoup.`,

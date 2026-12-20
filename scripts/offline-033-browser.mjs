@@ -222,7 +222,7 @@ try {
       ]),
     [
       'fr',
-      'Politique de confidentialité de La Conquête des Serpents / Snake Attack TD',
+      'Politique de confidentialité de Snake Attack TD',
       PRIVACY_POLICY.fr.sections.length,
       'https://snakeattacktd.com/confidentialite',
     ],

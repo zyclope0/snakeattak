@@ -1,4 +1,4 @@
-# La Conquête des Serpents — instructions pour Claude Code
+# Snake Attack TD — instructions pour Claude Code
 
 @AGENTS.md
 
