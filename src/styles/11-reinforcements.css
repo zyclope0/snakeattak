@@ -265,7 +265,8 @@ body > noscript > a {
     font-size: 90px;
     color: var(--honey);
   }
-  .orientation-notice h1 {
+  .orientation-notice h2 {
+    margin: 0.67em 0;
     font-size: 32px;
   }
   .orientation-notice p {

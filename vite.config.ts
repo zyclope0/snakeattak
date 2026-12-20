@@ -24,6 +24,7 @@ import { DISCOVERY_PAGES } from './deploy/discoveryCopy.ts';
 import {
   augmentGamePage,
   discoveryPageHtml,
+  discoveryLlms,
   discoveryRobots,
   discoverySitemap,
   notFoundPageHtml,
@@ -137,6 +138,7 @@ export default defineConfig(({ mode }) => {
             writeFileSync(`${outDir}/${NOT_FOUND_PAGE}`, notFoundPageHtml(assets));
             writeFileSync(`${outDir}/sitemap.xml`, discoverySitemap());
             writeFileSync(`${outDir}/robots.txt`, discoveryRobots());
+            writeFileSync(`${outDir}/llms.txt`, discoveryLlms());
             writeFileSync(`${outDir}/ads.txt`, adSenseAdsTxt());
           }
         },

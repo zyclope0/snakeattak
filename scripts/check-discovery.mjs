@@ -15,7 +15,15 @@ const folder = process.argv[2] ?? 'dist';
 const android = folder === 'dist-android';
 const game = readFileSync(join(folder, 'index.html'), 'utf8');
 if (android) {
-  for (const name of ['fr', 'en', 'sitemap.xml', 'robots.txt', 'ads.txt', NOT_FOUND_PAGE])
+  for (const name of [
+    'fr',
+    'en',
+    'sitemap.xml',
+    'robots.txt',
+    'llms.txt',
+    'ads.txt',
+    NOT_FOUND_PAGE,
+  ])
     assert.ok(!existsSync(join(folder, name)), `Android must not include ${name}`);
   assert.doesNotMatch(
     game,
@@ -51,6 +59,7 @@ if (android) {
   assert.match(game, /href="\/en\/"/);
   assert.ok(existsSync(join(folder, 'sitemap.xml')));
   assert.ok(existsSync(join(folder, 'robots.txt')));
+  assert.ok(existsSync(join(folder, 'llms.txt')));
   assert.ok(existsSync(join(folder, 'favicon.ico')), 'Web: an icon for pages that name none');
   // An address that leads nowhere gets a page of its own: out of search results and of the
   // sitemap, with no script, no canonical and no advertising account, and absolute paths.

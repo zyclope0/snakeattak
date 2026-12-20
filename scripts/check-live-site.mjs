@@ -6,7 +6,7 @@ import { webHeaders, assetCache, NOT_FOUND_PAGE } from '../deploy/policy.ts';
 import { privacyPageHtml } from '../deploy/privacyPage.ts';
 import { PRIVACY_FOLDER, SITE_HOST, SITE_ORIGIN } from '../src/site.ts';
 import { DISCOVERY_PAGES } from '../deploy/discoveryCopy.ts';
-import { discoveryRobots, discoverySitemap } from '../deploy/discovery.ts';
+import { discoveryLlms, discoveryRobots, discoverySitemap } from '../deploy/discovery.ts';
 import { adSenseAdsTxt, adSenseVerificationMeta } from '../deploy/adsenseVerification.ts';
 
 const origin = (process.argv[2] ?? SITE_ORIGIN).replace(/\/$/, '');
@@ -109,6 +109,7 @@ else if (!/noindex/.test(lost.headers.get('x-robots-tag') ?? ''))
 for (const [path, expected] of [
   ['/sitemap.xml', discoverySitemap()],
   ['/robots.txt', discoveryRobots()],
+  ['/llms.txt', discoveryLlms()],
   ['/ads.txt', adSenseAdsTxt()],
 ]) {
   const response = await get(origin + path);

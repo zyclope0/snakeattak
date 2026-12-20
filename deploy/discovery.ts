@@ -122,6 +122,31 @@ function story(block: StoryBlock): string {
   return `<section class="story"><h2>${escape(heading)}</h2><p>${escape(text)}</p>${guidance}${action}${feedback}${sameTabHelp(link)}</section>`;
 }
 
+/** The family's public accounts, named the same in both languages. */
+export const SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/profile.php?id=61597608595608',
+  youtube: 'https://www.youtube.com/@SnakeAttackTD',
+} as const;
+
+/** The game itself for search engines, on the two home pages: free, in a browser. */
+function videoGameSchema(description: string, share: string) {
+  return {
+    '@type': 'VideoGame',
+    name: 'Snake Attack TD',
+    url: SITE_ORIGIN + '/',
+    description,
+    image: SITE_ORIGIN + share,
+    inLanguage: ['fr', 'en'],
+    genre: 'Tower defense',
+    gamePlatform: 'Web browser',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+    sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube],
+  };
+}
+
 export function discoveryPageHtml(
   page: DiscoveryPage,
   assets: DiscoveryAssets,
@@ -183,6 +208,7 @@ export function discoveryPageHtml(
     description: page.description,
     inLanguage: page.lang,
     isPartOf: { '@type': 'WebSite', name: 'Snake Attack TD', url: SITE_ORIGIN + '/' },
+    ...(page.key === 'home' && { mainEntity: videoGameSchema(page.description, assets.share) }),
   };
   return `<!doctype html>
 <html lang="${page.lang}">
@@ -224,7 +250,7 @@ ${cards}${illustration}${preparation}
 ${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}
 </main>
 ${signingUp ? nav : ''}
-<footer class="site-footer"><p>© zyclope · ${words.title}</p><nav aria-label="${page.lang === 'fr' ? 'Informations' : 'Information'}"><a href="/">${words.back}</a><a href="/confidentialite/${page.lang === 'en' ? '#en' : ''}">${words.privacy}</a>${supportWay}</nav></footer>
+<footer class="site-footer"><p>© zyclope · ${words.title}</p><nav aria-label="${page.lang === 'fr' ? 'Informations' : 'Information'}"><a href="/">${words.back}</a><a href="/confidentialite/${page.lang === 'en' ? '#en' : ''}">${words.privacy}</a>${supportWay}<a href="${SOCIAL_LINKS.facebook}" rel="noopener">Facebook</a><a href="${SOCIAL_LINKS.youtube}" rel="noopener">YouTube</a></nav></footer>
 </body>
 </html>\n`;
 }
@@ -282,6 +308,35 @@ export function discoverySitemap(published: readonly DiscoveryPage[] = DISCOVERY
  * Everything may be read. The old prototype is kept out of search results by a header
  * (`deploy/policy.ts`), which a search engine can only see on a page it is allowed to read.
  */
+/** A short guide for AI assistants (llmstxt.org): what the game is and where to read more. */
+export function discoveryLlms(published: readonly DiscoveryPage[] = DISCOVERY_PAGES): string {
+  const section = (lang: 'fr' | 'en', title: string) =>
+    `## ${title}\n\n` +
+    published
+      .filter((p) => p.lang === lang)
+      .map((p) => `- [${p.title}](${SITE_ORIGIN}${p.path}): ${p.description}`)
+      .join('\n');
+  return `# Snake Attack TD
+
+> ${GAME_PAGE.description}
+
+A family tower defense game, imagined by a child and made with his family. It plays for free
+in a web browser, with no account and nothing to buy in the game. Saves stay on the device.
+
+- [Play](${SITE_ORIGIN}/)
+- [Privacy / Confidentialité](${SITE_ORIGIN}/confidentialite/)
+
+${section('fr', 'Pages en français')}
+
+${section('en', 'Pages in English')}
+
+## Elsewhere
+
+- [Facebook](${SOCIAL_LINKS.facebook})
+- [YouTube](${SOCIAL_LINKS.youtube})
+`;
+}
+
 export function discoveryRobots(): string {
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
 }
