@@ -18,8 +18,13 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les
 pages du site, la politique de confidentialité, les fiches Play et le nom du lanceur Android
 disent « Snake Attack TD ». Les clés de sauvegarde, le nom des fichiers familiaux et
-l’identifiant `com.conqueteserpents.famille` ne changent pas. Restent à faire à la main :
-le titre français de la fiche dans la Play Console et un prochain AAB pour le lanceur.
+l’identifiant `com.conqueteserpents.famille` ne changent pas. Site publié et contrôlé en
+ligne le 20 décembre (commit `173a5413`, image de partage régénérée par la PR #231).
+**Candidat Android 0.43.0 / build 69** (même jour, décision du parent) : il reprend tout ce
+qui est sur le site depuis le build 68, dont le nouveau nom, le serpent zombie et les trois
+niveaux. Le parent construit et signe l’AAB depuis l’étiquette `v0.43.0` avec
+`npm run android:package`, puis l’envoie sur la piste Alpha. Reste aussi le titre français
+de la fiche dans la Play Console.
 
 **Thème de Noël, site seulement (13 décembre).** King Snake porte un bonnet sur chaque
 tête, en combat et sur l’accueil, et une neige légère tombe sur l’accueil. Les images
