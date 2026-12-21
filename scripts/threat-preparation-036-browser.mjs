@@ -146,8 +146,12 @@ try {
     await onScreen(page.locator('#threat-all-snakes'), page, 'All the snakes');
     await page.locator('#threat-all-snakes').click();
     await page.locator('#snake-index-dialog').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('.snake-entry').count(), 19, 'eighteen snakes and the egg');
-    assert.equal(await page.locator('.snake-entry .enemy-portrait').count(), 19);
+    assert.equal(
+      await page.locator('.snake-entry').count(),
+      20,
+      'nineteen snakes with the rhinoceros, and the egg',
+    );
+    assert.equal(await page.locator('.snake-entry .enemy-portrait').count(), 20);
     assert.equal(
       await page.locator('.snake-entry [data-threat="king"] strong').innerText(),
       'King Snake',
