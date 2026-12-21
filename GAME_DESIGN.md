@@ -60,6 +60,16 @@ efface la morsure ; le héros et la palissade ne se relèvent jamais. Depuis la 
 (souhait du créateur, 18 décembre 2026), le relèvement est certain et le zombie a 2,5 fois la vie
 d’un serpent simple ; la révision 10 gardait une chance sur deux et une vie ×1,5.
 
+Le serpent rhinocéros (idée du créateur, « On peut pas l’arrêter. ») a la vie d’un serpent
+simple et marche à moitié de son pas. Une seule fois, il vise l’allié le mieux entouré à
+180 de trajet au plus, sur sa voie ou la voisine ; une palissade seule ne le déclenche pas.
+Il s’enroule une seconde, vulnérable, puis fonce cinq fois plus vite, invincible et
+insensible au miel, à travers les palissades qu’il n’abîme pas. Son ovale de 140 × 56
+frappe chaque allié une fois, 105 avant protections, et il s’arrête 40 plus loin, jamais à
+moins de 60 du cristal. Ensuite il marche et mord comme un serpent simple. Depuis la
+révision 12 (fréquence choisie par le parent, 22 décembre 2026), il vient une fois par
+vague à partir de la vague 8 et deux fois aux vagues 11 et 12.
+
 Les médecins et infirmiers ont un stock fini de bandages et retournent au fort se
 ravitailler. Ils soignent mais ne bloquent pas le passage. Les serpents volants passent
 au-dessus de la mêlée ; les alliés capables de les toucher sont définis par le catalogue.

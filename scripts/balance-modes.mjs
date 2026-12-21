@@ -156,7 +156,60 @@ if (ZOMBIE_LINES.length)
     'snake.risen = true;',
     'snake.risen = true; globalThis.zombiesRisen = (globalThis.zombiesRisen ?? 0) + 1;',
   ]);
-const patches = [...new Set(LEVERS.flatMap((lever) => LEVER_LINES[lever])), ...ZOMBIE_LINES];
+// Le serpent rhinocéros (21 décembre 2026), mesure seulement : RHINO_WAVES=6,9 le fait entrer
+// à la place RHINO_PLACE (11) de ces vagues (de difficulté dans le sans-fin), quand cette place
+// est un serpent simple, un vif ou une carapace ; le jeu ne l'amène encore dans aucune vague.
+// Attention : les missions passent aussi par `variantFor`. La sortie d'erreur donne à la fin
+// ses charges et ses coups.
+// RHINO_PLACES=8:1;9:11;11:11,6 donne les places vague par vague (sinon RHINO_WAVES et
+// RHINO_PLACE, une même place pour chaque vague) ; la place doit être un serpent simple, un vif,
+// une carapace ou, faute de mieux dans les dernières vagues, un serpent à ressort.
+const RHINO_PLACE = Number(process.env.RHINO_PLACE ?? 11);
+const RHINO_MAP = new Map(
+  process.env.RHINO_PLACES
+    ? process.env.RHINO_PLACES.split(';').map((part) => {
+        const [wave, places] = part.split(':');
+        return [Number(wave), places.split(',').map(Number)];
+      })
+    : (process.env.RHINO_WAVES ?? '')
+        .split(',')
+        .filter(Boolean)
+        .map((wave) => [Number(wave), [RHINO_PLACE]]),
+);
+const RHINO_WAVES = [...RHINO_MAP.keys()];
+globalThis.rhinoTrial = (wave, index, base) =>
+  !!RHINO_MAP.get(wave)?.includes(index) &&
+  ['normal', 'runner', 'armored', 'spring'].includes(base);
+const RHINO_LINES = RHINO_WAVES.length
+  ? [
+      [
+        'waves.ts',
+        "  if (revision >= 10 && ZOMBIE_PLACES[wave]?.includes(index)) return 'zombie';",
+        "  if (globalThis.rhinoTrial(wave, index, historicVariant(wave, index))) return 'rhino';\n  if (revision >= 10 && ZOMBIE_PLACES[wave]?.includes(index)) return 'zombie';",
+      ],
+      [
+        'engine/rhino.ts',
+        'snake.horns--;',
+        'snake.horns--; globalThis.rhinoCharges = (globalThis.rhinoCharges ?? 0) + 1;',
+      ],
+      [
+        'engine/rhino.ts',
+        'rush.struck.push(u.id);',
+        'rush.struck.push(u.id); globalThis.rhinoHits = (globalThis.rhinoHits ?? 0) + 1;',
+      ],
+    ]
+  : [];
+if (RHINO_LINES.length)
+  process.on('exit', () =>
+    console.error(
+      `rhinocéros : ${globalThis.rhinoCharges ?? 0} charges, ${globalThis.rhinoHits ?? 0} alliés touchés`,
+    ),
+  );
+const patches = [
+  ...new Set(LEVERS.flatMap((lever) => LEVER_LINES[lever])),
+  ...ZOMBIE_LINES,
+  ...RHINO_LINES,
+];
 if (ZOMBIE_LINES.length)
   process.on('exit', () => console.error(`zombies relevés : ${globalThis.zombiesRisen ?? 0}`));
 const patched = new Set();

@@ -26,6 +26,10 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   // Eleventh revision (18 December 2026): every bitten ally gets up, the zombie is sturdier.
   'classique r11': 'lost w10 b0 g58 k144 s9250 51dbcd4f0450aaec46a81463',
   'classique r11 difficile': 'lost w7 b0 g50 k71 s8045 9162145cc01c11a39a6c8589',
+  // Twelfth revision (22 December 2026): the rhinoceros snake. The hard game falls at wave 7,
+  // before the first rhinoceros: the same trace as the eleventh.
+  'classique r12': 'lost w12 b0 g91 k189 s14054 38440d89ebc5816a5db80597',
+  'classique r12 difficile': 'lost w7 b0 g50 k71 s8045 9162145cc01c11a39a6c8589',
   'classique r7 spinosaure': 'lost w12 b0 g78 k165 s15996 f6cf23e0cc93e24fb9827f39',
   'classique sans règles tactiques': 'won w12 b100 g567 k200 s13873 3eeda8696186b90a12ead3ce',
   // The endless adventure, rules version 1 (26 November 2026, lot A of the council report):
@@ -40,6 +44,8 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   'sans fin v5': 'lost w6 rois7 b0 g5481 k1705 s93114 ea92314ec1597b63c413fef0',
   // Version 6 (18 December 2026): the sturdier zombie snake of the eleventh revision.
   'sans fin v6': 'lost w12 rois0 b0 g37 k197 s16678 fe77aa4e2d495a2483fa0fd3',
+  // Version 7 (22 December 2026): the rhinoceros snake of the twelfth revision.
+  'sans fin v7': 'lost w11 rois0 b0 g32 k156 s13949 c6c2855118da8c4dc9431c77',
   'mission refuge': 'won w3 b100 g323 k25 s1838 ba997879695c6fcf0aa1a91d',
   'défi refuge-moyen r2': 'won w3 b100 g401 k44 s2568 bc0c8fb2412a1402f1b8aae1',
   'défi refuge-createur-moyen r1': 'won w3 b100 g313 k25 s3276 27780a3d968e5a7921f42b10',

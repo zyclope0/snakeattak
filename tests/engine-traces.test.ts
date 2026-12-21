@@ -142,6 +142,12 @@ function traces(): Record<string, string> {
     new Game(16838, undefined, undefined, 11, undefined, undefined, 2),
     5,
   );
+  // And under the twelfth: the rhinoceros snake, once per wave from the eighth.
+  out['classique r12'] = play(new Game(16838, undefined, undefined, 12), 5);
+  out['classique r12 difficile'] = play(
+    new Game(16838, undefined, undefined, 12, undefined, undefined, 2),
+    5,
+  );
   // A player who recruits the spinosaurus first: its bite, its sail and its swims.
   out['classique r7 spinosaure'] = play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus');
   out['classique sans règles tactiques'] = play(new Game(57, { tacticalRulesEnabled: false }), 2);
@@ -174,6 +180,14 @@ function traces(): Record<string, string> {
   // Version 6: the sturdier zombie snake of the eleventh revision.
   out['sans fin v6'] = play(
     new Game(777, undefined, undefined, ENDLESS_RULES[6].balance, undefined, ENDLESS_RULES[6]),
+    5,
+    undefined,
+    undefined,
+    ENDLESS_STEPS,
+  );
+  // Version 7: the rhinoceros snake of the twelfth revision.
+  out['sans fin v7'] = play(
+    new Game(777, undefined, undefined, ENDLESS_RULES[7].balance, undefined, ENDLESS_RULES[7]),
     5,
     undefined,
     undefined,

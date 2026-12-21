@@ -127,7 +127,7 @@ test('une mission garde ses règles de chemin : tirage, code de départ, sauvega
   assert.deepEqual(decodeDeparture(code.replace('-N0-', '-NO-')), decodeDeparture(code));
   assert.deepEqual(decodeDeparture(oldCode.replace('-N0-', '-NO-')), decodeDeparture(oldCode));
   // A rule this version does not know is « another version », never a code badly typed.
-  for (const rule of ['G', 'H', 'Z'])
+  for (const rule of ['H', 'J', 'Z'])
     assert.deepEqual(decodeDeparture(code.replace('VIFS-0-', `VIFS-${rule}-`)), {
       ok: false,
       reason: 'version',
