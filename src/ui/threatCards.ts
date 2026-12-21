@@ -22,6 +22,8 @@ const paths: Record<string, string> = {
   crown: 'm3 5 5 5 4-7 4 7 5-5-2 14H5ZM5 16h14',
   // A hop over a small wall: the arc, the landing arrow, the line it passes.
   leap: 'M3 19C6 5 14 5 18 15m-3 1 3-1 1-3M10 21v-6',
+  // A horn that rushes ahead: the horn, and the speed lines behind it.
+  charge: 'M14 18c3-1 6-5 7-12-4 3-8 4-11 4M2 10h6M3 14h5M2 18h6',
 };
 function capabilityIcon(symbol: string) {
   return svgNode(

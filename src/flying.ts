@@ -21,8 +21,9 @@ export function flyingVariant(base: EnemyKind, rank: number, index: number): Ene
     base === 'rattlesnake' ||
     base === 'courtHealer' ||
     base === 'zombie' ||
-    // The grasshopper snake walks and leaps: it never becomes a flying snake.
-    base === 'grasshopper'
+    // The grasshopper snake walks and leaps, the rhinoceros snake charges: neither flies.
+    base === 'grasshopper' ||
+    base === 'rhino'
   )
     return base;
   return index === 4 || (rank >= 9 && index === 9) ? 'flying' : base;

@@ -274,7 +274,7 @@ export function findPath(
 }
 
 /** A walker can go straight from `a` to `b`, with `margin` free on both sides. */
-function clearLine(a: Point, b: Point, level: Level, hypot: Hypot, margin: number): boolean {
+export function clearLine(a: Point, b: Point, level: Level, hypot: Hypot, margin: number): boolean {
   const length = hypot(b.x - a.x, b.y - a.y);
   if (length === 0) return true;
   const steps = Math.ceil(length / 2),

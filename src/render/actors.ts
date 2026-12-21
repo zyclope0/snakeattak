@@ -22,6 +22,8 @@ import {
   HONEY_ART,
   HONEY_STICKY_ART,
   UMBRELLA_CLOSED_ART,
+  RHINO_COIL_ART,
+  attackArt,
   SHEET,
 } from '../art.ts';
 import type { Egg, Entity, Game } from '../game.ts';
@@ -101,7 +103,14 @@ function idleArt(unit: Entity) {
   if (unit.chainRing) return undefined;
   if (unit.boss) return KING_ART;
   if (unit.variant === 'umbrella' && unit.state !== 'move') return UMBRELLA_CLOSED_ART;
+  // The only warning of a rhinoceros charge: it coils up, and stays so while it charges.
+  if (unit.rush) return RHINO_COIL_ART;
   return enemyArt(unit);
+}
+/** Coiled up before the charge; the charge pose while it runs, once its sheet is loaded. */
+function rushArt(coiled: boolean, loaded: (texture: string) => boolean) {
+  const charge = coiled ? undefined : attackArt(RHINO_COIL_ART);
+  return charge && loaded(charge.texture) ? charge : RHINO_COIL_ART;
 }
 /** A clockwork snake at half health or less has lost a gear. */
 function isCracked(unit: Entity): boolean {
@@ -289,7 +298,9 @@ export class Actors {
     const action = presentation.actions.get(unit.id);
     // Body, rim and flash all use this one frame: the rim always has the shape of
     // the image it surrounds.
-    const art = poseArt(idle, action, reduced, this.loaded);
+    const art = unit.rush
+      ? rushArt(unit.rush.coil > 0, this.loaded)
+      : poseArt(idle, action, reduced, this.loaded);
     const figurine = this.figurines.figurine(
       art,
       size,

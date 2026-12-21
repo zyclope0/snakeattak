@@ -174,6 +174,18 @@ export const enemies = {
     tint: 0xa9c58a,
     scale: 1.05,
   },
+  // The child's rhinoceros snake, drawn on 21 December 2026: slow, it charges once with its horn
+  // (`engine/rhino.ts`). Its life is that of an ordinary snake of the wave, at half its pace.
+  rhino: {
+    name: TEXT.serpentRhinoceros,
+    hp: 1,
+    speed: 0.5,
+    damage: 1,
+    range: 44,
+    armor: 0,
+    tint: 0x6fae78,
+    scale: 1.05,
+  },
 } as const;
 export type EnemyKind = keyof typeof enemies;
 

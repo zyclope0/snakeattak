@@ -874,8 +874,8 @@ try {
               .locator('#mission-threats [data-threat]')
               .evaluateAll((cards) => cards.map((card) => card.dataset.threat));
             check(
-              `${name}: all 18 threat identities rendered`,
-              threatKinds.length === 18 &&
+              `${name}: all 19 threat identities rendered`,
+              threatKinds.length === 19 &&
                 JSON.stringify(threatKinds) === JSON.stringify(renderedThreatKinds),
               renderedThreatKinds,
             );

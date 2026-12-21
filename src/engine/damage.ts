@@ -39,7 +39,8 @@ export function enemyPace(game: Game, e: Entity) {
  * grazed it.
  */
 export function hitEnemy(game: Game, source: Entity, target: Entity, damage: number, aimed = true) {
-  if (target.hp <= 0) return;
+  // A charging rhinoceros snake takes no blow; coiled up before its charge, it does.
+  if (target.hp <= 0 || (target.rush && target.rush.coil <= 0)) return;
   // A ninja snake lets its first blow pass; from the fifth revision on, it also comes back
   // behind the ally that struck it.
   if (target.dodges) {
@@ -105,13 +106,15 @@ export function damageAlly(
   target: Entity,
   damage: number,
   projectile: boolean,
+  /** False for a blow that is no bite (the rhinoceros charge): a shell bites no harder. */
+  bite = true,
 ) {
   markBite(source, target);
   const guard = projectile ? coveringShield(game.units, target, game.hypot) : undefined;
   target.hp -=
     incomingDamage(
       target.kind as Kind,
-      damage * (source.shell && !source.boss ? (game.caprice.shellBite ?? 1) : 1),
+      damage * (bite && source.shell && !source.boss ? (game.caprice.shellBite ?? 1) : 1),
     ) *
     (target.kind === 'hero' && game.campaign.training === 'guard' ? HERO_GUARD_FACTOR : 1) *
     (guard ? 1 - GUARD_REDUCTION : 1);
