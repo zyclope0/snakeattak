@@ -49,7 +49,7 @@
   grid-column: 1 / -1;
   grid-row: 3;
 }
-#home-screen .home-page > h1 {
+#home-screen .home-page > h2 {
   margin: 0 0 calc(var(--hu) * 0.4);
   font-size: max(17px, calc(var(--hu) * 1.8));
 }
@@ -205,7 +205,7 @@
 #home-screen .army-editor > p {
   display: none;
 }
-#home-screen .army-editor > h1 {
+#home-screen .army-editor > h2 {
   grid-column: 1;
   grid-row: 1;
   align-self: center;
@@ -267,7 +267,7 @@
   align-content: start;
   gap: calc(var(--hu) * 0.6) calc(var(--hu) * 1.2);
 }
-#home-screen [data-home-page='classic'] > h1 {
+#home-screen [data-home-page='classic'] > h2 {
   align-self: center;
   margin: 0;
 }
@@ -358,7 +358,7 @@
 #home-screen[data-page='parents'] [data-home-page='parents'] {
   display: contents;
 }
-#home-screen[data-page='parents'] [data-home-page='parents'] > h1 {
+#home-screen[data-page='parents'] [data-home-page='parents'] > h2 {
   grid-column: 2;
   grid-row: 1;
   align-self: center;
@@ -613,7 +613,7 @@
 /* A narrow screen with a game to resume shows three buttons: the page title, which the
    « Accueil » bar already gives, steps aside for them (still read aloud). */
 @media (max-width: 920px) {
-  #home-screen [data-home-page='classic']:has(#home-continue:not([hidden])) > h1 {
+  #home-screen [data-home-page='classic']:has(#home-continue:not([hidden])) > h2 {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -652,7 +652,7 @@
    when « Reprendre » is shown (still read aloud), and tighter buttons keep one row (two at
    640 px), even inside Android's system margins. */
 @media (max-width: 720px), (max-height: 420px) {
-  #home-screen [data-home-page='classic'] > h1 {
+  #home-screen [data-home-page='classic'] > h2 {
     position: absolute;
     width: 1px;
     height: 1px;

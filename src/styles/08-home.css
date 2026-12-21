@@ -170,7 +170,7 @@
   padding: 26px;
   border-radius: 20px;
 }
-.army-editor h1 {
+.army-editor h2 {
   font:
     500 36px Fredoka,
     sans-serif;
@@ -418,7 +418,7 @@
   .army-editor {
     padding: 18px 12px;
   }
-  .army-editor h1 {
+  .army-editor h2 {
     font-size: 29px;
   }
   .roster-grid {

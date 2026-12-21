@@ -49,6 +49,7 @@ export function assertAndroidDistribution(root: string) {
     'en',
     'sitemap.xml',
     'robots.txt',
+    'llms.txt',
     'ads.txt',
     '404.html',
     '.htaccess',

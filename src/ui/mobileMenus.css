@@ -105,7 +105,7 @@
   margin: 0;
   overscroll-behavior: contain;
 }
-#home-screen .home-page > h1 {
+#home-screen .home-page > h2 {
   margin: 0 0 10px;
   font-size: 24px;
 }
@@ -148,7 +148,7 @@
 #home-screen .roster-card {
   min-height: 100px;
 }
-#home-screen .army-editor > h1 {
+#home-screen .army-editor > h2 {
   margin: 8px 0;
   font-size: 26px;
 }

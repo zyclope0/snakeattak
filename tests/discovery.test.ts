@@ -21,6 +21,8 @@ import {
   discoveryPageHtml,
   discoverySitemap,
   discoveryRobots,
+  discoveryLlms,
+  SOCIAL_LINKS,
   augmentGamePage,
   notFoundPageHtml,
   GAME_PAGE,
@@ -79,7 +81,9 @@ test('discovery has five genuine pages in both languages and reciprocal language
     assert.ok(html.includes(`property="og:image" content="${SITE_ORIGIN}${assets.share}"`));
     assert.ok(html.includes(`<img src="${assets.logo}" alt="" width="48" height="48">`));
     assert.ok(html.includes(`<img class="hero" src="${assets.hero}"`));
-    assert.equal(html.split(assets.share).length, 2, 'the shared picture is not on the page');
+    // Named once for shared links (the structured data names it too), never shown.
+    const shown = html.replace(/<script type="application\/ld\+json">.*?<\/script>/, '');
+    assert.equal(shown.split(assets.share).length, 2, 'the shared picture is not on the page');
     assert.equal(html.includes(assets.firstCamp), page.key === 'guide');
     assert.ok(html.includes(`property="og:image:width" content="${SHARE_PICTURE.width}"`));
     assert.ok(html.includes(`property="og:image:height" content="${SHARE_PICTURE.height}"`));
@@ -358,4 +362,23 @@ test('Web verification identifies the approved AdSense account without ad delive
   assert.equal((html.match(/google-adsense-account/g) ?? []).length, 1);
   assert.ok(html.includes('<main id="game">Game</main>'));
   assert.doesNotMatch(html, /adsbygoogle|googlesyndication|<iframe|<ins/);
+});
+
+test('the home pages describe the game, every page links the family accounts, AI assistants get a guide', () => {
+  for (const page of DISCOVERY_PAGES) {
+    const html = discoveryPageHtml(page, assets);
+    const schema = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1],
+    );
+    assert.equal(schema.mainEntity?.['@type'], page.key === 'home' ? 'VideoGame' : undefined);
+    if (page.key === 'home') {
+      assert.equal(schema.mainEntity.offers.price, 0);
+      assert.deepEqual(schema.mainEntity.sameAs, [SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube]);
+    }
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, `${page.path}: one h1`);
+    for (const url of Object.values(SOCIAL_LINKS)) assert.ok(html.includes(`href="${url}"`));
+  }
+  const llms = discoveryLlms();
+  assert.match(llms, /^# Snake Attack TD\n\n> /);
+  for (const page of DISCOVERY_PAGES) assert.ok(llms.includes(`${SITE_ORIGIN}${page.path}`));
 });
