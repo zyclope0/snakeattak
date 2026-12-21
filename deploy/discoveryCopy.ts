@@ -25,6 +25,7 @@ import {
   type Story,
 } from './siteFeatures.ts';
 import { unlockWave } from '../src/data.ts';
+import { RHINO_NAME, RHINO_WORDS, slugify } from './characters.ts';
 import { TOTAL_WAVES } from '../src/gameConstants.ts';
 import { BOON_MAX_LEVEL, BOON_PLACES } from '../src/boons.ts';
 import * as EXP_FR from '../src/texts/fr/expedition.ts';
@@ -36,6 +37,11 @@ import {
   EXPEDITION_TUNINGS,
 } from '../src/expedition.ts';
 
+// The rhinoceros snake, announced before it joins the game, with a link to its card.
+const rhinoCard = {
+  fr: `/fr/personnages/${slugify(RHINO_NAME.fr)}/`,
+  en: `/en/characters/${slugify(RHINO_NAME.en)}/`,
+};
 // « La Grande Expédition » took the voyage's place (decision of the parent, 21 November 2026).
 const TABLEAUX = EXPEDITION_TUNINGS[CURRENT_EXPEDITION_VERSION].tableaux.length;
 const FIRST_ZOMBIE_WAVE = Math.min(...Object.keys(ZOMBIE_PLACES).map(Number));
@@ -72,6 +78,8 @@ export type DiscoveryPage = {
       };
     };
     hint?: string;
+    /** A figure of the characters beside the block, decorative: the text says it all. */
+    picture?: string;
   }[];
   /** A web-only illustration with its own localized description. */
   figure?: {
@@ -286,6 +294,12 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
       {
+        heading: `En préparation : le ${RHINO_NAME.fr.toLowerCase()}`,
+        text: `« ${RHINO_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Il avance tout doux. Quand il voit un allié, il s’enroule une seconde, puis il fonce une seule fois, même à travers la palissade. Il n’est pas encore dans le jeu : on le prépare.`,
+        link: { href: rhinoCard.fr, label: 'Voir sa fiche' },
+        picture: 'rhino-charge',
+      },
+      {
         heading: `18 décembre 2026 : le ${SNAKE_FR.serpentZombie.toLowerCase()}`,
         text: `« ${ZOMBIE_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_ZOMBIE_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} ». Un allié qu’il a mordu et qui tombe pendant la même vague se relève en serpent : un ${ALLY_FR.archer.toLowerCase()} devient un ${SNAKE_FR.cracheur.toLowerCase()}. Garde un soigneur près de tes alliés : un bandage efface la morsure. Le héros et la palissade ne se relèvent jamais.`,
       },
@@ -341,6 +355,12 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     heading: 'The camp keeps growing.',
     lead: 'Here is what just arrived in the game. Many of the ideas come from the child who invented it.',
     blocks: [
+      {
+        heading: `Coming soon: the ${RHINO_NAME.en}`,
+        text: `“${RHINO_WORDS}” The child who invented this snake said it in French: you can’t stop it. It moves slowly. When it sees an ally, it coils up for one second, then charges just once, even through the palisade. It is not in the game yet: we are getting it ready.`,
+        link: { href: rhinoCard.en, label: 'See its card' },
+        picture: 'rhino-charge',
+      },
       {
         heading: `December 18, 2026: the ${SNAKE_EN.serpentZombie}`,
         text: `“${ZOMBIE_WORDS}” The child who invented this snake said it in French: there is a new zombie snake that transforms our allies, and it is so much fun. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_ZOMBIE_WAVE}. It also comes in “${EN.laventureSansFin}”. An ally it has bitten that falls in the same wave gets up as a snake: an ${ALLY_EN.archer} becomes a ${SNAKE_EN.cracheur}. Keep a healer near your allies: a bandage clears the bite. The hero and the palisade never get up.`,

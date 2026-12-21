@@ -1,4 +1,4 @@
-# Plan actuel — 20 décembre 2026
+# Plan actuel — 21 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -13,6 +13,21 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Dernier AAB Play attesté | **0.43.1 / build 70**, disponible en test fermé Alpha depuis le 20 décembre à 15 h 50, dans cinq pays (Console). Le build 69 l'a précédé à 14 h 43.                                                                                                                       | La 70 embarque Noël. Recette native 69 → 70 non consignée.                                              |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
+
+**Galerie des personnages et serpent rhinocéros annoncé (21 décembre, branche
+`lot/galerie-personnages`, non publiée).** Le créateur a imaginé le serpent rhinocéros
+(« On peut pas l’arrêter. »). Premier des trois lots : la page « Les personnages »
+devient une galerie, avec 21 serpents et 22 alliés et une fiche par personnage en
+français et en anglais. Chaque fiche a son portrait en pâte à modeler et trois scènes
+(le danger, ce qu’il faut guetter, la parade, ou pour un allié son rôle et son
+placement). Le rhinocéros a sa fiche, marquée « En préparation », avec le dessin
+recadré du créateur que le parent a autorisé le 21 décembre. Les Nouveautés
+l’annoncent en tête, sans date. Aucune règle de jeu ne change dans ce lot. Preuves :
+`npm run verify`, `npm run test:discovery` (galerie → fiche → retour sans JavaScript
+à 390×844, 780×360 et 1280×800, plus le clavier), axe sans violation sur les nouvelles
+pages, captures dans `artifacts/galerie-personnages/`. À suivre : le serpent rhinocéros dans le moteur (lot 2,
+sans placement en vague), puis les mesures d’équilibrage et une recommandation (lot 3).
+Rien n’est publié sans accord.
 
 **Le jeu s’appelle Snake Attack TD (20 décembre).** Le parent a renommé le jeu, en français
 aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les

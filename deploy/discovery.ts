@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '../src/site.ts';
 import { adSenseVerificationMeta } from './adsenseVerification.ts';
-import { DISCOVERY_PAGES, type DiscoveryPage } from './discoveryCopy.ts';
+import { DISCOVERY_PAGES, type DiscoveryKey, type DiscoveryPage } from './discoveryCopy.ts';
+import { galleryHtml } from './characterPages.ts';
 
 /** Public destination and bilingual privacy wording approved on 16 November 2026. */
 export const SUPPORT_URL: string | null = 'https://www.paypal.com/ncp/payment/XXQ7BEAZQ3QZL';
@@ -26,9 +27,10 @@ export type DiscoveryAssets = {
   touch: string;
   logo: string;
   hero: string;
-  characters: string[];
+  /** Each picture of `resources/site/personnages/` (and the apple), by name: its address. */
+  portraits: Record<string, string>;
 };
-const escape = (value: string) =>
+export const escape = (value: string) =>
   value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -112,14 +114,17 @@ function sameTabHelp(link: StoryBlock['link']): string {
 <p>${escape(returnTip)}</p><p>${escape(accountTip)}</p></details>`;
 }
 
-function story(block: StoryBlock): string {
-  const { heading, text, beforeLink, link, hint } = block;
+function story(block: StoryBlock, assets: DiscoveryAssets): string {
+  const { heading, text, beforeLink, link, hint, picture } = block;
   const guidance = beforeLink ? `<p class="hint">${escape(beforeLink)}</p>` : '';
   const action = link
     ? `<a${link.button ? ' class="play"' : ''} href="${escape(link.href)}"${link.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(link.label)}</a>`
     : '';
   const feedback = hint ? `<p class="hint">${escape(hint)}</p>` : '';
-  return `<section class="story"><h2>${escape(heading)}</h2><p>${escape(text)}</p>${guidance}${action}${feedback}${sameTabHelp(link)}</section>`;
+  const image = picture
+    ? `<img class="story-picture" src="${assets.portraits[picture]}" width="320" height="320" alt="" loading="lazy">`
+    : '';
+  return `<section class="story${image ? ' illustrated' : ''}">${image}<h2>${escape(heading)}</h2><p>${escape(text)}</p>${guidance}${action}${feedback}${sameTabHelp(link)}</section>`;
 }
 
 /** The family's public accounts, named the same in both languages. */
@@ -154,32 +159,8 @@ export function discoveryPageHtml(
   pages: readonly DiscoveryPage[] = DISCOVERY_PAGES,
 ): string {
   const words = labels[page.lang];
-  const equivalent = pages.find((p) => p.key === page.key && p.lang !== page.lang)!;
-  const french = pages.find((p) => p.key === page.key && p.lang === 'fr')!;
-  const english = pages.find((p) => p.key === page.key && p.lang === 'en')!;
-  const canonical = SITE_ORIGIN + page.path;
   const support = supportLink(page.lang, supportUrl);
-  // The payment link lives in one place, written for adults: the parents page. Every other
-  // footer leads there, never to the payment itself; the parents page already shows it.
-  const parents = pages.find((p) => p.key === 'parents' && p.lang === page.lang)!;
-  const supportWay =
-    support && page.key !== 'parents'
-      ? `<a href="${parents.path}#${words.supportAnchor}">${words.support}</a>`
-      : '';
   const signingUp = page.key === 'test';
-  // Keep the rest of the site accessible below the sign-up instructions.
-  const navigation = pages
-    .filter((p) => p.lang === page.lang && p.key !== 'test')
-    .map(
-      (p) =>
-        `<a href="${p.path}"${p.key === page.key ? ' aria-current="page"' : ''}>${words[p.key]}</a>`,
-    )
-    .join('');
-  const nav = `<nav class="site-nav" aria-label="${page.lang === 'fr' ? 'Découvrir le jeu' : 'Explore the game'}">${navigation}</nav>`;
-  const test = pages.find((p) => p.key === 'test' && p.lang === page.lang);
-  const testButton =
-    test && !signingUp ? `<a class="test-android" href="${test.path}">${words.test}</a>` : '';
-  const playButton = signingUp ? '' : `<a class="play small" href="/">${words.play}</a>`;
   const notice = page.renameNotice
     ? `<p class="lead"><strong>${escape(page.renameNotice)}</strong></p>`
     : '';
@@ -196,10 +177,76 @@ export function discoveryPageHtml(
     figure && figureSrc
       ? `<figure class="drawing"><img src="${figureSrc}" width="${figure.width}" height="${figure.height}" alt="${escape(figure.alt)}" loading="lazy"><figcaption>${escape(figure.caption)}</figcaption></figure>`
       : '';
-  const cards =
-    page.key === 'characters'
-      ? `<div class="figures" aria-hidden="true">${assets.characters.map((src) => `<img src="${src}" alt="" width="160" height="160" loading="lazy">`).join('')}</div>`
+  const gallery = page.key === 'characters' ? galleryHtml(page.lang, assets) : '';
+  const main = `<section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1>${notice}<p class="lead">${escape(page.lead)}</p>${mainButton}</div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
+${gallery}${illustration}${preparation}
+<div class="stories">${page.blocks.map((block) => story(block, assets)).join('\n')}</div>
+${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}`;
+  const other = pages.find((p) => p.key === page.key && p.lang !== page.lang)!;
+  return pageShell(
+    {
+      lang: page.lang,
+      key: page.key,
+      path: page.path,
+      paths: { [page.lang]: page.path, [other.lang]: other.path } as Record<'fr' | 'en', string>,
+      title: page.title,
+      description: page.description,
+      extraSchema: page.key === 'home' && {
+        mainEntity: videoGameSchema(page.description, assets.share),
+      },
+      main,
+    },
+    assets,
+    supportUrl,
+    pages,
+  );
+}
+
+export type ShellPage = {
+  lang: 'fr' | 'en';
+  /** The page of the menu this one belongs to. */
+  key: DiscoveryKey;
+  path: string;
+  paths: Record<'fr' | 'en', string>;
+  title: string;
+  description: string;
+  extraSchema?: object | false;
+  main: string;
+};
+
+/** What every public page shares: head, header, menu and footer around its own content. */
+export function pageShell(
+  page: ShellPage,
+  assets: DiscoveryAssets,
+  supportUrl = SUPPORT_URL,
+  pages: readonly DiscoveryPage[] = DISCOVERY_PAGES,
+): string {
+  const words = labels[page.lang];
+  const otherLang = page.lang === 'fr' ? 'en' : 'fr';
+  const canonical = SITE_ORIGIN + page.path;
+  const support = supportLink(page.lang, supportUrl);
+  // The payment link lives in one place, written for adults: the parents page. Every other
+  // footer leads there, never to the payment itself; the parents page already shows it.
+  const parents = pages.find((p) => p.key === 'parents' && p.lang === page.lang)!;
+  const supportWay =
+    support && page.key !== 'parents'
+      ? `<a href="${parents.path}#${words.supportAnchor}">${words.support}</a>`
       : '';
+  const signingUp = page.key === 'test';
+  // Keep the rest of the site accessible below the sign-up instructions. A character's card
+  // belongs to the characters: its menu entry says so without being the page itself.
+  const navigation = pages
+    .filter((p) => p.lang === page.lang && p.key !== 'test')
+    .map(
+      (p) =>
+        `<a href="${p.path}"${p.key === page.key ? ` aria-current="${p.path === page.path ? 'page' : 'true'}"` : ''}>${words[p.key]}</a>`,
+    )
+    .join('');
+  const nav = `<nav class="site-nav" aria-label="${page.lang === 'fr' ? 'Découvrir le jeu' : 'Explore the game'}">${navigation}</nav>`;
+  const test = pages.find((p) => p.key === 'test' && p.lang === page.lang);
+  const testButton =
+    test && !signingUp ? `<a class="test-android" href="${test.path}">${words.test}</a>` : '';
+  const playButton = signingUp ? '' : `<a class="play small" href="/">${words.play}</a>`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -208,7 +255,7 @@ export function discoveryPageHtml(
     description: page.description,
     inLanguage: page.lang,
     isPartOf: { '@type': 'WebSite', name: 'Snake Attack TD', url: SITE_ORIGIN + '/' },
-    ...(page.key === 'home' && { mainEntity: videoGameSchema(page.description, assets.share) }),
+    ...(page.extraSchema || {}),
   };
   return `<!doctype html>
 <html lang="${page.lang}">
@@ -219,9 +266,9 @@ export function discoveryPageHtml(
 <title>${escape(page.title)}</title>
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="fr" href="${SITE_ORIGIN}${french.path}">
-<link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${english.path}">
-<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${english.path}">
+<link rel="alternate" hreflang="fr" href="${SITE_ORIGIN}${page.paths.fr}">
+<link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${page.paths.en}">
+<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${page.paths.en}">
 <link rel="icon" type="image/png" sizes="48x48" href="${assets.tab}">
 <link rel="apple-touch-icon" href="${assets.touch}">
 <link rel="stylesheet" href="${assets.css}">
@@ -241,13 +288,10 @@ export function discoveryPageHtml(
 </head>
 <body${signingUp ? ' class="signup"' : ''}>
 <a class="skip" href="#content">${words.skip}</a>
-<header class="site-header"><a class="brand" href="/${page.lang}/"><img src="${assets.logo}" alt="" width="48" height="48">${words.title}</a><a class="language" lang="${equivalent.lang}" hreflang="${equivalent.lang}" href="${equivalent.path}">${equivalent.lang === 'en' ? 'English' : 'Français'}</a>${testButton}${playButton}</header>
+<header class="site-header"><a class="brand" href="/${page.lang}/"><img src="${assets.logo}" alt="" width="48" height="48">${words.title}</a><a class="language" lang="${otherLang}" hreflang="${otherLang}" href="${page.paths[otherLang]}">${otherLang === 'en' ? 'English' : 'Français'}</a>${testButton}${playButton}</header>
 ${signingUp ? '' : nav}
 <main id="content">
-<section class="intro"><div><p class="eyebrow">${words.family}</p><h1>${escape(page.heading)}</h1>${notice}<p class="lead">${escape(page.lead)}</p>${mainButton}</div><img class="hero" src="${assets.hero}" width="512" height="512" alt="${escape(words.alt)}" fetchpriority="high"></section>
-${cards}${illustration}${preparation}
-<div class="stories">${page.blocks.map(story).join('\n')}</div>
-${page.key === 'parents' && support ? `<section class="support-note" id="${words.supportAnchor}"><h2>${words.support}</h2><p id="${supportNote(page.lang)}">${words.external}</p>${support}</section>` : ''}
+${page.main}
 </main>
 ${signingUp ? nav : ''}
 <footer class="site-footer"><p>© zyclope · ${words.title}</p><nav aria-label="${page.lang === 'fr' ? 'Informations' : 'Information'}"><a href="/">${words.back}</a><a href="/confidentialite/${page.lang === 'en' ? '#en' : ''}">${words.privacy}</a>${supportWay}<a href="${SOCIAL_LINKS.facebook}" rel="noopener">Facebook</a><a href="${SOCIAL_LINKS.youtube}" rel="noopener">YouTube</a></nav></footer>
@@ -289,7 +333,10 @@ ${half('en', 'This page does not exist.', 'The address may have changed. The gam
 </html>\n`;
 }
 
-export function discoverySitemap(published: readonly DiscoveryPage[] = DISCOVERY_PAGES): string {
+export function discoverySitemap(
+  published: readonly DiscoveryPage[] = DISCOVERY_PAGES,
+  cards: readonly { fr: string; en: string }[] = [],
+): string {
   const root = `<url><loc>${SITE_ORIGIN}/</loc></url>`;
   const privacy = `<url><loc>${SITE_ORIGIN}/confidentialite/</loc></url>`;
   const pages = published.map((page) => {
@@ -301,7 +348,16 @@ export function discoverySitemap(published: readonly DiscoveryPage[] = DISCOVERY
       .join('');
     return `<url><loc>${SITE_ORIGIN}${page.path}</loc>${alternatives}</url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[root, ...pages, privacy].join('\n')}\n</urlset>\n`;
+  // A character's card in each language, with its twin.
+  const twins = cards.flatMap((card) =>
+    (['fr', 'en'] as const).map((lang) => {
+      const alternatives = (['fr', 'en'] as const)
+        .map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_ORIGIN}${card[l]}"/>`)
+        .join('');
+      return `<url><loc>${SITE_ORIGIN}${card[lang]}</loc>${alternatives}</url>`;
+    }),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[root, ...pages, ...twins, privacy].join('\n')}\n</urlset>\n`;
 }
 
 /**
