@@ -31,7 +31,9 @@ const assets = {
   hero: '/assets/site-hero-12345678.webp',
   drawing: '/assets/site-drawing-12345678.jpg',
   firstCamp: '/assets/site-first-camp-12345678.webp',
-  characters: [],
+  portraits: new Proxy({} as Record<string, string>, {
+    get: (_, name) => `/assets/site-p-${String(name)}.webp`,
+  }),
 };
 const pictures = { share: assets.share, touch: assets.touch };
 const links = {

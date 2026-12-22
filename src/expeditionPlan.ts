@@ -63,6 +63,7 @@ function drawBattle(
   path: Battle['path'],
   tuning: ExpeditionTuning,
   guardian?: TableauTuning['guardian'],
+  newcomers?: MissionRun['newcomers'],
 ): Battle {
   // A fixed challenge brings the mission it was tuned for; only the setup and the fight vary.
   const fixed = 'defi' in draw ? capriceById(draw.defi) : null;
@@ -87,6 +88,7 @@ function drawBattle(
     balance: 2,
     ...(missionId === 'refuge' ? { rules: 2 } : {}),
     ...(tuning.paths !== undefined ? { paths: tuning.paths } : {}),
+    ...(newcomers ? { newcomers } : {}),
     seed: fightSeed,
     ...setup,
     ...(caprice ? { caprice: caprice.id } : {}),
@@ -131,10 +133,11 @@ export function planExpedition(
         }
         if (shape === 'fork') {
           const index = fork++;
+          const arrive = tuning.forkNewcomers?.[index];
           return Object.freeze({
             kind: 'fork',
-            calm: drawBattle(random, at(table.calm, index), 'calm', tuning),
-            brave: drawBattle(random, at(table.brave, index), 'brave', tuning),
+            calm: drawBattle(random, at(table.calm, index), 'calm', tuning, undefined, arrive),
+            brave: drawBattle(random, at(table.brave, index), 'brave', tuning, undefined, arrive),
           });
         }
         const battle =

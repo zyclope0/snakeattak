@@ -66,9 +66,11 @@ try {
   assert.equal(backup.missions.version, 2);
   assert.equal(second.balance, 2);
   assert.equal(second.paths, 4);
+  // A new departure brings the rhinoceros and the zombie (22 December 2026).
+  assert.equal(second.newcomers, 'both');
   assert.ok(backup.albums.children.length >= 1);
   assert.equal(backup.albums.version, 1);
-  assert.equal(JSON.parse(backup.camp).version, 20);
+  assert.equal(JSON.parse(backup.camp).version, 24);
   assert.equal(JSON.parse(backup.camp).balance, 2);
   assert.deepEqual(JSON.parse(backup.camp).mission, second);
   await revealControl(page, '[data-kind="ninja"]');

@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game.ts';
 import { CURRENT_BALANCE_REVISION, SPINOSAURUS, spinosaurusRule } from '../src/balanceRevision.ts';
-import { CURRENT_MISSION_PATHS, createMissionRun } from '../src/missions.ts';
+import {
+  CURRENT_MISSION_NEWCOMERS,
+  CURRENT_MISSION_PATHS,
+  createMissionRun,
+} from '../src/missions.ts';
 import { decodeDeparture, departureForGame, encodeDeparture } from '../src/departures.ts';
 import { decodeCheckpoint, encodeCheckpoint } from '../src/checkpoints.ts';
 import { crystalDamage, ENDLESS_RULES, endlessStats, playedWave } from '../src/endless.ts';
@@ -37,17 +41,27 @@ test('un nouveau départ classique prend la révision 12 et les anciens gardent 
   assert.equal(spinosaurusRule(CURRENT_BALANCE_REVISION), SPINOSAURUS);
 });
 
-test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la reprise', () => {
+test('un nouveau caprice du Refuge garde ses voies, ses serpents, son code et son camp à la reprise', () => {
   const seed = 0xffffffff;
   const original = createMissionRun('refuge', seed, undefined, 2, 2);
-  const fresh = createMissionRun('refuge', seed, undefined, 2, CURRENT_MISSION_PATHS);
+  const fresh = createMissionRun(
+    'refuge',
+    seed,
+    undefined,
+    2,
+    CURRENT_MISSION_PATHS,
+    CURRENT_MISSION_NEWCOMERS,
+  );
   const third = createMissionRun('refuge', seed, undefined, 2, 3);
+  const fourth = createMissionRun('refuge', seed, undefined, 2, 4);
   assert.deepEqual(third, { ...original, paths: 3 });
-  assert.deepEqual(fresh, { ...original, paths: 4 });
+  assert.deepEqual(fourth, { ...original, paths: 4 });
+  assert.deepEqual(fresh, { ...original, paths: 4, newcomers: 'both' });
   for (const [run, rule, version] of [
     [original, '0', 16],
     [third, 'B', 18],
-    [fresh, 'D', 20],
+    [fourth, 'D', 20],
+    [fresh, 'H', 24],
   ] as const) {
     const departure = { kind: 'mission', run: { ...run, caprice: 'refuge-petit' } } as const;
     const code = encodeDeparture(departure);
@@ -59,7 +73,7 @@ test('un nouveau caprice du Refuge garde ses voies, son code et son camp à la r
     const resumed = decodeCheckpoint(camp)!;
     assert.deepEqual(resumed.mission, departure.run);
     assert.equal(encodeCheckpoint(resumed), camp);
-    for (const wrongVersion of [16, 18, 20].filter((other) => other !== version))
+    for (const wrongVersion of [16, 18, 20, 24].filter((other) => other !== version))
       assert.equal(
         decodeCheckpoint(JSON.stringify({ ...JSON.parse(camp), version: wrongVersion })),
         null,

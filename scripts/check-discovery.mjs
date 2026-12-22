@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DISCOVERY_PAGES } from '../deploy/discoveryCopy.ts';
 import { SUPPORT_URL } from '../deploy/discovery.ts';
+import { cardAddresses } from '../deploy/characterPages.ts';
 import { NOT_FOUND_PAGE } from '../deploy/policy.ts';
 import {
   ADSENSE_PUBLISHER_ID,
@@ -84,7 +85,11 @@ if (android) {
   assert.match(game, /<a class="about" data-copy-raw href="\/fr\/" lang="fr">[^<]+<\/a>/);
   assert.doesNotMatch(game, /<footer class="home-footer">[\s\S]*?class="about"[\s\S]*?<\/footer>/);
   let links = 0;
-  for (const page of DISCOVERY_PAGES) {
+  // The cards of the characters are public pages too, under the menu entry of the gallery.
+  const cards = cardAddresses().flatMap((card) =>
+    ['fr', 'en'].map((lang) => ({ key: 'characters', lang, path: card[lang] })),
+  );
+  for (const page of [...DISCOVERY_PAGES, ...cards]) {
     const html = readFileSync(join(folder, page.path, 'index.html'), 'utf8');
     assert.ok(Buffer.byteLength(html) < 25000, `${page.path} stays lightweight`);
     assert.doesNotMatch(
@@ -133,6 +138,12 @@ if (android) {
         statSync(join(folder, match[1])).size <= 60_000,
         `${page.path}: ${match[1]} is too heavy for a page`,
       );
+    // A way back to a portrait of the gallery lands on that portrait.
+    for (const [, target, anchor] of html.matchAll(/href="(\/[^"#]*)#([^"]+)"/g))
+      assert.ok(
+        readFileSync(join(folder, target, 'index.html'), 'utf8').includes(`id="${anchor}"`),
+        `${page.path}: ${target}#${anchor} leads nowhere`,
+      );
     for (const match of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
       const path = join(folder, decodeURI(match[1]));
       assert.ok(existsSync(path), `${page.path}: missing ${match[1]}`);
@@ -144,6 +155,6 @@ if (android) {
     assert.equal(JSON.parse(structured).inLanguage, page.lang);
   }
   console.log(
-    `Discovery: ${DISCOVERY_PAGES.length} pages, ${links} local links/resources checked; support ${SUPPORT_URL ? 'configured' : 'hidden'}`,
+    `Discovery: ${DISCOVERY_PAGES.length} pages and ${cards.length} character cards, ${links} local links/resources checked; support ${SUPPORT_URL ? 'configured' : 'hidden'}`,
   );
 }

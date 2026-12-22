@@ -61,6 +61,7 @@ export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
  *  21  the tenth balance revision, in the great adventure only: the zombie snake
  *  22  the eleventh balance revision, in the great adventure only: the sturdier zombie snake
  *  23  the twelfth balance revision, in the great adventure only: the rhinoceros snake
+ *  24  an expedition with the fourth path rules where the rhinoceros and the zombie come
  */
 const savesHomes = (version: number) => version !== 1;
 const savesRewards = (version: number) => version >= 3;
@@ -68,8 +69,15 @@ const savesCampaign = (version: number) => version >= 4;
 const isModern = (version: number) => version >= 6;
 /** Camp formats for expeditions that name their path rules. */
 const VERSION_BY_PATHS = { 2: 16, 3: 18, 4: 20 } as const;
+/** The fourth path rules with the rhinoceros and the zombie snakes (22 December 2026). */
+const NEWCOMERS_VERSION = 24;
 const pathsOf = (version: number) =>
-  ([2, 3, 4] as const).find((paths) => VERSION_BY_PATHS[paths] === version);
+  version === NEWCOMERS_VERSION
+    ? 4
+    : ([2, 3, 4] as const).find((paths) => VERSION_BY_PATHS[paths] === version);
+/** A camp of version 24 brings the newcomers, and only that one. */
+const newcomersMatch = (version: number, mission: MissionRun | null) =>
+  (version === NEWCOMERS_VERSION) === !!mission?.newcomers;
 /** The second balance revision with any of the path rules. */
 const isSecondRevision = (version: number) => version === 9 || pathsOf(version) !== undefined;
 /** The allies chosen for a « copains » challenge are saved with the challenge only. */
@@ -107,7 +115,7 @@ const CLASSIC_VERSION: Readonly<Record<ClassicRevision, number>> = {
 };
 /** The endless adventure, whatever revision its rules name. */
 const ENDLESS_VERSION = 15;
-const LATEST_VERSION = CLASSIC_VERSION[12];
+const LATEST_VERSION = NEWCOMERS_VERSION;
 /** The revision a version 10 or later was written for; null for an older version. */
 const classicRevisionOf = (version: number): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_VERSION).find(([, written]) => written === version);
@@ -117,6 +125,7 @@ const classicRevisionOf = (version: number): ClassicRevision | null => {
 function saveVersion(game: Game): number {
   if (game.endless) return ENDLESS_VERSION;
   if (isClassicRevision(game.balanceRevision)) return CLASSIC_VERSION[game.balanceRevision];
+  if (game.mission?.newcomers) return NEWCOMERS_VERSION;
   if (game.mission?.paths !== undefined) return VERSION_BY_PATHS[game.mission.paths];
   if (game.balanceRevision === 2) return 9;
   if (game.mission?.caprice) return 8;
@@ -255,7 +264,12 @@ function revisionMatchesVersion(
   // Each version holds the path rules it was made for, and only those.
   const paths = pathsOf(save.version);
   if (paths !== undefined)
-    return save.balance === 2 && isUint32(save.initialSeed) && mission?.paths === paths;
+    return (
+      save.balance === 2 &&
+      isUint32(save.initialSeed) &&
+      mission?.paths === paths &&
+      newcomersMatch(save.version, mission)
+    );
   if (save.version === 9)
     return (
       save.balance === 2 &&
@@ -272,7 +286,7 @@ function revisionMatchesVersion(
 function missionMatchesVersion(version: number, mission: MissionRun | null): boolean {
   if (classicRevisionOf(version) || version === ENDLESS_VERSION) return mission === null;
   const paths = pathsOf(version);
-  if (paths !== undefined) return mission?.paths === paths;
+  if (paths !== undefined) return mission?.paths === paths && newcomersMatch(version, mission);
   if (version === 9) return true;
   if (version === 8) return !!mission?.caprice;
   if (version === 7) return mission?.rules === 2;

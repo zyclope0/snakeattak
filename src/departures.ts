@@ -45,10 +45,12 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   E  the tenth balance revision, in the great adventure
  *   F  the eleventh balance revision, in the great adventure
  *   G  the twelfth balance revision, in the great adventure
+ *   H  an expedition of the second balance revision with the fourth path rules, where the
+ *      rhinoceros and the zombie snakes come (22 December 2026)
  * From the tenth revision on, a great adventure at Normal or Difficile ends with the suffix
  * `L1` or `L2` before its check digits; Facile writes none, as every older code.
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
- * missions. Versions 3, 4, 0, B and D keep one more bit for the tutorial rules of the refuge.
+ * missions. Versions 3, 4, 0, B, D and H keep one more bit for the tutorial rules of the refuge.
  */
 /** The rules of an expedition with versioned paths, all written like rule 4. */
 const RULE_BY_PATHS = { 2: '0', 3: 'B', 4: 'D' } as const;
@@ -70,9 +72,12 @@ const RULES = [
   'E',
   'F',
   'G',
+  'H',
 ] as const;
+/** The rule of a departure where the rhinoceros and the zombie come. */
+const NEWCOMERS_RULE = 'H';
 const pathsOf = (rule: string) =>
-  ([2, 3, 4] as const).find((paths) => RULE_BY_PATHS[paths] === rule);
+  rule === NEWCOMERS_RULE ? 4 : ([2, 3, 4] as const).find((paths) => RULE_BY_PATHS[paths] === rule);
 /** The rule of each revision that exists in the great adventure only. */
 const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   3: '5',
@@ -128,8 +133,9 @@ function missionParts(raw: MissionRun): CodeParts {
   const run = readMissionRun(raw);
   if (!run || !isPersistableMissionRun(run)) throw new RangeError(TEXT.departInvalide);
   // The newest rule in use names the version: older codes keep their exact text.
-  const rule =
-    run.paths !== undefined
+  const rule = run.newcomers
+    ? NEWCOMERS_RULE
+    : run.paths !== undefined
       ? RULE_BY_PATHS[run.paths]
       : run.balance === 2
         ? '4'
@@ -261,6 +267,7 @@ export function decodeDeparture(raw: unknown): Result {
     missionId: MISSIONS[index].id,
     ...(second ? { balance: 2 } : {}),
     ...(paths === undefined ? {} : { paths }),
+    ...(rule === NEWCOMERS_RULE ? { newcomers: 'both' } : {}),
     ...(rules2 ? { rules: 2 } : {}),
     ...(caprice ? { caprice: caprice.id } : {}),
     seed,
@@ -276,7 +283,8 @@ export function departureForGame(
 ): Departure | null {
   if (game.mission) {
     const run = readMissionRun(game.mission);
-    return run ? Object.freeze({ kind: 'mission', run }) : null;
+    // A battle of the expedition with one newcomer alone has no code.
+    return run && isPersistableMissionRun(run) ? Object.freeze({ kind: 'mission', run }) : null;
   }
   return game.initialSeed !== null && isUint32(game.initialSeed)
     ? Object.freeze({

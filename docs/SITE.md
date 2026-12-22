@@ -58,6 +58,16 @@ sans profil ni code de départ. `robots.txt` autorise l'exploration et indique
 le sitemap. Le prototype reste explorable pour que son en-tête `noindex` soit lu ;
 il ne figure pas dans le sitemap. La page 404 reste également hors indexation.
 
+La page « Les personnages » est une galerie en deux familles : les serpents, puis tes
+alliés. Chaque portrait mène à une fiche statique (`/fr/personnages/<nom>/`,
+`/en/characters/<name>/`) qui marche sans JavaScript. Le lien de retour ramène au
+portrait quitté (`#<nom>`). Les fiches figurent au sitemap avec leur jumelle et restent
+hors du menu. Les portraits sont découpés depuis les planches du jeu par
+`python scripts/export-site-characters.py [dossier-rhino]`, puis commités dans
+`resources/site/personnages/` : la construction ne dépend pas de Python. Les textes sont
+dans `deploy/characterCopy.ts` ; l’ordre, les vagues et les alliés relevés viennent des
+règles du jeu (`deploy/characters.ts`).
+
 Une propriété Search Console ou Bing, un sitemap envoyé et une page indexée
 sont trois états distincts. Les fichiers générés ne prouvent aucun de ces
 états. Les opérations propriétaire et leur suivi sont dans

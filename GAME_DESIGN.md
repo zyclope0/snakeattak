@@ -70,6 +70,15 @@ moins de 60 du cristal. Ensuite il marche et mord comme un serpent simple. Depui
 révision 12 (fréquence choisie par le parent, 22 décembre 2026), il vient une fois par
 vague à partir de la vague 8 et deux fois aux vagues 11 et 12.
 
+Dans les nouveaux départs de mission et des 36 défis (choix du parent, 22 décembre 2026),
+le zombie vient dans l’avant-dernière vague et le rhinocéros dans la dernière, chacun à la
+place d’un serpent simple, à défaut d’un vif puis d’une carapace, au plus près du milieu de
+la vague ; le zombie y suit les règles de la révision 11. Les noms et annonces des défis ne
+changent pas. Dans la Grande Expédition version 9, le rhinocéros vient au premier carrefour
+de chaque tableau, le zombie au deuxième et les deux au troisième ; la première bataille et
+le gardien gardent leurs vagues. Les départs plus anciens, leurs codes et leurs camps restent
+sans ces serpents.
+
 Les médecins et infirmiers ont un stock fini de bandages et retournent au fort se
 ravitailler. Ils soignent mais ne bloquent pas le passage. Les serpents volants passent
 au-dessus de la mêlée ; les alliés capables de les toucher sont définis par le catalogue.

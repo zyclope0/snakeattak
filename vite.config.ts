@@ -30,6 +30,7 @@ import {
   notFoundPageHtml,
 } from './deploy/discovery.ts';
 import { gamePagePictures, writeDiscoveryAssets } from './deploy/discoveryAssets.ts';
+import { cardAddresses, characterPages } from './deploy/characterPages.ts';
 import { adSenseAdsTxt } from './deploy/adsenseVerification.ts';
 import { AD_SCRIPT_URL, WEB_AD_DELIVERY } from './src/ui/webAds/contract.ts';
 
@@ -135,8 +136,15 @@ export default defineConfig(({ mode }) => {
               mkdirSync(`${outDir}${page.path}`, { recursive: true });
               writeFileSync(`${outDir}${page.path}index.html`, discoveryPageHtml(page, assets));
             }
+            for (const card of characterPages(assets)) {
+              mkdirSync(`${outDir}${card.path}`, { recursive: true });
+              writeFileSync(`${outDir}${card.path}index.html`, card.html);
+            }
             writeFileSync(`${outDir}/${NOT_FOUND_PAGE}`, notFoundPageHtml(assets));
-            writeFileSync(`${outDir}/sitemap.xml`, discoverySitemap());
+            writeFileSync(
+              `${outDir}/sitemap.xml`,
+              discoverySitemap(DISCOVERY_PAGES, cardAddresses()),
+            );
             writeFileSync(`${outDir}/robots.txt`, discoveryRobots());
             writeFileSync(`${outDir}/llms.txt`, discoveryLlms());
             writeFileSync(`${outDir}/ads.txt`, adSenseAdsTxt());

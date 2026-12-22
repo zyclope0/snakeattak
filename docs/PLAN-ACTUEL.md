@@ -14,6 +14,32 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
 
+**Annonce du serpent rhinocéros (22 décembre, branche `lot/serpent-rhinoceros-annonce`,
+non publiée).** Branche d’intégration : la galerie (#239) réunie au jeu (#243). La fiche
+du rhinocéros vient maintenant du bestiaire du jeu (« Première rencontre : vague 8 »)
+et perd la pastille « En préparation ». Les Nouveautés l’annoncent au 22 décembre, avec
+la parade (le frapper pendant qu’il s’enroule), les modes où il vient avec le zombie,
+et le fait qu’il n’est pas encore dans l’application Android. Aucune règle ne change.
+
+**Rhinocéros et zombie dans les missions, les défis et l’Expédition (22 décembre, branche
+`lot/serpent-rhinoceros-modes`, non publiée).** Quatrième lot du serpent rhinocéros. Le
+parent a retenu la recommandation : dans chaque nouveau départ de mission et des 36 défis,
+le zombie entre dans l’avant-dernière vague et le rhinocéros dans la dernière, à la place
+d’un serpent simple, à défaut d’un vif puis d’une carapace (`newcomers`, `src/missions.ts`) ;
+le zombie y suit la révision 11. L’Expédition version 9 amène le rhinocéros au premier
+carrefour de chaque tableau, le zombie au deuxième et les deux au troisième. Nouveaux codes
+de mission en règle H, camps de version 24 ; les départs, codes et camps plus anciens gardent
+leurs vagues, et aucune ancienne empreinte ne bouge. Mesures sur le vrai moteur, mêmes
+départs, profils expert, moyen et petit : 6 898 victoires sur 9 072 parties de missions et
+de défis sans les nouveaux serpents, 6 629 avec (4 834 → 4 467 à trois étoiles, 5,6 → 6,5
+alliés perdus par partie) ; le rhinocéros seul ne change presque rien (6 889), le zombie fait
+l’essentiel de la hausse, surtout dans Serpents costauds et trois « La grande charge ». En
+Expédition, 34 arrivées sur 108 avant, 33 après. Les bancs rejouent à l’identique ces
+chiffres avec le code livré (`MISSION_NEWCOMERS`, `VERSION=9`). Preuves :
+`tests/mission-newcomers.test.ts`, empreintes « rhinocéros et zombie », `npm run verify`,
+`test:browser`, mesures locales dans `artifacts/rhino-missions/`. Aucun enfant n’a encore joué
+ces modes avec les deux serpents.
+
 **Révision 12 : le serpent rhinocéros dans les vagues (22 décembre, branche
 `lot/serpent-rhinoceros-mesures`, non publiée).** Troisième lot du serpent rhinocéros, en
 aventure classique et dans le sans-fin. Le parent a choisi la fréquence : un rhinocéros par
@@ -27,7 +53,7 @@ inchangées. Mesures sur le vrai moteur, mêmes parties rejouées, cinq profils 
 victoires passent de 55 à 52 sur 120 en classique Facile, de 19 à 18 en Normal et de 13 à 8
 en Difficile ; en sans-fin, de 41 à 36, 12 à 12 et 6 à 8 sur 80. Le parent juge que les
 profils automatiques surestiment la difficulté et accepte cette hausse. Les missions, les
-36 Caprices et l’Expédition ne sont pas encore touchés : prochain lot de mesures. Preuves :
+36 Caprices et l’Expédition viennent dans le lot suivant. Preuves :
 `tests/balance-revision-12.test.ts`, `npm run verify`, `test:browser`, `test:locale`, mesures
 locales dans `artifacts/rhino-mesures/`.
 
@@ -46,6 +72,21 @@ change, et les empreintes rejouées sont identiques. Les planches de Magnific so
 `test:browser`, `test:locale`, captures de la scène `?scenario=rhino` à 780×360, 812×375
 et 1280×800 dans `artifacts/serpent-rhinoceros-moteur/`. Le lot 3 mesurera les placements
 avant toute décision.
+
+**Galerie des personnages et serpent rhinocéros annoncé (21 décembre, branche
+`lot/galerie-personnages`, non publiée).** Le créateur a imaginé le serpent rhinocéros
+(« On peut pas l’arrêter. »). Premier des trois lots : la page « Les personnages »
+devient une galerie, avec 21 serpents et 22 alliés et une fiche par personnage en
+français et en anglais. Chaque fiche a son portrait en pâte à modeler et trois scènes
+(le danger, ce qu’il faut guetter, la parade, ou pour un allié son rôle et son
+placement). Le rhinocéros a sa fiche, marquée « En préparation », avec le dessin
+recadré du créateur que le parent a autorisé le 21 décembre. Les Nouveautés
+l’annoncent en tête, sans date. Aucune règle de jeu ne change dans ce lot. Preuves :
+`npm run verify`, `npm run test:discovery` (galerie → fiche → retour sans JavaScript
+à 390×844, 780×360 et 1280×800, plus le clavier), axe sans violation sur les nouvelles
+pages, captures dans `artifacts/galerie-personnages/`. À suivre : le serpent rhinocéros dans le moteur (lot 2,
+sans placement en vague), puis les mesures d’équilibrage et une recommandation (lot 3).
+Rien n’est publié sans accord.
 
 **Le jeu s’appelle Snake Attack TD (20 décembre).** Le parent a renommé le jeu, en français
 aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les

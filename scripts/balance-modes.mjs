@@ -268,6 +268,12 @@ if (LEVEL && process.env.LEVEL_HP)
 // PATHS=1…4 : the path rules of the missions (default: those of the new ones).
 const MISSION_PATHS =
   process.env.PATHS === '1' ? undefined : Number(process.env.PATHS ?? CURRENT_MISSION_PATHS);
+// Le rhinocéros et le zombie des nouveaux départs (22 décembre 2026) : MISSION_NEWCOMERS=none
+// pour les départs d'avant, both (défaut avec les chemins 4), rhino ou zombie.
+const NEWCOMERS =
+  process.env.MISSION_NEWCOMERS === 'none' || MISSION_PATHS !== 4
+    ? undefined
+    : (process.env.MISSION_NEWCOMERS ?? 'both');
 const CLASSIC = Number(process.env.CLASSIC ?? 200);
 const DINO = process.env.DINO ?? 'spinosaurus';
 const { ENDLESS_RULES } = await import(R + 'endless.ts');
@@ -995,7 +1001,7 @@ for (const m of modes) {
           const seed = (20261109 + mi * 104729 + layout * 997 + set * 7919) >>> 0;
           const base =
             MISSION_REVISION === 2
-              ? createMissionRun(m.missionId, seed, null, 2, MISSION_PATHS)
+              ? createMissionRun(m.missionId, seed, null, 2, MISSION_PATHS, NEWCOMERS)
               : createMissionRun(m.missionId, seed);
           const run = {
             ...base,

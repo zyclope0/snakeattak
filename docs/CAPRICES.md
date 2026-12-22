@@ -123,15 +123,19 @@ Ne pas confondre révision des règles, format du camp, code de départ et fichi
 - **Règles des caprices.** Les tableaux et mesures ci-dessus décrivent la révision 1.
   Les cinq changements de la révision 2 sont consignés en tête. Les nouveaux départs de
   mission utilisent cette révision et les règles de chemin courantes ; un ancien départ
-  conserve ses valeurs. Les noms et annonces n’ont pas changé.
+  conserve ses valeurs. Depuis le 22 décembre 2026, un nouveau départ amène aussi le zombie
+  dans l’avant-dernière vague et le rhinocéros dans la dernière (`newcomers`). Les noms et
+  annonces n’ont pas changé.
 - **Camp.** Le format 8 a introduit les caprices et `capriceKindsChosen`. Les camps de
-  révision 2 utilisent le format 9 ou, avec leurs règles de chemin, les formats 16, 18 et 20.
-  Le lecteur accepte les formats 1 à 20 ; il ne réécrit pas leurs règles. Le format 20
-  porte les nouvelles missions, où les alliés marchent droit et s’aident aux ponts. Voir `src/checkpoints.ts` et
+  révision 2 utilisent le format 9 ou, avec leurs règles de chemin, les formats 16, 18, 20 et 24.
+  Le lecteur accepte les formats 1 à 24 ; il ne réécrit pas leurs règles. Le format 20
+  porte les missions où les alliés marchent droit et s’aident aux ponts ; le format 24, les
+  nouvelles, qui amènent aussi le rhinocéros et le zombie. Voir `src/checkpoints.ts` et
   `tests/caprices-persistence-036.test.ts`, `tests/distance-revisions.test.ts`.
 - **Codes de départ.** Le code 3 a introduit le suffixe de caprice ; les codes 1/2 restent
   lisibles sans caprice. Les règles ultérieures sont nommées par leur propre code, dont
-  4 pour la révision 2 et D pour ses chemins actuels (B avant le 9 décembre) ; le lecteur conserve les codes
+  4 pour la révision 2, D pour ses chemins actuels (B avant le 9 décembre) et H pour les
+  départs qui amènent le rhinocéros et le zombie ; le lecteur conserve les codes
   antérieurs. Ce code décrit un départ, pas une armée sauvegardée. Voir
   `src/departures.ts` et `tests/departures-025.test.ts`.
 - **Joueurs et carnets.** Jusqu’à quatre joueurs locaux ont chacun leur aventure et leurs
