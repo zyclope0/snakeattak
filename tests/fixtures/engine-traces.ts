@@ -79,4 +79,13 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   'défi sonnette-grand chemins 2': 'won w3 b55 g311 k36 s3445 3ddf2745c50f799092f4d046',
   'mission carrefour chemins 2': 'won w4 b28 g330 k56 s4764 8be0e24b9664619a8982eff5',
   'défi carrefour-createur-petit chemins 2': 'won w4 b100 g801 k64 s4553 87c70698126e5029acfcd37e',
+  // New departures of the missions with the fourth path rules, where the rhinoceros comes in
+  // the last wave and the zombie in the one before (22 December 2026). The lines above did not
+  // move.
+  'mission refuge rhinocéros et zombie': 'won w3 b100 g233 k25 s2537 8506631ada6f3c4c72f53b8f',
+  'mission trois-ponts rhinocéros et zombie': 'won w3 b100 g349 k31 s2580 bfce4f119f265b90673e3ce7',
+  'mission course rhinocéros et zombie': 'won w3 b100 g264 k39 s2850 b1334c2e80da0d956b78692a',
+  'mission coquilles rhinocéros et zombie': 'won w3 b100 g311 k43 s2733 6df9d869de092a5c3c73eeda',
+  'mission sonnette rhinocéros et zombie': 'won w3 b100 g309 k45 s3170 c684e428548fa52c392c4a58',
+  'mission carrefour rhinocéros et zombie': 'won w4 b96 g328 k60 s5549 19764974006e42ba8f195aff',
 });

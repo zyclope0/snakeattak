@@ -27,6 +27,12 @@ export type MissionRun = Readonly<{
    * of distances. A mission keeps the path rules named by its departure code.
    */
   paths?: MissionPathRevision;
+  /**
+   * The rhinoceros and the zombie snakes (22 December 2026), with the fourth path rules
+   * only: `both` for the missions and the challenges, one of them in some battles of the
+   * expedition. Absent, neither comes, as in every older departure.
+   */
+  newcomers?: MissionNewcomers;
   seed: number;
   layout: 0 | 1 | 2;
   assault: 'balanced' | 'rush' | 'escort';
@@ -105,6 +111,10 @@ export const MISSION_SETUPS = 18;
 /** Version 3 fixes the arithmetic of distances; version 4, the walk of the allies. */
 export type MissionPathRevision = 2 | 3 | 4;
 export const CURRENT_MISSION_PATHS: MissionPathRevision = 4;
+export type MissionNewcomers = 'both' | 'rhino' | 'zombie';
+/** The serpents of a new mission or challenge departure (decision of the parent, 22 December). */
+export const CURRENT_MISSION_NEWCOMERS: MissionNewcomers = 'both';
+const newcomerKinds: readonly MissionNewcomers[] = ['both', 'rhino', 'zombie'];
 const isMissionPathRevision = (value: unknown): value is MissionPathRevision =>
   value === 2 || value === 3 || value === 4;
 const layouts = [0, 1, 2] as const;
@@ -139,11 +149,17 @@ export function readMissionRun(raw: unknown): MissionRun | null {
     return null;
   if (Object.hasOwn(raw, 'caprice') && capriceById(raw.caprice)?.missionId !== raw.missionId)
     return null;
+  if (
+    Object.hasOwn(raw, 'newcomers') &&
+    (!isOneOf(raw.newcomers, newcomerKinds) || raw.paths !== 4)
+  )
+    return null;
   return Object.freeze({
     missionId: raw.missionId as MissionId,
     ...(raw.balance === 2 ? { balance: 2 as const } : {}),
     ...(raw.rules === 2 ? { rules: 2 as const } : {}),
     ...(isMissionPathRevision(raw.paths) ? { paths: raw.paths } : {}),
+    ...(isOneOf(raw.newcomers, newcomerKinds) ? { newcomers: raw.newcomers } : {}),
     seed: raw.seed,
     layout: raw.layout,
     assault: raw.assault,
@@ -153,6 +169,8 @@ export function readMissionRun(raw: unknown): MissionRun | null {
 }
 /** Revision 2 persists only immutable catalogue identities; Game/lab may use aliases. */
 export function isPersistableMissionRun(run: MissionRun): boolean {
+  // One of the two newcomers alone only exists in the expedition, which saves its own way.
+  if (run.newcomers !== undefined && run.newcomers !== 'both') return false;
   return (
     run.balance !== 2 ||
     run.caprice === undefined ||
@@ -166,8 +184,10 @@ export function createMissionRun(
   previous?: MissionRun | null,
   balance?: 2,
   paths?: MissionPathRevision,
+  newcomers?: MissionNewcomers,
 ): MissionRun {
   if (balance !== undefined && balance !== 2) throw new RangeError(TEXT.revisionInvalide);
+  if (newcomers !== undefined && paths !== 4) throw new RangeError(TEXT.revisionInvalide);
   // Versioned paths first appeared with the second balance revision.
   if (paths !== undefined && (!isMissionPathRevision(paths) || balance !== 2))
     throw new RangeError(TEXT.revisionInvalide);
@@ -181,6 +201,7 @@ export function createMissionRun(
     ...(balance === 2 ? { balance: 2 as const } : {}),
     ...(id === 'refuge' ? { rules: 2 as const } : {}),
     ...(paths === undefined ? {} : { paths }),
+    ...(newcomers === undefined ? {} : { newcomers }),
     seed,
     ...missionSetup(index),
   });
@@ -213,6 +234,36 @@ function assaultVariant(
   if (rank >= 5 && index % 4 === 0) return rank >= 6 ? 'umbrella' : 'armored';
   if (rank >= 7 && index % 4 === 1) return 'spitter';
   return usual;
+}
+/**
+ * The rhinoceros joins the last wave and the zombie the one before, each in place of a plain
+ * snake, else a runner, else an armored one, the nearest to the middle of the wave.
+ */
+function withNewcomers(
+  composition: readonly EnemyKind[],
+  local: number,
+  count: number,
+  newcomers: MissionNewcomers,
+): EnemyKind[] {
+  const out = [...composition];
+  const arrivals: [EnemyKind, number, boolean][] = [
+    ['rhino', count, newcomers !== 'zombie'],
+    ['zombie', count - 1, newcomers !== 'rhino'],
+  ];
+  const middle = (out.length - 1) / 2;
+  for (const [kind, wave, comes] of arrivals) {
+    if (!comes || local !== wave) continue;
+    for (const plain of ['normal', 'runner', 'armored'] as const) {
+      const place = out
+        .map((k, i) => (k === plain ? i : -1))
+        .filter((i) => i >= 0)
+        .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle) || a - b)[0];
+      if (place === undefined) continue;
+      out[place] = kind;
+      break;
+    }
+  }
+  return out;
 }
 /** Seconds between two serpents, repeated in a loop: small packs, escorts or a steady line. */
 function assaultCadence(assault: MissionRun['assault']): number[] {
@@ -291,7 +342,11 @@ export function missionWave(
   return Object.freeze({
     rank,
     stats,
-    composition: Object.freeze(composition),
+    composition: Object.freeze(
+      valid.newcomers
+        ? withNewcomers(composition, local, definition.waves.length, valid.newcomers)
+        : composition,
+    ),
     cadence: Object.freeze(assaultCadence(valid.assault)),
     eggs: Object.freeze(missionEggs(valid, local, rank, caprice, flood)),
     pattern: Object.freeze({

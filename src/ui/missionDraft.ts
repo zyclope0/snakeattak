@@ -6,7 +6,12 @@ import type { Kind } from '../data.ts';
 import type { AlbumsController } from './capriceAlbums.ts';
 import { setText as setDisplayText, setTitle as setDisplayTitle } from '../i18n/dom.ts';
 import { drawMissionPreview, showMissionScouting } from './missionPreview.ts';
-import { CURRENT_MISSION_PATHS, createMissionRun, missionById } from '../missions.ts';
+import {
+  CURRENT_MISSION_NEWCOMERS,
+  CURRENT_MISSION_PATHS,
+  createMissionRun,
+  missionById,
+} from '../missions.ts';
 import type { MissionRun } from '../missions.ts';
 import type { createMissionProgressController } from '../missionProgress.ts';
 import { kinds } from '../data.ts';
@@ -27,7 +32,7 @@ type Actions = {
 
 /**
  * Another draw of the same mission: its rules and its caprice stay. A new departure of the
- * second balance revision walks with the path rules of today.
+ * second balance revision walks with the path rules of today and meets today's serpents.
  */
 function drawAgain(run: MissionRun): MissionRun {
   const { rules: _, ...draw } = createMissionRun(
@@ -36,6 +41,7 @@ function drawAgain(run: MissionRun): MissionRun {
     run,
     run.balance,
     run.balance === 2 ? CURRENT_MISSION_PATHS : undefined,
+    run.balance === 2 ? CURRENT_MISSION_NEWCOMERS : undefined,
   );
   const next = run.rules === 2 ? { ...draw, rules: 2 as const } : draw;
   return run.caprice ? { ...next, caprice: run.caprice } : next;

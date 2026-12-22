@@ -162,3 +162,8 @@ const ZOMBIE: ZombieRule = Object.freeze({
 const ZOMBIE_11: ZombieRule = Object.freeze({ ...ZOMBIE, chance: 1, hp: 2.5 });
 export const zombieRule = (revision: BalanceRevision): ZombieRule | null =>
   revision >= 11 ? ZOMBIE_11 : revision === 10 ? ZOMBIE : null;
+/** A mission or challenge that brings the newcomers plays the zombie of the eleventh revision. */
+export const zombieRuleOf = (game: {
+  balanceRevision: BalanceRevision;
+  mission: { newcomers?: unknown } | null;
+}): ZombieRule | null => (game.mission?.newcomers ? ZOMBIE_11 : zombieRule(game.balanceRevision));

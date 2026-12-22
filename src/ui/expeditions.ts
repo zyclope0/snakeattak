@@ -4,7 +4,12 @@ import type { Kind } from '../data.ts';
 import type { AlbumsController } from './capriceAlbums.ts';
 import { setText as setDisplayText } from '../i18n/dom.ts';
 import type { Session } from '../session.ts';
-import { CURRENT_MISSION_PATHS, MISSIONS, createMissionRun } from '../missions.ts';
+import {
+  CURRENT_MISSION_NEWCOMERS,
+  CURRENT_MISSION_PATHS,
+  MISSIONS,
+  createMissionRun,
+} from '../missions.ts';
 import type { MissionId, MissionRun } from '../missions.ts';
 import type { createMissionProgressController } from '../missionProgress.ts';
 import type { bindMissionDraft } from './missionDraft.ts';
@@ -144,7 +149,14 @@ function missionDraftLoader(
 
 /** A new draw of a mission; its last departure tells which draw not to repeat. */
 const freshRun = (progress: Progress, id: MissionId) =>
-  createMissionRun(id, freshSeed(), progress.lastRun(id), 2, CURRENT_MISSION_PATHS);
+  createMissionRun(
+    id,
+    freshSeed(),
+    progress.lastRun(id),
+    2,
+    CURRENT_MISSION_PATHS,
+    CURRENT_MISSION_NEWCOMERS,
+  );
 
 /** Whether this departure may start, from its mission being open and its best stars. */
 const launchAllowed = (progress: Progress, run: MissionRun) =>

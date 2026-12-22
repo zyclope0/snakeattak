@@ -2,7 +2,7 @@ import type { Kind } from '../data.ts';
 import { waveStats } from '../data.ts';
 import { LANES } from '../ai.ts';
 import type { EnemyKind } from '../enemies.ts';
-import { zombieRule } from '../balanceRevision.ts';
+import { zombieRuleOf } from '../balanceRevision.ts';
 import { CRYSTAL_X } from '../boardLandmarks.ts';
 import type { Point } from '../navigation.ts';
 import type { Game } from '../game.ts';
@@ -54,7 +54,7 @@ export function cureBite(ally: Entity) {
 }
 /** A bitten ally has just fallen: one random draw says whether it will get up. */
 export function fallBitten(game: Game, ally: Entity) {
-  const rule = zombieRule(game.balanceRevision);
+  const rule = zombieRuleOf(game);
   if (!rule || !ally.bitten || nextRandom(game) >= rule.chance) return;
   game.rising.push({
     id: ally.id,
@@ -70,7 +70,7 @@ export function raiseZombies(game: Game, dt: number) {
     body.riseIn -= dt;
     if (body.riseIn > 0) continue;
     const lane = nearestLane(body.y);
-    const place = risingPlace(game, body, lane, zombieRule(game.balanceRevision)!.crystalGap);
+    const place = risingPlace(game, body, lane, zombieRuleOf(game)!.crystalGap);
     const { hp } = game.strengthen(waveStats(game.difficultyWave));
     const snake = spawnSnake(game, place.x, place.y, lane, hp, false, ZOMBIE_OF[body.kind]);
     snake.risen = true;
@@ -92,7 +92,7 @@ function risingPlace(game: Game, body: Point, lane: number, gap: number): Point 
 }
 /** A healer that has turned bandages the nearest wounded snake, never the king nor his court. */
 export function tendZombies(game: Game, dt: number) {
-  const rule = zombieRule(game.balanceRevision);
+  const rule = zombieRuleOf(game);
   if (!rule) return;
   for (const healer of game.enemies) {
     if (!healer.risen || healer.variant !== 'courtHealer' || healer.hp <= 0) continue;

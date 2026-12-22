@@ -244,7 +244,7 @@ test('version 2 : un défi fixe par étape, le même à chaque expédition ; la 
   assert.equal(X.readExpeditionState(old)?.version, 1);
   assert.notDeepEqual(X.planExpedition(SEED, 1), X.planExpedition(SEED, 2));
   assert.equal(X.readExpeditionState({ ...old, version: '1' }), null);
-  assert.equal(X.readExpeditionState({ ...old, version: 9 }), null);
+  assert.equal(X.readExpeditionState({ ...old, version: 10 }), null);
 });
 
 test('version 3 : la version 2, avec les secondes règles de chemin et rien d’autre', () => {
@@ -446,7 +446,8 @@ test('les jumeaux ferment ensemble la dernière vague sur deux voies et donnent 
 });
 
 test('la version 8 garde les combats de la 7 avec la nouvelle marche des alliés', () => {
-  const fresh = X.startExpedition(SEED)!;
+  const fresh = X.readExpeditionState({ ...X.startExpedition(SEED)!, version: 8 })!;
+  const plan = X.expeditionPlanOf(fresh);
   assert.equal(fresh.version, 8);
   assert.equal(X.createExpeditionGame(plan, fresh)!.pathRules, 4);
   const old = X.readExpeditionState({ ...fresh, version: 7 })!;
@@ -482,7 +483,7 @@ test('les vitamines accélèrent les serpents et renforcent aussi ceux sortis de
     camp: { units: [], gold: 300, base: 100 },
   };
   const saved = X.readExpeditionState(JSON.parse(JSON.stringify(atFork)))!;
-  assert.equal(saved.version, 8);
+  assert.equal(saved.version, 9);
   const game = X.createExpeditionGame(plan, saved, 'calm')!;
   const retry = X.createExpeditionGame(X.expeditionPlanOf(saved), saved, 'calm')!;
   assert.equal(game.stage!.vitamins, true);

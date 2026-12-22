@@ -230,6 +230,14 @@ function traces(): Record<string, string> {
       n + 3,
     );
   }
+  // The rhinoceros and the zombie snakes (22 December 2026): new departures of the missions,
+  // with the fourth path rules.
+  n = 0;
+  for (const mission of MISSIONS) {
+    n++;
+    const run = createMissionRun(mission.id, 4242 + n * 101, null, 2, 4, 'both');
+    out[`mission ${mission.id} rhinocéros et zombie`] = play(new Game(1, undefined, run), n);
+  }
   return out;
 }
 
