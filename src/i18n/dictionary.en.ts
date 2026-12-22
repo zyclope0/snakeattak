@@ -802,7 +802,6 @@ export const english: Readonly<Record<string, string>> = Object.freeze({
   "Prochaine mission": "Next mission",
   "Prochaine mission : {0}": "Next mission: {0}",
   "Prochaine mission disponible sur la carte.": "The next mission is available on the map.",
-  "Prochaine vague": "Next wave",
   "Prochaine vague · {0} · {1}": "Next wave · {0} · {1}",
   "Profil initial incompatible : nouvelle progression": "Starting profile is incompatible: starting new progress",
   "Profil local incompatible : nouvelle progression": "Local profile is incompatible: starting new progress",

@@ -1,10 +1,4 @@
 @media (max-width: 920px) {
-  .app-header {
-    height: 57px;
-  }
-  .edition {
-    display: none;
-  }
   .dashboard {
     position: sticky;
     top: 0;
@@ -121,10 +115,6 @@
 @media (max-width: 600px) {
   .app {
     padding: 0 8px;
-  }
-  .app-header {
-    height: 58px;
-    gap: 8px;
   }
   .brand h1 {
     font-size: 20px;
@@ -348,9 +338,6 @@
 @media (min-width: 921px) and (max-height: 760px) {
   #game {
     max-height: calc(var(--app-height) - 225px);
-  }
-  .app-header {
-    height: 45px;
   }
   .dashboard {
     padding-block: 7px;

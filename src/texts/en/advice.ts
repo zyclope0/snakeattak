@@ -5,7 +5,6 @@ import {
   REPAIR_COST,
 } from '../../gameConstants.ts';
 
-export const prochaineVague = 'Next wave';
 export const vagueEnCours = 'Wave in progress';
 export const prochaineVagueNN = 'Next wave · {0} · {1}';
 export const vagueEnCoursNN = 'Wave in progress · {0} · {1}';
