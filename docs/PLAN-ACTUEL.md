@@ -17,7 +17,7 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 **Annonce du serpent rhinocéros (22 décembre, branche `lot/serpent-rhinoceros-annonce`,
 non publiée).** Branche d’intégration : la galerie (#239) réunie au jeu (#243). La fiche
 du rhinocéros vient maintenant du bestiaire du jeu (« Première rencontre : vague 8 »)
-et perd la pastille « En préparation ». Les Nouveautés l’annoncent comme nouveau, avec
+et perd la pastille « En préparation ». Les Nouveautés l’annoncent au 22 décembre, avec
 la parade (le frapper pendant qu’il s’enroule), les modes où il vient avec le zombie,
 et le fait qu’il n’est pas encore dans l’application Android. Aucune règle ne change.
 

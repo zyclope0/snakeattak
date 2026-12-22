@@ -121,8 +121,8 @@ test('the rhino is met in the game and keeps the creator’s words apart', () =>
     assert.match(
       first.heading + first.text,
       lang === 'fr'
-        ? /Nouveau.*vague 8.*missions, les défis/s
-        : /New.*wave 8.*missions, the challenges/s,
+        ? /22 décembre 2026.*vague 8.*missions, les défis/s
+        : /December 22, 2026.*wave 8.*missions, the challenges/s,
     );
     assert.ok(
       updates.blocks.some((b) => /zombie/i.test(b.heading)),
