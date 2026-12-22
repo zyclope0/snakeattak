@@ -19,3 +19,5 @@ dist-android
 
 dist-ads-preview/
 dist-ads-test/
+# Les autres copies de travail ont leur propre contrôle.
+.claude/worktrees/
