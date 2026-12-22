@@ -87,6 +87,8 @@ export const nouveauSerpentN = 'Nouveau serpent : {0} !';
 /** The words of the child, to announce the zombie snake: kept as they are in every language. */
 export const ilYAUnNouveauSerpentZombie =
   'Il y a un nouveau serpent zombie qui transforme nos alliés. C’est trop fun.';
+/** The words of the child, to announce the rhinoceros snake: kept as they are in every language. */
+export const onPeutPasLArreter = 'On peut pas l’arrêter.';
 export const nouvelAllieN = 'Nouvel allié : {0} !';
 export const nouveauxAlliesNEtN = 'Nouveaux alliés : {0} et {1} !';
 export const nouveauxAlliesNNEtN = 'Nouveaux alliés : {0}, {1} et {2} !';

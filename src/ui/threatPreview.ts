@@ -95,6 +95,12 @@ export const THREAT_DETAILS: Record<ThreatKind, ThreatDetail> = {
     symbol: 'zombie',
     priority: 72,
   },
+  rhino: {
+    name: enemies.rhino.name,
+    ability: TEXT.ilFonceUneFoisAvecSaCorne,
+    symbol: 'charge',
+    priority: 74,
+  },
   fang: {
     name: enemies.fang.name,
     ability: TEXT.sesGrandsCrocsFontTresMal,

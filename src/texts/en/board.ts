@@ -84,6 +84,8 @@ export const fpsPerComplete1000msActiveWindow =
 export const nouveauSerpentN = 'New snake: {0}!';
 export const ilYAUnNouveauSerpentZombie =
   'Il y a un nouveau serpent zombie qui transforme nos alliés. C’est trop fun.';
+/** The words of the child, to announce the rhinoceros snake: kept as they are in every language. */
+export const onPeutPasLArreter = 'On peut pas l’arrêter.';
 export const nouvelAllieN = 'New ally: {0}!';
 export const nouveauxAlliesNEtN = 'New allies: {0} and {1}!';
 export const nouveauxAlliesNNEtN = 'New allies: {0}, {1} and {2}!';

@@ -3,6 +3,7 @@ import type { MedicalState } from '../healing.ts';
 import type { CourtState } from '../bossCourt.ts';
 import type { BossState } from '../boss.ts';
 import type { EnemyKind } from '../enemies.ts';
+import type { RhinoRush } from './rhino.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
 import type { Point } from '../navigation.ts';
@@ -33,6 +34,9 @@ export type Entity = Point & {
   dodges?: number;
   /** Leaps a grasshopper snake still has. Absent on every other fighter. */
   leaps?: number;
+  /** Charges a rhinoceros snake still has, and the charge it prepares or runs (`rhino.ts`). */
+  horns?: number;
+  rush?: RhinoRush;
   /**
    * A spinosaurus's swims (seventh revision): seconds before it may dive again, the snake it
    * swims to bite, and whether it swims back to the camp. Absent on every other fighter.

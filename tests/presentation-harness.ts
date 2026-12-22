@@ -18,6 +18,7 @@ document.getElementById('app')!.hidden = false;
 const session = new Session(2026),
   game = session.game;
 const coach = createCoach(session);
+import type { Entity } from '../src/engine/state.ts';
 const scenario = new URLSearchParams(location.search).get('scenario');
 if (scenario === 'royal-guard') {
   game.wave = 11;
@@ -267,6 +268,46 @@ if (scenario === 'royal-guard') {
   }));
   for (const unit of game.units.slice(0, 2)) unit.bitten = true;
   game.rising.push({ id: 9100, kind: 'club', x: 850, y: 500, riseIn: 1.5 });
+  session.advance = () => {};
+} else if (scenario === 'rhino') {
+  // The rhinoceros snake, frozen in its three moments: walking slowly on the top lane, coiled
+  // up before its charge on the bottom one, and charging through a palisade in the middle.
+  game.wave = 11;
+  game.gold = 20000;
+  game.normalizeCamp();
+  game.units = [];
+  for (const [kind, x, y] of [
+    ['wall', 560, 324],
+    ['club', 640, 324],
+    ['shield', 650, 360],
+    ['archer', 800, 180],
+    ['medic', 640, 468],
+  ] as const)
+    game.recruit(kind, x, y);
+  game.startWave();
+  game.step(1 / 30);
+  const template = game.enemies[0];
+  game.remaining = 0;
+  game.eggs = [];
+  const rhino = (id: number, x: number, y: number, rush?: Entity['rush']) => ({
+    ...template,
+    id,
+    variant: 'rhino' as const,
+    x,
+    y,
+    hp: 900,
+    maxHp: 900,
+    path: [],
+    nav: 0,
+    facing: 1 as const,
+    horns: rush ? 0 : 1,
+    ...(rush ? { rush } : {}),
+  });
+  game.enemies = [
+    rhino(9201, 380, 180),
+    rhino(9202, 560, 324, { coil: 0, path: [{ x: 720, y: 324 }], struck: [] }),
+    rhino(9203, 480, 468, { coil: 0.6, path: [{ x: 680, y: 468 }], struck: [] }),
+  ];
   session.advance = () => {};
 } else if (scenario === 'allies') {
   game.wave = 11;

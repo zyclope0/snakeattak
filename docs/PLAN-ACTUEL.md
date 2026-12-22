@@ -1,4 +1,4 @@
-# Plan actuel — 20 décembre 2026
+# Plan actuel — 21 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -13,6 +13,22 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Dernier AAB Play attesté | **0.43.1 / build 70**, disponible en test fermé Alpha depuis le 20 décembre à 15 h 50, dans cinq pays (Console). Le build 69 l'a précédé à 14 h 43.                                                                                                                       | La 70 embarque Noël. Recette native 69 → 70 non consignée.                                              |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
+
+**Serpent rhinocéros dans le moteur (21 décembre, branche `lot/serpent-rhinoceros-moteur`,
+non publiée).** Deuxième des trois lots du serpent imaginé par le créateur (« On peut pas
+l’arrêter. »). Le moteur connaît maintenant ce serpent (`src/engine/rhino.ts`), avec les règles
+choisies en famille. Il a la vie d’un serpent simple et marche à la moitié de son pas. Il a
+une seule charge. Il vise l’allié le mieux entouré à 180 de trajet au plus, sur sa voie ou la
+voisine, et une palissade seule ne le déclenche pas. Il s’enroule une seconde en restant
+vulnérable, puis il fonce cinq fois plus vite, invincible et insensible au miel. Il traverse
+les palissades sans les abîmer. Son ovale de 140 × 56 frappe chaque allié une fois, 105
+dégâts avant protections. Il s’arrête 40 plus loin, jamais à moins de 60 du cristal. Il
+n’apparaît dans aucune vague : aucune règle de partie, aucun code ni aucune sauvegarde ne
+change, et les empreintes rejouées sont identiques. Les planches de Magnific sont dans
+`src/assets/illustrated/`. Preuves : `tests/rhino.test.ts`, `npm run verify`,
+`test:browser`, `test:locale`, captures de la scène `?scenario=rhino` à 780×360, 812×375
+et 1280×800 dans `artifacts/serpent-rhinoceros-moteur/`. Le lot 3 mesurera les placements
+avant toute décision.
 
 **Le jeu s’appelle Snake Attack TD (20 décembre).** Le parent a renommé le jeu, en français
 aussi. Le titre de l’écran, le logo d’accueil (le logo anglais sert aux deux langues), les

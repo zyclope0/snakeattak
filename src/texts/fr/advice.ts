@@ -100,6 +100,8 @@ export const tresFragileMaisSaMorsureFaitTomber =
 export const rapideIlEsquiveLePremierCoup = 'Rapide : il esquive le premier coup';
 export const ilSauteParDessusTesAllies = 'Il saute une fois par-dessus tes alliés';
 export const ilTransformeLesAlliesMordus = 'Il transforme les alliés mordus : soigne-les !';
+export const ilFonceUneFoisAvecSaCorne =
+  'Il fonce une fois avec sa corne, même à travers la palissade : frappe-le quand il s’enroule !';
 export const rapideAuPremierCoupIlReapparait =
   'Rapide : au premier coup, il disparaît et revient derrière celui qui l’a frappé';
 export const kingSnake = 'King Snake';
