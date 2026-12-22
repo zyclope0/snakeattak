@@ -43,7 +43,10 @@ const assets = {
   logo: '/assets/site-logo-12345678.png',
   hero: '/assets/site-hero-12345678.webp',
   firstCamp: '/assets/site-first-camp-12345678.webp',
-  characters: ['/assets/site-club-12345678.webp', '/assets/site-ninja-12345678.webp'],
+  // Every picture of the characters has an address, whatever its name.
+  portraits: new Proxy({} as Record<string, string>, {
+    get: (_, name) => `/assets/site-p-${String(name)}-12345678.webp`,
+  }),
 };
 
 const pictures = { share: assets.share, touch: assets.touch };

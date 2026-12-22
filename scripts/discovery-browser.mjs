@@ -267,6 +267,68 @@ try {
     assert.equal(new URL(page.url()).pathname, '/en/');
     await context.close();
   }
+  // A child touches a portrait, reads its card and comes back to the same portrait. Without
+  // JavaScript, on a phone held upright or sideways and on a computer.
+  for (const viewport of [{ width: 390, height: 844 }, PHONE, COMPUTER]) {
+    const context = await browser.newContext({
+      viewport,
+      locale: 'fr-CH',
+      hasTouch: true,
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    const size = `${viewport.width}×${viewport.height}`;
+    await page.goto(origin + '/fr/personnages/', { waitUntil: 'networkidle' });
+    const snakes = await page.locator('.gallery-snake').boundingBox();
+    const allies = await page.locator('.gallery-ally').boundingBox();
+    assert.ok(snakes.y + snakes.height <= allies.y, `${size}: snakes, then allies`);
+    const tile = page.locator('#serpent-rhinoceros');
+    await tile.scrollIntoViewIfNeeded();
+    const hit = await tile.boundingBox();
+    assert.ok(hit.width >= 48 && hit.height >= 48, `${size}: portrait ${hit.width}×${hit.height}`);
+    await tile.tap();
+    await page.waitForURL('**/fr/personnages/serpent-rhinoceros/');
+    assert.equal(await page.locator('h1').innerText(), 'Serpent rhinocéros');
+    const text = await page
+      .locator('.scene p')
+      .first()
+      .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    assert.ok(text >= 16, `${size}: scenes readable without zoom (${text} px)`);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `${size}: no sideways scrolling on the card`,
+    );
+    for (const image of await page.locator('main img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      assert.ok(
+        await image.evaluate((node) => node.complete && node.naturalWidth > 0),
+        `${size}: ${await image.getAttribute('src')} shows`,
+      );
+    }
+    for (const link of await page.locator('.card a').all()) {
+      const box = await link.boundingBox();
+      assert.ok(box.height >= 48, `${size}: card link ${box.width}×${box.height}`);
+    }
+    // The way back lands on the portrait the child left.
+    await page.locator('.card .back').first().click();
+    await page.waitForURL('**/fr/personnages/#serpent-rhinoceros');
+    const back = await tile.boundingBox();
+    assert.ok(back.y >= 0 && back.y < viewport.height, `${size}: back on the rhino portrait`);
+    // The Back button of the browser does the same, both ways.
+    await page.goBack();
+    assert.equal(new URL(page.url()).pathname, '/fr/personnages/serpent-rhinoceros/');
+    // A direct link opens the right card, in the other language too.
+    await page.goto(origin + '/en/characters/rhino-snake/');
+    assert.equal(await page.locator('h1').innerText(), 'Rhino Snake');
+    await page.locator('.language').click();
+    assert.equal(new URL(page.url()).pathname, '/fr/personnages/serpent-rhinoceros/');
+    // The keyboard opens a card as well.
+    await page.goto(origin + '/fr/personnages/');
+    await page.locator('#archer').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/fr/personnages/archer/');
+    await context.close();
+  }
   // Web discovery must not steal space from the compact game menus.
   for (const viewport of [PHONE, COMPUTER]) {
     const context = await browser.newContext({ viewport, locale: 'fr-CH', hasTouch: true });
