@@ -39,7 +39,7 @@ async function androidFixture(t: TestContext, omitted?: string) {
       battle: `import './${chunk('phaser')}';`,
       english: '',
       screenAwake: `'wakeLock';`,
-      phaser: '',
+      phaser: '/* Permission is hereby granted */',
       native: `'androidBridge';`,
       adultGate: `'adult-gate-answer'; ${androidImport}`,
       backButton: androidImport,
@@ -68,6 +68,14 @@ for (const name of startup) {
     assert.match(result.stderr, /Capacitor is not loaded with Android startup modules/);
   });
 }
+
+test('Phaser without its licence is refused', async (t) => {
+  const { root, assets } = await androidFixture(t);
+  await writeFile(join(assets, chunk('phaser')), '');
+  const result = check(root);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /Phaser must keep its MIT licence/);
+});
 
 test('Android keeps Phaser out of the home even through a transitive dependency', async (t) => {
   const { root, assets } = await androidFixture(t);
