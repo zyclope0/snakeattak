@@ -459,7 +459,6 @@
 /* ---- Touch targets: 48 px for every control a finger may reach, on any screen. ---- */
 dialog :is(button, select, summary),
 dialog input:not([type='checkbox']):not([type='radio']):not([type='file']),
-.app-header button,
 .controls :is(button, select),
 #resume-game {
   min-height: 48px;
@@ -472,8 +471,7 @@ dialog .visual-setting {
   min-height: 48px;
   align-items: center;
 }
-#family-dialog button,
-#app .app-header button {
+#family-dialog button {
   min-height: 48px;
 }
 

@@ -8,7 +8,7 @@ import { ENTITY_ID_LIMIT } from '../src/gameConstants.ts';
 import * as CAMP from '../src/texts/fr/saves.ts';
 
 // What the stores do when the device says no. Each test here was written for a defect that
-// passed every other test on 22 November 2026 (docs/analyse-2026-11-22/D-audit.md, 2.2).
+// passed every other test on 22 November 2026 (docs/archive/lots-2026-11/analyse-2026-11-22/D-audit.md, 2.2).
 // Left out on purpose: a career longer than its limit (src/progression.ts, `persist`). Its two
 // chapter camps are written again in the current format when they are read, so no career that
 // reads can be that long: the branch is a guard nothing reaches.

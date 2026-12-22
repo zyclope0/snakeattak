@@ -184,7 +184,6 @@ body:has(#home-screen:not([hidden])) .skip-link {
   max-width: none;
   padding: 8px;
 }
-.game-expanded .app-header,
 .game-expanded footer,
 .game-expanded .clearing-title small {
   display: none;

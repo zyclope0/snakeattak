@@ -81,7 +81,7 @@ prennent pas de place.
   780×360 ; le récap (vague, rois, cadeaux) quand on rentre avec son record et quand le camp
   tombe ; chaque cadeau à l'endroit où il agit (étincelles, anneau, lueur du refuge, prix
   barré, « +4 s » sur les pots, « +40 » près des pièces). Rendu seulement, aucune règle
-  touchée ([bilan](BILAN-INFINI-LOT-B-2026-11-27.md)).
+  touchée ([bilan](archive/lots-2026-11/BILAN-INFINI-LOT-B-2026-11-27.md)).
 
 ## Mesures
 
@@ -142,7 +142,7 @@ environ ; le parent garde ces valeurs : une longue partie se coupe après un roi
 ### Avec deux joueurs de plus : « hasard » et « épargnant » (26 novembre, lot A)
 
 Règles sans fin version 1, inchangées. Rapport du conseil du 20 novembre
-([COUNCIL-INFINI-2026-11-20.md](passation/COUNCIL-INFINI-2026-11-20.md), § 3) : le parent
+([COUNCIL-INFINI-2026-11-20.md](archive/passation/COUNCIL-INFINI-2026-11-20.md), § 3) : le parent
 joue « au hasard » ; le simulateur ne savait ni acheter pendant une vague, ni poser ailleurs
 que sur 63 places. Deux joueurs de plus dans `scripts/balance-modes.mjs` :
 
@@ -188,7 +188,7 @@ un soigneur pour huit). Ils retrouvent les deux vraies parties en moyenne : « p
 3,25 rois et vague 50 (le parent : 3 rois, vague 46) ; « enfant » 9 à 10 rois et vague 119 à
 130 (le fils : 10 rois, vague 128), cristal presque jamais touché après le premier roi.
 Aucun ne passe le 11e roi. Détails, défauts trouvés et mesure de F1 et F1b :
-[BILAN-INFINI-SIMULATEUR-2026-11-27.md](BILAN-INFINI-SIMULATEUR-2026-11-27.md).
+[BILAN-INFINI-SIMULATEUR-2026-11-27.md](archive/lots-2026-11/BILAN-INFINI-SIMULATEUR-2026-11-27.md).
 
 ## Pas vérifié
 

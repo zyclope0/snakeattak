@@ -10,7 +10,7 @@ Source figée : `6e80a204a8559fedfe2dcf3ea245248132635297`. PR35 et PR36 de Clau
 - Correctifs de Claude : le combattant garde le côté du coup pendant son geste ; les mots des onglets ne débordent plus en français/anglais. Ces ajustements concernent uniquement le rendu et l’interface.
 - Codex applique le passage0.37.0→0.38.0 prévu par le bilan préparatoire et le code Android56→57. Même package `com.conqueteserpents.famille`, même clé d’envoi Play ; aucune règle, valeur de caprice, sauvegarde ou ancien code de départ changé depuis le build56. Aucune génération ou dépense supplémentaire par Codex.
 
-La version reprend aussi les sons, personnages, plateau net et accueil déjà publiés dans les builds52 à56. [Bilan du build56](../archive/BILAN-0.37.0-build56.md), [rapport préparatoire de Claude](../archive/BILAN-0.38.0-prepare-claude.md).
+La version reprend aussi les sons, personnages, plateau net et accueil déjà publiés dans les builds52 à56. [Bilan du build56](BILAN-0.37.0-build56.md), [rapport préparatoire de Claude](BILAN-0.38.0-prepare-claude.md).
 
 ## Vérifié
 

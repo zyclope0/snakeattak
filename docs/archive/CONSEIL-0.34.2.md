@@ -31,4 +31,4 @@ petit paysage. L'absence de blocage sur les données testées ne certifie ni
 tous les navigateurs ni le nouvel APK physique sur S24.
 
 [Bilan complet](BILAN-0.34.2.md),
-[preuves résultat](../../reports/suivi-0.34.2/outcome-ui.json).
+[preuves résultat](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.2/outcome-ui.json).

@@ -31,6 +31,12 @@ for (const name of files) {
         ? 3_200_000
         : 1_500_000;
   assert.ok(bytes <= limit, `${name} exceeds asset budget ${limit}`);
+  if (name.startsWith('phaser-'))
+    assert.match(
+      await readFile(`${root}/assets/${name}`, 'utf8'),
+      /Permission is hereby granted/,
+      'Phaser must keep its MIT licence',
+    );
 }
 assert.ok(
   files.some((f) => f.startsWith('phaser-')),

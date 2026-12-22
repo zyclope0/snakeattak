@@ -318,9 +318,6 @@
   .home-intro h1 {
     font-size: 44px;
   }
-  .home-diorama {
-    min-height: 300px;
-  }
   .journey-title {
     align-items: start;
     flex-direction: column;
@@ -372,9 +369,6 @@
   }
   .home-actions button {
     width: 100%;
-  }
-  .home-diorama {
-    min-height: 160px;
   }
   .chapter-cards {
     grid-template-columns: 1fr;

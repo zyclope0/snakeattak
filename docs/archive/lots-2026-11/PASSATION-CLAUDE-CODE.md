@@ -6,7 +6,7 @@ le code de `main` (commit `336410e`) ; le reste vient des bilans de Codex ou des
 
 Ordre de lecture conseillé : ce document, puis `CLAUDE.md`, `AGENTS.md`, `GAME_DESIGN.md`, le haut
 de `docs/PLAN-ACTUEL.md`, et `docs/CAPRICES.md`. L'audit complet (benchmark, finance, conformité,
-sources) est copié dans `docs/passation/AUDIT-2026-11.md` ; sa version vivante est
+sources) est copié dans `docs/archive/passation/AUDIT-2026-11.md` ; sa version vivante est
 [ici](https://claude.ai/artifact/MZV247wikz227ThaqxuNNg).
 
 ## 1. Le projet en une page
@@ -31,21 +31,21 @@ sources) est copié dans `docs/passation/AUDIT-2026-11.md` ; sa version vivante 
 
 ## 2. État au 10 novembre 2026
 
-| Sujet              | État                                                                                                                          | Source                                   |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Version            | 0.36.2, Android versionCode 48                                                                                                | `package.json`, `android/app`            |
-| `main`             | commit `abef9ee` ; PR nº 1 à 5 fusionnées (la nº 5 n'ajoute que des documents au code `336410e`)                              | GitHub `zyclope0/snakeattak`             |
-| Build et tests     | 548 tests unitaires sur 548, build vert                                                                                       | vérifié                                  |
-| Audit d'interface  | 13 contrôles sur 13                                                                                                           | vérifié (`npm run test:audit`)           |
-| Parcours téléphone | 29 écrans en 780×360 tactile, aucune erreur JavaScript, reprise après rechargement                                            | vérifié en navigateur, pas sur le S24    |
-| Site public        | <https://conquete-serpents-famille.zyclope.chatgpt.site/>, annoncé en 0.36.2                                                  | reçu de Codex, non vérifié par Claude    |
-| APK                | debug 0.36.2, signé en debug, identifiant provisoire `com.conqueteserpents.famille`                                           | bilan de Codex                           |
-| Langues du jeu     | français et anglais ; allemand et italien absents                                                                             | vérifié                                  |
-| Essais réels       | un essai du parent sur Galaxy S24 Ultra en 0.30.0 (« les enfants apprécient ») ; aucune séance enfant consignée depuis        | `docs/ANDROID.md`                        |
-| Monétisation       | dossier écrit, rien dans le code : ni pub, ni achat, ni permission Internet                                                   | `docs/publication/`                      |
-| Compte Google Play | compte personnel créé, validation d'identité en attente au 8 novembre                                                         | `docs/publication/PLAY-CONSOLE.md`       |
-| Taille du dépôt    | 671 Mo suivis, 6 681 fichiers ; `reports/` 442 Mo et `docs/` 197 Mo, surtout des captures                                     | vérifié ; plan dans `HYGIENE-DEPOT`      |
-| Suite demandée     | pause sur les fonctionnalités ; audit des menus et de la direction artistique fait par Codex, contre-analyse et choix à faire | `docs/AUDIT-VISUEL-MOBILE-2026-11-10.md` |
+| Sujet              | État                                                                                                                          | Source                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Version            | 0.36.2, Android versionCode 48                                                                                                | `package.json`, `android/app`                                 |
+| `main`             | commit `abef9ee` ; PR nº 1 à 5 fusionnées (la nº 5 n'ajoute que des documents au code `336410e`)                              | GitHub `zyclope0/snakeattak`                                  |
+| Build et tests     | 548 tests unitaires sur 548, build vert                                                                                       | vérifié                                                       |
+| Audit d'interface  | 13 contrôles sur 13                                                                                                           | vérifié (`npm run test:audit`)                                |
+| Parcours téléphone | 29 écrans en 780×360 tactile, aucune erreur JavaScript, reprise après rechargement                                            | vérifié en navigateur, pas sur le S24                         |
+| Site public        | <https://conquete-serpents-famille.zyclope.chatgpt.site/>, annoncé en 0.36.2                                                  | reçu de Codex, non vérifié par Claude                         |
+| APK                | debug 0.36.2, signé en debug, identifiant provisoire `com.conqueteserpents.famille`                                           | bilan de Codex                                                |
+| Langues du jeu     | français et anglais ; allemand et italien absents                                                                             | vérifié                                                       |
+| Essais réels       | un essai du parent sur Galaxy S24 Ultra en 0.30.0 (« les enfants apprécient ») ; aucune séance enfant consignée depuis        | `docs/ANDROID.md`                                             |
+| Monétisation       | dossier écrit, rien dans le code : ni pub, ni achat, ni permission Internet                                                   | `docs/publication/`                                           |
+| Compte Google Play | compte personnel créé, validation d'identité en attente au 8 novembre                                                         | `docs/publication/PLAY-CONSOLE.md`                            |
+| Taille du dépôt    | 671 Mo suivis, 6 681 fichiers ; `reports/` 442 Mo et `docs/` 197 Mo, surtout des captures                                     | vérifié ; plan dans `HYGIENE-DEPOT`                           |
+| Suite demandée     | pause sur les fonctionnalités ; audit des menus et de la direction artistique fait par Codex, contre-analyse et choix à faire | `docs/archive/lots-2026-11/AUDIT-VISUEL-MOBILE-2026-11-10.md` |
 
 Le téléphone de la famille est un Galaxy S24 Ultra. Les contrôles de Claude et de Codex utilisent
 780×360 et 812×375 : mesure `window.innerWidth` et `innerHeight` sur le vrai appareil avant de
@@ -257,7 +257,7 @@ Questions ouvertes pour Yannick, pas pour l'agent : statut de « commerçant » 
 | G   | Publication : identifiant, AAB, test fermé, pub, achat, fiches                                                                                                                         | Yannick                       |
 
 Pour le lot A, Codex a livré le 10 novembre un audit sans modification du jeu,
-`docs/AUDIT-VISUEL-MOBILE-2026-11-10.md` : 12 jeux grand public et 5 tower defense comparés sur
+`docs/archive/lots-2026-11/AUDIT-VISUEL-MOBILE-2026-11-10.md` : 12 jeux grand public et 5 tower defense comparés sur
 captures (aucun n'a été installé ni joué), mesures de nos écrans, et deux approches. Il recommande
 l'approche A : accueil compact avec une action principale, écrans courts, carnet ouvert sur la
 collection (aujourd'hui 2 581 px de contenu pour 344 px visibles en 780×360), gestion des noms au
@@ -305,7 +305,7 @@ montrer ce qui arrive à l'entrée de chaque chemin, pas de texte quand une icô
 ## 12. Références
 
 - Audit vivant : <https://claude.ai/artifact/MZV247wikz227ThaqxuNNg> (copie :
-  `docs/passation/AUDIT-2026-11.md`)
+  `docs/archive/passation/AUDIT-2026-11.md`)
 - Caprices, liste validée par le fils : <https://claude.ai/artifact/BcvDr6KNm4sj8yGoV6r3oF>
 - Maquettes : <https://claude.ai/artifact/NeJ71Fck3ZpVEMc2y9kAWD>
 - Dans le dépôt : `GAME_DESIGN.md`, `docs/CAPRICES.md`, `docs/PLAN-ACTUEL.md`,

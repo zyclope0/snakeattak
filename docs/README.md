@@ -11,6 +11,7 @@ datées gardent les preuves et le contexte de chaque lot.
 | Comprendre le projet et ce que le jeu doit préserver                 | [Conception et direction artistique](../GAME_DESIGN.md) · [Instructions de contribution](../AGENTS.md) |
 | Comprendre le moteur, les écrans, les données et les builds          | [Architecture](ARCHITECTURE.md)                                                                        |
 | Relire les noms, annonces et règles des défis                        | [Caprices](CAPRICES.md)                                                                                |
+| Retrouver les règles mesurées et validées de chaque révision         | [Équilibrage](equilibrage/)                                                                            |
 | Compiler et qualifier Android                                        | [Guide Android](ANDROID.md)                                                                            |
 | Publier le site, vérifier les fichiers publics ou revenir en arrière | [Guide du site](SITE.md)                                                                               |
 | Préparer un passage dans Google Play                                 | [Dossier Play](publication/README.md)                                                                  |
@@ -23,3 +24,11 @@ datées gardent les preuves et le contexte de chaque lot.
   [Icône Android](../resources/android-icon/README.md)
 - [Licences des sons](AUDIO-LICENCES.md) · [Mentions des composants tiers](../THIRD_PARTY_NOTICES.md)
 - [Audit d’origine et pièces fournies](audit-source-2026-11/README.md)
+
+### Où ranger un document
+
+- La racine de `docs/` garde les références vivantes et les décisions que le code cite.
+- `equilibrage/` garde un bilan par révision des règles.
+- `archive/` garde les bilans, audits et plans terminés, avec les lots de novembre dans
+  `archive/lots-2026-11/`.
+- `npm test` refuse un lien relatif cassé dans `docs/` ou à la racine du dépôt.

@@ -1,6 +1,6 @@
 // Banc du moteur : un vrai camp mélangé (une soixantaine d'alliés de toutes les sortes, posés
 // sur les places permises du camp) contre 20, 30 puis 40 serpents vivants tenus à ce nombre.
-// Le rapport du conseil du 20 novembre 2026 (docs/passation/COUNCIL-INFINI-2026-11-20.md, § 7)
+// Le rapport du conseil du 20 novembre 2026 (docs/archive/passation/COUNCIL-INFINI-2026-11-20.md, § 7)
 // a montré que l'ancien banc (120 ninjas) ne voyait pas le coût des chemins et du camp.
 // Reproductible : même graine, même camp, même suite de pas ; l'empreinte finale de chaque
 // scène permet de vérifier qu'une optimisation ne change aucun résultat.

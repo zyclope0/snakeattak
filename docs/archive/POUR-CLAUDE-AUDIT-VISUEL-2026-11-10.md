@@ -2,7 +2,7 @@
 
 L’application est **La Conquête des Serpents / Snake Attack TD**, un jeu familial créé à partir du concept d’un enfant. La v0.36.2 est fusionnée et publiée ; code fonctionnel `28e958e29ef86b8442c875ce6a96b0707ec0425d`, clôture de publication `336410e5182804211f5c69e678c157e4c3d54de8`. [Site](https://conquete-serpents-famille.zyclope.chatgpt.site/).
 
-Le parent a choisi **audit et propositions avant modification**. Cette mission de contre-analyse ne demande ni code, ni génération payante, ni nouvelle mécanique. Lis AGENTS.md, GAME_DESIGN.md (direction artistique), docs/ARCHITECTURE.md, puis docs/AUDIT-VISUEL-MOBILE-2026-11-10.md et les preuves jointes. Le moteur est Phaser 3 / TypeScript, l’interface en HTML/CSS, Android via Capacitor. Règles, rendu et interface sont séparés.
+Le parent a choisi **audit et propositions avant modification**. Cette mission de contre-analyse ne demande ni code, ni génération payante, ni nouvelle mécanique. Lis AGENTS.md, GAME_DESIGN.md (direction artistique), docs/ARCHITECTURE.md, puis docs/archive/lots-2026-11/AUDIT-VISUEL-MOBILE-2026-11-10.md et les preuves jointes. Le moteur est Phaser 3 / TypeScript, l’interface en HTML/CSS, Android via Capacitor. Règles, rendu et interface sont séparés.
 
 ## Ce que je te demande de challenger
 

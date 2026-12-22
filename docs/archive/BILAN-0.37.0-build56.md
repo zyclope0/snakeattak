@@ -17,7 +17,7 @@ Source des paquets : `f04f3d5fb1df8f53db9f72dbd9a64a373b50a735`, main `34be40e` 
 - **83 fichiers publics identiques à l’APK et à l’AAB**, dont30MP3. Démarrages du vrai contenu APK hors ligne FR/EN et décodage de tous les MP3 verts. Réglages audio et lecture continue contrôlés sur le site public ; le panneau de pause est visible pendant le même événement clic de fermeture, sans erreur JavaScript ou média. Ce contrôle ne simule pas un cycle de vie Android physique.
 - AAB release signé avec la clé d’envoi d’origine et vérifié par jarsigner/bundletool ; APK debug avec le certificat familial conservé. Paysage, minSdk24 / targetSdk36. Aucun serveur ou permission INTERNET/BILLING/AD_ID ajouté.
 
-Preuves hors Git : `artifacts/livraison-build56/` et `/workspace/serpents-build56-20261113/`. Les paquets intermédiaires avant correction sont conservés séparément et ne sont pas livrés. [Bilan précédent, build55](../archive/BILAN-0.37.0-build55.md).
+Preuves hors Git : `artifacts/livraison-build56/` et `/workspace/serpents-build56-20261113/`. Les paquets intermédiaires avant correction sont conservés séparément et ne sont pas livrés. [Bilan précédent, build55](BILAN-0.37.0-build55.md).
 
 ## Livraison et limites
 

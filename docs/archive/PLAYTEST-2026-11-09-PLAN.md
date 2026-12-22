@@ -89,5 +89,5 @@ publique, soit12parties/43vagues au total, dont10parties/37vagues évaluées.
 HTML/JS/CSS publics identiques au build ;30 fichiers web de l'APK identiques.
 
 [Bilan et recommandations](BILAN-0.34.2.md),
-[conseil](CONSEIL-0.34.2.md), [reçu](../../reports/deployment-0.34.2.json).
+[conseil](CONSEIL-0.34.2.md), [reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.2.json).
 Le test physique du nouvel APK et l'appréciation des enfants restent à faire.

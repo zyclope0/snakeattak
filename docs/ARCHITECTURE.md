@@ -41,7 +41,7 @@ L’accueil s’affiche sans Phaser. Au premier combat, `loadBattle` charge
 `mountBattle` crée le canvas et la scène. Le lancement de la vague attend que
 le plateau soit prêt. Si le chargement échoue, l’écran de secours reste
 accessible et le camp préparé peut être repris après la relance.
-[Recette du démarrage](BILAN-0.41.0.md#audit-du-démarrage-android)
+[Recette du démarrage](archive/BILAN-0.41.0.md#audit-du-démarrage-android)
 
 La fenêtre de secours de démarrage est importée avec l'entrée. Elle ne doit pas
 avoir besoin des règles, de Phaser ou d'un autre module dont le chargement peut

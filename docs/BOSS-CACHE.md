@@ -39,19 +39,19 @@ après mesure.
 1. **Les pommes** : où et quand elles apparaissent (module de règles, sans toucher au
    tirage du jeu), le toucher sur le plateau, le compte du joueur, le fichier familial, un
    petit compteur discret (« 3 / 12 » quelque part que l'enfant trouve). Recettes.
-   **Fait le 26 novembre** ([bilan](BILAN-POMMES-LOT-1-2026-11-26.md)), sauf le compteur
+   **Fait le 26 novembre** ([bilan](archive/lots-2026-11/BILAN-POMMES-LOT-1-2026-11-26.md)), sauf le compteur
    de l'accueil, qui viendra avec le bouton du boss : pour l'instant « Pomme 3 / 12 » se lit
    sur le plateau au moment où une pomme est trouvée.
 2. **Le combat du boss** : le serpent en anneaux, manger et grandir, perdre un anneau par
    coup assez fort, la tête seule = victoire ; un terrain et une armée de départ ; la
-   mesure. **Fait le 26 novembre** ([bilan](BILAN-BOSS-CACHE-LOT-2-2026-11-26.md)) : le
+   mesure. **Fait le 26 novembre** ([bilan](archive/lots-2026-11/BILAN-BOSS-CACHE-LOT-2-2026-11-26.md)) : le
    combat (`src/hiddenBoss.ts`, `src/engine/bossChain.ts`), ses nombres versionnés
    (`src/hiddenBossTuning.ts`, version 1 = réglage « moyen »), la mesure
    (`npm run balance:hidden-boss`, trois réglages « doux », « moyen », « costaud » à choisir
    par le parent) et un banc d'essai sur le vrai plateau avec un dessin provisoire
    (`npm run test:hidden-boss`). Aucun écran du jeu n'y mène encore.
 3. **Le dessin** (tête, anneau, queue, en pâte), le bouton de l'accueil, les textes FR/EN, le
-   nom donné par le fils. **Fait le 26 novembre** ([bilan](BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)) :
+   nom donné par le fils. **Fait le 26 novembre** ([bilan](archive/lots-2026-11/BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)) :
    « Classic Snake » (nom du fils, le même en anglais), le dessin A, la pomme et son compte
    dans l'antre du premier écran dès la première pomme, le bouton à 12, le combat chargé au
    premier toucher et jamais gardé, son écran de fin à lui.

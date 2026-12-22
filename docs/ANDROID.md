@@ -112,7 +112,7 @@ Le même principe s’applique à deux APK debug construits avec des clés diff�
    installé et le résultat dans le dossier de recette.
 
 Le rapport de construction laisse la qualification native ouverte jusqu’à cet
-essai. Le [protocole détaillé du build 65](ANDROID-BUILD-65.md#contrôles-natifs)
+essai. Le [protocole détaillé du build 65](archive/ANDROID-BUILD-65.md#contrôles-natifs)
 donne les cas utiles pour le partage et les sauvegardes.
 
 ## Build 66 — livraison Play

@@ -27,7 +27,7 @@ travail de silhouette dans le rendu WebGL.
 Huit contrôles finaux : états indisponibles, contours Canvas et cache aux deux
 formats ; chargement en échec avec reprise ; chapitre suivant avec image retardée
 et conservation de l’ancien terrain jusqu’à disponibilité. Zéro erreurJavaScript.
-[Recette](../../reports/suivi-0.34.0/states-and-loading.json).
+[Recette](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.0/states-and-loading.json).
 
 ## Décisions et mineurs différés
 

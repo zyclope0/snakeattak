@@ -69,12 +69,12 @@ maquette de synthèse D « la clairière » en est sortie.
   classique ») : un habillage commun à toutes les pages (décor de la clairière assombri,
   plaque, roue, étoile et bouton modelés), puis page par page, « Aventure classique » en
   premier ; aucun bouton ne change de place, aucune règle ne change ; une nouvelle pièce
-  modelée se demande avant de dépenser ([bilan du premier lot](BILAN-MENUS-2026-11-24.md)).
+  modelée se demande avant de dépenser ([bilan du premier lot](archive/lots-2026-11/BILAN-MENUS-2026-11-24.md)).
 - **Publier le premier lot** : « publie, on regarde après si on fait une suite ou publication
   package apk ». Publication n° 51 (commit `3b9f8be`). Le paquet Android pour Google Play
   reste à décider avec lui : rien n'est envoyé à Google.
 - **La suite choisie par le parent** : « Continuer les menus ». Deuxième lot : la page
-  Missions ([bilan](BILAN-MENUS-LOT-2-2026-11-24.md)).
+  Missions ([bilan](archive/lots-2026-11/BILAN-MENUS-LOT-2-2026-11-24.md)).
 - **Publier les lots 2, 3 et 4 des menus** (25 novembre) : « publie », après mon message
   disant que les trois lots étaient fusionnés mais pas en ligne. Publication n° 52 (commit
   `bffd3d2` : Missions et en-tête, le voyage et La Grande Expédition, Favoris).
@@ -123,7 +123,7 @@ maquette de synthèse D « la clairière » en est sortie.
 - **Boss caché, bouton** (26 novembre) : dans l'antre des serpents du premier écran. Une petite
   pomme et son compte (« 3 / 12 ») dès la première pomme du joueur, rien avant ; à 12, le
   bouton « Classic Snake ». Un combat court, jamais gardé : quitter ou recharger ramène à
-  l'accueil. Fait au lot 3 ([bilan](BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)).
+  l'accueil. Fait au lot 3 ([bilan](archive/lots-2026-11/BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)).
 - **Publier Classic Snake** (26 novembre, soir) : « Fusionne et publie quand c'est vert ».
   PR 157 fusionnée, CI complète verte, publication n° 58 (commit `219341e` : dessins du fils,
   dossier Play, pommes, Classic Snake), contrôle en ligne vert.
@@ -151,7 +151,7 @@ maquette de synthèse D « la clairière » en est sortie.
 ## Le 28 novembre : version 2 de l'aventure sans fin
 
 - **« OK r4 b »** : la version 2 est r4 + le cristal qui sent les rois
-  ([bilan](BILAN-INFINI-LOT-C-2026-11-27.md), « Départ plus doux après chaque roi »). Dès le
+  ([bilan](archive/lots-2026-11/BILAN-INFINI-LOT-C-2026-11-27.md), « Départ plus doux après chaque roi »). Dès le
   2e tour, un tour repart de la 5e vague (10 serpents au lieu de 5) et monte jusqu'à la 10e
   avant le roi ; un serpent qui entre dans le cristal le blesse d'autant plus que sa morsure a
   grandi avec les rois (×1,2 par roi). Une nouvelle partie se joue en version 2 ; une partie

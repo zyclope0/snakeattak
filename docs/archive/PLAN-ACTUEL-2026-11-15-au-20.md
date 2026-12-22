@@ -8,15 +8,15 @@ Remplacé le 20 novembre 2026 par [../PLAN-ACTUEL.md](../PLAN-ACTUEL.md). Le pla
 - **Application** : 0.39.0 / build 63, construit par Codex depuis `main` avec
   `npm run android:sync` (sans rien de ce qui est réservé au site), **arrivé sur le téléphone
   par Google Play** (parole du parent, 19 novembre). Passation :
-  [ANDROID-BUILD-63.md](../ANDROID-BUILD-63.md) ; contenu depuis le build 62 :
-  [BILAN-0.39.0.md](../BILAN-0.39.0.md).
+  [ANDROID-BUILD-63.md](ANDROID-BUILD-63.md) ; contenu depuis le build 62 :
+  [BILAN-0.39.0.md](BILAN-0.39.0.md).
 - **Site** : publié depuis `main` jusqu'à la révision 6 (serpent sauterelle) et la page
   « Nouveautés » à jour ; vérifié par le parent le 19 novembre.
 - **Les enfants** : le fils a joué 2 ou 3 parties sur le site le 19 novembre ; il est
   content, sans remarque précise (parole du parent).
 - **Spinosaure** (19 novembre) : révision 7, nouvel allié de la grande aventure dès la vague
   8, inventé par le fils ; dessin accepté, valeurs choisies par le parent après mesure
-  ([bilan](../BILAN-REVISION-7.md)). Le catalogue des alliés passe les onglets dans la ligne du
+  ([bilan](../equilibrage/BILAN-REVISION-7.md)). Le catalogue des alliés passe les onglets dans la ligne du
   titre pour garder tous les alliés sur un écran de téléphone.
 - **Testeurs et joueurs** (20 novembre) : analyse faite et décisions du parent prises
   ([TESTEURS-ET-JOUEURS.md](../TESTEURS-ET-JOUEURS.md)). Pages « Tester sur Android » et
@@ -34,7 +34,7 @@ Remplacé le 20 novembre 2026 par [../PLAN-ACTUEL.md](../PLAN-ACTUEL.md). Le pla
   dans le canal de test interne de Google Play. Aventure de 12 vagues, 6 missions, 36
   caprices, le voyage (version 1, figée), quatre joueurs locaux, français et anglais, et la
   politique de confidentialité lisible hors ligne dans « Pour les parents ».
-  [Bilan](../BILAN-0.38.0.md), [Android](../ANDROID.md), [Voyage](../VOYAGE.md).
+  [Bilan](BILAN-0.38.0.md), [Android](../ANDROID.md), [Voyage](../VOYAGE.md).
 - **Site** : https://snakeattacktd.com sur Infomaniak, publié à la main depuis `main` par
   « Publier le site ». Politique de confidentialité publique à `/confidentialite`. L'ancien
   site `…chatgpt.site` reste en ligne et affiche l'avis de migration ; personne n'y joue
@@ -60,12 +60,12 @@ Le paquet 62 a été construit avant ces lots : ils attendent le **build 63**, �
 depuis `main`. **Le site, lui, est déjà publié depuis `main`** (17 et 18 novembre, révisions
 3 et 4 comprises), sur décision du parent : il est donc en avance sur le build 62, et une
 grande aventure commencée sur le site ne se relit pas dans ce build
-([bilan de la révision 3](../BILAN-REVISION-3.md), « À savoir avant de publier »). Le build 63
+([bilan de la révision 3](../equilibrage/BILAN-REVISION-3.md), « À savoir avant de publier »). Le build 63
 remettra l'application au niveau du site.
 
 - **Rien en dur (15 novembre)** : textes, clés de stockage, nombres du jeu, repères du
   plateau, limites et couches du dessin ont chacun un nom et un seul lieu ; aucune valeur ni
-  aucun texte n'a changé ([bilan](../BILAN-NETTOYAGE-2026-11.md), « Rien en dur »).
+  aucun texte n'a changé ([bilan](lots-2026-11/BILAN-NETTOYAGE-2026-11.md), « Rien en dur »).
 - **King Snake (15 novembre)** : le roi à trois têtes porte le nom choisi par le fils, dans
   les deux langues ; « le roi » tout court reste. Trois messages du moteur le nomment : les
   empreintes de cinq parties de référence ont changé de hachage, rien d'autre.
@@ -83,19 +83,19 @@ remettra l'application au niveau du site.
   codes et sauvegardes d'avant gardent leurs règles ; missions, défis et voyage ne changent
   pas. Mesuré sur 1 200 parties simulées : même taux de victoire, parties plus longues
   d'environ une minute. Le parent a revu quatre réglages sur 200 parties chacun et a gardé
-  celui-ci ([bilan](../BILAN-REVISION-3.md)). **Pas encore joué par les enfants.**
+  celui-ci ([bilan](../equilibrage/BILAN-REVISION-3.md)). **Pas encore joué par les enfants.**
 - **Trois nouveaux serpents** (idées du fils) : « Grands crocs » (morsure double, dès la
   vague 8), « Serpent rare » (très fragile, sa morsure fait tomber une Massue, vagues 8 et 11) et « Serpent ninja » (rapide, esquive le premier coup, dès la vague 6), dans la grande
   aventure seulement. C'est la **révision d'équilibrage 4**. Le parent a choisi ce que fait le
   ninja et accepté qu'un expert simulé gagne une partie sur deux (62 % → 52 %). **Les trois
   noms sont confirmés par le fils (18 novembre) ; les images sont provisoires**, le parent a
-  accordé un budget libre pour les dessins ([bilan](../BILAN-REVISION-4.md)). **Pas encore joué
+  accordé un budget libre pour les dessins ([bilan](../equilibrage/BILAN-REVISION-4.md)). **Pas encore joué
   par les enfants.**
 - **Le serpent ninja se téléporte** (idée du fils, règle choisie par le parent le 18
   novembre) : au premier coup, il disparaît et revient dans le dos de l'allié qui l'a frappé,
   à la place de l'esquive. C'est la **révision d'équilibrage 5**, acceptée par le parent
   après mesure : la difficulté ne bouge pas (expert 52 % → 52 %). Les parties, codes et
-  sauvegardes d'avant gardent l'esquive ([bilan](../BILAN-REVISION-5.md)). **Pas encore joué par
+  sauvegardes d'avant gardent l'esquive ([bilan](../equilibrage/BILAN-REVISION-5.md)). **Pas encore joué par
   les enfants.**
 
 ## Site : revue du 17 novembre
@@ -253,7 +253,7 @@ Le point 14 (« Reprendre ») attend un lot à lui : il touche la sauvegarde.
 - **13.** La marche devant le roi dans le voyage est acceptée ; on regarde d'abord les enfants jouer.
 - **14.** « Reprendre » : corriger, avec une donnée de plus sur l'appareil ; les anciennes
   sauvegardes restent lisibles. **Fait** (lot « Reprendre », 18 novembre) : une mission gagnée
-  ne dit plus « Reprendre » après la fermeture du jeu ([bilan](../BILAN-REPRENDRE.md)).
+  ne dit plus « Reprendre » après la fermeture du jeu ([bilan](lots-2026-11/BILAN-REPRENDRE.md)).
 - **15.** Mission 1 gagnable sans recruter : **mesuré, et le parent décide de ne rien changer**
   (18 novembre). Sur 200 parties sans acheter un seul allié : mission 1 gagnée 200 fois (93
   avec 3 étoiles), mission 2 196 fois (4 avec 3 étoiles), mission 3 93 fois (aucune à 3
@@ -270,14 +270,14 @@ Le point 14 (« Reprendre ») attend un lot à lui : il touche la sauvegarde.
 **Nouvelles règles décidées** (chacune dans une nouvelle révision ; les parties, codes et
 sauvegardes d'avant gardent leurs règles)
 
-- **Serpent ninja** : fait, révision 5 ([bilan](../BILAN-REVISION-5.md)). Le fils ne veut aucun
+- **Serpent ninja** : fait, révision 5 ([bilan](../equilibrage/BILAN-REVISION-5.md)). Le fils ne veut aucun
   mot quand il se téléporte (18 novembre) : fait.
 - **Voyage** : King Snake vient avec ses gardes à la dernière étape. Mesure lue et acceptée
   par le parent le 18 novembre ; fait en version 2 du voyage, les voyages de version 1 gardent
-  le roi seul ([bilan](../BILAN-VOYAGE-2.md)).
+  le roi seul ([bilan](lots-2026-11/BILAN-VOYAGE-2.md)).
 
 - **Serpent sauterelle** : fait, révision 6, mesure acceptée par le parent le 18 novembre
-  (vie 0,9), nom et dessin acceptés ([bilan](../BILAN-REVISION-6.md)).
+  (vie 0,9), nom et dessin acceptés ([bilan](../equilibrage/BILAN-REVISION-6.md)).
 
 **Réponses du fils** (rapportées par le parent, 18 novembre)
 
@@ -300,12 +300,12 @@ du jeu, trois pour un petit lot de textes ou de corrections.
 - Paquet principal : 195,9 Ko sur 200 depuis que la fenêtre des joueurs se charge à la
   demande (18 novembre). Si la marge redevient courte, la suite est la sauvegarde familiale
   et le carnet de caprices, ouverts rarement eux aussi.
-- Détail des dettes de code : [bilan du nettoyage](../BILAN-NETTOYAGE-2026-11.md).
+- Détail des dettes de code : [bilan du nettoyage](lots-2026-11/BILAN-NETTOYAGE-2026-11.md).
 
 ## Où lire le détail
 
 [Architecture](../ARCHITECTURE.md) · [Voyage](../VOYAGE.md) · [Site](../SITE.md) ·
-[Android](../ANDROID.md) · [Caprices](../CAPRICES.md) · [Bilan 0.38.0](../BILAN-0.38.0.md) ·
+[Android](../ANDROID.md) · [Caprices](../CAPRICES.md) · [Bilan 0.38.0](BILAN-0.38.0.md) ·
 [Passation](lots-2026-11/PASSATION-CLAUDE-CODE.md) · règles du jeu : `GAME_DESIGN.md`, `AGENTS.md`.
 
 ## Soutien Web PayPal — accord du16novembre2026
@@ -317,7 +317,7 @@ du jeu, trois pour un petit lot de textes ou de corrections.
   conservé, Android/portable sans lien de paiement ni SDK.
 - Section de confidentialité bilingue approuvée ajoutée à la source unique ;
   anciens engagements préservés, date16novembre2026. Aucun nouveau build Android signé.
-- Plan : `docs/superpowers/plans/2026-11-16-web-paypal-support.md`.
+- Plan : `docs/archive/superpowers/plans/2026-11-16-web-paypal-support.md`.
 - Recette et livraison : `docs/BILAN-SOUTIEN-WEB-2026-11-16.md`.
 - Restent à constater par le titulaire lors d'une vraie contribution : identité
   sur le reçu, frais réels. Aucun anonymat ou avantage fiscal annoncé.
@@ -329,7 +329,7 @@ du jeu, trois pour un petit lot de textes ou de corrections.
   approbation de diffusion encore non constatée.
 - Première livraison : meta de validation Web et ads.txt uniquement. Aucun script,
   annonce, cookie publicitaire ou changement de confidentialité/CSP ; aucune modification Android.
-- Plan : `docs/superpowers/plans/2026-11-16-adsense-verification.md`.
+- Plan : `docs/archive/superpowers/plans/2026-11-16-adsense-verification.md`.
 - Prochaines dépendances : approbation du site dans AdSense,
   cadrage enfant/consentement, confidentialité FR/EN approuvée et recette du placement.
 - « Automatique » désigne la fourniture des annonces : un seul emplacement maîtrisé
@@ -348,7 +348,7 @@ compte, puis confidentialité FR/EN approuvée. Pas de modification des règles,
 sauvegardes, codes de départ ou du numéro de build Android.
 
 Détail : [bilan de préparation](lots-2026-11/BILAN-ADSENSE-PREPARATION-2026-11-16.md) et
-[plan](../superpowers/plans/2026-11-16-web-ad-placement-disabled.md).
+[plan](superpowers/plans/2026-11-16-web-ad-placement-disabled.md).
 
 ## Fiabilisation Android — Codex, 19 novembre 2026
 

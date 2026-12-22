@@ -103,13 +103,6 @@ summary {
   margin: auto;
   padding: 0 20px;
 }
-.app-header {
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
 .brand {
   display: flex;
   align-items: center;
@@ -133,10 +126,6 @@ summary {
   flex: 0 0 auto;
   background: #d2a851 var(--ui-art, none) 100% 0 / 200% 200%;
   clip-path: polygon(8% 4%, 50% 0, 92% 4%, 90% 64%, 74% 85%, 50% 100%, 26% 85%, 10% 64%);
-}
-.edition {
-  font-size: 13px;
-  color: #c1d6c7;
 }
 .quiet {
   border: 1px solid #699385;

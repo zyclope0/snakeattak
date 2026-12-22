@@ -7,9 +7,9 @@ le nom accessible du champ du carnet en anglais ; la correction et sa relecture
 ciblée sont conservées avec les preuves de livraison.
 
 Il s’agit de **six perspectives simulées**, pas de six personnes ni de tests
-réalisés avec des enfants. [Revue complète](../../reports/interface-0361/final-review.md),
-[relecture du correctif](../../reports/interface-0361/final-fix-review.md),
-[bilan](BILAN-0.36.1.md) et [preuves](../../reports/interface-0361/README.md).
+réalisés avec des enfants. [Revue complète](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0361/final-review.md),
+[relecture du correctif](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0361/final-fix-review.md),
+[bilan](BILAN-0.36.1.md) et [preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0361/README.md).
 
 | Perspective                  | Avis sur cette candidate                                                                                  | À observer pendant l’essai                                                            |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |

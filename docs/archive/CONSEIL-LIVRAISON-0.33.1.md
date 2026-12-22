@@ -18,6 +18,6 @@ supplémentaire demandée par ce conseil. Les 18 avis des trois lots ne remplace
 pas une session avec les enfants. Les vérifications automatisées ne mesurent
 ni plaisir, ni équilibre général, ni performances physiques.
 
-Preuves : [recette C](../../reports/night-0331-delivery/summary.json),
-[APK](../../reports/night-0331-delivery/apk.json),
+Preuves : [recette C](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/night-0331-delivery/summary.json),
+[APK](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/night-0331-delivery/apk.json),
 [bilan de livraison](BILAN-LIVRAISON-0.33.1.md).

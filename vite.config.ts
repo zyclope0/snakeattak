@@ -62,6 +62,11 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     publicDir: false,
+    // Phaser's own minified file, without the Matter physics the game never uses: smaller than
+    // its module minified again by Vite.
+    resolve: {
+      alias: [{ find: /^phaser$/, replacement: 'phaser/dist/phaser-arcade-physics.min.js' }],
+    },
     // The dev server serves the sources, and a recipe plays on it for minutes: a file written
     // in a copy of the repository kept inside this folder (`.claude/worktrees/`, where a
     // second checkout works beside this one) must not reload the page under the recipe
@@ -156,13 +161,18 @@ export default defineConfig(({ mode }) => {
       outDir,
       // Phaser is a large, stable engine: cache it independently of game code.
       chunkSizeWarningLimit: 1600,
-      ...(portable
-        ? {}
-        : {
-            assetsInlineLimit: 0,
-            rollupOptions: {
-              output: {
-                manualChunks(id) {
+      ...(portable ? {} : { assetsInlineLimit: 0 }),
+      rollupOptions: {
+        output: {
+          // The minified file of Phaser has lost its licence, which must follow every copy.
+          banner: (chunk) =>
+            chunk.moduleIds.some((id) => id.includes('/node_modules/phaser/'))
+              ? `/*! @license\n${readFileSync('third_party/PHASER-MIT.txt', 'utf8')}*/`
+              : '',
+          ...(portable
+            ? {}
+            : {
+                manualChunks(id: string) {
                   if (id.includes('/node_modules/phaser/')) return 'phaser';
                   // The first script reads the language key before the rules are loaded: on
                   // its own, this module does not make that script wait for the rules.
@@ -184,9 +194,9 @@ export default defineConfig(({ mode }) => {
                   )
                     return 'rules';
                 },
-              },
-            },
-          }),
+              }),
+        },
+      },
     },
   };
 });

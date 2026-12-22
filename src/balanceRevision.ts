@@ -29,7 +29,7 @@ export const isClassicRevision = (value: unknown): value is ClassicRevision =>
 /**
  * The life of the snakes against allies that walk straight and help at the bridges (fourth
  * path rules), measured so that each mode stays about as hard as it was
- * (docs/BILAN-DEPLACEMENTS.md). The endless adventure takes the one of the great adventure.
+ * (docs/equilibrage/BILAN-DEPLACEMENTS.md). The endless adventure takes the one of the great adventure.
  */
 export const WALK_HP = Object.freeze({ mission: 1.1, expedition: 1.2, adventure: 1.2 });
 /** Historical prices remain the default for callers replaying an old departure. */

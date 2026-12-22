@@ -14,10 +14,10 @@ ne changent pas. [Conseil six personas](CONSEIL-0.34.1.md).
 | Ordinateur                                      | Dimensions des4fiches à 1280 inchangées                                                        | Comparaison avant/après                                                       |
 | Validation sur S24 de cette nouvelle version    | Pas faite                                                                                      | Prochain essai physique ; ne pas confondre avec les captures 0.34.0 du parent |
 
-[Avant](../captures-0.34.1/fiche-before-812-club.png),
-[après](../captures-0.34.1/fiche-after-812-club.png),
-[médecin](../captures-0.34.1/fiche-after-812-medic.png),
-[petit paysage après balayage](../captures-0.34.1/fiche-568-defilement.png).
+[Avant](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.1/fiche-before-812-club.png),
+[après](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.1/fiche-after-812-club.png),
+[médecin](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.1/fiche-after-812-medic.png),
+[petit paysage après balayage](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.1/fiche-568-defilement.png).
 
 La nouvelle fiche utilise davantage la largeur pour réduire sa hauteur et
 montrer les valeurs sans défilement à812/780. À 568, elle reste sur une colonne
@@ -60,9 +60,9 @@ Même certificat/identité provisoire,30fichiers web comparés au build, démarr
 normal sans diagnostic, paysage capteur, pas de permission INTERNET/BILLING/AD_ID.
 
 Site0.34.1/Sites20 publié, audience publique conservée.
-[Reçu](../../reports/deployment-0.34.1.json) : HTTP200, ficheMassue259px et 8 statistiques
+[Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.1.json) : HTTP200, ficheMassue259px et 8 statistiques
 visibles à 812 avec marges simulées, même fiche ordinateur 560×615 px, Échap et
 rotation portrait après fermeture corrects ; zéro erreurJavaScript. Les trois
 fichiers HTML/JS/CSS en ligne sont identiques au build. Capture du site :
-[fiche812](../captures-0.34.1/site-fiche-812.png). Cette vérification en ligne ne
+[fiche812](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.1/site-fiche-812.png). Cette vérification en ligne ne
 remplace pas l’installation du nouvel APK sur le téléphone du parent.

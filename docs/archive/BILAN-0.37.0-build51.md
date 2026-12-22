@@ -19,7 +19,7 @@ La version affichée reste **0.37.0** ; Android passe au **code 51**.
 - Les **34 fichiers publics** sont identiques aux octets embarqués dans l’APK. Deux démarrages Chromium hors ligne FR/EN à partir de ces fichiers extraits : zéro requête externe, aucune erreur, polices prêtes.
 - APK normal sans serveur de développement ni permissions INTERNET/BILLING/AD_ID, même certificat, paysage conservé.
 
-Reçus et captures hors Git : `artifacts/livraison-build51/` et `/workspace/serpents-build51-20261111/`. [Bilan précédent, build 50](../archive/BILAN-0.37.0-build50.md).
+Reçus et captures hors Git : `artifacts/livraison-build51/` et `/workspace/serpents-build51-20261111/`. [Bilan précédent, build 50](BILAN-0.37.0-build50.md).
 
 ## Non fait
 

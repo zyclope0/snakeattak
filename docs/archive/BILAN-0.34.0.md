@@ -2,7 +2,7 @@
 
 9 novembre 2026. Le point 3 demandé est livré dans un lot graphique borné, sans
 changer les règles du fils. [Conseil six personas](CONSEIL-0.34.0.md),
-[preuves](../../reports/suivi-0.34.0/verification.json).
+[preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.0/verification.json).
 
 ## Ce qui change
 
@@ -25,12 +25,12 @@ Chrome partagé ; captures et navigation automatisée réelles ont été utilis�
 Les trois chapitres et trois géométries conservent trois voies, leurs connexions,
 positions des ponts et obstacles réels. Les centres restent dégagés.
 
-[Avant812](../captures-0.34.0/terrain-avant-812.png),
-[après812](../captures-0.34.0/terrain-apres-812.png),
-[crue812](../captures-0.34.0/crue-812.png),
-[sélection](../captures-0.34.0/selection-812.png),
-[indisponible](../captures-0.34.0/indisponible-812.png),
-[Canvas](../captures-0.34.0/canvas-contours-812.png).
+[Avant812](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/terrain-avant-812.png),
+[après812](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/terrain-apres-812.png),
+[crue812](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/crue-812.png),
+[sélection](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/selection-812.png),
+[indisponible](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/indisponible-812.png),
+[Canvas](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/canvas-contours-812.png).
 
 Les fonds ne créent ni nouveau niveau ni nouvel obstacle. La crue cadre les
 clairières et géométries0/2 ; le marais la géométrie1 et le jardin de pierres ;
@@ -77,7 +77,7 @@ physiques de mémoire totale ni de FPS sur S24.
 `85d098fe001c2f16cd82b888c4af0032797e4559b5eac5121b18b0bb3c0515bc`.
 Même identité provisoire/certificat, paysage capteur, démarrage normal `/` ;
 30 fichiers web identiques au build testé et 20 PNG du lanceur inchangés.
-Aucune permission INTERNET/BILLING/AD_ID. [Inspection](../../reports/suivi-0.34.0/apk.json).
+Aucune permission INTERNET/BILLING/AD_ID. [Inspection](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.0/apk.json).
 Publication web exacte et contrôle en ligne consignés dans le reçu distinct
 reports/deployment-0.34.0.json. Publication Google Play et choix final d’identifiant
 restent hors de ce lot.
@@ -106,12 +106,12 @@ restent inchangés. Liste exacte des modules protégés : protected-files.json.
 
 [Site](https://conquete-serpents-famille.zyclope.chatgpt.site/) en 0.34.0, Sites 19,
 audience publique conservée, déploiement réussi.
-[Reçu](../../reports/deployment-0.34.0.json). Navigation en ligne réelle et isolée à
+[Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.0.json). Navigation en ligne réelle et isolée à
 1280×800,812×375 et 375×812 : version, accueil, mission/vague1, quatre favoris,
 aide, une pause HTML et rotation, zéro erreurJavaScript. Aucun cadre à l’accueil,
 un seul cadre utile demandé au lancement. Les deux contextes ont exercé crue et
 marais. HTML31 299, JS193 413 et CSS65 442 octets en ligne identiques au build.
 Plateau mobile580,13×326,98px,87,20% de la hauteur et 71,44% de la largeur.
 
-[Capture réelle du site sur format téléphone](../captures-0.34.0/site-reel-812.png).
+[Capture réelle du site sur format téléphone](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.0/site-reel-812.png).
 Les contextes sont neufs et ne modifient pas le camp réel du parent.

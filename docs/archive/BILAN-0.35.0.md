@@ -7,18 +7,18 @@ conservés. **Aucune règle de combat ou valeur d'équilibrage modifiée.**
 
 ## Ce qui change
 
-| Objectif                                          | Fait / pas fait                                                                                                             | Preuve                                                                                                                                          |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Placement plus compréhensible                     | Fait : geste explicite, rôle et vraie portée ; suggestion de voie faible parmi les voies ouvertes                           | `src/ui/placementAdvice.ts`, [placement812](../captures-0.35.0/placement-812.png), [petit paysage](../captures-0.35.0/placement-568-marges.png) |
-| Moins de texte médical près du fort               | Fait : pas de badge de stock plein ; stock partiel compact, retour et recharge collective déduits des données réelles       | `src/render/medicalReadout.ts`, [boss et soins en état contrôlé](../captures-0.35.0/anglais-boss-soins-controle.png)                            |
-| Résultat et défaite                               | Fait : grandes étoiles réellement gagnées, score nommé accessible, consigne correspondant au réessai proposé                | `src/ui/resultCopy.ts`, `battleResult.ts`, [étoiles contrôlées](../captures-0.35.0/etoiles-812-controle.png)                                    |
-| Événement pendant placement                       | Corrigé après contrôle élargi : l'événement conserve la ligne du bas ; la consigne compacte revient quand il disparaît      | `battleNotices.ts`, recette tactique trois formats et audit interface                                                                           |
-| Application FR/EN                                 | Fait : accueil, missions, unités, dangers, pouvoirs, aide, progression, résultats, sauvegarde/import, sons et textes Phaser | `src/i18n/`, [accueil anglais](../captures-0.35.0/anglais-accueil-812.png), [aide](../captures-0.35.0/anglais-aide.png)                         |
-| Choix de langue sans repartir à zéro              | Fait : accueil et pause, préférence mémorisée séparément du camp ; mêmes nœuds, commandes, état et codes                    | [pause avec marges](../captures-0.35.0/anglais-pause-568-marges.png), recette locale et adaptateurs                                             |
-| Nom anglais Android                               | Fait : Snake Attack TD dans `values-en`, nom français conservé ; identifiant provisoire inchangé                            | `android/app/src/main/res/values-en/strings.xml`, inspection de l'APK                                                                           |
-| Petite soucoupe unique                            | Fait : dessin original statique,36×20, en haut à droite des seules ruines classiques                                        | `src/render/saucer.ts`, [capture contrôlée](../captures-0.35.0/soucoupe-ruines-controle.png), provenance                                        |
-| Nouveaux modes, missions, règles ou rééquilibrage | Pas fait, hors demande                                                                                                      | 34 fichiers canoniques identiques à la base `fb16b71`, empreintes dans le rapport                                                               |
-| Relecture anglophone et nouvel APK sur le S24     | À faire avec de vraies personnes/appareil                                                                                   | Les recettes Chromium ne les remplacent pas                                                                                                     |
+| Objectif                                          | Fait / pas fait                                                                                                             | Preuve                                                                                                                                                                                                                                                      |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Placement plus compréhensible                     | Fait : geste explicite, rôle et vraie portée ; suggestion de voie faible parmi les voies ouvertes                           | `src/ui/placementAdvice.ts`, [placement812](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/placement-812.png), [petit paysage](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/placement-568-marges.png) |
+| Moins de texte médical près du fort               | Fait : pas de badge de stock plein ; stock partiel compact, retour et recharge collective déduits des données réelles       | `src/render/medicalReadout.ts`, [boss et soins en état contrôlé](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/anglais-boss-soins-controle.png)                                                                                  |
+| Résultat et défaite                               | Fait : grandes étoiles réellement gagnées, score nommé accessible, consigne correspondant au réessai proposé                | `src/ui/resultCopy.ts`, `battleResult.ts`, [étoiles contrôlées](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/etoiles-812-controle.png)                                                                                          |
+| Événement pendant placement                       | Corrigé après contrôle élargi : l'événement conserve la ligne du bas ; la consigne compacte revient quand il disparaît      | `battleNotices.ts`, recette tactique trois formats et audit interface                                                                                                                                                                                       |
+| Application FR/EN                                 | Fait : accueil, missions, unités, dangers, pouvoirs, aide, progression, résultats, sauvegarde/import, sons et textes Phaser | `src/i18n/`, [accueil anglais](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/anglais-accueil-812.png), [aide](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/anglais-aide.png)                         |
+| Choix de langue sans repartir à zéro              | Fait : accueil et pause, préférence mémorisée séparément du camp ; mêmes nœuds, commandes, état et codes                    | [pause avec marges](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/anglais-pause-568-marges.png), recette locale et adaptateurs                                                                                                   |
+| Nom anglais Android                               | Fait : Snake Attack TD dans `values-en`, nom français conservé ; identifiant provisoire inchangé                            | `android/app/src/main/res/values-en/strings.xml`, inspection de l'APK                                                                                                                                                                                       |
+| Petite soucoupe unique                            | Fait : dessin original statique,36×20, en haut à droite des seules ruines classiques                                        | `src/render/saucer.ts`, [capture contrôlée](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/soucoupe-ruines-controle.png), provenance                                                                                              |
+| Nouveaux modes, missions, règles ou rééquilibrage | Pas fait, hors demande                                                                                                      | 34 fichiers canoniques identiques à la base `fb16b71`, empreintes dans le rapport                                                                                                                                                                           |
+| Relecture anglophone et nouvel APK sur le S24     | À faire avec de vraies personnes/appareil                                                                                   | Les recettes Chromium ne les remplacent pas                                                                                                                                                                                                                 |
 
 ## Langue et compatibilité
 
@@ -51,7 +51,7 @@ et le [conseil tactique](CONSEIL-0.35.0-lot1.md).
 ## Vérification et limites
 
 Les commandes et nombres de cas sont consignés dans
-[verification.json](../../reports/suivi-0.35.0/verification.json), avec les journaux,
+[verification.json](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/verification.json), avec les journaux,
 recettes et empreintes. Les captures « contrôlées » montrent des états installés
 par fixtures ; elles ne sont pas présentées comme des parties terminées.
 Les invariants comparent Game, Session, RNG, checkpoint, départ et commandes
@@ -115,8 +115,8 @@ EN812×375, pause et changement de langue, rotation portrait puis paysage ;
 zéro erreur JavaScript. HTML, cinq JS et deux CSS servis comparés par SHA-256
 au build. L'archive de source Site et l'APK contiennent le même build34fichiers ;
 le contrôle HTTP complémentaire porte explicitement sur huit fichiers.
-[Reçu](../../reports/deployment-0.35.0.json),
-[recette publique](../../reports/suivi-0.35.0/live-static.json).
+[Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.35.0.json),
+[recette publique](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/live-static.json).
 
 [PR2](https://github.com/zyclope0/snakeattak/pull/2) ouverte depuis
 `feat/tactical-english-035`, sans fusion automatique. Le commit d'application
@@ -126,8 +126,8 @@ est distincte des commandes locales et son état reste consultable sur la PR.
 
 Confirmation jouée sur le site en anglais : **Refuge terminé,3vagues, victoire
 à 100%,3 étoiles ; le bouton visible Next mission ouvre l'aperçu suivant**.
-[Journal](../../reports/suivi-0.35.0/played-public-en.json),
-[capture réellement jouée](../captures-0.35.0/site-en-victoire-jouee.png).
+[Journal](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/played-public-en.json),
+[capture réellement jouée](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.35.0/site-en-victoire-jouee.png).
 Une partie portable et une partie publique, chacune dans un contexte isolé,
 avec commandes natives et horloge accélérée ; aucune sauvegarde injectée.
 Ces deux confirmations ne sont pas une nouvelle étude d'équilibrage.

@@ -52,7 +52,7 @@ APK normal : version 0.36.1 / code 47, même identité et certificat, 34 fichier
 web identiques octet pour octet au build ; aucune installation physique prétendue.
 
 Les résultats exacts, commandes, SHA, APK et archive locale sont publiés dans
-l’[index de livraison](../../reports/interface-0361/README.md).
+l’[index de livraison](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0361/README.md).
 La revue finale fraîche de toute la branche et le conseil de six perspectives
 simulées sont terminés : aucun critique ou important ; le seul mineur relevé,
 le nom accessible anglais du champ du carnet, est corrigé et sa relecture
@@ -65,7 +65,7 @@ L’APK a été reconstruit depuis ce commit et les 34 fichiers web sont identiq
 au nouveau build. L’ancien APK et l’archive complète sont conservés ; un
 complément vérifié rassemble ces dernières preuves. Aucun réglage modifié.
 
-[Revues et arbitrages](../../reports/interface-0361/coordination.md).
+[Revues et arbitrages](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0361/coordination.md).
 
 ## Annexe : mesures d’équilibrage distinctes
 

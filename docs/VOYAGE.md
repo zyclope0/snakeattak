@@ -18,7 +18,7 @@ Ses réglages et tirages sont figés ; toute évolution sera une nouvelle versio
 et son guérisseur à la dernière étape (souhait du fils, mesure acceptée par le parent). Tout
 nouveau voyage est de version 2 ; un voyage ou un code de version 1 garde le roi seul. Les
 chiffres de ce document sont ceux de la version 1 ; ceux de la version 2 sont dans
-[BILAN-VOYAGE-2.md](BILAN-VOYAGE-2.md).
+[BILAN-VOYAGE-2.md](archive/lots-2026-11/BILAN-VOYAGE-2.md).
 
 Deux passages d'équilibrage ont eu lieu le même jour. Après le premier, le parent a validé
 six choix (voir « Décisions prises ») et demandé : « Plus dur pour moyen en gérant l'impact

@@ -12,7 +12,7 @@ dans [manifest.json](manifest.json).
 - [Neuf fiches originales](originaux/lots/).
 - [Quatre captures de la version 0.26](originaux/captures/).
 - [Maquettes et images HD déjà conservées](../resources-2026-11/README.md).
-- [Analyse de rapprochement 0.30.2](../RECONCILIATION-AUDIT-0.30.2.md).
+- [Analyse de rapprochement 0.30.2](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/RECONCILIATION-AUDIT-0.30.2.md).
 - [Suivi courant](../PLAN-ACTUEL.md).
 
 Ce sont des **sources historiques**, pas de nouvelles instructions à exécuter.

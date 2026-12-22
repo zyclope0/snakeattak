@@ -74,24 +74,24 @@ mesure matérielle ou à de la réalisation.
 
 ## Vérification des exigences des lots 1, 2 et 3
 
-| Exigence de l'audit                                                       | Résultat vérifié                                                                                 | Référence utile                                                                     |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Revenir en haut après lancement/reprise/classique/code                    | Réalisé                                                                                          | `src/main.ts`, `scripts/display-027-browser.mjs`                                    |
-| Plateau entier aux trois tailles ordinateur, interface supérieure ≤120 px | Réalisé : top 117 px, bas dans la fenêtre                                                        | [Audit actuel](../../reports/reconciliation-audit-0.30.2/interface-audit.json)      |
-| Lancement visible avant défilement à 1280×800 et 812×375                  | Réalisé, y compris objectif long                                                                 | Pied de dialogue et recette `display-027`                                           |
-| HUD tactile ≥48×48 px, cadre vide retiré                                  | Réalisé en navigateur                                                                            | `index.html`, `src/style.css`, recette mobile                                       |
-| Victoire adaptée au nombre réel de vagues                                 | Réalisé                                                                                          | `src/render/resultCopy.ts`, tests `result-copy-027`                                 |
-| Quatre contrastes de l'accueil                                            | Corrigés et contrôlés à la livraison ; pas un audit global de tous les états                     | `docs/BILAN-0.27.md`, recette axe de `display-027`                                  |
-| Un seul vocabulaire des unités, tutoiement partout                        | Partiel : « Renforts », « soldats », et « défendez le camp » subsistent                          | `index.html:384`, `src/ui/coaching.ts:51`, `src/ui/childCopy.ts`, `src/game.ts:464` |
-| Gros Jouer, prochaine mission non terminée, secondaires                   | Réalisé                                                                                          | `src/ui/expeditions.ts`, `index.html`, recette lisibilité                           |
-| Préparation : trois cartes, libellés courts, code replié, pied fixe       | Minimum fonctionnel réalisé ; carte SVG et pictogrammes, pas la composition riche de la maquette | [Capture actuelle](../../reports/reconciliation-audit-0.30.2/preparation-812.png)   |
-| Dé « Autre départ »                                                       | Tirage réalisé ; pictogramme dé non repris                                                       | `index.html:268`, `createMissionRun`                                                |
-| Miel2, Encourager3, Réparer4, héros5                                      | Non réalisé, réservé comme changement de disponibilité                                           | `docs/PROPOSITION-LOT-7.md`, `src/ui/adventureControls.ts`                          |
-| Deux grosses icônes de miel, puis toucher la voie                         | Pots présents ; choix encore par trois boutons textuels ; pas de geste sur le plateau            | `src/ui/feastControls.ts`, `BattleScene.pointerdown`                                |
-| ≤60 mots avant vague 1 à 1280×800                                         | 47 mots DOM dans les parcours actuels testés ; cible satisfaite                                  | [Captures et mesure](../../reports/reconciliation-audit-0.30.2/captures.json)       |
-| Enfant peu lecteur autonome                                               | Pas démontré par ces chiffres                                                                    | Essai familial guidé à organiser, sans confondre avec avis favorable sur le jeu     |
-| Raccords 40 % plus étroits, sous les voies, en terre                      | Réalisé                                                                                          | `src/render/refinedTerrain.ts`, bilan 0.28                                          |
-| Halos retirés, source et procédé conservés                                | Reproduction `--check` réussie : 22 249 pixels, dont 19 604 opaques                              | `scripts/clean-strongholds.py`, `strongholds.original.webp`, provenance runtime     |
+| Exigence de l'audit                                                       | Résultat vérifié                                                                                 | Référence utile                                                                                                                 |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Revenir en haut après lancement/reprise/classique/code                    | Réalisé                                                                                          | `src/main.ts`, `scripts/display-027-browser.mjs`                                                                                |
+| Plateau entier aux trois tailles ordinateur, interface supérieure ≤120 px | Réalisé : top 117 px, bas dans la fenêtre                                                        | [Audit actuel](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/reconciliation-audit-0.30.2/interface-audit.json)    |
+| Lancement visible avant défilement à 1280×800 et 812×375                  | Réalisé, y compris objectif long                                                                 | Pied de dialogue et recette `display-027`                                                                                       |
+| HUD tactile ≥48×48 px, cadre vide retiré                                  | Réalisé en navigateur                                                                            | `index.html`, `src/style.css`, recette mobile                                                                                   |
+| Victoire adaptée au nombre réel de vagues                                 | Réalisé                                                                                          | `src/render/resultCopy.ts`, tests `result-copy-027`                                                                             |
+| Quatre contrastes de l'accueil                                            | Corrigés et contrôlés à la livraison ; pas un audit global de tous les états                     | `docs/BILAN-0.27.md`, recette axe de `display-027`                                                                              |
+| Un seul vocabulaire des unités, tutoiement partout                        | Partiel : « Renforts », « soldats », et « défendez le camp » subsistent                          | `index.html:384`, `src/ui/coaching.ts:51`, `src/ui/childCopy.ts`, `src/game.ts:464`                                             |
+| Gros Jouer, prochaine mission non terminée, secondaires                   | Réalisé                                                                                          | `src/ui/expeditions.ts`, `index.html`, recette lisibilité                                                                       |
+| Préparation : trois cartes, libellés courts, code replié, pied fixe       | Minimum fonctionnel réalisé ; carte SVG et pictogrammes, pas la composition riche de la maquette | [Capture actuelle](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/reconciliation-audit-0.30.2/preparation-812.png) |
+| Dé « Autre départ »                                                       | Tirage réalisé ; pictogramme dé non repris                                                       | `index.html:268`, `createMissionRun`                                                                                            |
+| Miel2, Encourager3, Réparer4, héros5                                      | Non réalisé, réservé comme changement de disponibilité                                           | `docs/PROPOSITION-LOT-7.md`, `src/ui/adventureControls.ts`                                                                      |
+| Deux grosses icônes de miel, puis toucher la voie                         | Pots présents ; choix encore par trois boutons textuels ; pas de geste sur le plateau            | `src/ui/feastControls.ts`, `BattleScene.pointerdown`                                                                            |
+| ≤60 mots avant vague 1 à 1280×800                                         | 47 mots DOM dans les parcours actuels testés ; cible satisfaite                                  | [Captures et mesure](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/reconciliation-audit-0.30.2/captures.json)     |
+| Enfant peu lecteur autonome                                               | Pas démontré par ces chiffres                                                                    | Essai familial guidé à organiser, sans confondre avec avis favorable sur le jeu                                                 |
+| Raccords 40 % plus étroits, sous les voies, en terre                      | Réalisé                                                                                          | `src/render/refinedTerrain.ts`, bilan 0.28                                                                                      |
+| Halos retirés, source et procédé conservés                                | Reproduction `--check` réussie : 22 249 pixels, dont 19 604 opaques                              | `scripts/clean-strongholds.py`, `strongholds.original.webp`, provenance runtime                                                 |
 
 Le script d'audit recherche seulement `vous/votre/vos` avant la première vague.
 Il passe donc « zéro vouvoiement » tout en manquant **« Vague 1 : défendez le
@@ -163,13 +163,13 @@ vérifier pour la sortie ; cette analyse ne prétend pas les avoir validés.
 
 ### Comparaisons visuelles
 
-| Cible fournie                                                                   | Application 0.30.2 à 812×375                                                            |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| ![Maquette accueil](../resources-2026-11/maquettes/accueil-812x375.png)         | ![Accueil actuel](../../reports/reconciliation-audit-0.30.2/accueil-812.png)            |
-| ![Maquette préparation](../resources-2026-11/maquettes/preparation-812x375.png) | ![Préparation actuelle](../../reports/reconciliation-audit-0.30.2/preparation-812.png)  |
-| ![Maquette jeu](../resources-2026-11/maquettes/jeu-812x375.png)                 | ![Catalogue actuel ouvert](../../reports/reconciliation-audit-0.30.2/catalogue-812.png) |
+| Cible fournie                                                                   | Application 0.30.2 à 812×375                                                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Maquette accueil](../resources-2026-11/maquettes/accueil-812x375.png)         | ![Accueil actuel](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/reconciliation-audit-0.30.2/accueil-812.png)            |
+| ![Maquette préparation](../resources-2026-11/maquettes/preparation-812x375.png) | ![Préparation actuelle](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/reconciliation-audit-0.30.2/preparation-812.png)  |
+| ![Maquette jeu](../resources-2026-11/maquettes/jeu-812x375.png)                 | ![Catalogue actuel ouvert](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/reconciliation-audit-0.30.2/catalogue-812.png) |
 
-Le plateau [catalogue fermé](../../reports/reconciliation-audit-0.30.2/jeu-812.png)
+Le plateau [catalogue fermé](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/reconciliation-audit-0.30.2/jeu-812.png)
 reste bien dégagé. Le catalogue ouvert ne le recouvre plus ; sa fermeture après
 sélection est une solution fonctionnelle différente du dock de la maquette.
 
@@ -290,7 +290,7 @@ aucune ligne. « Réalisé » exige le périmètre annoncé ; « préparé », �
 Le plan courant devient l'index de ces restes, sans effacer les bilans historiques.
 
 Les données et captures de cette analyse sont dans
-[reports/reconciliation-audit-0.30.2](../../reports/reconciliation-audit-0.30.2/).
+[reports/reconciliation-audit-0.30.2](https://github.com/zyclope0/snakeattak/tree/63e89bb/reports/reconciliation-audit-0.30.2/).
 Les originaux fournis sont intacts. Aucun appel de génération payante, achat,
 nouvelle traduction, modification de règles ou publication de l'application
 n'a été réalisé pendant ce rapprochement.

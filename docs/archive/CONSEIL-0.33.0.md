@@ -28,8 +28,8 @@ promesse de compréhension n'est ajoutée. L'essai avec les enfants demeure util
 
 ## Preuves
 
-- [Recette dédiée](../../reports/child-tools-0330.json),
-  [formats tactiles](../../reports/child-mobile-0.33.json).
+- [Recette dédiée](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/child-tools-0330.json),
+  [formats tactiles](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/child-mobile-0.33.json).
 - Captures dans artifacts/child-tools-0330, dont after-780x360-honey.png,
   encourage.png, repair.png, hero.png et after-375x812-help.png.
 - Source : src/ui/campToolModel.ts, campToolHelp.ts, battleDock.ts,

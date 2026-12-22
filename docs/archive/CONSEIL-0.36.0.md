@@ -24,4 +24,4 @@ Les sujets hérités (aide longue, petites actions secondaires, explication du
 regroupement médical, indice de défilement du résultat) restent distincts.
 Décision : candidate privée pour essai du parent, sans fusion ni publication.
 
-[Revue complète](../../reports/suivi-0.36.0/final-review.md), [correctifs et preuves](../../reports/suivi-0.36.0/final-fix-report.md), [relecture approuvée](../../reports/suivi-0.36.0/final-fix-review.md). La candidate finale correspond au code `23a37de`, APK `conquete-serpents-v0.36.0-final-debug.apk`. STOP pour essai parental ; aucune fusion ni publication.
+[Revue complète](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-review.md), [correctifs et preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-fix-report.md), [relecture approuvée](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-fix-review.md). La candidate finale correspond au code `23a37de`, APK `conquete-serpents-v0.36.0-final-debug.apk`. STOP pour essai parental ; aucune fusion ni publication.

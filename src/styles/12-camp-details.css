@@ -74,29 +74,6 @@
   .game-expanded .app {
     padding: 0 12px;
   }
-  /* As tall as its buttons, which keep 48 px wherever a finger may come (dialogPages.css):
-     a lower header let them stick out of the top of the window. */
-  .app-header {
-    height: 48px;
-    gap: 12px;
-  }
-  .app-header .brand h1 {
-    font-size: 18px;
-  }
-  .app-header .crest {
-    width: 22px;
-    height: 28px;
-  }
-  .app-header .quiet {
-    padding: 4px 8px;
-  }
-  /* At the very top of the window, the focus ring is drawn inside the button. */
-  .app-header .quiet:focus-visible {
-    outline-offset: -3px;
-  }
-  .app-header .edition {
-    display: none;
-  }
   .dashboard,
   .game-expanded .dashboard {
     height: 52px;
@@ -191,11 +168,3 @@
 }
 /* A mouse alone needs less than a finger: the header and its buttons go back to 36 px, and
    the board keeps the height it had. A screen that can be touched keeps 48 px. */
-@media (min-width: 921px) and (min-height: 521px) and (pointer: fine) and (not (any-pointer: coarse)) {
-  .app-header {
-    height: 36px;
-  }
-  #app .app-header .quiet {
-    min-height: 36px;
-  }
-}

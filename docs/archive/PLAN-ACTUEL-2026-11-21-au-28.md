@@ -14,7 +14,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
 - **Matin** : le parent a pris dix décisions une par une ([DECISIONS-2026-11-23.md](../DECISIONS-2026-11-23.md)).
 - **Lot « build 65 »** : version 0.41.0 / build 65, politique de confidentialité (décisions 1,
   2, 8), phrases des décisions 6 et 10, page publique des parents (7)
-  ([bilan](../BILAN-0.41.0.md), [passation](../ANDROID-BUILD-65.md)).
+  ([bilan](BILAN-0.41.0.md), [passation](ANDROID-BUILD-65.md)).
 - **Site publié** (publication n° 44, avec le mot du parent). **APK de test** envoyé au
   parent : il s'installe à côté de l'application de Play (« Serpents (test) »).
 - **Lot « barrière de l'export »** (décision 3) : une multiplication pour adulte avant le
@@ -28,7 +28,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   après la fusion.
 - **Soir** : APK v4 essayé par le parent, phrases visibles ; PR 140 fusionnée, site publié
   (n° 45). **Gros lot** (revue complète, découpage, doublons, optimisation, étape 3) : neuf
-  agents en parallèle, [bilan](../BILAN-GROS-LOT-2026-11-23.md). Mots nouveaux à lire : la page
+  agents en parallèle, [bilan](lots-2026-11/BILAN-GROS-LOT-2026-11-23.md). Mots nouveaux à lire : la page
   « WebView trop ancien ».
 - **24 novembre** : site publié (n° 46) avec le gros lot ; relevé du parent sur le S24 :
   120 images par seconde, pas de chauffe, écran resté allumé. Limite à 60 images par seconde
@@ -52,9 +52,9 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   bouton « retour »). La recette du bouton « retour » a sa propre tâche de CI (neuf lignes).
 - **Prochaine étape, demandée par le parent avant toute fonctionnalité : les autres menus à
   l'allure du premier écran**, sans refonte. Premier lot : l'habillage commun et « Aventure
-  classique » ([bilan](../BILAN-MENUS-2026-11-24.md)), fusionné (PR 147) et **publié (n° 51,
+  classique » ([bilan](lots-2026-11/BILAN-MENUS-2026-11-24.md)), fusionné (PR 147) et **publié (n° 51,
   commit `3b9f8be`)** avec le mot du parent ; APK de test v11 envoyé.
-- **Deuxième lot des menus : la page Missions** ([bilan](../BILAN-MENUS-LOT-2-2026-11-24.md)),
+- **Deuxième lot des menus : la page Missions** ([bilan](lots-2026-11/BILAN-MENUS-LOT-2-2026-11-24.md)),
   choisie par le parent (« Continuer les menus ») : cartes à l'allure du premier écran, et
   l'en-tête des pages réparé (le premier lot l'avait fait passer sur deux rangées sur
   ordinateur). Quatre relectures indépendantes de suite : régressions du premier jet (le
@@ -96,7 +96,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   relecture indépendante (23 fenêtres) ne trouve rien de bloquant ; deux défauts corrigés
   avant la demande de fusion. Fusionné (PR 152, `main` = `87510b3`) et **publié avec le
   lot 5 (publication n° 53, mot du parent du 25 novembre)**. Ensuite : le camp.
-- **25 novembre — septième lot des menus : le camp** ([bilan](../BILAN-MENUS-LOT-7-2026-11-25.md)) :
+- **25 novembre — septième lot des menus : le camp** ([bilan](lots-2026-11/BILAN-MENUS-LOT-7-2026-11-25.md)) :
   préparation d'une mission, serpents annoncés, aide des outils, colonne des alliés du combat.
   Trois regards croisés (critique de design, accessibilité, système de design comparé aux
   meilleures ventes du genre). Trait d'encre, onglet ouvert enfoncé et vert, anneau du clavier
@@ -126,19 +126,19 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   d'une partie et à la pause quand le mot tient dedans ; la sauvegarde familiale chargée au
   premier toucher (paquet principal 193 358 octets sur 200 000). PR 156, `main` = `f0ddd06`,
   **publié (publication n° 57, mot du parent du 26 novembre)**.
-- **26 novembre — boss caché, lot 1 : les pommes** ([bilan](../BILAN-POMMES-LOT-1-2026-11-26.md),
+- **26 novembre — boss caché, lot 1 : les pommes** ([bilan](lots-2026-11/BILAN-POMMES-LOT-1-2026-11-26.md),
   décisions dans [BOSS-CACHE.md](../BOSS-CACHE.md)) : une pomme toutes les trois vagues, dans
   chaque mode, gardée d'un toucher dans le carnet du joueur, et le fichier familial version 7
   qui la porte. Empreintes des parties inchangées. Branche `claude/trusting-brahmagupta-t7fmuy`,
   ni poussé ni fusionné. Pas encore essayé sur le téléphone ni par le fils.
 - **26 novembre — boss caché, lot 2 : le combat et sa mesure**
-  ([bilan](../BILAN-BOSS-CACHE-LOT-2-2026-11-26.md)) : le serpent en anneaux (avale, grandit,
+  ([bilan](lots-2026-11/BILAN-BOSS-CACHE-LOT-2-2026-11-26.md)) : le serpent en anneaux (avale, grandit,
   raccourcit, s'enroule quand il n'a plus que sa tête), trois réglages mesurés pour le parent
   (« moyen » en place : expert 92 %, moyen 59 %, apprenti 36 %, deux minutes), un banc d'essai
   au dessin provisoire. Aucun écran n'y mène ; empreintes et mesures des autres modes
   inchangées. Même branche, ni poussé ni fusionné ; ni téléphone ni enfants.
 - **26 novembre — boss caché, lot 3 : Classic Snake jouable**
-  ([bilan](../BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)) : le nom du fils, le dessin A, la pomme et
+  ([bilan](lots-2026-11/BILAN-BOSS-CACHE-LOT-3-2026-11-26.md)) : le nom du fils, le dessin A, la pomme et
   son compte dans l'antre de l'accueil, le bouton « Classic Snake » à 12 pommes, le combat
   chargé au premier toucher, jamais gardé, son écran de fin. Paquet principal 197 479 octets.
   Ni téléphone ni enfants.
@@ -147,7 +147,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   `main` = `219341e`, relecture de Codex corrigée : l'antre se met à jour au retour à
   l'accueil) et **publiés (publication n° 58, mot du parent : « Fusionne et publie quand
   c'est vert »)**, contrôle en ligne vert.
-- **26 novembre, nuit — aventure sans fin, lot A** ([bilan](../BILAN-INFINI-LOT-A-2026-11-26.md)),
+- **26 novembre, nuit — aventure sans fin, lot A** ([bilan](lots-2026-11/BILAN-INFINI-LOT-A-2026-11-26.md)),
   accordé par le parent, sans changer de règle : partie de référence sans fin, joueurs
   simulés « hasard » et « épargnant » (l'épargnant bat l'expert dans la queue : 9 % au 5e roi
   contre 2 %), A* en tas et secours en une passe (mêmes parties : empreintes, 27 816 + 6 804
@@ -155,14 +155,14 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   nommé, boutons à 48 px. Mots à lire par le parent. Ni poussé ni fusionné ; ni téléphone ni
   enfants.
 - **27 novembre — aventure sans fin, un simulateur qui joue comme les vrais joueurs**
-  ([bilan](../BILAN-INFINI-SIMULATEUR-2026-11-27.md)), sans changer de règle : joueurs simulés
+  ([bilan](lots-2026-11/BILAN-INFINI-SIMULATEUR-2026-11-27.md)), sans changer de règle : joueurs simulés
   « parent » (3,25 rois, vague 50 en moyenne ; le parent : 3 rois, vague 46) et « enfant »
   (9 à 10 rois, vague 119 à 130 ; le fils : 10 rois, vague 128) ; ce qui tient au 10e roi
   (tanks, cadeaux qui durent, soigneurs) et douze défauts relevés, rien corrigé ; F1 et F1b
   mesurées : plus de retour à zéro, mais aucune ne rend la partie moins plate pour un camp
   fort, F1b fait aller l'enfant plus loin. **Au parent de choisir.** Ni poussé ni fusionné ;
   ni téléphone ni enfants.
-- **27 novembre — aventure sans fin, lot B** ([bilan](../BILAN-INFINI-LOT-B-2026-11-27.md)),
+- **27 novembre — aventure sans fin, lot B** ([bilan](lots-2026-11/BILAN-INFINI-LOT-B-2026-11-27.md)),
   demandé par le parent, sans changer de règle : l'étagère des cinq cadeaux dans le dock, au
   camp et pendant la vague, sa feuille « Tes cadeaux », les cadeaux au-dessus des cartes,
   « ★★ → ★★★ », les cinq cartes de « remplacer » en 780×360, le récap à la sortie et à la
@@ -170,7 +170,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
   « +40 »). Paquet à part ; paquet principal 199 174 octets (il reste ~500 octets dans
   l'aperçu publicitaire). Mots à relire par le parent. Ni poussé ni fusionné ; ni téléphone ni
   enfants.
-- **27 novembre — aventure sans fin, lot C (en cours)** ([bilan](../BILAN-INFINI-LOT-C-2026-11-27.md)) :
+- **27 novembre — aventure sans fin, lot C (en cours)** ([bilan](lots-2026-11/BILAN-INFINI-LOT-C-2026-11-27.md)) :
   la sauvegarde du fils lue (dragons, soigneurs, cinq cadeaux au niveau 3), un joueur simulé
   « fils », F1 codée en règles version 2 (une nouvelle partie reste en v1), quatre pistes
   mesurées dans le script. Première mesure fausse (v2 décalée deux fois par le script),
@@ -201,7 +201,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
 | Quoi                      | État                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Site**                  | https://snakeattacktd.com, publié depuis `main` le 22 novembre (publication n° 43, commit `36e207b`, contrôle en ligne vert) : la politique de confidentialité nomme l'application 0.40.0 / build 64, publiée quand le parent a dit que le build 64 était sur le téléphone. Le même jour, avant (n° 42, commit `37b3f06`) : la fin du point 7 de la revue du code (camp porté lu en un seul endroit, tirages de l'expédition nommés et figés par un test, « partie finie » écrite une fois), sans rien de nouveau à l'écran. Avant encore (n° 41, commit `f2378f6`) : le bouton « Tirer encore » de l'expédition et le paragraphe de confidentialité sur le fichier familial, approuvés par le parent ; les recettes de sauvegarde dans la CI ; les règles de l'expédition regroupées dans son modèle. Puis (n° 40, commit `33a9bb5`) : les quatre lots de la revue du code et leurs corrections, sans rien de nouveau à l'écran. Avant, le 21 novembre (n° 39) : La Grande Expédition version 3, l'étape d'hygiène, la sauvegarde familiale complète. 14 pages FR/EN, dont « L'histoire » et « Tester sur Android ». Révision 7 (spinosaure) jouable. |
-| **Application**           | **0.40.0 / build 64 sur le téléphone du parent le 22 novembre, d'après lui ; son fils l'essaie.** **L'export du fichier familial n'y fait rien** (essai du parent, 22 novembre) : aucune aventure ne sort du téléphone, dans ce build comme dans les précédents. Le reste de la recette à cocher n'est pas revenu ; rien n'est noté sur sa promotion dans « Alpha ». Chez les autres testeurs : 0.39.0 / build 63 (révisions 3 à 6, sans le spinosaure). Version 0.40.0 / build 64 ([contenu](../BILAN-0.40.0.md), [passation et recette téléphone](../ANDROID-BUILD-64.md)). Build 63 : arrivée sur le téléphone du parent par Google Play (19 novembre), promue dans le test fermé « Alpha » le 20 novembre, en attente de l'examen de Google ([passation](../ANDROID-BUILD-63.md), [bilan](../BILAN-0.39.0.md)).                                                                                                                                                                                                                                                                                                                                    |
+| **Application**           | **0.40.0 / build 64 sur le téléphone du parent le 22 novembre, d'après lui ; son fils l'essaie.** **L'export du fichier familial n'y fait rien** (essai du parent, 22 novembre) : aucune aventure ne sort du téléphone, dans ce build comme dans les précédents. Le reste de la recette à cocher n'est pas revenu ; rien n'est noté sur sa promotion dans « Alpha ». Chez les autres testeurs : 0.39.0 / build 63 (révisions 3 à 6, sans le spinosaure). Version 0.40.0 / build 64 ([contenu](BILAN-0.40.0.md), [passation et recette téléphone](ANDROID-BUILD-64.md)). Build 63 : arrivée sur le téléphone du parent par Google Play (19 novembre), promue dans le test fermé « Alpha » le 20 novembre, en attente de l'examen de Google ([passation](ANDROID-BUILD-63.md), [bilan](BILAN-0.39.0.md)).                                                                                                                                                                                                                                                                                                                                                |
 | **Test fermé Android**    | Créé par le parent le 20 novembre : groupe public `snakeattack-testeurs`, piste « Alpha ». Trois modifications (pays, liste de testeurs, adresse de retours) restaient à envoyer à l'examen de Google d'après le compte rendu du parent du 20 novembre : à confirmer. Le lien d'inscription marche quand Google les a acceptées. Google demande 12 testeurs pendant 14 jours de suite avant la production.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | **Publicité sur le site** | Éteinte. AdSense n'a pas encore approuvé le site. Rien ne s'allume sans le message du parent ([ordre d'activation](../publication/PUBLICITE-WEB-PROPOSITION.md)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | **Les enfants**           | Le fils essaie le build 64 sur le téléphone le 22 novembre (dit par le parent) ; ses remarques ne sont pas encore notées. Avant : 2 ou 3 parties sur le site le 19 novembre, content, sans remarque précise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -211,7 +211,7 @@ Une page. Ce qui s'est passé du 15 au 20 novembre (revues du site, décisions d
 Le parent : ne plus enchaîner les lots ; solidifier le logiciel, retirer ce qui se répète,
 revoir l'accueil, refaire les images de la fiche Play, et d'abord analyser, comparer avec ce
 qui se fait ailleurs, chercher les standards. L'analyse est faite :
-[ANALYSE-2026-11-22.md](../ANALYSE-2026-11-22.md) (constats mesurés, douze fiches du Play Store
+[ANALYSE-2026-11-22.md](lots-2026-11/ANALYSE-2026-11-22.md) (constats mesurés, douze fiches du Play Store
 regardées, accueil passé à une grille de 30 critères, ordre proposé en sept étapes, sept
 décisions pour le parent).
 
@@ -223,8 +223,8 @@ manquants, garde de publication, filet d'erreur, copie d'avant, sauvetage d'un c
 illisible) ; **aucun n'est publié, aucun build Android ne les contient**. Une relecture sévère
 faite après coup a trouvé une faiblesse dans presque chacun, et le conseil a tranché :
 **`main` n'est pas à publier avant les corrections**
-([ce que j'avais annoncé de trop](../ANALYSE-2026-11-22.md#revue-sévère-du-22-novembre--ce-que-jai-annoncé-de-trop),
-[constats et décisions](../analyse-2026-11-22/E-revue-et-conseil.md)). Aucune règle du jeu n'a
+([ce que j'avais annoncé de trop](lots-2026-11/ANALYSE-2026-11-22.md#revue-sévère-du-22-novembre--ce-que-jai-annoncé-de-trop),
+[constats et décisions](lots-2026-11/analyse-2026-11-22/E-revue-et-conseil.md)). Aucune règle du jeu n'a
 bougé (301 parties rejouées, identiques).
 
 **Le plus grave : dans l'application, l'export ne fait rien** (essai du parent sur le build
@@ -281,7 +281,7 @@ elle est prouvée, sur quoi, et ce qu'elle ne couvre pas.
 ## En pause (21 novembre) : les fonctionnalités
 
 Le parent, le 21 novembre : pause dans les fonctionnalités, d'abord une étape d'hygiène
-(stabiliser avant d'ajouter). Compte rendu : [BILAN-HYGIENE-2026-11.md](../BILAN-HYGIENE-2026-11.md).
+(stabiliser avant d'ajouter). Compte rendu : [BILAN-HYGIENE-2026-11.md](lots-2026-11/BILAN-HYGIENE-2026-11.md).
 
 **Suite de l'hygiène** (décisions du parent, 21 novembre), avant les fonctionnalités :
 
@@ -291,9 +291,9 @@ Le parent, le 21 novembre : pause dans les fonctionnalités, d'abord une étape 
   expédition version 3). Mesuré : la difficulté ne change pas. Accord du parent le 21
   novembre ; publié avec les deux autres lots (publication n° 39).
 - Recette sur le vrai téléphone avec le build 64 : la liste est dans
-  [ANDROID-BUILD-64.md](../ANDROID-BUILD-64.md) (elle reprend celle de la fin du bilan).
+  [ANDROID-BUILD-64.md](ANDROID-BUILD-64.md) (elle reprend celle de la fin du bilan).
 
-**Revue du code** (21 novembre, [REVUE-CODE-2026-11-21.md](../REVUE-CODE-2026-11-21.md)) :
+**Revue du code** (21 novembre, [REVUE-CODE-2026-11-21.md](lots-2026-11/REVUE-CODE-2026-11-21.md)) :
 accord du parent pour la performance (points 1 et 4) et le nettoyage (points 5, 7, 8, 10, avec
 le retrait des restes du voyage). Gardés pour après : les images à ré-encoder (−6,7 Mo) et
 Phaser sans physique (−396 Ko), qui demandent un regard sur le téléphone.
@@ -319,7 +319,7 @@ Phaser sans physique (−396 Ko), qui demandent un regard sur le téléphone.
 - Revue sévère et conseil (22 novembre, demande du parent) : quatre relecteurs, trois juges,
   rien de bloquant, « publier » à l'unanimité ; corrections dans la PR 115, puis publication
   n° 40. Détail à la fin
-  de [REVUE-CODE-2026-11-21.md](../REVUE-CODE-2026-11-21.md).
+  de [REVUE-CODE-2026-11-21.md](lots-2026-11/REVUE-CODE-2026-11-21.md).
 
 **Décidé par le parent le 22 novembre 2026.**
 
@@ -353,7 +353,7 @@ Phaser sans physique (−396 Ko), qui demandent un regard sur le téléphone.
 
 Le long voyage demandé par le parent : trois tableaux de cinq missions, des chemins, des
 haltes, le camp qui suit l'enfant, les cadeaux de l'aventure sans fin
-([proposition et décisions](../VOYAGE-LONG-PROPOSITION.md), [compte rendu](../BILAN-GRANDE-EXPEDITION.md)).
+([proposition et décisions](../VOYAGE-LONG-PROPOSITION.md), [compte rendu](lots-2026-11/BILAN-GRANDE-EXPEDITION.md)).
 Moteur (PR 103) et écrans (PR 104) publiés le 21 novembre. Le même jour, à la demande du
 parent, l'expédition remplace le voyage court (un voyage commencé se finit) et sa carte devient
 une route avec ses embranchements. Puis la version 2 : un défi fixe par étape (caprices du
@@ -362,19 +362,19 @@ relecture, trois défis qui ne jouaient pas avec le camp remplacés (accord du p
 Ensuite : les règles nouvelles (Ponts Mouillés, Double Couronne…), une par une, montrées au
 fils avant.
 
-L'aventure sans fin est finie et publiée ([compte rendu](../BILAN-MODE-INFINI.md)).
+L'aventure sans fin est finie et publiée ([compte rendu](lots-2026-11/BILAN-MODE-INFINI.md)).
 
 ## Dans `main` et sur le site, pas encore dans l'application
 
 - **Le spinosaure** (révision 7, 19 novembre) : allié du fils dans la grande aventure dès la
   vague 8, voile et nage ; valeurs choisies par le parent après mesure
-  ([bilan](../BILAN-REVISION-7.md)). Le catalogue des alliés met ses onglets dans la ligne du
+  ([bilan](../equilibrage/BILAN-REVISION-7.md)). Le catalogue des alliés met ses onglets dans la ligne du
   titre pour tenir sur un téléphone.
 - **La politique de confidentialité du 20 novembre**, avec la section « Test de
   l'application Android ». L'application 0.39.0 montre encore celle d'avant.
 
 Ils attendent le **build 64**, à construire par Codex depuis `main` comme le 63
-(`npm run android:package`, [ANDROID-BUILD-64.md](../ANDROID-BUILD-64.md)), puis à promouvoir
+(`npm run android:package`, [ANDROID-BUILD-64.md](ANDROID-BUILD-64.md)), puis à promouvoir
 dans « Alpha » par le parent. La version 0.40.0 / build 64 est dans `main` depuis le
 22 novembre ; avec le spinosaure et la politique, elle apporte l'aventure sans fin, La
 Grande Expédition et les corrections de l'étape d'hygiène.
@@ -406,7 +406,7 @@ Grande Expédition et les corrections de l'étape d'hygiène.
 1. **Build 64** : la version est prête dans `main` (0.40.0 / 64, aux trois endroits :
    `package.json`, `android/app/build.gradle`, `POLICY_APP`). Reste à Codex de la construire
    (`npm run android:package`), puis au parent de l'installer par-dessus le build 63 et de
-   cocher la recette de [ANDROID-BUILD-64.md](../ANDROID-BUILD-64.md) avant de la promouvoir :
+   cocher la recette de [ANDROID-BUILD-64.md](ANDROID-BUILD-64.md) avant de la promouvoir :
    celle du build 63 n'a jamais été remplie.
 2. **Dossier Google Play** : `docs/publication/` et `npm run store:check` décrivent encore
    l'ancien modèle (publicité entre missions, achats). Le parent a décidé : ni publicité ni
@@ -448,7 +448,7 @@ Grande Expédition et les corrections de l'étape d'hygiène.
   et essai sur le téléphone.
 - `test:mobile-menus` est la plus longue tâche de la CI (10 à 17 minutes).
 - Les pages de test (`tests/*-harness.ts`) ne chargent pas les feuilles de style comme le jeu.
-- Détail : [bilan du nettoyage](../BILAN-NETTOYAGE-2026-11.md).
+- Détail : [bilan du nettoyage](lots-2026-11/BILAN-NETTOYAGE-2026-11.md).
 
 ## Règles de travail en vigueur
 
