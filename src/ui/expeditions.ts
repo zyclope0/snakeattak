@@ -13,6 +13,7 @@ import { canLaunchCaprice } from './capriceGate.ts';
 import { bindDepartureControls } from './departures.ts';
 import { bindMissionOutcome } from './missionOutcome.ts';
 import { missionJourney } from './missionJourney.ts';
+import { resumeLabel, type ResumableGame } from './resumeWords.ts';
 import { missionCard, showJourney } from './missionJourneyView.ts';
 import { missionStickers, stickerGoal } from './stickerGoals.ts';
 import type { StickerEarned } from './stickerGoals.ts';
@@ -26,7 +27,8 @@ type Departures = ReturnType<typeof bindDepartureControls>;
 type MissionActions = {
   launch: (run: MissionRun, kinds?: readonly Kind[], retry?: boolean) => void | boolean;
   resume: () => void;
-  canResume: () => boolean;
+  /** The mission that « Reprendre » gives back, or nothing to go back to. */
+  toResume: () => ResumableGame | null;
   home: () => void;
   showMissions?: () => void;
   profileChanged?: () => void;
@@ -108,13 +110,16 @@ export function bindExpeditions(
     prepare,
     prepareCaprices,
     unlocked: progress.unlocked,
+    bestStars: (id) => progress.state.bestStars[id],
     stickers: (id) => missionStickers(id, progress.state.bestStars[id], inGameBook),
   });
 
   const refresh = () => {
     departures.refresh();
     writeJourney(progress, cards, inNextBook, nextGoal());
-    byId('mission-continue').hidden = !actions.canResume();
+    const waiting = actions.toResume();
+    byId('mission-continue').hidden = !waiting;
+    if (waiting) setDisplayText(byId('mission-continue'), resumeLabel(waiting));
     refreshOutcome();
   };
   return Object.assign(refresh, { playNow, playLabel, resume: actions.resume });

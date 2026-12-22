@@ -1,8 +1,11 @@
 import { CRYSTAL_MAX, ENCOURAGEMENT_SECONDS, STAR_MAX } from '../../gameConstants.ts';
 
 export const reprendre = 'Reprendre';
-export const reprendreMaMission = 'Reprendre ma mission';
 export const reprendreMonAventureClassique = 'Reprendre mon aventure classique';
+/** Above « Reprendre »: the game that waits (a mission or an adventure) and its wave. */
+export const taPartieNVagueN = 'Ta partie\u00a0: {0}, vague\u00a0{1}';
+export const tonCapriceNVagueN = 'Ton caprice\u00a0: {0}, vague\u00a0{1}';
+export const aventureSansFin = 'Aventure sans fin';
 export const unePartieSeulementDuFichierAEteGardee =
   'L’appareil a refusé une écriture en cours de route : une partie seulement du fichier a pu être gardée. Ferme le jeu, rouvre-le, puis recommence.';
 export const fichierInvalideRienNAEteModifie = 'Fichier invalide : rien n’a été modifié.';

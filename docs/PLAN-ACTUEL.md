@@ -110,6 +110,14 @@ serpent, et le zombie a 2,5 fois la vie d’un serpent simple. Sans-fin version 
 accepté un jeu plus dur ; mesures et décisions dans la
 [fiche](superpowers/specs/2026-12-18-zombie-11-design.md). Reste la séance du fils.
 
+**Objectifs visibles (22 décembre, branche `lot/objectifs-visibles`, ni fusionné ni publié).** Demandé
+par le parent pour donner envie de revenir. Trois affichages, sans règle ni équilibrage touchés :
+après une victoire de mission, une phrase dit comment gagner l’étoile suivante ; l’accueil et le
+carnet comptent les autocollants sur 36 ; « Reprendre » nomme la partie et sa vague. Les seuils de
+60 % et 90 % ont maintenant un nom dans `src/gameConstants.ts`, aux mêmes valeurs. Écrans relus en
+français et en anglais, de 568×320 à 1280×800. Aucun essai sur téléphone physique ni avec un
+enfant. À joindre à la prochaine version importante.
+
 **Règle de livraison (13 décembre).** Le site et l’application ne sont publiés que pour une
 mise à jour importante, depuis une même étiquette Git. Le détail des tâches, leur responsable
 et leur critère de fin sont dans [le backlog](BACKLOG.md) ; cette section garde l’ordre et les

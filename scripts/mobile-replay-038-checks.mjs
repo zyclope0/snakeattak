@@ -52,6 +52,8 @@ const TEXT = {
     label: (n) => `Autocollants : ${n} sur 6`,
     left: (n) => `Il te reste ${n} autocollants à gagner ici.`,
     stars: (n) => `Gagne ${n} étoiles ici pour ouvrir d’autres caprices.`,
+    tip: (low, stars, aim) =>
+      `Cristal descendu à ${low} %. Garde-le à ${aim} % ou plus pour ${stars} étoiles.`,
     full: 'Tu as gagné les 6 autocollants de cette mission !',
     replay: 'Rejouer avec un caprice',
     another: 'Un autre caprice',
@@ -69,6 +71,8 @@ const TEXT = {
     label: (n) => `Stickers: ${n} out of 6`,
     left: (n) => `You have ${n} stickers left to earn here.`,
     stars: (n) => `Earn ${n} stars here to open more caprices.`,
+    tip: (low, stars, aim) =>
+      `Crystal dropped to ${low}%. Keep it at ${aim}% or more for ${stars} stars.`,
     full: 'You earned all 6 stickers in this mission!',
     replay: 'Replay with a caprice',
     another: 'Another caprice',
@@ -88,6 +92,7 @@ const RESULTS = [
   {
     name: 'mission won',
     query: 'mission=refuge&stars=2,1&stickers=refuge-petit,refuge-createur-petit&base=70',
+    tip: (t) => t.tip(70, 3, 90),
     hint: (t) => t.left(4),
     replay: (t) => t.replay,
     earned: 2,
@@ -110,6 +115,7 @@ const RESULTS = [
   },
   {
     name: 'last mission won',
+    // Three stars: nothing more to aim at.
     query: 'mission=carrefour&stars=3,3,3,3,3&base=95',
     hint: (t) => t.left(6),
     replay: (t) => t.replay,
@@ -120,6 +126,7 @@ const RESULTS = [
   {
     name: 'more stars needed',
     query: 'mission=refuge&stars=1&stickers=refuge-petit,refuge-createur-petit&base=30',
+    tip: (t) => t.tip(30, 2, 60),
     hint: (t) => t.stars(2),
     replay: null,
     earned: 2,
@@ -370,6 +377,7 @@ const resultState = (page) =>
         replay.getBoundingClientRect().top >= frame.top &&
         replay.getBoundingClientRect().bottom <= frame.bottom + 0.5,
       focus: document.activeElement?.id,
+      tip: panel.querySelector('[data-star-tip]')?.innerText.replaceAll('\u00a0', ' ') ?? null,
     };
   });
 
@@ -466,6 +474,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
         return {
           label: primary.innerText.trim(),
           caption: caption.innerText.trim(),
+          count: getComputedStyle(document.querySelector('#home-caprice-album'), '::after').content,
           target: box.width >= 48 && box.height >= 48,
           whole:
             primary.scrollWidth <= primary.clientWidth + 1 &&
@@ -489,6 +498,7 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
         home.label === text.playCaprice && home.caption === text.homeLeft(31),
         `finished home leads to a caprice at ${where}: ${JSON.stringify(home)}`,
       );
+      check(home.count === '"5 / 36"', `the book counts its stickers at ${where}: ${home.count}`);
       check(
         home.target && home.whole && home.lines === 1 && home.captionAbove && home.captionInView,
         `caprice button and its sentence whole at ${where}: ${JSON.stringify(home)}`,
@@ -607,6 +617,10 @@ export async function checkReplay({ browser, url, pageAt, check, capture }) {
             state.hint === (result.hint ? result.hint(text) : null) &&
               state.replay === (result.replay ? result.replay(text) : null),
             `offer says what is left, ${report}`,
+          );
+          check(
+            state.tip === (result.tip ? result.tip(text) : null),
+            `the next star is explained, only while one is left, ${report}`,
           );
           if (result.hint)
             check(

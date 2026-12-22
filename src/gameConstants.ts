@@ -42,6 +42,11 @@ export const HONEY_REWARD_SECONDS = 4;
 /** A chapter or an expedition earns three stars at most; there are six expeditions. */
 export const STAR_MAX = 3;
 export const MISSION_COUNT = 6;
+/** The health the crystal must never go below for two stars, then for three. */
+export const TWO_STARS_CRYSTAL = 60;
+export const THREE_STARS_CRYSTAL = 90;
+/** The stickers of the whole book: six caprices for each of the six missions. */
+export const STICKER_COUNT = 36;
 /** A team of favourites always holds this many different allies. */
 export const ROSTER_SIZE = 8;
 
