@@ -13,7 +13,7 @@ import * as SNAKE_EN from '../src/texts/en/snakes.ts';
 // The child's words for the zombie snake, kept in French in every language.
 import { ilYAUnNouveauSerpentZombie as ZOMBIE_WORDS } from '../src/texts/fr/board.ts';
 import { WEB_AD_DELIVERY } from '../src/ui/webAds/contract.ts';
-import { NEWCOMERS, ZOMBIE_PLACES } from '../src/waves.ts';
+import { NEWCOMERS, RHINO_PLACES, ZOMBIE_PLACES } from '../src/waves.ts';
 import {
   PLAY_COUNTRIES,
   PLAY_MIN_ANDROID,
@@ -25,6 +25,7 @@ import {
   type Story,
 } from './siteFeatures.ts';
 import { unlockWave } from '../src/data.ts';
+import { RHINO_NAME, RHINO_WORDS, slugify } from './characters.ts';
 import { TOTAL_WAVES } from '../src/gameConstants.ts';
 import { BOON_MAX_LEVEL, BOON_PLACES } from '../src/boons.ts';
 import * as EXP_FR from '../src/texts/fr/expedition.ts';
@@ -36,9 +37,15 @@ import {
   EXPEDITION_TUNINGS,
 } from '../src/expedition.ts';
 
+// The rhinoceros snake, with a link to its card.
+const rhinoCard = {
+  fr: `/fr/personnages/${slugify(RHINO_NAME.fr)}/`,
+  en: `/en/characters/${slugify(RHINO_NAME.en)}/`,
+};
 // « La Grande Expédition » took the voyage's place (decision of the parent, 21 November 2026).
 const TABLEAUX = EXPEDITION_TUNINGS[CURRENT_EXPEDITION_VERSION].tableaux.length;
 const FIRST_ZOMBIE_WAVE = Math.min(...Object.keys(ZOMBIE_PLACES).map(Number));
+const FIRST_RHINO_WAVE = Math.min(...Object.keys(RHINO_PLACES).map(Number));
 const FIRST_CAMP_FIGURE = { asset: 'firstCamp', width: 864, height: 487 } as const;
 
 /** Public editorial copy, independent from the game and its translation catalogue. */
@@ -72,6 +79,8 @@ export type DiscoveryPage = {
       };
     };
     hint?: string;
+    /** A figure of the characters beside the block, decorative: the text says it all. */
+    picture?: string;
   }[];
   /** A web-only illustration with its own localized description. */
   figure?: {
@@ -281,10 +290,16 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/fr/nouveautes/',
     title: 'Nouveautés du jeu — Snake Attack TD',
     description:
-      'Les nouveautés de Snake Attack TD : le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
+      'Les nouveautés de Snake Attack TD : le serpent rhinocéros, le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
     heading: 'Le camp continue de grandir.',
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
+      {
+        heading: `Nouveau : le ${RHINO_NAME.fr.toLowerCase()}`,
+        text: `« ${RHINO_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Il avance tout doux. Quand il voit un allié, il s’enroule une seconde, puis il fonce une seule fois, même à travers la palissade. Frappe-le pendant qu’il s’enroule : quand il fonce, rien ne l’arrête. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_RHINO_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} », les missions, les défis et « ${EXP_FR.laGrandeExpedition} », avec le serpent zombie. Pour l’instant, il est dans le jeu du site, pas encore dans l’application Android.`,
+        link: { href: rhinoCard.fr, label: 'Voir sa fiche' },
+        picture: 'rhino-charge',
+      },
       {
         heading: `18 décembre 2026 : le ${SNAKE_FR.serpentZombie.toLowerCase()}`,
         text: `« ${ZOMBIE_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_ZOMBIE_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} ». Un allié qu’il a mordu et qui tombe pendant la même vague se relève en serpent : un ${ALLY_FR.archer.toLowerCase()} devient un ${SNAKE_FR.cracheur.toLowerCase()}. Garde un soigneur près de tes alliés : un bandage efface la morsure. Le héros et la palissade ne se relèvent jamais.`,
@@ -337,10 +352,16 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/en/updates/',
     title: 'Game updates — Snake Attack TD',
     description:
-      'What is new in Snake Attack TD: the Zombie Snake, three levels, The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, a player for everyone.',
+      'What is new in Snake Attack TD: the Rhino Snake, the Zombie Snake, three levels, The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, a player for everyone.',
     heading: 'The camp keeps growing.',
     lead: 'Here is what just arrived in the game. Many of the ideas come from the child who invented it.',
     blocks: [
+      {
+        heading: `New: the ${RHINO_NAME.en}`,
+        text: `“${RHINO_WORDS}” The child who invented this snake said it in French: you can’t stop it. It moves slowly. When it sees an ally, it coils up for one second, then charges just once, even through the palisade. Hit it while it coils: once it charges, nothing stops it. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_RHINO_WAVE}. It also comes in “${EN.laventureSansFin}”, the missions, the challenges and “${EXP_EN.laGrandeExpedition}”, along with the Zombie Snake. For now it is in the game on this site, not yet in the Android app.`,
+        link: { href: rhinoCard.en, label: 'See its card' },
+        picture: 'rhino-charge',
+      },
       {
         heading: `December 18, 2026: the ${SNAKE_EN.serpentZombie}`,
         text: `“${ZOMBIE_WORDS}” The child who invented this snake said it in French: there is a new zombie snake that transforms our allies, and it is so much fun. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_ZOMBIE_WAVE}. It also comes in “${EN.laventureSansFin}”. An ally it has bitten that falls in the same wave gets up as a snake: an ${ALLY_EN.archer} becomes a ${SNAKE_EN.cracheur}. Keep a healer near your allies: a bandage clears the bite. The hero and the palisade never get up.`,

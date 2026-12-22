@@ -1,7 +1,11 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { SHARE_PICTURE, type DiscoveryAssets } from './discovery.ts';
 import { SITE_FEATURES } from './discoveryCopy.ts';
+import { picturePath as characterPicture } from './characters.ts';
+
+/** The figures of the characters, cut from the game by `scripts/export-site-characters.py`. */
+export const PORTRAITS = 'resources/site/personnages';
 
 /**
  * The pictures of the website. The one a shared link shows is a real battle
@@ -57,8 +61,10 @@ export function writeDiscoveryAssets(outDir: string): DiscoveryAssets {
     hero: picture('hero'),
     firstCamp: file('site-first-camp', 'resources/site/premier-camp.webp'),
     ...(SITE_FEATURES.story ? { drawing: file('site-drawing', SITE_FEATURES.story.drawing) } : {}),
-    characters: ['club', 'ninja', 'archer', 'dragon', 'triceratops', 'dino'].map((name) =>
-      file(`site-${name}`, `src/assets/home/joueur-${name}.webp`),
+    portraits: Object.fromEntries(
+      [...readdirSync(PORTRAITS).map((name) => name.replace(/\.webp$/, '')), 'pomme'].map(
+        (picture) => [picture, file(`site-p-${picture}`, characterPicture(picture))],
+      ),
     ),
   };
 }
