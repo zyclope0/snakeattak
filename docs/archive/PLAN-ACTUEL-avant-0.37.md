@@ -21,7 +21,7 @@ avec format contrôlé ; la CI post-fusion est suivie séparément.
 réutilisés. Les 8 139 anciennes preuves et 145 fichiers Task3 restent conservés.
 La revue globale, son unique correction P3 familiale et sa relecture sont clôturées.
 [Bilan](BILAN-0.36.2.md), [conseil simulé](CONSEIL-0.36.2.md),
-[arbitrages](../../reports/equilibrage-0362/coordination.md).
+[arbitrages](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/equilibrage-0362/coordination.md).
 
 APK debug 0.36.2 / code 48 : même application et certificat, 34 fichiers web identiques.
 Démarrages à froid FR/EN hors ligne et fichier vérifiés. Contrôle public réel
@@ -49,7 +49,7 @@ Les départs historiques conservent règles et prix de la révision 1 ; codes 4,
 camps 9, progression 2 et famille 5 protègent les nouveaux départs. Carnets 1,
 campagne et étoiles familiales restent partagés.
 
-[Bilan et limites](BILAN-0.36.2.md), [index des preuves](../../reports/equilibrage-0362/README.md).
+[Bilan et limites](BILAN-0.36.2.md), [index des preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/equilibrage-0362/README.md).
 672 parties du vrai Game révision 2 confirment exactement les cohortes approuvées ;
 les 1 356 parties exploratoires et les 540 témoins réutilisés sont distingués.
 La revue fraîche globale et le conseil final appartiennent au coordinateur.
@@ -96,7 +96,7 @@ copains autorisés, sauvegarde 8, codes 3, enveloppe familiale 4 et carnets sép
 Les noms et annonces du fils restent exactement français dans les deux langues.
 Campagne et étoiles restent familiales ; pas de profils de combat distincts.
 [Bilan](BILAN-0.36.0.md), [état du conseil](CONSEIL-0.36.0.md),
-[preuves](../../reports/suivi-0.36.0/commands.json).
+[preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/commands.json).
 
 Cette candidate n'est ni fusionnée dans `main`/`claude/caprices`, ni publiée.
 Le site public et `main` restent en 0.35.0. La revue finale fraîche et le conseil de six perspectives simulées sont terminés ; les deux finitions relevées ont été corrigées et leur relecture ciblée est approuvée.
@@ -136,7 +136,7 @@ APK normal code 45 inspecté,34fichiers web identiques ; nouvel essai S24 attend
 Refuge joué en anglais sur le site :3 vagues, victoire100%, accès à la mission
 suivante confirmé ; pas de nouvelle étude d’équilibrage.
 [PR2](https://github.com/zyclope0/snakeattak/pull/2) fusionnée en `1c4e94f` ;
-`main` contient 0.35.0, CI `42657692341` réussie. [Reçu](../../reports/deployment-0.35.0.json).
+`main` contient 0.35.0, CI `42657692341` réussie. [Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.35.0.json).
 
 [Bilan](BILAN-0.35.0.md), [conseil final](CONSEIL-0.35.0.md),
 [conseil du premier lot](CONSEIL-0.35.0-lot1.md).
@@ -178,8 +178,8 @@ l'aperçu suivant ;12parties/43vagues en incluant ces deux confirmations.
 30 fichiers web identiques au build. Reçu de publication et confirmation publique
 séparés de l'échantillon d'évaluation.
 [Bilan](BILAN-0.34.2.md), [conseil](CONSEIL-0.34.2.md),
-[preuves](../../reports/suivi-0.34.2/verification.json),
-[publication](../../reports/deployment-0.34.2.json).
+[preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.2/verification.json),
+[publication](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.2.json).
 
 Suite prioritaire : essai S24 des fins de partie, compréhension du placement
 et des premiers achats, puis comparaison contrôlée de la Grande aventure avant
@@ -209,7 +209,7 @@ APK normal, même identité/certificat,30fichiers web identiques au build.
 HTML/JS/CSS identiques. Les marges simulées ne constituent pas un test physique
 du nouvel APK. L’accueil et les reprises ne changent pas.
 [Bilan](BILAN-0.34.1.md), [conseil](CONSEIL-0.34.1.md),
-[reçu](../../reports/deployment-0.34.1.json). Branche/PR privées synchronisées sans
+[reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.1.json). Branche/PR privées synchronisées sans
 fusion ; test réel S24 et lisibilité des portraits/textes restent à confirmer.
 
 ## Point graphique3 demandé — 9 novembre2026
@@ -229,9 +229,9 @@ petites silhouettes sont partagées et libérées, sans coût nouveau en WebGL.
 hors ligne10,14paires d’états identiques et 8 contrôles de chargement/états verts.
 APK normal avec même certificat/identité,30fichiers web identiques au build validé.
 [Bilan](BILAN-0.34.0.md), [conseil](CONSEIL-0.34.0.md),
-[preuves](../../reports/suivi-0.34.0/verification.json).
+[preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.0/verification.json).
 **Site publié en 0.34.0, Sites 19**, audience publique conservée.
-[Reçu](../../reports/deployment-0.34.0.json) : HTTP200, démarrage vague 1, aide, pause
+[Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.0.json) : HTTP200, démarrage vague 1, aide, pause
 et rotation contrôlés à 1280×800,812×375 et 375×812. Aucun cadre téléchargé à
 l’accueil ; un seul cadre utile demandé au lancement. HTML/JS/CSS en ligne
 identiques au build validé. Plateau mobile87,20% de la hauteur, dimensions inchangées.
@@ -294,7 +294,7 @@ Aucune décision critique nouvelle n’a été prise pendant l’absence du pare
 ## Publication précédente — v0.33.1
 
 **9 novembre 2026, Europe/Zurich : site publié en 0.33.1**, version Sites 18,
-même URL et audience publique. [Reçu](../../reports/deployment-0.33.1.json).
+même URL et audience publique. [Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.33.1.json).
 Recette réelle en ligne : HTTP200, icône, prochaine mission, démarrage vague 1,
 quatre favoris, aide et une seule pause HTML à 1280×800 et 812×375 tactile.
 À 375×812 tactile, écran de rotation visible. Aucune erreur JavaScript.
@@ -308,7 +308,7 @@ du parent. Ni publication Google Play, ni SDK, pub ou achat activés.
 ## Publication web demandée après l'étape 4
 
 **9 novembre 2026, Europe/Zurich : site publié en 0.32.4**, version Sites 17,
-même URL et audience publique conservée. [Reçu](../../reports/deployment-0.32.4.json).
+même URL et audience publique conservée. [Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.32.4.json).
 Contrôle en ligne dans Chromium : HTTP200 et marqueurv0.32.4 ; démarrage d'une
 mission puis de la vague 1, quatre favoris, aucune erreur JavaScript à 1280×800
 et 812×375 tactile. Plateau mobile580,13×326,98px, soit 87,20% de la hauteur.
@@ -354,7 +354,7 @@ actuels conservés, aucun nouvel identifiant appliqué. [Trois propositions](../
 425 tests et build verts ; navigateur ordinateur/mobile et tablettes vert ;
 20 PNG, quatre XML compilés et 27 fichiers web de l'APK vérifiés. Les aperçus ne
 sont pas des captures de lanceur Android : test visuel sur le S24 encore attendu.
-[Reçu](../../reports/suivi-0.32.4/verification.json), [bilan](BILAN-0.32.4.md).
+[Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.4/verification.json), [bilan](BILAN-0.32.4.md).
 À l'issue de l'étape 3, le site restait en 0.32.3 ; publication0.32.4 demandée ensuite.
 
 ### Direction artistique confirmée après l'étape 3
@@ -375,7 +375,7 @@ Publication demandée ensuite par le parent (« met a jours le site ») et réal
 le 8 novembre : site public en **0.32.3**, version Sites 16, même URL et audience.
 Vérification réelle dans Chromium : HTTP200, marqueur v0.32.3, lancement de la
 mission, quatre favoris et plateau 1065,95×600,81 ; zéro erreur JavaScript.
-[Reçu de publication](../../reports/deployment-0.32.3.json).
+[Reçu de publication](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.32.3.json).
 Le parent a ensuite autorisé explicitement l'étape 3, puis l'étape 4 documentaire.
 
 0.32.3/code 38 : 24 chaînes sources au vouvoiement corrigées, plus une phrase de
@@ -391,14 +391,14 @@ Aucun changement de règle ni d'ancien code. Cet ancien STOP a été suivi du GO
 
 Retour du parent : « fluide a mon niveau su s24 ». Observation qualitative sur
 appareil réel ; aucune mesure FPS/RAM ni validation globale des interactions
-n'en est déduite. [Retour consigné](../../reports/suivi-0.32.2/retour-parent-s24.json).
+n'en est déduite. [Retour consigné](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.2/retour-parent-s24.json).
 
 APK 0.32.2/code 37 compilé, identifiant et certificat debug conservés.
 Recette : 423 tests natifs, interface 24/24, audit 13/13, child-mobile six formats,
 défilement cinq formats + ordinateur, hors ligne dix contrôles (anciens camps
 1 à 7), interruptions onze scénarios : tous verts. Plateau à 1280×800 :
 1065,95×600,81 px, soit +75,52 px de hauteur ; les 150 px entiers ne sont pas
-récupérés. [Reçu](../../reports/suivi-0.32.2/verification.json). Aucun
+récupérés. [Reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.2/verification.json). Aucun
 changement de règles ou de sauvegarde. À cette livraison précédente, le site
 était encore en 0.32.1 ; publication0.32.3 réalisée ensuite comme indiqué ci-dessus. [Bilan de l'étape 1](BILAN-0.32.2.md).
 
@@ -411,13 +411,13 @@ AGENTS.md, GAME_DESIGN.md, ce plan et MONETISATION.md ont été lus avant analys
 Le mandat autonome antérieur ne permet plus d'enchaîner : **un GO après chaque
 étape**. [Bilan et preuves détaillées](BILAN-0.32.1.md#suivi-de-laudit--étape-0-du-8-novembre-2026).
 
-| Constat du suivi                 | Contre-vérification                                                                                                                                                                                                                             | Preuve                                                                                                                                                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 — Catalogue ordinateur et vide | Confirmé : 10 cartes, 2 onglets, 1 filtre ; canvas 931,97 × 525,30 px à 1280 × 800 ; 157,70 px entre son bas et le bas de la fenêtre                                                                                                            | [Capture](../captures-suivi-0.32.1-etape-0/combat-1280x800.png), [mesures](../../reports/suivi-0.32.1-etape-0/geometries.json) ; src/style.css:300 et :3780                                                                      |
-| 2 — Bandeau au-dessus de la voie | Confirmé avec nuance : chevauchement des rectangles avec le bord des puces sur 2,81 px ; les puces HTML restent devant. Le chemin pavé est couvert sur la géométrie 1, pas sur la géométrie 0 capturée ; ne pas généraliser à tous les terrains | [Capture vague 2](../captures-suivi-0.32.1-etape-0/evenement-vague2-780x360.png) ; src/render/battleFeedback.ts:112, src/style.css:3713 ; [calcul des trois tracés](../../reports/suivi-0.32.1-etape-0/contre-verification.json) |
-| 3 — Tutoiement automatique       | Problème confirmé, décompte contesté : 21 chaînes dans les trois fichiers cités, et 2 supplémentaires dans checkpoints.ts:233 ; pas seulement 13                                                                                                | [Inventaire avec lignes](../../reports/suivi-0.32.1-etape-0/textes-sources.json) ; src/ui/childCopy.ts:1                                                                                                                         |
-| 4 — Trait blanc du héros         | Confirmé : pixels déjà présents dans l'atlas du héros, pas un trait CSS ni une barre système Android                                                                                                                                            | [Recadrage](../captures-suivi-0.32.1-etape-0/heros-1280x800.png) ; src/art.ts:47 et :94, src/ui/menu.ts:120 ; atlas allies-front.webp                                                                                            |
-| 5 — Victoire sans recrutement    | Exemple reproduit : code REFUGE-2-FZZZ-ZZR4-9F, 2 étoiles sans recrue, 3 avec un archer. Résultat variable selon le départ ; 12 simulations, toutes gagnées. Aucun rééquilibrage demandé ni réalisé                                             | [Observations et méthode](../../reports/suivi-0.32.1-etape-0/refuge-observations.json)                                                                                                                                           |
+| Constat du suivi                 | Contre-vérification                                                                                                                                                                                                                             | Preuve                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 — Catalogue ordinateur et vide | Confirmé : 10 cartes, 2 onglets, 1 filtre ; canvas 931,97 × 525,30 px à 1280 × 800 ; 157,70 px entre son bas et le bas de la fenêtre                                                                                                            | [Capture](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-suivi-0.32.1-etape-0/combat-1280x800.png), [mesures](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.1-etape-0/geometries.json) ; src/style.css:300 et :3780                                                                      |
+| 2 — Bandeau au-dessus de la voie | Confirmé avec nuance : chevauchement des rectangles avec le bord des puces sur 2,81 px ; les puces HTML restent devant. Le chemin pavé est couvert sur la géométrie 1, pas sur la géométrie 0 capturée ; ne pas généraliser à tous les terrains | [Capture vague 2](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-suivi-0.32.1-etape-0/evenement-vague2-780x360.png) ; src/render/battleFeedback.ts:112, src/style.css:3713 ; [calcul des trois tracés](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.1-etape-0/contre-verification.json) |
+| 3 — Tutoiement automatique       | Problème confirmé, décompte contesté : 21 chaînes dans les trois fichiers cités, et 2 supplémentaires dans checkpoints.ts:233 ; pas seulement 13                                                                                                | [Inventaire avec lignes](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.1-etape-0/textes-sources.json) ; src/ui/childCopy.ts:1                                                                                                                                                                               |
+| 4 — Trait blanc du héros         | Confirmé : pixels déjà présents dans l'atlas du héros, pas un trait CSS ni une barre système Android                                                                                                                                            | [Recadrage](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-suivi-0.32.1-etape-0/heros-1280x800.png) ; src/art.ts:47 et :94, src/ui/menu.ts:120 ; atlas allies-front.webp                                                                                                                                          |
+| 5 — Victoire sans recrutement    | Exemple reproduit : code REFUGE-2-FZZZ-ZZR4-9F, 2 étoiles sans recrue, 3 avec un archer. Résultat variable selon le départ ; 12 simulations, toutes gagnées. Aucun rééquilibrage demandé ni réalisé                                             | [Observations et méthode](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.1-etape-0/refuge-observations.json)                                                                                                                                                                                                 |
 
 ### Ordre imposé, avec arrêt à chaque étape
 

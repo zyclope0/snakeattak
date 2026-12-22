@@ -18,7 +18,7 @@ La version affichée reste **0.37.0**, conformément au plan de Claude ; Android
 - Site public contrôlé à **1280×800 FR, 812×375 EN et 780×360 FR** : navigation visible, catalogue, focus, pause et rotation, zéro erreur JavaScript. Les **34 fichiers publics** correspondent octet pour octet aux fichiers embarqués dans l’APK.
 - APK normal sans serveur de développement ni permission INTERNET/BILLING/AD_ID ; même certificat, paysage conservé.
 
-Les reçus et captures sont hors Git dans `artifacts/livraison-build50/` et dans l’espace de livraison `/workspace/serpents-claude-20261111/`. [Bilan précédent, build 49](../archive/BILAN-0.37.0-build49.md).
+Les reçus et captures sont hors Git dans `artifacts/livraison-build50/` et dans l’espace de livraison `/workspace/serpents-claude-20261111/`. [Bilan précédent, build 49](BILAN-0.37.0-build49.md).
 
 ## Non fait
 

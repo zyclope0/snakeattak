@@ -6,7 +6,7 @@
  * The oldest WebView (its Chrome version) the game is written for. Below it, the layout breaks
  * without a word: Chrome 108 is the first to read `dvh`, the height of the screen the board is
  * laid out with (src/styles/01-base.css). The code itself runs from Chrome 93. Analysis of
- * 22 November 2026 (docs/analyse-2026-11-22/B-technique.md).
+ * 22 November 2026 (docs/archive/lots-2026-11/analyse-2026-11-22/B-technique.md).
  */
 export const MIN_WEBVIEW_VERSION = 108;
 

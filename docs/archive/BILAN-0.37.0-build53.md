@@ -17,7 +17,7 @@ Version affichée **0.37.0**, Android **53**. Source des paquets : `d05782239d37
 - Site public contrôlé sur quatre formats (1280×800 FR, 812×375 EN, 780×360 et 915×412 FR avec marges simulées sur les deux derniers), zéro erreur JavaScript. Les **64 fichiers publics** correspondent à l’APK et à l’AAB ; deux démarrages FR/EN avec les fichiers du vrai APK hors ligne passent, les **30 MP3** se décodent.
 - Réglages audio : activation indépendante, choix conservé au rechargement, reprise au toucher, coupure, réglages depuis la pause sans reprise de partie. Sur le site public : 28 ressources audio décodées dans le parcours, 11 démarrages de buffers, aucune erreur. Suspension/reprise par événements de visibilité simulés, pas par cycle de vie Android physique.
 
-Reçus, captures et contrôles après publication : `artifacts/livraison-build53/` et `/workspace/serpents-build53-20261112/`, hors Git. [Bilan précédent, build 52](../archive/BILAN-0.37.0-build52.md).
+Reçus, captures et contrôles après publication : `artifacts/livraison-build53/` et `/workspace/serpents-build53-20261112/`, hors Git. [Bilan précédent, build 52](BILAN-0.37.0-build52.md).
 
 ## Livraison et limites
 

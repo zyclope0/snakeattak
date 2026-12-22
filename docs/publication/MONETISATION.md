@@ -124,7 +124,7 @@ Le guide signale maintenant ce SDK comme maintenu en mode « Legacy » et propos
 GMA Next-Gen. Cela ne transfère pas la preuve Familles au nouveau SDK : aucun
 choix Next-Gen implicite.25.5.0 reste une candidature à recontrôler avant
 installation/publication. Sans preuve suffisante, garder la version sans pub.
-[Capture de la ligne exacte](../../reports/suivi-etape-4/ads-index-25.5.0.png).
+[Capture de la ligne exacte](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/suivi-etape-4/ads-index-25.5.0.png).
 
 ### Ordre obligatoire avant toute requête future
 
@@ -164,7 +164,7 @@ diagnostics et identifiants éventuels. Le corps de la fiche AdMob décrit bien
 La fiche reste à confronter aux réglages enfant et au trafic du build réel.
 
 Compléter puis relire avant distribution d'un build monétisé :
-[brouillon de confidentialité](CONFIDENTIALITE.md#brouillon-v1-avec-publicité-et-achats--étape-4)
+[brouillon de confidentialité](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/publication/CONFIDENTIALITE.md#brouillon-v1-avec-publicité-et-achats--étape-4)
 et [brouillon Sécurité des données](SECURITE-DES-DONNEES-V1.md).
 Aucune déclaration envoyée ou politique publiée dans cette étape.
 

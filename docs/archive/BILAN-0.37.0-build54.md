@@ -19,7 +19,7 @@ Version affichée **0.37.0**, Android **54**. Source des paquets : `d5e1d4767c53
 - Site public vérifié à 1280×800 FR, 812×375 EN, 780×360 et 915×412 FR (marges30/48/24/48 simulées sur les deux derniers). **73 fichiers publics identiques aux paquets**, aucune erreur JavaScript. Réglages audio et lecture réelle en continu contrôlés également sur le site publié, sans erreur média.
 - Démarrages FR/EN avec les fichiers du vrai APK en mode hors ligne et décodage des30 MP3 vérifiés.
 
-Captures, hashes et reçus hors Git : `artifacts/livraison-build54/` et `/workspace/serpents-build54-20261113/`. [Bilan précédent, build53](../archive/BILAN-0.37.0-build53.md).
+Captures, hashes et reçus hors Git : `artifacts/livraison-build54/` et `/workspace/serpents-build54-20261113/`. [Bilan précédent, build53](BILAN-0.37.0-build53.md).
 
 ## Livraison et limites
 

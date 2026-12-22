@@ -22,9 +22,9 @@ Après correction : dix contrôles hors ligne verts, schémas 1–7 restaurés e
 chapitres suivants chargés depuis le paquet ; zéro erreur ou fichier manquant.
 La suite verify compte 458 tests verts. Les 34 fichiers du build normal ont les mêmes
 empreintes que le build publié et l'APK ; aucune republication nécessaire.
-[Preuves](../../reports/suivi-0.35.0/merge/preflight.json),
-[rouge](../../reports/suivi-0.35.0/merge/merge-035-offline-baseline.log),
-[vert](../../reports/suivi-0.35.0/merge/merge-035-offline-green.log).
+[Preuves](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/merge/preflight.json),
+[rouge](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/merge/merge-035-offline-baseline.log),
+[vert](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.35.0/merge/merge-035-offline-green.log).
 
 La relance complète des contrôles GitHub conditionne la fusion. L'état effectif
 et le SHA fusionné sont conservés par la

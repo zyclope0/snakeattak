@@ -61,7 +61,7 @@ const VERSION_1 = Object.freeze({
 } as const);
 /**
  * Version 2, chosen by the parent on 28 November 2026 (« OK r4 b ») after the measures of
- * lot C (docs/BILAN-INFINI-LOT-C-2026-11-27.md, « Départ plus doux après chaque roi »): the
+ * lot C (docs/archive/lots-2026-11/BILAN-INFINI-LOT-C-2026-11-27.md, « Départ plus doux après chaque roi »): the
  * growth of version 1 at each king; from the second round, a round starts from the fifth
  * wave (10 snakes instead of 5) and climbs to the tenth before the king; the crystal feels
  * the kings as the allies do. As strong as version 1 for every measured player; the strong

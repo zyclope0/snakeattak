@@ -10,7 +10,7 @@ Source figée : `bedda44697e3ea3a7bf9666b48cf3d82da26525d`, issue de main `5b730
 - Nettoyage de Claude : fonctions communes, moteur, lecteurs de sauvegardes/codes, interface, rendu, son et styles découpés. Règles, équilibrage et tirages conservés ; anciens codes et sauvegardes préservés.
 - Version affichée0.38.0 maintenue, Android58→59. Même package `com.conqueteserpents.famille` et clé d’envoi Play. Aucun SDK, achat, publicité, permission réseau ou génération ajouté par Codex.
 
-[Livraison précédente](../archive/BILAN-0.38.0-build58.md) · [bilan historique du nettoyage](../BILAN-NETTOYAGE-2026-11.md) · [architecture](../ARCHITECTURE.md).
+[Livraison précédente](BILAN-0.38.0-build58.md) · [bilan historique du nettoyage](lots-2026-11/BILAN-NETTOYAGE-2026-11.md) · [architecture](../ARCHITECTURE.md).
 
 ## Vérifié
 

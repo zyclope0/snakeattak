@@ -19,7 +19,7 @@ Source figée des paquets : `07290c73ea6b4a5dad78b83585801607d922ab1f`, issue de
 - Site public contrôlé sur quatre formats (1280×800 FR, 812×375 EN, 780×360 et915×412 FR avec marges simulées sur les deux derniers). Ses **73 fichiers** sont identiques aux paquets ; réglages audio et lecture continue vérifiés en ligne, zéro erreur média ou JavaScript.
 - Deux démarrages du contenu du vrai APK hors ligne FR/EN et décodage des30MP3 verts.
 
-Preuves hors Git : `artifacts/livraison-build55/` et `/workspace/serpents-build55-20261113/`. [Bilan précédent, build54](../archive/BILAN-0.37.0-build54.md).
+Preuves hors Git : `artifacts/livraison-build55/` et `/workspace/serpents-build55-20261113/`. [Bilan précédent, build54](BILAN-0.37.0-build54.md).
 
 ## Livraison et limites
 

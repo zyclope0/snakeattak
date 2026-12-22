@@ -1,7 +1,7 @@
 # Décisions du parent — 23 novembre 2026
 
 Réponses données une par une, le matin du 23 novembre, aux questions de
-[MOTS-A-LIRE-2026-11-22.md](MOTS-A-LIRE-2026-11-22.md). Elles font foi pour les lots qui suivent.
+[MOTS-A-LIRE-2026-11-22.md](archive/lots-2026-11/MOTS-A-LIRE-2026-11-22.md). Elles font foi pour les lots qui suivent.
 
 | #   | Question                                                          | Décision                                                                                                                                                                                                                                                                                                                                           |
 | --- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,4 +46,4 @@ Réponses données une par une, le matin du 23 novembre, aux questions de
   sont listées dans le bilan pour que le parent puisse les relire.
 - Aucune publication sans le mot du parent pour chaque envoi.
 - **Décision 12 — mots de la page « WebView trop ancien »** (gros lot du soir) : validés par
-  le parent tels quels ([bilan](BILAN-GROS-LOT-2026-11-23.md)).
+  le parent tels quels ([bilan](archive/lots-2026-11/BILAN-GROS-LOT-2026-11-23.md)).

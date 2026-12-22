@@ -6,7 +6,7 @@ Demande du parent du 14 novembre : rendre la politique de confidentialité lisib
 dans l'application, et préparer le transfert du site vers **https://snakeattacktd.com**
 (hébergement Web classique d'Infomaniak, publication lancée à la main depuis GitHub
 Actions). Fusionné en PR53. **Le site est en ligne sur snakeattacktd.com depuis le 15
-novembre**, publié depuis `main` (`7d30a84`) ; l'ancien site n'est pas touché. La fenêtre est intégrée aux paquets Android61 préparés par Codex. Marche à suivre : [SITE.md](SITE.md).
+novembre**, publié depuis `main` (`7d30a84`) ; l'ancien site n'est pas touché. La fenêtre est intégrée aux paquets Android61 préparés par Codex. Marche à suivre : [SITE.md](../SITE.md).
 
 - **Texte** : repris mot pour mot de la page publiée (français et anglais), rangé dans une
   seule source dont sortent la page publique et la fenêtre de l'application. Trois ajouts
@@ -66,7 +66,7 @@ L’avis de migration de l’ancien hébergement est déjà publié par une autr
 (Sites37, `fe8bd54`) ; six contrôles locaux FR/EN, dont deux multi-profils, et réponse
 publique200 vérifiés. Aucun ancien asset ni politique remplacé. URL Play à modifier dans
 une session connectée.
-[Bilan](BILAN-0.38.0.md) · [Android](ANDROID.md) · [Site et migration](SITE.md).
+[Bilan](BILAN-0.38.0.md) · [Android](../ANDROID.md) · [Site et migration](../SITE.md).
 
 ## Livraison précédente — 0.38.0, Android build60, Sites35 publiée
 
@@ -78,9 +78,9 @@ sauvegardes et codes conservés. Même package et clé d’envoi Play, version0.
 interruptions, hors ligne et parcours des missions verts. CI du source Claude entièrement verte.
 AAB60 signé, APK debug et ZIP des sources prêts ; site publié avec128fichiers identiques
 aux paquets, cinq formats publics et parcours natif du Voyage FR/EN vérifiés.
-[Bilan du build60](archive/BILAN-0.38.0-build60.md), [Android](ANDROID.md), [Voyage](VOYAGE.md).
+[Bilan du build60](BILAN-0.38.0-build60.md), [Android](../ANDROID.md), [Voyage](../VOYAGE.md).
 Importer l’AAB60 dans le canal interne existant. Essais physiques S24/enfants restant au parent.
-Livraison précédente : [build59 / Sites34](archive/BILAN-0.38.0-build59.md).
+Livraison précédente : [build59 / Sites34](BILAN-0.38.0-build59.md).
 
 ## Le voyage — 14 novembre, publié dans le build60 / Sites35
 
@@ -90,7 +90,7 @@ têtes à la cinquième, un bonus à garder entre deux étapes. Première public
 version1, désormais figée ; version de l’application0.38.0 conservée.
 
 - **Réglages de la version 1, acceptés par le parent le 14 novembre sur mesures**
-  ([VOYAGE.md](VOYAGE.md)). Premier passage : six choix validés (caprices « copains »
+  ([VOYAGE.md](../VOYAGE.md)). Premier passage : six choix validés (caprices « copains »
   écartés, ni étoile ni autocollant pour une étape, pas de « passer » et cartes cumulables,
   une étape quittée repart de son début, voyage hors de la sauvegarde familiale, version
   figée une fois publiée). Le parent a ensuite demandé « plus dur pour le joueur moyen, en
@@ -114,7 +114,7 @@ menus, plus de 530 contrôles pour le voyage, en français et en anglais, à 780
 code faux refusé, un second joueur, aucune étoile ni autocollant, les autres sauvegardes
 identiques à l'octet près, la fin d'une mission ordinaire inchangée après un voyage.
 Les 570 parties de référence du jeu hors voyage sont identiques. Captures hors dépôt. Détail
-dans [Architecture](ARCHITECTURE.md), section « Le voyage ».
+dans [Architecture](../ARCHITECTURE.md), section « Le voyage ».
 
 Non vérifié : rien n'est essayé sur un vrai téléphone ni avec les enfants ; aucun enfant n'a
 joué un voyage. L’APK et l’AAB sont maintenant construits et contrôlés. La durée d’un voyage
@@ -141,7 +141,7 @@ Fusionné dans `main` : code mort (PR44), fonctions communes, son et rendu (PR45
 l'accord du parent du 13 novembre.
 `npm run verify` : **645 tests** verts ; les 16 étapes navigateur de la CI vertes.
 Détail, preuves, limites et liste de ce qui est encore écrit en dur (trois chapitres, trois
-voies, douze vagues) : [bilan du nettoyage](BILAN-NETTOYAGE-2026-11.md).
+voies, douze vagues) : [bilan du nettoyage](lots-2026-11/BILAN-NETTOYAGE-2026-11.md).
 APK construit et contrôlé dans le build59. Non vérifié : vrai téléphone et enfants.
 
 ## Suivi visuel de 0.38.0
@@ -172,7 +172,7 @@ pour ce lot, en français et en anglais ; captures hors dépôt. Non essayé sur
 téléphone ni avec les enfants. À décider par le parent : après la fermeture du jeu, une
 mission terminée laisse son dernier camp et l'accueil dit encore « Reprendre » ; le
 distinguer demanderait une donnée de plus dans la sauvegarde. Détail dans
-[Architecture](ARCHITECTURE.md), section « Rejouer avec un caprice ».
+[Architecture](../ARCHITECTURE.md), section « Rejouer avec un caprice ».
 
 ## Essai du parent sur téléphone, 13 novembre — décisions et idées notées
 
@@ -225,7 +225,7 @@ Version **0.37.0**, code **56**, même package et clé d’envoi Play. Aucune r�
 `npm run verify` : **584 tests** verts. Navigateur, audit13/13 et menus758 verts sur le code final ; réglages de rendu verts.
 Site contrôlé sur cinq formats, légende de mission FR/EN et cibles48px vérifiées ;
 83 fichiers publics identiques aux paquets, audio/retour de pause et démarrages APK hors ligne verts.
-[Bilan du build56](archive/BILAN-0.37.0-build56.md) et [Android](ANDROID.md). Le parent importera l’AAB56 dans le canal interne existant.
+[Bilan du build56](BILAN-0.37.0-build56.md) et [Android](../ANDROID.md). Le parent importera l’AAB56 dans le canal interne existant.
 
 ## Livraison précédente — Android build55, Sites30 publiée
 
@@ -237,7 +237,7 @@ distance, priorité aux poses d’attaque et garde-fou du cache de terrain. Mêm
 Navigateur, audit13/13, menus758, présentation14scènes, rendu et réglages verts.
 DPR1/2/3 et repli Canvas vérifiés ; deux recettes anciennes de rendu actualisées.
 Les73fichiers publics correspondent aux paquets ; audio en ligne et démarrages APK hors ligne FR/EN verts.
-[Bilan du build55](archive/BILAN-0.37.0-build55.md) et [Android](ANDROID.md). L’import de l’AAB55 dans le canal interne reste au parent.
+[Bilan du build55](BILAN-0.37.0-build55.md) et [Android](../ANDROID.md). L’import de l’AAB55 dans le canal interne reste au parent.
 
 ## Livraison précédente — Android build54, Sites29 publiée
 
@@ -249,7 +249,7 @@ Version affichée **0.37.0**, Android **54**, même package et clé d’envoi Pl
 Navigateur, audit13/13, menus758, présentation14scènes, traduction496 et caprices294 verts.
 Site publié et contrôlé sur quatre formats ; ses73fichiers correspondent aux paquets.
 Audio en continu, réglages, démarrages APK hors ligne et30MP3 vérifiés.
-[Bilan du build54](archive/BILAN-0.37.0-build54.md), [Android](ANDROID.md), [provenance des images](../public/assets/illustrated/PROVENANCE-RESTYLE-2026-11.md).
+[Bilan du build54](BILAN-0.37.0-build54.md), [Android](../ANDROID.md), [provenance des images](../../public/assets/illustrated/PROVENANCE-RESTYLE-2026-11.md).
 Le parent importera l’AAB54 dans le canal interne existant ; aucun envoi Console par Codex.
 
 ## Changements intégrés à0.38.0 — PR35, PR36 et correctif1d84cdc
@@ -263,7 +263,7 @@ Le parent importera l’AAB54 dans le canal interne existant ; aucun envoi Conso
   remplacent les dix-huit médaillons au trait dans le carnet, la préparation et le
   résultat ; une vignette pas encore gagnée reste pâle. Les noms et les annonces du fils ne
   changent pas. 1 083 crédits Magnific, accord du parent ; journal dans
-  [PROVENANCE-VIGNETTES-2026-11.md](../public/assets/illustrated/PROVENANCE-VIGNETTES-2026-11.md).
+  [PROVENANCE-VIGNETTES-2026-11.md](../../public/assets/illustrated/PROVENANCE-VIGNETTES-2026-11.md).
   Le parent garde les serpents à bras de trois vignettes : « ça casse le côté tout identique ».
 - Coup porté : le combattant garde le côté de son coup jusqu'à la fin du geste, même si les
   règles l'ont déjà retourné vers sa prochaine cible (`blowFacing`, affichage seulement).
@@ -271,7 +271,7 @@ Le parent importera l’AAB54 dans le canal interne existant ; aucun envoi Conso
   français ni en anglais, de 568×320 à 1920×1080.
 - Passage à0.38.0 : appliqué par Codex avec le build57
   (`package.json`, `package-lock.json`, `versionName` Android, README, ANDROID.md, liste de
-  `docs/README.md`). Bilan : [build57](archive/BILAN-0.38.0-build57.md).
+  `docs/README.md`). Bilan : [build57](BILAN-0.38.0-build57.md).
 
 Pas essayé : installation Android physique sur Galaxy S24, Safari, Firefox, les enfants.
 
@@ -325,7 +325,7 @@ Vérifications fraîches : **554 tests**, navigateur, audit **13/13**, menus **7
 **12 cas de résultats FR/EN** et une vraie victoire EN à 780×360 avec marges simulées.
 Site publié ; AAB release signé et validé, APK debug conservé. L’envoi de l’AAB53 au
 canal interne Play reste à faire par le parent. Le build52 fonctionne déjà en test interne.
-[Bilan](BILAN-0.37.0.md), [Android](ANDROID.md) et [licences](AUDIO-LICENCES.md).
+[Bilan](BILAN-0.37.0-build56.md), [Android](../ANDROID.md) et [licences](../AUDIO-LICENCES.md).
 
 ## À suivre, sans changement dans cette livraison
 
@@ -378,7 +378,7 @@ Source : `072855f90a961657d457671886222666182f5467`.
 Vérifications : **552 tests**, menus **758**, audit **13/13**, navigateur et journey verts.
 Les **64 fichiers publics** correspondent à l’APK ; les 30 MP3 se décodent ; activation,
 musique des menus et de partie, coupure et démarrages hors ligne FR/EN contrôlés.
-[Bilan](BILAN-0.37.0.md) et [licences](AUDIO-LICENCES.md). Essai physique et volumes sur S24 à confirmer.
+[Bilan](BILAN-0.37.0-build56.md) et [licences](../AUDIO-LICENCES.md). Essai physique et volumes sur S24 à confirmer.
 
 ## Livraison précédente — Sites26, Android build 51
 
@@ -389,7 +389,7 @@ Source : `abe612370747bc51cc28da5a3d145f13e7846f45`.
 Recette fraîche : **552 tests**, **750 contrôles de menus**, audit **13/13**, navigateur,
 journey et deux démarrages hors ligne FR/EN verts. Site public contrôlé sur quatre
 formats, dont deux avec marges système simulées ; ses **34 fichiers** correspondent à l’APK.
-[Bilan court](BILAN-0.37.0.md). Essai physique S24, TalkBack et enfants encore à faire.
+[Bilan court](BILAN-0.37.0-build56.md). Essai physique S24, TalkBack et enfants encore à faire.
 
 ## Livraison précédente du 11 novembre — Sites25, Android build 50
 
@@ -399,7 +399,7 @@ Source du paquet : `0dbc7cf53ddbdd82f9a7ba5af9d1a2efc8883f51`.
 Vérifications fraîches : verify **552 tests**, menus **537 contrôles**, audit **13/13**,
 navigateur et journey verts. Les **34 fichiers** du site public correspondent à l’APK ;
 formats 1280×800 FR, 812×375 EN et 780×360 FR contrôlés, sans erreur JavaScript.
-[Bilan court](BILAN-0.37.0.md). Aucun essai physique S24, TalkBack ou avec les enfants.
+[Bilan court](BILAN-0.37.0-build56.md). Aucun essai physique S24, TalkBack ou avec les enfants.
 Les suites du chantier ci-dessous restent prévues ; cette livraison ne les réalise pas.
 
 ## Retour du téléphone sur le build 50 — pages de l'accueil adaptatives
@@ -413,7 +413,7 @@ barres Android, et il reposait sur des seuils et des tailles en dur, réglés po
 - **Dialogues adaptatifs (PR nº 15, fusionnée)** : même méthode pour le carnet, la préparation, le
   catalogue, l'aide et les serpents annoncés (`src/ui/dialogPages.css`). Le carnet cassait à
   915×412 ; « C'est parti ! » de l'aide était hors écran sur téléphone ; une vingtaine de
-  boutons faisaient moins de 48 px. Détail à la fin d'[ARCHITECTURE.md](ARCHITECTURE.md).
+  boutons faisaient moins de 48 px. Détail à la fin d'[ARCHITECTURE.md](../ARCHITECTURE.md).
 - **Jouer tout de suite (PR nº 17, fusionnée, décision du parent)** : le bouton principal de l'accueil
   lance la prochaine mission sans dialogue. La préparation (caprices, copains, repérage,
   options) reste sur la page Missions, bouton « Préparer ». Les trois boutons qui font avancer
@@ -434,19 +434,19 @@ filet de tests, nettoyage, moteur, interface, conventions. Un lot par PR, sans c
 
 - **Lots 0 et 1 (PR nº 8, fusionnée).** Les recettes n'écrivent plus dans des fichiers suivis ;
   5 173 captures et gros rapports sortent du suivi Git (671,7 → 103,1 Mo), récupérables au
-  commit `88fdf54` : [ARCHIVES.md](ARCHIVES.md). Aucun fichier de `src/` touché.
+  commit `88fdf54` : [ARCHIVES.md](../ARCHIVES.md). Aucun fichier de `src/` touché.
 - **Tri des documents (PR nº 9, fusionnée).** 162 fichiers historiques rangés dans
   `docs/archive/`, neuf documents vivants listés dans [README.md](README.md).
 - **Moteur découpé (PR nº 10, fusionnée).** `src/game.ts` passe de 1 303 à 395 lignes ; les
   règles d'un pas sont dans `src/engine/`, déplacées sans réécriture. Parties rejouées à
-  l'identique : voir la fin d'[ARCHITECTURE.md](ARCHITECTURE.md).
+  l'identique : voir la fin d'[ARCHITECTURE.md](../ARCHITECTURE.md).
 - **Pages secondaires de l'accueil (PR nº 11, fusionnée).** Sur téléphone en paysage,
   Missions, Favoris, Aventure classique et Pour les parents tiennent sans défiler en 780×360
   et 812×375. CSS seulement.
 - **Styles et page découpés (PR nº 12, fusionnée).** `src/style.css` devient 18 tranches ordonnées dans
   `src/styles/`, `index.html` neuf morceaux dans `src/html/`. Site construit identique octet
-  pour octet : voir la fin d'[ARCHITECTURE.md](ARCHITECTURE.md).
-- **Moteur de rendu.** Phaser 3 réévalué et gardé : voir la fin d'[ARCHITECTURE.md](ARCHITECTURE.md).
+  pour octet : voir la fin d'[ARCHITECTURE.md](../ARCHITECTURE.md).
+- **Moteur de rendu.** Phaser 3 réévalué et gardé : voir la fin d'[ARCHITECTURE.md](../ARCHITECTURE.md).
 - **À suivre.** Regrouper les styles par écran, avec une comparaison d'images avant et
   après ; conventions de
   code. Le numéro de version reste 0.37.0 tant que le lot interface n'est pas complet.
@@ -461,9 +461,9 @@ budget visible. Les 36 noms/annonces du créateur restent français dans les deu
 langues ; moteur, données, sauvegardes et anciens codes sont préservés.
 
 Source produit/tests figée : `b31933bf9f6dc56b9c7bf4d286068f52ff3bf28a`.
-[Bilan](BILAN-0.37.0.md), [conseils simulés](archive/CONSEIL-0.37.0.md),
-[preuves et reçus](../reports/interface-0370/README.md),
-[cadrage](archive/superpowers/specs/2026-11-10-interface-mobile-0370.md).
+[Bilan](BILAN-0.37.0-build56.md), [conseils simulés](CONSEIL-0.37.0.md),
+[preuves et reçus](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0370/README.md),
+[cadrage](superpowers/specs/2026-11-10-interface-mobile-0370.md).
 La correction finale I1/M1/M2 révèle les résultats du catalogue, remet le focus
 d’accueil dans la zone visible et répare la recette journey. Verify 549 tests,
 9 régressions navigation, journey, gestes natifs cinq tailles + ordinateur,
@@ -474,16 +474,16 @@ La nouvelle recette et les artefacts sont indexés dans le reçu de livraison. L
 
 **Première publication 0.37.0 : Sites24, build 49.** Revue globale et relecture des trois
 correctifs approuvées ; PR7 fusionnée après CI verte. Les fichiers publics sont
-identiques au paquet normal de l’APK. Voir le [reçu](../reports/deployment-0.37.0.json).
+identiques au paquet normal de l’APK. Voir le [reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.37.0.json).
 Les essais S24, TalkBack, enfants et
 relecture anglophone native restent attendus. Le petit carnet 568×320 avec marges
 conserve un défilement interne ; à 780×360 avec marges les six cartes tiennent.
 
-Le comparatif d’images est séparé et arrêté au [devis partiel](archive/interface-0370/DEVIS-COMPARATIF.md) :
+Le comparatif d’images est séparé et arrêté au [devis partiel](interface-0370/DEVIS-COMPARATIF.md) :
 100 crédits Magnific, 1 crédit Higgsfield de base, prix Runway indisponible.
 Aucune image ni dépense lancée.
 
 ## Avant la 0.37.0
 
 Le journal de Codex jusqu'à la 0.36.2 est dans
-[archive/PLAN-ACTUEL-avant-0.37.md](archive/PLAN-ACTUEL-avant-0.37.md).
+[archive/PLAN-ACTUEL-avant-0.37.md](PLAN-ACTUEL-avant-0.37.md).

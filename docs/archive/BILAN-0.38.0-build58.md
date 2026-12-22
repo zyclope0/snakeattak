@@ -11,7 +11,7 @@ Source figée : `d3e3e02251a29337002b34899bd432ac8b4c24d7`, issue de main `21f0f
 - Le bouclier ne se retourne plus vers l’allié protégé pendant un blocage. Correction d’affichage, protection inchangée : le suivi du build57 est clos.
 - Version affichée0.38.0 conservée ; Android57→58, même package `com.conqueteserpents.famille` et clé d’envoi Play. Règles, valeurs de caprices, sauvegardes et anciens codes préservés. Aucune génération, dépense, permission réseau ou intégration commerciale ajoutée.
 
-Les graphismes, sons et vignettes du [build57](../archive/BILAN-0.38.0-build57.md) restent inclus. Profils locaux et terrains supplémentaires restent des travaux futurs.
+Les graphismes, sons et vignettes du [build57](BILAN-0.38.0-build57.md) restent inclus. Profils locaux et terrains supplémentaires restent des travaux futurs.
 
 ## Vérifié
 

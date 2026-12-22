@@ -11,7 +11,7 @@ Console, sous sa responsabilité. Le brouillon v1 (modèle avec publicité et ac
   `package.json` ni dans les fichiers Gradle (`npm run store:check` le contrôle).
 - Trois modules natifs officiels de Capacitor : `@capacitor/app` (bouton retour),
   `@capacitor/filesystem` et `@capacitor/share` (export du fichier familial). Leurs
-  manifestes sont vides ([ANDROID-BUILD-65.md](../ANDROID-BUILD-65.md)).
+  manifestes sont vides ([ANDROID-BUILD-65.md](../archive/ANDROID-BUILD-65.md)).
 - Le manifeste source (`android/app/src/main/AndroidManifest.xml`) ne demande **aucune
   permission**, pas même INTERNET. `allowBackup="false"`.
 - Aucun compte de joueur, aucun serveur du projet. Les profils, surnoms facultatifs,

@@ -3,7 +3,7 @@
 Travaux du 10 novembre ; publication du 11 novembre 2026. Android **0.37.0 / code 49**. Source produit et tests figée :
 `b31933bf9f6dc56b9c7bf4d286068f52ff3bf28a`. La revue globale et sa relecture ciblée sont approuvées. La PR7 est fusionnée
 après CI verte ; le site familial est publié en Sites24. Le
-[reçu de publication](../../reports/deployment-0.37.0.json) apporte les références
+[reçu de publication](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.37.0.json) apporte les références
 Git/CI, la provenance du paquet et les contrôles sur le vrai site.
 
 ## Correction finale de revue globale
@@ -21,7 +21,7 @@ Source corrigée : `b31933bf9f6dc56b9c7bf4d286068f52ff3bf28a`. Recette fraîche 
 **5/5 cas positifs + ordinateur**, menus **519 contrôles**, navigateur normal.
 L’APK normal et le portable HTML/ZIP sont régénérés depuis ce commit, avec quatre
 démarrages froids FR/EN sans requête externe ni erreur JS, polices prêtes.
-Les **34 fichiers** normaux correspondent à l’APK. Le reçu [final-fix](../../reports/interface-0370/final-fix.json)
+Les **34 fichiers** normaux correspondent à l’APK. Le reçu [final-fix](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0370/final-fix.json)
 distingue ces contrôles des 21 commandes antérieures de `9ca13bb`.
 
 L’APK/HTML/ZIP, favicon et reçu précédents sont conservés avec leurs empreintes dans
@@ -84,8 +84,8 @@ Navigateur normal et `file://`, transfert familial et scénario de récompenses
 réussis. Les quatre démarrages à froid FR/EN (bundle local et portable copié)
 restent hors ligne, sans requête externe ni erreur JavaScript ; polices prêtes.
 
-L’[index compact](../../reports/interface-0370/README.md) et le
-[reçu de livraison](../../reports/interface-0370/delivery.json) donnent les commandes,
+L’[index compact](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0370/README.md) et le
+[reçu de livraison](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/interface-0370/delivery.json) donnent les commandes,
 comptages, source SHA, empreinte de l’APK et certificat. Les preuves lourdes sont
 hors Git dans `/workspace/serpents-interface-0370/task3/`. Les anciens rapports,
 captures et APK 0.36.2 sont préservés ; les recettes sont exécutées en série.
@@ -129,7 +129,7 @@ n’est revendiqué. Les petits écrans gardent des zones internes défilantes ;
 sorties et pages restent fixes. Les autres recettes historiques de développement
 non incluses dans la passe sont distinctes des gates de livraison consignés.
 
-Le [comparatif futur](../archive/interface-0370/DEVIS-COMPARATIF.md) reste au devis :
+Le [comparatif futur](interface-0370/DEVIS-COMPARATIF.md) reste au devis :
 100 crédits Magnific et 1 crédit Higgsfield de base, en monnaies distinctes ;
 référence finale Higgsfield à confirmer et prix Runway par appel indisponible.
 Aucune génération ni dépense n’a été lancée. Les images actuelles restent en place.

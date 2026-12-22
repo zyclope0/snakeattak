@@ -11,7 +11,7 @@ Source figée : `f8552429ee7e291b13e07b85ca294b1db24b035d`, intégration de la P
 - **Première publication de la version1 du Voyage : ses règles et tirages sont désormais figés.** Toute modification future demandera une nouvelle version, sans modifier les anciens codes.
 - Version affichée0.38.0 maintenue ; Android59→60, même package `com.conqueteserpents.famille` et certificat d’envoi Play. AAB release, APK debug et ZIP des sources préparés. Aucun SDK, achat, publicité ou serveur ajouté.
 
-[Build59](archive/BILAN-0.38.0-build59.md) · [réglages du Voyage](VOYAGE.md) · [architecture](ARCHITECTURE.md).
+[Build59](BILAN-0.38.0-build59.md) · [réglages du Voyage](../VOYAGE.md) · [architecture](../ARCHITECTURE.md).
 
 ## Vérifié
 

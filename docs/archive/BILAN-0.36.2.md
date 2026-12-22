@@ -83,7 +83,7 @@ les dix secondes du rappel ; les recettes UI natives apportent cette preuve.
 ## Livraison et limites
 
 Les commandes fraîches, les recettes antérieures pertinentes réutilisées, les
-captures, SHA et paquets sont détaillés dans l’[index compact](../../reports/equilibrage-0362/README.md).
+captures, SHA et paquets sont détaillés dans l’[index compact](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/equilibrage-0362/README.md).
 Le rapport distingue version du paquet, SHA du cœur mesuré, commit source de
 l’APK et clôture documentaire. Les anciens APK, rapports, captures et archives
 restent conservés ; l’archive nouvelle rassemble uniquement les nouvelles preuves.
@@ -119,7 +119,7 @@ appID/certificat/paysage, 34 fichiers dist égaux, sans serveur/startpath ou
 permission réseau/achat. Les deux livrables pré-revue sont conservés sous noms
 explicites. L’archive initiale Task3 150 Mo et son SHA restent inchangés ;
 un petit complément final séparé contient les nouvelles preuves et paquets,
-avec manifeste individuel vérifié. [Reçu courant](../../reports/equilibrage-0362/delivery.json).
+avec manifeste individuel vérifié. [Reçu courant](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/equilibrage-0362/delivery.json).
 8 139 preuves fixes + 145 fichiers Task3, six anciens livrables externes et
 huit hashes du cœur sont préservés ; les 672 parties déjà revues ne sont pas
 rejouées. Relecture ciblée, coordination et intégration/publication restent

@@ -3,7 +3,7 @@
 Conseil de clôture du coordinateur après revue globale et relecture ciblée. Ces six perspectives sont
 **simulées** ; elles ne représentent ni personnes consultées, ni essais avec
 des enfants. La revue fraîche globale et ses arbitrages sont liés depuis
-l’[index de livraison](../../reports/equilibrage-0362/README.md).
+l’[index de livraison](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/equilibrage-0362/README.md).
 
 | Perspective                  | Appréciation du lot                                                                                            | Observation restant attendue                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |

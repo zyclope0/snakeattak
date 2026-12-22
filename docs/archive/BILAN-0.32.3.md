@@ -7,13 +7,13 @@ L'étape 3 (icône et choix d'identifiant) n'est pas engagée.
 
 ## Constats de l'audit et résultats
 
-| Constat                                              | Fait / pas fait                                                                                                                                                                             | Preuve                                                                                                                                                                                  |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 — Dock et plateau ordinateur                       | Livraison 0.32.2 conservée ; aucun changement CSS/structure HTML à cette étape                                                                                                              | [Bilan 0.32.2](BILAN-0.32.2.md), git diff 7932b56 sans changement de src/style.css ni index.html                                                                                        |
-| 2 — Bandeau d'événement                              | Position conservée ; présentation lit maintenant directement les textes sources                                                                                                             | src/render/presentation.ts:126 ; pas de changement de battleFeedback.ts ni battleNotices.ts                                                                                             |
-| 3 — Tutoiement automatique et sources au vouvoiement | **Fait** : 24 chaînes formelles corrigées ; 1 autre phrase de vocabulaire, childCopy supprimé et ses 11 appels remplacés par une lecture directe ; garde automatique des sources et du HTML | [25 modifications détaillées](../../reports/suivi-0.32.3/textes-modifies.json), tests/child-copy.test.ts ; src/waves.ts:14, src/missions.ts:30, src/game.ts:126, src/checkpoints.ts:233 |
-| 4 — Trait blanc du héros                             | Correction 0.32.2 conservée ; aucun asset modifié ou généré                                                                                                                                 | src/style.css inchangé ; tous les fichiers src/assets inchangés                                                                                                                         |
-| 5 — Tutoriel indulgent                               | Aucune règle ni difficulté changée ; mêmes parties pour les mêmes codes et commandes                                                                                                        | [Témoins](../../reports/suivi-0.32.3/replay-summary.json), [contrôle lexical du moteur](../../reports/suivi-0.32.3/domain-token-proof.json)                                             |
+| Constat                                              | Fait / pas fait                                                                                                                                                                             | Preuve                                                                                                                                                                                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 — Dock et plateau ordinateur                       | Livraison 0.32.2 conservée ; aucun changement CSS/structure HTML à cette étape                                                                                                              | [Bilan 0.32.2](BILAN-0.32.2.md), git diff 7932b56 sans changement de src/style.css ni index.html                                                                                                                                        |
+| 2 — Bandeau d'événement                              | Position conservée ; présentation lit maintenant directement les textes sources                                                                                                             | src/render/presentation.ts:126 ; pas de changement de battleFeedback.ts ni battleNotices.ts                                                                                                                                             |
+| 3 — Tutoiement automatique et sources au vouvoiement | **Fait** : 24 chaînes formelles corrigées ; 1 autre phrase de vocabulaire, childCopy supprimé et ses 11 appels remplacés par une lecture directe ; garde automatique des sources et du HTML | [25 modifications détaillées](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/textes-modifies.json), tests/child-copy.test.ts ; src/waves.ts:14, src/missions.ts:30, src/game.ts:126, src/checkpoints.ts:233   |
+| 4 — Trait blanc du héros                             | Correction 0.32.2 conservée ; aucun asset modifié ou généré                                                                                                                                 | src/style.css inchangé ; tous les fichiers src/assets inchangés                                                                                                                                                                         |
+| 5 — Tutoriel indulgent                               | Aucune règle ni difficulté changée ; mêmes parties pour les mêmes codes et commandes                                                                                                        | [Témoins](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/replay-summary.json), [contrôle lexical du moteur](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/domain-token-proof.json) |
 
 ## Textes corrigés et suppression du convertisseur
 
@@ -72,10 +72,10 @@ ni de traduction de l'application dans cette étape.
 4. **Autres témoins**, notamment les coordonnées des terrains classiques :
    inchangés. Aucun hash supplémentaire n'a été recalculé pour masquer un écart.
 
-[Ancienne empreinte et projection, mesurées avant édition](../../reports/suivi-0.32.3/legacy-baseline.json).
+[Ancienne empreinte et projection, mesurées avant édition](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/legacy-baseline.json).
 La relecture indépendante a rechargé en mémoire les sources exactes 7932b56 depuis
 Git et reproduit séparément les 24 cas, les camps et les deux empreintes legacy.
-[Compte rendu](../../reports/suivi-0.32.3/review.json) : aucun point critique, important
+[Compte rendu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/review.json) : aucun point critique, important
 ou mineur. Les recettes navigateur et l'inspection APK sont réalisées par le
 responsable, distinctement de cette revue.
 
@@ -97,7 +97,7 @@ responsable, distinctement de cette revue.
 | npm run test:interface-audit                                       | 24/24, zéro erreur                                                                |
 | npm run android:apk:debug                                          | Compilé, puis assemblage offline avec configuration normale comme en 0.32.2       |
 
-[Reçu consolidé](../../reports/suivi-0.32.3/verification.json), [garde de sources](../../reports/suivi-0.32.3/copy-guard.json).
+[Reçu consolidé](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/verification.json), [garde de sources](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/copy-guard.json).
 
 Les sorties historiques des scripts sont sauvegardées et restaurées après copie
 des reçus actuels dans reports/suivi-0.32.3. Les captures de 0.32.2 sont conservées ;
@@ -109,7 +109,7 @@ APK debug **0.32.3/code 38**, même identifiant com.conqueteserpents.famille et
 certificat SHA256 d018e28e8ab916b4cb46ef53e2c696079415304be87cb0cf90662df94598d599.
 Les 27 fichiers web embarqués correspondent octet pour octet au build vérifié.
 Démarrage normal, sans surcouche de performance ; paysage conservé et aucune
-permission INTERNET. [Reçu APK](../../reports/suivi-0.32.3/apk.json).
+permission INTERNET. [Reçu APK](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.32.3/apk.json).
 Le retour de fluidité physique reçu concernait le contexte de l'APK 0.32.2 ;
 aucun essai physique de ce nouvel APK ni mesure FPS/RAM n'est prétendu réalisé.
 
@@ -139,10 +139,10 @@ Audience publique et identifiant Sites conservés, aucune étape 3 ou 4 commenc�
   https://conquete-serpents-famille.zyclope.chatgpt.site.
 - Chromium sur le vrai site : HTTP200, version visiblev0.32.3, mission lancée,
   quatre favoris, canvas 1065,95×600,81 à 1280×800 et zéro erreur JavaScript.
-  [Recette en ligne](../../reports/live-verification-0.32.3.json).
+  [Recette en ligne](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/live-verification-0.32.3.json).
 - Le paquet publié correspond aux 27 fichiers web du build déjà testé, avec le
   manifeste d'hébergement ; aucun code applicatif modifié lors de la publication.
 
-[Reçu complet](../../reports/deployment-0.32.3.json). La mention « pas de publication »
+[Reçu complet](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.32.3.json). La mention « pas de publication »
 plus haut décrit l'état au STOP initial, avant cette nouvelle demande.
 **STOP maintenu avant l'icône et le choix d'identifiant de l'étape 3.**

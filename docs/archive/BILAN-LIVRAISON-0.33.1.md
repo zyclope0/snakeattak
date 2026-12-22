@@ -51,7 +51,7 @@ rapport. Les **4 096 profils ne sont pas des parties simulées**.
 
 HTML31 299 octets, JS jeu191 833 octets ; budgets32KiB/200 000 conservés.
 27 captures finales et manifeste de 28 fichiers figés dans
-[reports/night-0331-delivery](../../reports/night-0331-delivery/summary.json).
+[reports/night-0331-delivery](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/night-0331-delivery/summary.json).
 Au démarrage mesuré en navigateur neuf, le corps des réponses image passe de
 2 618 518 à 772 165 octets, soit environ 70,5% de moins. Ce n'est ni une mesure de
 trafic total, de FPS, de mémoire ni de vitesse Android.
@@ -76,7 +76,7 @@ modifiés. Les langues, lieux, campagne et choix commerciaux restent distincts.
 ## Publication et clôture
 
 Site existant publié en 0.33.1, version Sites 18, audience publique conservée.
-[Reçu complet](../../reports/deployment-0.33.1.json). Contrôle en ligne à 1280×800,
+[Reçu complet](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.33.1.json). Contrôle en ligne à 1280×800,
 812×375 tactile et 375×812 tactile : zéro erreur JavaScript. Mission, vague 1,
 quatre favoris, aide et pause HTML vérifiées ; portrait avec consigne de rotation.
 Plateau812×375 :580,13×326,98 px, soit 87,20% de la hauteur et 71,44% de la largeur.

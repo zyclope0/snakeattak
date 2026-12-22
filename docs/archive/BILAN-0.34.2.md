@@ -49,24 +49,24 @@ victoire et bouton suivant fonctionnels. Soit **12 parties terminées et
 43 vagues au total**, dont dix seulement constituent l'évaluation initiale.
 Les deux confirmations sont consignées à part, sans gonfler cet échantillon.
 
-[Journal des 10 parties](../../reports/playtest-0.34.1/browser-games.json),
-[phase initiale préservée](../../reports/playtest-0.34.1/browser-games-before-ranged.json),
-[partie classique supplémentaire](../../reports/playtest-0.34.1/browser-ranged-classic.json),
-[partie locale après correctif](../../reports/suivi-0.34.2/played-confirmation-local.json).
+[Journal des 10 parties](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/playtest-0.34.1/browser-games.json),
+[phase initiale préservée](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/playtest-0.34.1/browser-games-before-ranged.json),
+[partie classique supplémentaire](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/playtest-0.34.1/browser-ranged-classic.json),
+[partie locale après correctif](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.2/played-confirmation-local.json).
 
 ## Constats et décisions
 
-| Constat                                                                      | Fait / pas fait                | Preuve et portée                                                                                                                                                                                  |
-| ---------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mission suivante, carte et réessai invisibles après victoire                 | Corrigé                        | [Avant réellement joué](../captures-0.34.2/avant-victoire-1280.png), [après réellement joué](../captures-0.34.2/apres-victoire-jouee-812.png) ; `src/ui/battleResult.ts`, mêmes actions déplacées |
-| Recommencer invisible après défaite classique                                | Corrigé                        | [Avant réellement joué](../captures-0.34.2/avant-defaite-812.png), [après en état contrôlé](../captures-0.34.2/apres-defaite-fixture-812.png) ; recette rouge puis verte                          |
-| Nouveau panneau : catalogue desktop, ordre Tab et bouton avec marges système | Corrigé après conseil          | 8 échecs reproduits ; 30 états et 35 contrôles finaux verts ; `scripts/result-0342-browser.mjs`                                                                                                   |
-| Serpents et trois voies reconnaissables                                      | Conservé                       | [Combat réel des coquilles](../captures-0.34.2/combat-coquilles-1280.png) : contour ennemi distinct, centre plus calme que les bords ; pas de refonte complète prétendue                          |
-| Cohérence pâte à modeler/papier mâché                                        | Partielle                      | Certains sprites métalliques et textures restent plus réalistes que l'accueil/icône ; aucun nouvel asset généré dans ce lot                                                                       |
-| Densité autour du refuge et des soins                                        | Amélioration future            | [Combat classique réel](../captures-0.34.2/combat-classique-812.png) : silhouettes, barres et étiquettes proches ; ne pas ajouter de nouveaux signaux avant de hiérarchiser ceux-ci               |
-| Étoiles du résultat discrètes, ancien conseil central de défaite             | Différé                        | Résultat utilisable, mais hiérarchie et cohérence du texte encore perfectibles ; pas de nouvelle mécanique nécessaire                                                                             |
-| Défilement secondaire sur très petit paysage                                 | Accessible, indice à améliorer | [État contrôlé 568 avec marges](../captures-0.34.2/apres-derniere-fixture-568-marges.png) ; bouton principal visible au départ, panneau seul défilant                                             |
-| Équilibrage, nouveaux modes ou statistiques d'unités                         | Non modifiés                   | 73 fichiers TypeScript hors UI identiques à la base, dont règles/rendu/persistance ; empreintes dans `verification.json`                                                                          |
+| Constat                                                                      | Fait / pas fait                | Preuve et portée                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mission suivante, carte et réessai invisibles après victoire                 | Corrigé                        | [Avant réellement joué](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/avant-victoire-1280.png), [après réellement joué](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/apres-victoire-jouee-812.png) ; `src/ui/battleResult.ts`, mêmes actions déplacées |
+| Recommencer invisible après défaite classique                                | Corrigé                        | [Avant réellement joué](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/avant-defaite-812.png), [après en état contrôlé](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/apres-defaite-fixture-812.png) ; recette rouge puis verte                          |
+| Nouveau panneau : catalogue desktop, ordre Tab et bouton avec marges système | Corrigé après conseil          | 8 échecs reproduits ; 30 états et 35 contrôles finaux verts ; `scripts/result-0342-browser.mjs`                                                                                                                                                                                                               |
+| Serpents et trois voies reconnaissables                                      | Conservé                       | [Combat réel des coquilles](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/combat-coquilles-1280.png) : contour ennemi distinct, centre plus calme que les bords ; pas de refonte complète prétendue                                                                                |
+| Cohérence pâte à modeler/papier mâché                                        | Partielle                      | Certains sprites métalliques et textures restent plus réalistes que l'accueil/icône ; aucun nouvel asset généré dans ce lot                                                                                                                                                                                   |
+| Densité autour du refuge et des soins                                        | Amélioration future            | [Combat classique réel](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/combat-classique-812.png) : silhouettes, barres et étiquettes proches ; ne pas ajouter de nouveaux signaux avant de hiérarchiser ceux-ci                                                                     |
+| Étoiles du résultat discrètes, ancien conseil central de défaite             | Différé                        | Résultat utilisable, mais hiérarchie et cohérence du texte encore perfectibles ; pas de nouvelle mécanique nécessaire                                                                                                                                                                                         |
+| Défilement secondaire sur très petit paysage                                 | Accessible, indice à améliorer | [État contrôlé 568 avec marges](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/apres-derniere-fixture-568-marges.png) ; bouton principal visible au départ, panneau seul défilant                                                                                                   |
+| Équilibrage, nouveaux modes ou statistiques d'unités                         | Non modifiés                   | 73 fichiers TypeScript hors UI identiques à la base, dont règles/rendu/persistance ; empreintes dans `verification.json`                                                                                                                                                                                      |
 
 Le panneau de résultat réutilise les nœuds, handlers, scores et commandes
 existants. Il restaure leur parent et leur ordre quand on quitte le résultat.
@@ -128,10 +128,10 @@ Le temps sans unité en état d'attaque comprend déplacement, récupération et
 soins : il ne mesure pas une proportion de partie « ennuyeuse ». L'option ×2
 existe déjà ; aucune accélération supplémentaire n'est introduite.
 
-[432 — synthèse](../../reports/playtest-0.34.1/balance-summary.json),
-[données](../../reports/playtest-0.34.1/balance-games.json),
-[100 — synthèse](../../reports/playtest-0.34.1/classic/balance-summary.json),
-[données](../../reports/playtest-0.34.1/classic/balance-100.json).
+[432 — synthèse](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/playtest-0.34.1/balance-summary.json),
+[données](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/playtest-0.34.1/balance-games.json),
+[100 — synthèse](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/playtest-0.34.1/classic/balance-summary.json),
+[données](https://github.com/zyclope0/snakeattak/blob/88fdf54/reports/playtest-0.34.1/classic/balance-100.json).
 L'ancien outil des 100 parties bloquait sur la récompense de chapitre : corrigé
 par la commande publique `skipReward`, sans changement des règles. Cette
 politique neutre sous-estime l'aide des cadeaux choisis par un joueur.
@@ -153,9 +153,9 @@ politique neutre sous-estime l'aide des cadeaux choisis par un joueur.
 | Partie complète sur build final                        | Refuge 3 vagues, victoire, bouton suivant utilisable                   |
 | APK debug normal                                       | Assemblage Gradle réussi, certificat et identité provisoire conservés  |
 
-[Résultats et empreintes](../../reports/suivi-0.34.2/verification.json),
-[logs](../../reports/suivi-0.34.2/logs),
-[recette de résultat](../../reports/suivi-0.34.2/outcome-ui.json).
+[Résultats et empreintes](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.2/verification.json),
+[logs](https://github.com/zyclope0/snakeattak/tree/63e89bb/reports/suivi-0.34.2/logs),
+[recette de résultat](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.34.2/outcome-ui.json).
 Les états contrôlés ne sont pas trente parties supplémentaires.
 
 HTML 31 845 octets, JS jeu 195 213, CSS 68 441 : budgets inchangés et respectés.
@@ -166,8 +166,8 @@ Les 30 fichiers web embarqués sont identiques au build validé ; lancement norm
 paysage capteur, aucune permission INTERNET/BILLING/AD_ID.
 
 Publication v0.34.2/Sites 21, audience publique conservée :
-[reçu](../../reports/deployment-0.34.2.json),
-[victoire réellement jouée en ligne](../captures-0.34.2/site-victoire-jouee-812.png).
+[reçu](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/deployment-0.34.2.json),
+[victoire réellement jouée en ligne](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.34.2/site-victoire-jouee-812.png).
 HTTP 200, version affichée, HTML/JS/CSS identiques au build vérifiés ; fiche
 ordinateur/tactile et consigne portrait conservées, aucune erreur JavaScript.
 Ni Google Play, ni publicité, achat,

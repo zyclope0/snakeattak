@@ -5,16 +5,16 @@ Les 36 défis existants deviennent accessibles sans modifier le moteur, leurs
 valeurs, leurs noms, leurs annonces ou le RNG. Le site public et `main` restent
 sur 0.35.0 ; aucune fusion ou publication dans cette livraison.
 
-| Point          | Fait / pas fait                                                                                                            | Preuve                                                                |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| 1. Préparation | Fait : deux rangées, étoiles, annonce et règles, relance du même caprice                                                   | [Recette](../../reports/suivi-0.36.0/caprices.json), captures FR/EN   |
-| 2. Copains     | Fait : choix vide/partiel/complet facultatif, conseil cohérent et vrais recrutements permis ; massues initiales conservées | 8 tests de lecture, régression R1 FR/EN, recette native               |
-| 3. Sauvegarde  | Fait : checkpoint 8 conserve caprice et choix ; lecture 1–7 conservée                                                      | Tests et reprise hors ligne explicite                                 |
-| 4. Carnets     | Fait : 36cases par enfant, autocollant idempotent ; propriétaire du départ retenu au réessai/rechargement                  | Une victoire native attribuée à A alors que B est actif ; enveloppe 4 |
-| 5. Codes       | Fait : code 3 avec caprice, portes mission/caprice ; anciens codes1/2 sans caprice                                         | Recettes caprices, départs, tests et lancement hors ligne             |
-| 6. Langues     | Fait selon dernière instruction : noms ET annonces exactement français en FR/EN, contexte traduit                          | Inventaire et captures FR/EN ; voix locale facultative                |
-| 7. Résultat    | Fait : vrai autocollant gagné, répétition reconnue, annonce française à la défaite                                         | Victoire native ; répétition/défaite contrôlées                       |
-| 8. Créateur    | Fait : deuxième rangée, total/réserve/dépensable, achats protégés, coquille agrandie au rendu                              | Réserve568/812/1280 contrôlée, carapaces Canvas/WebGL                 |
+| Point          | Fait / pas fait                                                                                                            | Preuve                                                                                                            |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1. Préparation | Fait : deux rangées, étoiles, annonce et règles, relance du même caprice                                                   | [Recette](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/caprices.json), captures FR/EN |
+| 2. Copains     | Fait : choix vide/partiel/complet facultatif, conseil cohérent et vrais recrutements permis ; massues initiales conservées | 8 tests de lecture, régression R1 FR/EN, recette native                                                           |
+| 3. Sauvegarde  | Fait : checkpoint 8 conserve caprice et choix ; lecture 1–7 conservée                                                      | Tests et reprise hors ligne explicite                                                                             |
+| 4. Carnets     | Fait : 36cases par enfant, autocollant idempotent ; propriétaire du départ retenu au réessai/rechargement                  | Une victoire native attribuée à A alors que B est actif ; enveloppe 4                                             |
+| 5. Codes       | Fait : code 3 avec caprice, portes mission/caprice ; anciens codes1/2 sans caprice                                         | Recettes caprices, départs, tests et lancement hors ligne                                                         |
+| 6. Langues     | Fait selon dernière instruction : noms ET annonces exactement français en FR/EN, contexte traduit                          | Inventaire et captures FR/EN ; voix locale facultative                                                            |
+| 7. Résultat    | Fait : vrai autocollant gagné, répétition reconnue, annonce française à la défaite                                         | Victoire native ; répétition/défaite contrôlées                                                                   |
+| 8. Créateur    | Fait : deuxième rangée, total/réserve/dépensable, achats protégés, coquille agrandie au rendu                              | Réserve568/812/1280 contrôlée, carapaces Canvas/WebGL                                                             |
 
 La campagne et les étoiles restent partagées dans la famille. Les carnets locaux
 ne sont pas des profils de combat :1–8enfants, noms de 24 caractères au plus,
@@ -33,8 +33,8 @@ vocale est facultative, sur action explicite et seulement avec une voix françai
 locale disponible. Aucun son effectivement entendu n’est revendiqué ici.
 
 Les journaux, commandes exactes et comptes sont dans
-[commands.json](../../reports/suivi-0.36.0/commands.json),
-[verify.log](../../reports/suivi-0.36.0/verify.log) et les rapports de chaque recette et [counts.json](../../reports/suivi-0.36.0/counts.json).
+[commands.json](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/commands.json),
+[verify.log](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/verify.log) et les rapports de chaque recette et [counts.json](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/counts.json).
 La vérification générale donne503tests réussis, sans échec ni saut, formatage,
 types et budgets réussis. La recette caprices complète, sans saut natif, passe
 205contrôles,31captures et zéro erreur JavaScript. La recette de langues passe
@@ -58,7 +58,7 @@ sans requête HTTP ; le build normal reste identique.
 
 Les empreintes des trois sources figées et les36définitions complètes sont
 comparées à `c886b82` dans
-[source-freeze.json](../../reports/suivi-0.36.0/source-freeze.json).
+[source-freeze.json](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/source-freeze.json).
 Aucun nouvel échantillon d’équilibrage n’est annoncé ; les 3888 parties du document
 historique restent leurs mesures antérieures. Le HTML normal reste 31 771 octets,
 bootstrap139 204, règles 81 921, anglais70 957 et Phaser 1 481 792 octets ; les
@@ -76,9 +76,9 @@ L’APK précédent0.35.0 est préservé. Sources de l’APK :
 `23a37debbc8659a46a6ad4c53e0b2a1deba87ae3` ; les changements ultérieurs
 de livraison ne concernent que documents, rapports et captures.
 
-[Le conseil final](CONSEIL-0.36.0.md), la [revue complète](../../reports/suivi-0.36.0/final-review.md) et sa [relecture ciblée](../../reports/suivi-0.36.0/final-fix-review.md) sont terminés et approuvés. Deux finitions corrigées : icône locale séparée du texte français de l'annonce ; raison de réserve visible et accessible sur les favoris, prix accessible conservé.
+[Le conseil final](CONSEIL-0.36.0.md), la [revue complète](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-review.md) et sa [relecture ciblée](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-fix-review.md) sont terminés et approuvés. Deux finitions corrigées : icône locale séparée du texte français de l'annonce ; raison de réserve visible et accessible sur les favoris, prix accessible conservé.
 
-Les preuves de la finition sont distinctes de celles de la première candidate : [rapport](../../reports/suivi-0.36.0/final-fix-report.md), [commandes](../../reports/suivi-0.36.0/final-polish/commands.json), [inspection du dernier APK](../../reports/suivi-0.36.0/final-polish/apk-inspection.json). Le premier APK et les rapports bruts antérieurs sont conservés ; le reçu d'empreintes est actualisé pour inclure les nouvelles preuves.
+Les preuves de la finition sont distinctes de celles de la première candidate : [rapport](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-fix-report.md), [commandes](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-polish/commands.json), [inspection du dernier APK](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.36.0/final-polish/apk-inspection.json). Le premier APK et les rapports bruts antérieurs sont conservés ; le reçu d'empreintes est actualisé pour inclure les nouvelles preuves.
 
 | Vérification finale             | Résultat                                                                                                                           |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |

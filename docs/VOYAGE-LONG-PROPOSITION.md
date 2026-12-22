@@ -221,7 +221,7 @@ des cadeaux se joue surtout au début ; à revoir avec les enfants.
 1. ~~Le moteur du long voyage~~ : fait (PR 103), sans code à partager pour l'instant.
 2. ~~La mesure sur le vrai moteur~~ : faite (tableau ci-dessus).
 3. ~~Les écrans~~ : la carte, les haltes, la roulotte, les cadeaux avec relance
-   ([compte rendu](BILAN-GRANDE-EXPEDITION.md)).
+   ([compte rendu](archive/lots-2026-11/BILAN-GRANDE-EXPEDITION.md)).
 4. Les défis, un par un, avec le fils.
 
 ## Questions encore ouvertes

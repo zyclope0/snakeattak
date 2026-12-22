@@ -27,9 +27,9 @@ leurs parcours inchangés ; la livraison les complète par les transitions.
 
 ## Preuves et limites
 
-- [Rapport du lot](../../reports/suivi-0.33.1/journey.json),
-  [profils exhaustifs](../../reports/suivi-0.33.1/progression-combinations.json).
-- [Accueil](../captures-0.33.1/accueil-1280x800.png),
+- [Rapport du lot](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.33.1/journey.json),
+  [profils exhaustifs](https://github.com/zyclope0/snakeattak/blob/63e89bb/reports/suivi-0.33.1/progression-combinations.json).
+- [Accueil](https://github.com/zyclope0/snakeattak/blob/88fdf54/docs/captures-0.33.1/accueil-1280x800.png),
   dossier docs/captures-0.33.1 ; jeux de profils avant/après dans
   artifacts/mission-journey-0331.
 - Modèle src/ui/missionJourney.ts et vue/CSS dédiées ; les deux compositions

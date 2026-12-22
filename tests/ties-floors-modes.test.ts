@@ -16,7 +16,7 @@ const { CRYSTAL_WARD, REWARD_COINS } = await import('../src/gameConstants.ts');
 const X = await import('../src/expedition.ts');
 const { WALK_HP } = await import('../src/balanceRevision.ts');
 
-// Rules that no test ran on 22 November 2026 (docs/analyse-2026-11-22/D-audit.md, 2.1 and
+// Rules that no test ran on 22 November 2026 (docs/archive/lots-2026-11/analyse-2026-11-22/D-audit.md, 2.1 and
 // 2.2): a tie between two targets, the floor of the coins after many kings, the snakes that
 // grow along La Grande Expédition, and the cards for one battle in the endless adventure.
 

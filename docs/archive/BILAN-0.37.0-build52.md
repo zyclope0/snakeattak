@@ -19,7 +19,7 @@ Version affichée **0.37.0**, Android **52**. Source du paquet : `072855f90a9616
 - Vérification séparée des **30 MP3 extraits du vrai APK** : tous décodables dans Chromium, y compris les pistes du roi et épique non atteintes dans cette courte partie. Deux démarrages hors ligne FR/EN verts ; polices prêtes, aucune requête externe.
 - APK normal, paysage conservé, sans serveur de développement ni permissions INTERNET/BILLING/AD_ID. La licence publique de Cozy Quest confirme l’usage non exclusif et libre de droits ; aucun achat supplémentaire.
 
-Reçus et captures hors Git : `artifacts/livraison-build52/` et `/workspace/serpents-build52-20261111/`. [Bilan précédent, build 51](../archive/BILAN-0.37.0-build51.md).
+Reçus et captures hors Git : `artifacts/livraison-build52/` et `/workspace/serpents-build52-20261111/`. [Bilan précédent, build 51](BILAN-0.37.0-build51.md).
 
 ## Non fait
 
