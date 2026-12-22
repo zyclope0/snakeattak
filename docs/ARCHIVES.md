@@ -33,8 +33,8 @@ Un fichier restauré réapparaît comme « non suivi » : ne le recommite pas.
 
 ## Conséquences
 
-- 83 liens vers des captures sont cassés dans 19 documents historiques (anciens bilans, et les
-  trois images de `AUDIT-VISUEL-MOBILE-2026-11-10.md`). Le texte reste lisible.
+- Les liens des documents historiques vers ces captures mènent, depuis le 22 décembre 2026, au
+  commit `88fdf54` sur GitHub.
 - Six anciens scripts de rapport (`report-adventure-019.mjs`, `report-rewards-017.py`,
   `plot-balance-016.py`, `report-campaign-018.py`, `control-020.mjs`, `report-balance-016.py`)
   lisaient les dossiers `balance-0.16` à `0.19`. Ils ont été retirés à leur tour le 15
@@ -62,8 +62,8 @@ git restore --source=63e89bb -- reports/suivi-0.36.0 # un dossier ou un fichier
   `tests/fixtures/stage-023-before.json`.
 - `reports/` est maintenant ignoré par Git : un script qui y écrit encore n'ajoute rien au
   dépôt. Aucun test ni aucune recette de la CI ne lit un fichier retiré.
-- Des liens vers ces rapports cassent dans les documents historiques (`docs/archive/`,
-  `docs/audit-source-2026-11/`) ; le texte reste lisible.
+- Les liens des documents historiques vers ces rapports mènent, depuis le 22 décembre 2026, au
+  commit `63e89bb` sur GitHub.
 
 ## Règle pour la suite
 
