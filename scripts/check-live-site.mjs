@@ -6,7 +6,7 @@ import { webHeaders, assetCache, NOT_FOUND_PAGE } from '../deploy/policy.ts';
 import { privacyPageHtml } from '../deploy/privacyPage.ts';
 import { PRIVACY_FOLDER, SITE_HOST, SITE_ORIGIN } from '../src/site.ts';
 import { DISCOVERY_PAGES } from '../deploy/discoveryCopy.ts';
-import { discoveryLlms, discoveryRobots, discoverySitemap } from '../deploy/discovery.ts';
+import { discoveryLlms, discoveryRobots } from '../deploy/discovery.ts';
 import { adSenseAdsTxt, adSenseVerificationMeta } from '../deploy/adsenseVerification.ts';
 
 const origin = (process.argv[2] ?? SITE_ORIGIN).replace(/\/$/, '');
@@ -107,7 +107,8 @@ if ((await lost.text()) !== (await readFile(`dist/${NOT_FOUND_PAGE}`, 'utf8')))
 else if (!/noindex/.test(lost.headers.get('x-robots-tag') ?? ''))
   notes.push('The 404 page is served without its « noindex » header.');
 for (const [path, expected] of [
-  ['/sitemap.xml', discoverySitemap()],
+  // The build adds the characters' cards to the pages: its own file is the reference.
+  ['/sitemap.xml', await readFile('dist/sitemap.xml', 'utf8')],
   ['/robots.txt', discoveryRobots()],
   ['/llms.txt', discoveryLlms()],
   ['/ads.txt', adSenseAdsTxt()],
