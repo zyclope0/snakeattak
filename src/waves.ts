@@ -99,6 +99,19 @@ export const ZOMBIE_PLACES: Readonly<Record<number, readonly number[]>> = Object
   11: [16, 15, 1],
   12: [19, 15, 14],
 });
+/**
+ * The places of the rhinoceros snake, wave by wave, from the twelfth revision (idea of the child,
+ * frequency chosen by the parent on 22 December 2026 after 4 200 simulated games): one from wave
+ * 8, two in waves 11 and 12. It takes a plain snake or a swift one; in waves 10 to 12, where the
+ * zombie snakes already took the plain places, a spring one.
+ */
+export const RHINO_PLACES: Readonly<Record<number, readonly number[]>> = Object.freeze({
+  8: [1],
+  9: [11],
+  10: [11],
+  11: [11, 6],
+  12: [11, 6],
+});
 const isPlain = (kind: EnemyKind) => kind === 'normal' || kind === 'runner' || kind === 'armored';
 function newcomer(wave: number, index: number, revision: BalanceRevision): EnemyKind | null {
   const { ninja, fang, rare, grasshopper } = NEWCOMERS;
@@ -115,6 +128,7 @@ function newcomer(wave: number, index: number, revision: BalanceRevision): Enemy
 }
 /** The snake of one place of a wave; before the fourth revision, exactly `historicVariant`. */
 export function variantFor(wave: number, index: number, revision: BalanceRevision = 1): EnemyKind {
+  if (revision >= 12 && RHINO_PLACES[wave]?.includes(index)) return 'rhino';
   if (revision >= 10 && ZOMBIE_PLACES[wave]?.includes(index)) return 'zombie';
   const base = historicVariant(wave, index);
   return revision >= 4 && isPlain(base) ? (newcomer(wave, index, revision) ?? base) : base;

@@ -1,4 +1,4 @@
-# Plan actuel — 21 décembre 2026
+# Plan actuel — 22 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -13,6 +13,23 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | Dernier AAB Play attesté | **0.43.1 / build 70**, disponible en test fermé Alpha depuis le 20 décembre à 15 h 50, dans cinq pays (Console). Le build 69 l'a précédé à 14 h 43.                                                                                                                       | La 70 embarque Noël. Recette native 69 → 70 non consignée.                                              |
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
+
+**Révision 12 : le serpent rhinocéros dans les vagues (22 décembre, branche
+`lot/serpent-rhinoceros-mesures`, non publiée).** Troisième lot du serpent rhinocéros, en
+aventure classique et dans le sans-fin. Le parent a choisi la fréquence : un rhinocéros par
+vague dès la vague 8, deux aux vagues 11 et 12 (`RHINO_PLACES`, `src/waves.ts`). Il prend
+la place d’un serpent simple ou d’un vif, et celle d’un serpent à ressort dans les vagues
+10 à 12, où les zombies occupent les places simples. Nouveaux départs en révision 12 (code
+AVENTURE-G, sauvegarde de version 23) et sans-fin en version 7 ; les parties, codes et
+sauvegardes plus anciens gardent leurs règles, et toutes les anciennes empreintes sont
+inchangées. Mesures sur le vrai moteur, mêmes parties rejouées, cinq profils automatiques
+(4 200 parties au total sur les placements essayés) : avec la formule retenue, les
+victoires passent de 55 à 52 sur 120 en classique Facile, de 19 à 18 en Normal et de 13 à 8
+en Difficile ; en sans-fin, de 41 à 36, 12 à 12 et 6 à 8 sur 80. Le parent juge que les
+profils automatiques surestiment la difficulté et accepte cette hausse. Les missions, les
+36 Caprices et l’Expédition ne sont pas encore touchés : prochain lot de mesures. Preuves :
+`tests/balance-revision-12.test.ts`, `npm run verify`, `test:browser`, `test:locale`, mesures
+locales dans `artifacts/rhino-mesures/`.
 
 **Serpent rhinocéros dans le moteur (21 décembre, branche `lot/serpent-rhinoceros-moteur`,
 non publiée).** Deuxième des trois lots du serpent imaginé par le créateur (« On peut pas

@@ -60,6 +60,7 @@ export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
  *  20  an expedition with the fourth path rules (second balance revision)
  *  21  the tenth balance revision, in the great adventure only: the zombie snake
  *  22  the eleventh balance revision, in the great adventure only: the sturdier zombie snake
+ *  23  the twelfth balance revision, in the great adventure only: the rhinoceros snake
  */
 const savesHomes = (version: number) => version !== 1;
 const savesRewards = (version: number) => version >= 3;
@@ -102,10 +103,11 @@ const CLASSIC_VERSION: Readonly<Record<ClassicRevision, number>> = {
   9: 19,
   10: 21,
   11: 22,
+  12: 23,
 };
 /** The endless adventure, whatever revision its rules name. */
 const ENDLESS_VERSION = 15;
-const LATEST_VERSION = CLASSIC_VERSION[11];
+const LATEST_VERSION = CLASSIC_VERSION[12];
 /** The revision a version 10 or later was written for; null for an older version. */
 const classicRevisionOf = (version: number): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_VERSION).find(([, written]) => written === version);

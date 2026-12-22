@@ -18,7 +18,7 @@ const classic = (revision: 10 | 11, difficulty: 0 | 1 | 2 = 0) =>
   new Game(7, undefined, undefined, revision, undefined, undefined, difficulty);
 
 test('la révision 11 ne change que la chance et la vie du serpent zombie', () => {
-  assert.equal(CURRENT_BALANCE_REVISION, 11);
+  assert.ok(CURRENT_BALANCE_REVISION >= 11);
   assert.deepEqual(zombieRule(11), { ...zombieRule(10), chance: 1, hp: 2.5 });
   assert.equal(zombieRule(10)!.chance, 0.5);
   assert.equal(zombieRule(10)!.hp, 1.5);
@@ -73,7 +73,7 @@ test('code AVENTURE-F, niveaux et sauvegarde de version 22 pour la révision 11'
 });
 
 test('le sans-fin version 6 joue la révision 11, la version 5 garde la 10', () => {
-  assert.equal(CURRENT_ENDLESS_VERSION, 6);
+  assert.ok(CURRENT_ENDLESS_VERSION >= 6);
   assert.equal(ENDLESS_RULES[6].balance, 11);
   assert.equal(ENDLESS_RULES[5].balance, 10);
 });

@@ -44,6 +44,7 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   D  an expedition of the second balance revision with the fourth path rules
  *   E  the tenth balance revision, in the great adventure
  *   F  the eleventh balance revision, in the great adventure
+ *   G  the twelfth balance revision, in the great adventure
  * From the tenth revision on, a great adventure at Normal or Difficile ends with the suffix
  * `L1` or `L2` before its check digits; Facile writes none, as every older code.
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
@@ -68,6 +69,7 @@ const RULES = [
   RULE_BY_PATHS[4],
   'E',
   'F',
+  'G',
 ] as const;
 const pathsOf = (rule: string) =>
   ([2, 3, 4] as const).find((paths) => RULE_BY_PATHS[paths] === rule);
@@ -82,6 +84,7 @@ const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   9: 'C',
   10: 'E',
   11: 'F',
+  12: 'G',
 };
 const classicRevisionOf = (rule: string): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_RULE).find(([, written]) => written === rule);
@@ -97,7 +100,7 @@ const TUTORIAL_BIT = 128;
 const seedFactor = (rule: string) => (hasTutorialBit(rule) ? 256 : SETUP_RANGE);
 const NO_CHALLENGE = 'N0';
 /** The rules whose great adventure can name a level (decision of the parent, 18 December). */
-const LEVEL_RULES: readonly string[] = ['E', 'F'];
+const LEVEL_RULES: readonly string[] = ['E', 'F', 'G'];
 const LEVEL_SUFFIX = /^L[12]$/;
 
 const words = [
