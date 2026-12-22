@@ -26,7 +26,7 @@ import { assaults, freshSeed, lands, nests } from './missionWords.ts';
 type Progress = ReturnType<typeof createMissionProgressController>;
 type Actions = {
   launch: (run: MissionRun, kinds?: readonly Kind[], retry?: boolean) => void | boolean;
-  canResume: () => boolean;
+  toResume: () => unknown;
   profileChanged?: () => void;
 };
 
@@ -142,7 +142,7 @@ export function bindMissionDraft(
     preparation.update(run, stars(run), awaitingCaprice);
     views.offerFriends(friendsViewHasContent(run, albums?.state.children.length ?? 0));
     showCode(run);
-    describeRun(run, actions.canResume(), !!progress.lastRun(run.missionId));
+    describeRun(run, !!actions.toResume(), !!progress.lastRun(run.missionId));
     drawMissionPreview(byId('mission-map') as unknown as SVGElement, run);
     showMissionScouting(run, preparation.chosen());
     drawStartingParty();

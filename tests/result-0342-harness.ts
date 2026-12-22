@@ -52,7 +52,7 @@ document.getElementById('menu-home')!.onclick = showHome;
 let lastLaunch: unknown = null;
 expeditions = bindExpeditions(session, progress, {
   home: showHome,
-  canResume: () => false,
+  toResume: () => null,
   resume: () => {},
   launchClassic: () => {},
   launch(nextRun) {

@@ -81,6 +81,14 @@
   line-height: 1.25;
   border-radius: 10px;
 }
+/* How to earn the next star: the sentence to remember, on the golden paper of the stickers. */
+#battle-result #mission-result[data-star-tip] {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f7e7b1;
+  font-weight: 700;
+  text-wrap: pretty;
+}
 /* What the caprices of the mission still offer: the six sticker places beside a sentence
    that counts those left, then the button that replays the mission with a caprice. */
 .mission-sticker-offer {
@@ -140,6 +148,11 @@
   }
   #battle-result p {
     margin-bottom: 2px;
+  }
+  /* Beside four actions, two short lines at most: the panel must not have to be scrolled. */
+  #battle-result #mission-result[data-star-tip] {
+    padding: 2px 6px;
+    line-height: 1.25;
   }
   /* A wave to try again: the two other ways share a row, so that the gifts of the endless
      adventure leave all three in view. */

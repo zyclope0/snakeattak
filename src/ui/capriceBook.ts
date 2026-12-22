@@ -7,6 +7,8 @@ import { stickerGraphic } from './capriceIcons.ts';
 import { albumChoiceShown, albumOptions, type AlbumsController } from './capriceAlbums.ts';
 import { make } from './dom.ts';
 import * as TEXT from '../texts/fr/capriceScreens.ts';
+import { fill } from '../texts/fill.ts';
+import { STICKER_COUNT } from '../gameConstants.ts';
 
 /**
  * The window of the sticker book: its pages, its stickers, the arrows that turn them. A file of
@@ -111,7 +113,8 @@ export function albumBook(albums: AlbumsController) {
   const pageNodes = pages.map((page) => page.node);
   const slots = make('div', { className: 'caprice-album-slots' }, ...pageNodes);
   const pager = albumPager(pageNodes, slots);
-  const header = make('header', { className: 'caprice-album-header' }, heading, close);
+  const count = make('strong', { id: 'caprice-album-count' });
+  const header = make('header', { className: 'caprice-album-header' }, heading, count, close);
   dialog.append(header, tools, pager.nav, slots, status);
   const stickers = pages.flatMap((page) => page.stickers);
   return {
@@ -130,6 +133,14 @@ export function albumBook(albums: AlbumsController) {
         slot.node.dataset.earned = String(earned);
         setText(slot.status, earned ? TEXT.autocollantGagne : TEXT.aDecouvrir);
       }
+      const earned = child.completed.length;
+      setText(count, fill(TEXT.autocollantsNSur36, earned));
+      setText(
+        hint,
+        earned === STICKER_COUNT
+          ? TEXT.bravoTuAsGagneLes36Autocollants
+          : TEXT.reussisUnCapricePourGagnerSon,
+      );
       pager.show();
       setText(status, saveStatus);
     },

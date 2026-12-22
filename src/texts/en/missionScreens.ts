@@ -41,6 +41,11 @@ export const missionReussieN = 'Mission complete! {0}';
 export const lesSixMissionsSontTermineesRejoue =
   'All six missions are complete. Replay them with a new plan!';
 export const prochaineMissionDisponibleSurLa = 'The next mission is available on the map.';
+export const tonCristalEstDescenduAN =
+  'Crystal dropped to {0}%. Keep it at {2}% or more for {1}\u00a0stars.';
+export const lesSixMissionsSontTermineesPourNEtoiles =
+  'Six missions complete! For {0}\u00a0stars, keep your crystal at {1}% or more.';
+export const reprendreNVagueN = 'Resume: {0}, wave\u00a0{1}';
 export const tesAllies = 'Your allies';
 export const resume = 'Summary';
 export const caprices = 'Caprices';

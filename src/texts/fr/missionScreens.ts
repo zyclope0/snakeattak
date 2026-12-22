@@ -41,6 +41,13 @@ export const missionReussieN = 'Mission réussie ! {0}';
 export const lesSixMissionsSontTermineesRejoue =
   'Les six missions sont terminées. Rejoue-les autrement !';
 export const prochaineMissionDisponibleSurLa = 'Prochaine mission disponible sur la carte.';
+/** After a mission won, how to earn one more star: the lowest the crystal went, then the aim. */
+export const tonCristalEstDescenduAN =
+  'Cristal descendu à {0}\u00a0%. Garde-le à {2}\u00a0% ou plus pour {1}\u00a0étoiles.';
+export const lesSixMissionsSontTermineesPourNEtoiles =
+  'Six missions terminées ! Pour {0}\u00a0étoiles, garde ton cristal à {1}\u00a0% ou plus.';
+/** On the Missions page, the button that goes back to the mission under way. */
+export const reprendreNVagueN = 'Reprendre\u00a0: {0}, vague\u00a0{1}';
 export const tesAllies = 'Tes alliés';
 export const resume = 'Résumé';
 export const caprices = 'Caprices';

@@ -1,8 +1,10 @@
 import { CRYSTAL_MAX, ENCOURAGEMENT_SECONDS, STAR_MAX } from '../../gameConstants.ts';
 
 export const reprendre = 'Resume';
-export const reprendreMaMission = 'Resume my mission';
 export const reprendreMonAventureClassique = 'Resume my classic adventure';
+export const taPartieNVagueN = 'Your game: {0}, wave\u00a0{1}';
+export const tonCapriceNVagueN = 'Your caprice: {0}, wave\u00a0{1}';
+export const aventureSansFin = 'Endless adventure';
 export const unePartieSeulementDuFichierAEteGardee =
   'The device refused a write along the way: only part of the file could be kept. Close the game, open it again, then start over.';
 export const fichierInvalideRienNAEteModifie = 'Invalid file: nothing has changed.';

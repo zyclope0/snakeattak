@@ -9,7 +9,9 @@ import {
 import {
   CHAPTER_COUNT,
   CRYSTAL_MAX,
+  THREE_STARS_CRYSTAL,
   TOTAL_WAVES,
+  TWO_STARS_CRYSTAL,
   WAVES_PER_CHAPTER,
   chapterOfWave,
 } from './gameConstants.ts';
@@ -29,7 +31,7 @@ export const freshCampaign = (): CampaignState => ({
 /** Wave numbers are one-based; wave zero belongs to the first camp. */
 export const chapterIndex = (wave: number): 0 | 1 | 2 => chapterOfWave(wave) as 0 | 1 | 2;
 export const chapterStars = (minBase: number): 1 | 2 | 3 =>
-  minBase >= 90 ? 3 : minBase >= 60 ? 2 : 1;
+  minBase >= THREE_STARS_CRYSTAL ? 3 : minBase >= TWO_STARS_CRYSTAL ? 2 : 1;
 
 const TRAININGS = ['none', 'force', 'guard'] as const;
 

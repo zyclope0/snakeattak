@@ -325,6 +325,17 @@
   font-size: 20px;
   margin: 0;
 }
+/* Les autocollants gagnés dans tout le carnet, sur le papier doré d'un autocollant. */
+#caprice-album-count {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px dashed #ad915a;
+  border-radius: 12px;
+  background: #f7e7b1;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+}
 .caprice-album-dialog .caprice-profile-tools {
   flex-shrink: 0;
   align-items: start;

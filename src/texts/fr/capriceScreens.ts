@@ -1,9 +1,15 @@
+import { STICKER_COUNT } from '../../gameConstants.ts';
+
 export const pagePrecedente = '← Page précédente';
 export const pageSuivante = 'Page suivante →';
 export const missionsDuCarnet = 'Missions du carnet';
 export const monCarnetDeCaprices = 'Mon carnet de caprices';
 export const fermer = 'Fermer';
 export const reussisUnCapricePourGagnerSon = 'Réussis un caprice pour gagner son autocollant.';
+export const autocollantsNSur36 = `Autocollants : {0} sur ${STICKER_COUNT}`;
+/** The same count without its word, on the picture of the book at home. */
+export const nSur36 = `{0} / ${STICKER_COUNT}`;
+export const bravoTuAsGagneLes36Autocollants = `Bravo, tu as gagné les ${STICKER_COUNT} autocollants !`;
 export const viseNEtoilesN = 'Vise {0} étoiles · {1}';
 export const carnetChoisi = 'Carnet choisi';
 export const autocollantGagne = '✓ Autocollant gagné';
