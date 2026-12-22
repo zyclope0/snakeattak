@@ -179,11 +179,16 @@ export function drawMissionPreview(svg: SVGElement, run: MissionRun) {
 export function showMissionScouting(run: MissionRun, chosen: readonly Kind[] = []) {
   const scouting = missionScouting(run, chosen);
   const types = scouting.types;
-  const others = types.length - 3;
+  // The first three kinds are always in view, two on a phone held sideways (the compact
+  // layout of 17-scouting.css); the rest wait folded under their count. The rhinoceros and
+  // the zombie made a fourth kind on 22 December 2026.
+  // Same query as the CSS, in another order: the catalogue already holds the CSS spelling.
+  const phone = '(orientation: landscape) and (max-width: 1100px) and (max-height: 520px)';
+  const shown = matchMedia(phone).matches ? 2 : 3;
+  const others = types.length - shown;
   setDisplayText(byId('mission-plan'), scouting.plan);
-  renderThreatCards(byId('mission-threats'), types.slice(0, 3));
-  renderThreatCards(byId('mission-other-threats'), types.slice(3));
-  // The first three kinds are always in view; the rest wait folded under their count.
+  renderThreatCards(byId('mission-threats'), types.slice(0, shown));
+  renderThreatCards(byId('mission-other-threats'), types.slice(shown));
   const more = byId<HTMLDetailsElement>('mission-more-threats');
   more.open = false;
   more.hidden = others <= 0;
