@@ -14,6 +14,14 @@ preuves se retrouvent depuis [l’index documentaire](README.md).
 | APK de test du démarrage | **0.41.0-test / code 66**, source `180b25ae`. Le parent a confirmé la recette S24 du candidat le 3 décembre. L’application de test a son propre paquet. [Bilan du candidat](BILAN-0.41.0.md#audit-du-démarrage-android)                                                   | Qualification du prochain AAB de publication. Les temps natifs n’ont pas été communiqués.               |
 | Dossier Store            | Application gratuite, hors ligne, sans publicité ni achat intégré. Fiches FR/EN/DE/IT en brouillon dans le dépôt. Captures FR/EN, bannières et icône refaites le 8 décembre depuis le jeu du candidat **0.41.1 / 67** (`b786b150`). [Dossier Play](publication/README.md) | Textes et visuels FR/EN validés par le parent et publiés sur Google Play le 8 décembre.                 |
 
+**Repérage sur téléphone (22 décembre, branche `lot/reperage-ecran-bas`).** Avec le
+rhinocéros et le zombie, le volet « Dangers » d’une mission débordait sur téléphone en
+paysage (recette `test:mobile-menus`, 568×320 et 780×360 avec les marges d’Android). En
+mise en page compacte, deux cartes restent visibles et les autres passent sous « N autres
+serpents » ; les portraits passent à 36 px ; le titre « Dans cette mission » reste pour
+les lecteurs d’écran seulement. Preuves : `test:mobile-menus` (7 625 vérifications),
+`test:threat-preparation`, `test:locale`, `test:missions`, `test:browser`.
+
 **Annonce du serpent rhinocéros (22 décembre, branche `lot/serpent-rhinoceros-annonce`,
 non publiée).** Branche d’intégration : la galerie (#239) réunie au jeu (#243). La fiche
 du rhinocéros vient maintenant du bestiaire du jeu (« Première rencontre : vague 8 »)
