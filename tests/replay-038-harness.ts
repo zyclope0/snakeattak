@@ -86,7 +86,7 @@ expeditions = bindExpeditions(
   {
     home,
     showMissions: () => navigation.show('missions'),
-    canResume: () => false,
+    toResume: () => null,
     resume: () => {},
     launchClassic: () => {},
     launch: (next, kinds = []) => {

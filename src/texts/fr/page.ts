@@ -7,7 +7,9 @@ import {
   ROSTER_SIZE,
   START_GOLD,
   STAR_MAX,
+  THREE_STARS_CRYSTAL,
   TOTAL_WAVES,
+  TWO_STARS_CRYSTAL,
 } from '../../gameConstants.ts';
 
 export const laConqueteDesSerpents = 'Snake Attack TD';
@@ -267,8 +269,7 @@ export const choisirUnChapitre = 'Choisir un chapitre';
 export const taRouteDansLaVallee = 'Ta route dans la vallée';
 export const douzeVaguesJusquAKingSnake = 'Douze vagues jusqu’à King Snake';
 export const n09Etoiles = '0 / 9 étoiles';
-export const uneEtoilePourFinirDeuxDes60Trois =
-  'Une étoile pour finir · deux dès 60 % · trois dès 90 %';
+export const uneEtoilePourFinirDeuxDes60Trois = `Une étoile pour finir · deux dès ${TWO_STARS_CRYSTAL} % · trois dès ${THREE_STARS_CRYSTAL} %`;
 export const leCristalDoitGarderCeMinimumDurant =
   'Le cristal doit garder ce minimum durant le chapitre.';
 export const n01Vagues1A4 = '01 · Vagues 1 à 4';

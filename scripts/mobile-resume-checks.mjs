@@ -6,6 +6,10 @@ import * as HOME from '../src/texts/fr/home.ts';
 import { jouer } from '../src/texts/fr/missionScreens.ts';
 import { LANGUAGE_KEY, MISSION_DONE_KEY } from '../src/storageKeys.ts';
 
+/** The words as they are read: the unbreakable spaces of a caption are spaces. */
+const words = (text) => text.replaceAll('\u00a0', ' ').trim();
+/** The first wave of the first mission is on the board or in camp. */
+const UNDER_WAY = 'Ta partie : Le refuge, vague 1';
 const settle = (page) =>
   page.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
@@ -31,7 +35,7 @@ export async function checkResume({ browser, url, check, capture }) {
     await settle(page);
     return {
       label: (await page.locator('#home-primary').innerText()).trim(),
-      caption: (await page.locator('#home-next-mission').innerText()).trim(),
+      caption: words(await page.locator('#home-next-mission').innerText()),
     };
   };
   const status = () => page.locator('#app').getAttribute('data-status');
@@ -74,10 +78,13 @@ export async function checkResume({ browser, url, check, capture }) {
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.status === 'fighting');
   await leaveBattle(page);
   shown = await home();
-  check(shown.label === HOME.reprendre, `resume: a mission under way says « Reprendre »`);
+  check(
+    shown.label === HOME.reprendre && shown.caption === UNDER_WAY,
+    `resume: a mission under way says « Reprendre », its name and its wave: ${JSON.stringify(shown)}`,
+  );
   shown = await reopen();
   check(
-    shown.label === HOME.reprendre && shown.caption === HOME.reprendreMaMission,
+    shown.label === HOME.reprendre && shown.caption === UNDER_WAY,
     `resume: after closing, the mission under way still says « Reprendre »: ${JSON.stringify(shown)}`,
   );
 
@@ -95,15 +102,17 @@ export async function checkResume({ browser, url, check, capture }) {
   // The fix: closed and opened again, the home still knows it is finished.
   shown = await reopen();
   check(
-    shown.label === jouer && shown.caption !== HOME.reprendreMaMission,
+    shown.label === jouer && !shown.caption.startsWith('Ta partie'),
     `resume: after closing, a mission won does not say « Reprendre »: ${JSON.stringify(shown)}`,
   );
   await capture(page, 'resume-home-after-win-780x360');
-  // « Reprendre ma mission » stays on the Missions page, as before closing.
+  // « Reprendre : Le refuge, vague 3 » stays on the Missions page, as before closing.
   await page.locator('#home-expeditions').click();
   check(
-    await page.locator('#mission-continue').isVisible(),
-    'resume: the Missions page still offers to go back into the last camp',
+    /^Reprendre : Le refuge, vague \d$/.test(
+      words(await page.locator('#mission-continue').innerText()),
+    ),
+    'resume: the Missions page still offers to go back into the last camp, by its name',
   );
   // Going back into that camp makes it a mission under way again.
   await page.locator('#mission-continue').click();

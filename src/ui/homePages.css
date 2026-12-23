@@ -67,6 +67,13 @@
   margin: 0;
   flex-wrap: nowrap;
 }
+/* « Reprendre : Le carrefour des fougères, vague 2 » folds rather than push the stars away. */
+#home-screen #mission-continue {
+  max-width: max(180px, calc(var(--hu) * 24));
+  padding-block: 4px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
 #home-screen[data-page='missions'] #mission-list {
   grid-column: 1 / -1;
   grid-row: 2;

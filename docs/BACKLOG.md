@@ -28,12 +28,12 @@ action ou une décision de leur part.
 
 Le serpent rhinocéros est sur le site et attend le prochain AAB.
 
-| #   | Tâche                                                                              | Qui | Terminé quand                      |
-| --- | ---------------------------------------------------------------------------------- | --- | ---------------------------------- |
-| 2.1 | Corriger les défauts trouvés en 1.1, 1.2 et pendant la séance des enfants (3.1)    | A   | Chaque correction a sa recette     |
-| 2.2 | Relire la PR #242, objectifs visibles, et décider de sa fusion                     | P   | PR fusionnée ou fermée             |
-| 2.3 | Essayer sur téléphone le fichier Phaser allégé du lot d’hygiène                    | P   | Combat joué sur appareil physique  |
-| 2.4 | Étiqueter la version, publier le site et construire l’AAB depuis la même étiquette | P A | Site et AAB servent le même commit |
+| #   | Tâche                                                                                             | Qui | Terminé quand                      |
+| --- | ------------------------------------------------------------------------------------------------- | --- | ---------------------------------- |
+| 2.1 | Corriger les défauts trouvés en 1.1, 1.2 et pendant la séance des enfants (3.1)                   | A   | Chaque correction a sa recette     |
+| 2.2 | Relire les objectifs visibles (PR #242, repris dans `lot/suite-decembre`) et décider de la fusion | P   | Lot fusionné ou refusé             |
+| 2.3 | Essayer sur téléphone le fichier Phaser allégé du lot d’hygiène                                   | P   | Combat joué sur appareil physique  |
+| 2.4 | Étiqueter la version, publier le site et construire l’AAB depuis la même étiquette                | P A | Site et AAB servent le même commit |
 
 ## 3. Observer et décider avec la famille
 
@@ -62,10 +62,10 @@ Le serpent rhinocéros est sur le site et attend le prochain AAB.
 
 ## 6. Technique, sans urgence
 
-| #   | Tâche                                                                                | Qui | Terminé quand                                                                  |
-| --- | ------------------------------------------------------------------------------------ | --- | ------------------------------------------------------------------------------ |
-| 6.1 | `npm audit` : `tar` 7 via l’outil de ligne de commande de Capacitor, hors jeu livré  | A   | Capacitor passe à `tar` 8                                                      |
-| 6.2 | Performance : rejouer démarrage, WebKit et traces à graine fixe si un écart apparaît | A   | Mesure comparée au [bilan](archive/BILAN-0.41.0.md#audit-du-démarrage-android) |
+| #   | Tâche                                                                                 | Qui | Terminé quand                                                                  |
+| --- | ------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------ |
+| 6.1 | `npm audit` : `plist` 3 via l’outil de ligne de commande de Capacitor, hors jeu livré | A   | Capacitor passe à `plist` 5.0.1 ou plus                                        |
+| 6.2 | Performance : rejouer démarrage, WebKit et traces à graine fixe si un écart apparaît  | A   | Mesure comparée au [bilan](archive/BILAN-0.41.0.md#audit-du-démarrage-android) |
 
 ## 7. Nouveautés décidées le 13 décembre
 

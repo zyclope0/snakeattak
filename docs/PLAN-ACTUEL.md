@@ -7,12 +7,12 @@ preuves se retrouvent depuis [l’index documentaire](README.md). Le récit comp
 
 ## Où en sont les versions
 
-| Cible               | Dernière preuve                                                                                                                                                                                                               | Point ouvert                                                                                                |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                   | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait, corrigé par la PR #246. |
-| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                          | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                          |
-| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.        | Aucun                                                                                                       |
-| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre et description « Snake Attack TD » publiés le 20 décembre. Bannières et captures FR/EN (PR #236) envoyées à l’examen le même jour. **3 testeurs sur 12** au 20 décembre. | Réponse de Google sur les visuels et sur la classification. [Dossier Play](publication/README.md)           |
+| Cible               | Dernière preuve                                                                                                                                                                                                               | Point ouvert                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                   | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
+| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                          | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
+| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.        | Aucun                                                                                                                                               |
+| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre et description « Snake Attack TD » publiés le 20 décembre. Bannières et captures FR/EN (PR #236) envoyées à l’examen le même jour. **3 testeurs sur 12** au 20 décembre. | Réponse de Google sur les visuels et sur la classification. [Dossier Play](publication/README.md)                                                   |
 
 Empreintes SHA-256 des AAB signés : build 69
 `753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91` ; build 68
@@ -31,7 +31,7 @@ restent à consigner.
 
 Aucune séance d’enfant n’est consignée avec le zombie, les niveaux ou le rhinocéros.
 
-**Lot d’hygiène (22 décembre, branche `lot/hygiene-decembre`, ni fusionné ni publié).**
+**Lot d’hygiène (22 décembre, PR #247, fusionné, pas encore publié).**
 Aucune règle, aucun équilibrage et aucun texte affiché ne change.
 
 - Documents : les bilans clos rejoignent `archive/` et les mesures de règles `equilibrage/`.
@@ -41,11 +41,20 @@ Aucune règle, aucun équilibrage et aucun texte affiché ne change.
 - Tests : la suite unitaire passe de 57 à 36 secondes sur la machine de travail, avec les mêmes
   parties de référence et les mêmes empreintes.
 - Styles : les règles de l’ancien en-tête et de l’ancien décor d’accueil sont retirées.
-- Preuves : `npm run verify` et les recettes navigateur de la CI, jouées sur Windows. Reste à la CI :
-  `test:android-signatures`. Un groupe de `test:mobile-menus` (voyage) a dépassé un délai pendant que
-  plusieurs recettes tournaient ensemble, puis est passé seul (2 023 vérifications).
+- Preuves : [CI complète du commit de fusion](https://github.com/zyclope0/snakeattak/actions/runs/51080062837),
+  signatures Android comprises.
 - Limite : le nouveau fichier de Phaser n’a pas encore tourné sur un téléphone physique. À
   essayer avant le prochain AAB.
+
+**Lot de suite (22 décembre, branche `lot/suite-decembre`, ni fusionné ni publié).** Aucune règle,
+aucun équilibrage et aucune sauvegarde ne change.
+
+- Objectifs visibles (reprend la PR #242) : après une victoire de mission, une phrase dit comment
+  gagner l’étoile suivante ; l’accueil et le carnet comptent les autocollants sur 36 ; « Reprendre »
+  nomme la partie et sa vague.
+- Outils de développement : Vite 6.4.6 corrige une faille critique du serveur de `npm run dev`, ouvert
+  sur le réseau local. Capacitor CLI 8.7.2 apporte `tar` 8. Capacitor Core et Android restent en 8.6.0.
+- Limite : aucun essai sur téléphone physique ni avec un enfant.
 
 ## Ce qui est jouable dans le code de référence
 

@@ -430,6 +430,7 @@ body #home-screen[data-page='home'] #home-next-mission {
   font-size: max(13px, calc(14 * var(--s)));
   line-height: 1.05;
   text-align: center;
+  text-wrap: balance;
   text-shadow: var(--clearing-ring);
 }
 /* La plus grosse chose à toucher : un pain de pâte couleur miel. */
@@ -507,6 +508,25 @@ body #home-screen[data-page='home'] :is(#home-caprice-album, #home-army)::before
   height: max(48px, calc(50 * var(--s)));
   background: var(--object) center / contain no-repeat;
   filter: drop-shadow(0 calc(4 * var(--s)) calc(4 * var(--s)) rgba(4, 12, 8, 0.6));
+}
+/* Les autocollants gagnés (le jeu écrit `data-count` dès le premier), sur l'étiquette miel de
+   « Nouveau », collée au bas du carnet. */
+body #home-screen[data-page='home'] #home-caprice-album[data-count]::after {
+  content: attr(data-count);
+  position: absolute;
+  top: max(28px, calc(30 * var(--s)));
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 calc(7 * var(--s));
+  border: calc(2.5 * var(--s)) solid var(--clearing-ink);
+  border-radius: calc(9 * var(--s));
+  background: var(--clearing-honey);
+  color: var(--clearing-wood);
+  font-size: max(13px, calc(12 * var(--s)));
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: none;
+  rotate: -5deg;
 }
 body #home-screen[data-page='home'] #home-army:disabled {
   opacity: 0.55;

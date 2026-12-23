@@ -7,6 +7,7 @@ import { pauseForDialog } from './dialogs.ts';
 import { dialogOpen, make } from './dom.ts';
 import type { AlbumBook } from './capriceBook.ts';
 import * as TEXT from '../texts/fr/capriceScreens.ts';
+import { fill } from '../texts/fill.ts';
 
 export type AlbumsController = ReturnType<typeof createCapriceAlbumsController>;
 
@@ -105,6 +106,10 @@ export function bindCapriceAlbums(
   function update(force = false) {
     const state = albums.state;
     result.show(session.game, state.campProfileId ?? state.activeId);
+    // On the picture of the book, from the first sticker on (homeClearing.css).
+    const earned = state.children.find((child) => child.id === state.activeId)!.completed.length;
+    if (earned) home.dataset.count = fill(TEXT.nSur36, earned);
+    else delete home.dataset.count;
     if (!book || (!book.dialog.open && !force)) return;
     // Redrawn only when the books, the one looked at or the save status have changed.
     const saveStatus = status();

@@ -30,21 +30,34 @@ export function createGames(
   let hasCamp = !!saved;
   let classicGame: Game | undefined = saved && !saved.mission ? saved : undefined;
   let missionGame: Game | undefined = saved?.mission ? saved : undefined;
-  /** The classic camp waiting under a mission, and whether it is an endless one. */
-  let endlessCamp: { raw: string | null; endless: boolean } = { raw: null, endless: false };
+  /** The camps read to be named on a button, each once: never the game that is played. */
+  const readCamps = new Map<string, Game | null>();
   /**
    * A battle played aside (Classic Snake): the game it covers, given back untouched at home,
    * and how to play it again. Nothing of it is ever recorded.
    */
   let aside: { covered: Game; again: () => Game } | null = null;
 
-  /** Whether the classic camp waiting under a mission is an endless one (read once per camp). */
-  function campIsEndless(): boolean {
-    const raw = missions.state.classicCamp ?? null;
-    if (raw !== endlessCamp.raw)
-      endlessCamp = { raw, endless: !!(raw && decodeCheckpoint(raw)?.endless) };
-    return endlessCamp.endless;
+  function readOnce(raw: string | null): Game | null {
+    if (!raw) return null;
+    if (!readCamps.has(raw)) {
+      // One mission and one adventure wait at most; older camps are not looked at again.
+      if (readCamps.size > 3) readCamps.clear();
+      readCamps.set(raw, decodeCheckpoint(raw));
+    }
+    return readCamps.get(raw)!;
   }
+  const liveOrRead = (game: Game | undefined, camp: string | null) =>
+    game && !battleOver(game) ? game : readOnce(camp);
+  /** What `resumeMission` puts on the board. */
+  const missionToResume = () => liveOrRead(missionGame, missions.state.retryCamp);
+  /** What « Reprendre » puts on the board for the great or the endless adventure. */
+  const classicToResume = () =>
+    session.game.mission
+      ? liveOrRead(classicGame, missions.state.classicCamp)
+      : liveOrRead(session.game, campMemory.raw());
+  /** Whether the classic camp waiting under a mission is an endless one. */
+  const campIsEndless = () => !!readOnce(missions.state.classicCamp)?.endless;
   /** « Recommencer » : the same stage or the same mission again, or a new classic adventure. */
   function restartGame() {
     const run = session.game.mission;
@@ -179,7 +192,8 @@ export function createGames(
     gameStarted,
     launchMission,
     playStage,
-    missionCanResume,
+    missionToResume,
+    classicToResume,
     missionWaits,
     classicWaits,
     resumeMission,

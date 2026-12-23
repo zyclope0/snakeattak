@@ -1,6 +1,7 @@
 import { capriceById } from './caprices.ts';
 import { readMissionRun } from './missions.ts';
 import type { Game } from './game.ts';
+import { STICKER_COUNT } from './gameConstants.ts';
 import { hasControlCharacter, isArrayOfLength, isIntegerIn, isRecord } from './plainData.ts';
 import * as TEXT from './texts/fr/caprices.ts';
 
@@ -14,8 +15,6 @@ export type CapriceAlbums = {
   children: CapriceAlbum[];
 };
 const MAX_CHILDREN = 8;
-// The 36 challenges of the catalogue: an album cannot hold more stickers.
-const MAX_COMPLETED = 36;
 const validName = (value: unknown): value is string =>
   typeof value === 'string' &&
   value.length <= 24 &&
@@ -45,7 +44,7 @@ function isChildId(id: unknown, nextId: number): id is string {
 
 /** The challenges won by one child: known ones, each of them once. */
 function readCompleted(saved: unknown): string[] | null {
-  if (!isArrayOfLength(saved, 0, MAX_COMPLETED)) return null;
+  if (!isArrayOfLength(saved, 0, STICKER_COUNT)) return null;
   const completed: string[] = [];
   for (const id of saved) {
     if (typeof id !== 'string' || !capriceById(id) || completed.includes(id)) return null;

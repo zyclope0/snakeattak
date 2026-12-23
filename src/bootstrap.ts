@@ -173,12 +173,12 @@ export function startGame({
         menu!.startFromSeed(seed, revision, difficulty),
       home: () => menu!.showHome(),
       showMissions: () => navigation.show('missions'),
-      canResume: games.missionCanResume,
+      toResume: games.missionToResume,
       resume: games.resumeMission,
     },
     albums,
   );
-  refreshPrimary = bindHomePrimary(session, missions, games.missionWaits, expeditions, menu);
+  refreshPrimary = bindHomePrimary(missions, games, expeditions, menu);
   voyage = bindVoyageDoor({
     session,
     storage,
@@ -203,6 +203,7 @@ export function startGame({
   menu.refresh();
   expeditions();
   refreshPrimary();
+  albumUI.refresh();
   const openPlayers = bindPlayers({
     device,
     players,

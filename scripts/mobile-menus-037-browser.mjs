@@ -82,6 +82,9 @@ async function pageAt(width, height, raw) {
   await p.locator('#home-caprice-album').waitFor({ state: 'visible' });
   return p;
 }
+/** The sentence above the main button, its unbreakable spaces read as spaces. */
+const caption = async (p) =>
+  (await p.locator('#home-next-mission').textContent()).replaceAll('\u00a0', ' ');
 async function openAlbum(page) {
   await page.locator('#home-caprice-album').click();
   await page.locator('#caprice-album-dialog[open]').waitFor();
@@ -377,6 +380,7 @@ try {
     check(
       (await p.locator('#caprice-album-hint').textContent()) ===
         'Réussis un caprice pour gagner son autocollant.' &&
+        (await p.locator('#caprice-album-count').textContent()) === 'Autocollants : 0 sur 36' &&
         (await p.locator('#caprice-album-previous').textContent()) === '← Page précédente' &&
         (await p.locator('#caprice-album-next').textContent()) === 'Page suivante →',
       'book explains itself and names its page buttons',
@@ -473,7 +477,7 @@ try {
   await p.locator('#caprice-album-close').click();
   const before = (await saved(p)).missions;
   check(
-    (await p.locator('#home-next-mission').textContent()) === 'Resume my mission',
+    (await caption(p)) === 'Your game: The Refuge, wave 1',
     'caption describes active saved mission',
   );
   await p.locator('#home-primary').click();
@@ -492,10 +496,10 @@ try {
   await p.reload();
   await p.locator('#home-primary').waitFor({ state: 'visible' });
   check(
-    (await p.locator('#home-next-mission').textContent()) ===
+    (await caption(p)) ===
       ((await saved(p)).missions.activeMode === 'classic'
-        ? 'Resume my classic adventure'
-        : 'Resume my mission'),
+        ? 'Your game: Classic adventure, wave 1'
+        : 'Your game: The Refuge, wave 1'),
     'caption describes retained active mode after reload',
   );
   await p.locator('#home-primary').click();
@@ -518,10 +522,10 @@ try {
   await p.reload();
   await p.locator('#home-primary').waitFor({ state: 'visible' });
   check(
-    (await p.locator('#home-next-mission').textContent()) ===
+    (await caption(p)) ===
       ((await saved(p)).missions.activeMode === 'classic'
-        ? 'Resume my classic adventure'
-        : 'Resume my mission'),
+        ? 'Your game: Classic adventure, wave 1'
+        : 'Your game: The Refuge, wave 1'),
     'caption describes retained active mode after reload',
   );
   await p.locator('#home-primary').click();

@@ -1,9 +1,14 @@
+import { STICKER_COUNT } from '../../gameConstants.ts';
+
 export const pagePrecedente = '← Previous page';
 export const pageSuivante = 'Next page →';
 export const missionsDuCarnet = 'Sticker book missions';
 export const monCarnetDeCaprices = 'My caprice sticker book';
 export const fermer = 'Close';
 export const reussisUnCapricePourGagnerSon = 'Complete a caprice to earn its sticker.';
+export const autocollantsNSur36 = `Stickers: {0} out of ${STICKER_COUNT}`;
+export const nSur36 = `{0} / ${STICKER_COUNT}`;
+export const bravoTuAsGagneLes36Autocollants = `Well done, you earned all ${STICKER_COUNT} stickers!`;
 export const viseNEtoilesN = 'Aim for {0} stars · {1}';
 export const carnetChoisi = 'Selected sticker book';
 export const autocollantGagne = '✓ Sticker earned';

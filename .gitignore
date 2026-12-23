@@ -12,6 +12,8 @@ coverage/
 .tactical-022-test.html
 
 .superpowers/
+# Images jointes aux conversations : le dépôt est public.
+.codex-attachments/
 __pycache__/
 *.pyc
 

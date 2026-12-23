@@ -11,6 +11,7 @@ import { byId, make } from './dom.ts';
 import { assaults, nests } from './missionWords.ts';
 import { replayOffer } from './stickerGoals.ts';
 import type { StickerTally } from './stickerGoals.ts';
+import { starTip } from './starTip.ts';
 import { stickerRow } from './stickerRow.ts';
 import * as TEXT from '../texts/fr/missionScreens.ts';
 import { fill } from '../texts/fill.ts';
@@ -24,6 +25,8 @@ type Actions = {
   /** Opens the preparation of a mission on its caprices. */
   prepareCaprices: (id: MissionId) => void;
   unlocked: (id: MissionId) => boolean;
+  /** The best stars of a mission, the ones just won included. */
+  bestStars: (id: MissionId) => number;
   /** The stickers of a mission in the book of the game that has just been played. */
   stickers: (id: MissionId) => StickerTally;
 };
@@ -121,7 +124,13 @@ export function bindMissionOutcome(session: Session, actions: Actions) {
     const end = battleOver(g);
     const result = byId('mission-result');
     result.hidden = !end;
-    setDisplayText(result, resultText(g, run, !!caprice));
+    // One sentence only: how to earn the next star says more than « Mission réussie ! », which
+    // the title and the next button already say.
+    const best = Math.max(actions.bestStars(run.missionId), g.missionStars);
+    const last = run.missionId === MISSIONS.at(-1)!.id;
+    const tip = g.status === 'won' && !caprice ? starTip(g.missionMinBase, best, last) : null;
+    result.toggleAttribute('data-star-tip', !!tip);
+    setDisplayText(result, tip ?? resultText(g, run, !!caprice));
     if (caprice && g.status === 'lost') {
       // Clear the previous whole-node copy binding before adopting a protected leaf.
       setDisplayMarkup(result, '<span data-copy-raw lang="fr"></span>');
