@@ -1,4 +1,4 @@
-# Plan actuel — 22 décembre 2026
+# Plan actuel — 27 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -7,12 +7,12 @@ preuves se retrouvent depuis [l’index documentaire](README.md). Le récit comp
 
 ## Où en sont les versions
 
-| Cible               | Dernière preuve                                                                                                                                                                                                               | Point ouvert                                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                   | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
-| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                          | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
-| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.        | Aucun                                                                                                                                               |
-| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre et description « Snake Attack TD » publiés le 20 décembre. Bannières et captures FR/EN (PR #236) envoyées à l’examen le même jour. **3 testeurs sur 12** au 20 décembre. | Réponse de Google sur les visuels et sur la classification. [Dossier Play](publication/README.md)                                                   |
+| Cible               | Dernière preuve                                                                                                                                                                                                                                             | Point ouvert                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                                                 | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
+| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                                                        | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
+| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.                                      | Aucun                                                                                                                                               |
+| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre, description, bannières et captures FR/EN envoyés le 20 décembre (PR #236). Au 27 décembre, la Console n’affiche aucun envoi en attente ; dernière publication le 20. **3 testeurs sur 12**, inchangé. | Réponse de Google sur la classification. [Dossier Play](publication/README.md)                                                                      |
 
 Empreintes SHA-256 des AAB signés : build 69
 `753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91` ; build 68
@@ -46,7 +46,7 @@ Aucune règle, aucun équilibrage et aucun texte affiché ne change.
 - Limite : le nouveau fichier de Phaser n’a pas encore tourné sur un téléphone physique. À
   essayer avant le prochain AAB.
 
-**Lot de suite (22 décembre, branche `lot/suite-decembre`, ni fusionné ni publié).** Aucune règle,
+**Lot de suite (22 décembre, PR #248, fusionné, pas encore publié).** Aucune règle,
 aucun équilibrage et aucune sauvegarde ne change.
 
 - Objectifs visibles (reprend la PR #242) : après une victoire de mission, une phrase dit comment
@@ -54,7 +54,15 @@ aucun équilibrage et aucune sauvegarde ne change.
   nomme la partie et sa vague.
 - Outils de développement : Vite 6.4.6 corrige une faille critique du serveur de `npm run dev`, ouvert
   sur le réseau local. Capacitor CLI 8.7.2 apporte `tar` 8. Capacitor Core et Android restent en 8.6.0.
+- Preuves : [CI complète du commit de fusion](https://github.com/zyclope0/snakeattak/actions/runs/51260127965).
+- Branches : 104 branches distantes et 31 locales, toutes fusionnées, sont supprimées.
 - Limite : aucun essai sur téléphone physique ni avec un enfant.
+
+**Préparation de la 0.44.0 (23 décembre, rien de codé).** Quatre versions des vagues à thème du
+sans-fin sont mesurées au simulateur. Aucune n’atteint l’objectif « une vague sur deux, de 7 à 12,
+touche le cristal » : 8 à 13 % pour le joueur simulé « parent », contre 12 % aujourd’hui. Petits
+échantillons, joueurs simulés. Les choix du parent et du créateur sont attendus
+([backlog 7.5 et 7.7](BACKLOG.md#7-nouveautés-décidées-le-13-décembre)).
 
 ## Ce qui est jouable dans le code de référence
 
