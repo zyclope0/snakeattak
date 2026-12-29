@@ -1,4 +1,4 @@
-# Plan actuel — 27 décembre 2026
+# Plan actuel — 29 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -29,7 +29,9 @@ restent à consigner.
 | Serpent rhinocéros du créateur (PR #239 à #241, #243, #244) | « On peut pas l’arrêter. » Une charge unique, puis sa place dans les vagues (révision 12, sans-fin v7), les missions, les 36 défis et l’Expédition v9. Le parent a accepté la hausse de difficulté mesurée. | [Mesures dans l’archive](archive/PLAN-ACTUEL-2026-12-16-au-22.md)                                                               |
 | Repérage sur téléphone (PR #245)                            | Le volet « Dangers » tient en paysage avec quatre serpents.                                                                                                                                                 | `npm run test:mobile-menus`                                                                                                     |
 
-Aucune séance d’enfant n’est consignée avec le zombie, les niveaux ou le rhinocéros.
+Le parent rapporte le 29 décembre que le créateur a beaucoup joué à la 0.43.1, sur Android et sur
+le site, et que tout lui va. Le rhinocéros n’est que sur le site. Aucun relevé détaillé (appareil,
+mode, niveau) n’accompagne ce retour.
 
 **Lot d’hygiène (22 décembre, PR #247, fusionné, pas encore publié).**
 Aucune règle, aucun équilibrage et aucun texte affiché ne change.
@@ -58,11 +60,23 @@ aucun équilibrage et aucune sauvegarde ne change.
 - Branches : 104 branches distantes et 31 locales, toutes fusionnées, sont supprimées.
 - Limite : aucun essai sur téléphone physique ni avec un enfant.
 
-**Préparation de la 0.44.0 (23 décembre, rien de codé).** Quatre versions des vagues à thème du
-sans-fin sont mesurées au simulateur. Aucune n’atteint l’objectif « une vague sur deux, de 7 à 12,
-touche le cristal » : 8 à 13 % pour le joueur simulé « parent », contre 12 % aujourd’hui. Petits
-échantillons, joueurs simulés. Les choix du parent et du créateur sont attendus
-([backlog 7.5 et 7.7](BACKLOG.md#7-nouveautés-décidées-le-13-décembre)).
+## Décisions du parent du 29 décembre
+
+| Version    | Contenu                                                                                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0.44.0** | Stabilisation : le contenu actuel de `main`, publié sur le site et sur Android depuis la même étiquette. Aucune règle nouvelle par rapport à `main`. |
+| **0.45.0** | Les quatre créations suivantes, ensemble et rien d’autre : le Diplodocus allié et les serpents poison, hypnotiseur et marcheur.                      |
+| À fixer    | La voix du créateur, puis les vagues à thème du sans-fin.                                                                                            |
+
+- **Pourquoi la 0.44.0 d’abord.** Trois états du jeu portent aujourd’hui le numéro 0.43.1 : Android
+  sans le rhinocéros, le site avec lui, et `main` avec en plus les lots #246 à #248.
+- **Quatre créations dans une même version.** Exception à la règle d’une création par version. Chacune
+  sera mesurée seule, puis avec les autres. Les figurines existent, au repos et en action, essayées
+  dans une scène fixe. Les pouvoirs, les valeurs et les vagues ne sont pas décidés et rien n’est codé.
+- **Vagues à thème du sans-fin.** Quatre versions mesurées au simulateur le 23 décembre. Aucune
+  n’atteint l’objectif « une vague sur deux, de 7 à 12, touche le cristal » : 8 à 13 % pour le joueur
+  simulé « parent », contre 12 % aujourd’hui. Petits échantillons. À mesurer de nouveau après la
+  0.45.0, qui change les vagues ([backlog 7.5](BACKLOG.md#7-nouveautés-décidées-le-13-décembre)).
 
 ## Ce qui est jouable dans le code de référence
 
@@ -85,13 +99,14 @@ Le site et l’application ne sont publiés que pour une mise à jour importante
 étiquette Git (décision du parent du 13 décembre). Les tâches, leur responsable et leur critère
 de fin sont dans [le backlog](BACKLOG.md).
 
-1. **Consigner la qualification du build 70** : mise à jour depuis le 69, Noël hors ligne,
-   essai sur téléphone physique, empreinte de l’AAB. [Recette native](ANDROID.md#recette-native-avant-envoi)
+1. **Publier la 0.44.0 de stabilisation** : essai de la version candidate sur téléphone physique
+   (mise à jour depuis le build 70 sans perte de progression, un combat joué), puis site et AAB
+   depuis la même étiquette. [Recette native](ANDROID.md#recette-native-avant-envoi)
 2. **Compléter le test fermé** : 12 testeurs, réponse de Google sur la classification et les
    visuels. [Procédure Play](publication/PLAY-CONSOLE.md)
-3. **Observer les enfants sur une courte séance** : le Refuge et le premier caprice, puis le
-   zombie, le rhinocéros et les niveaux. Relier chaque gêne à une version et à une manipulation.
-4. **Préparer la prochaine version Android** avec le rhinocéros, quand le parent la décide.
+3. **Cadrer la 0.45.0 avec le créateur** : le pouvoir de chaque création avec ses mots, puis règles,
+   vagues et modes, mesurés et validés avant de coder.
+4. **Reprendre la voix du créateur, puis les vagues à thème**, après la 0.45.0.
 5. **Cadrer Réveil Difficile avec le créateur** : étape, alliés déjà blessés, renforts et
    réessai, puis mesure et validation avant de coder. Les départs plus anciens gardent leurs
    règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)
