@@ -18,15 +18,14 @@ action ou une décision de leur part.
 
 Décision du parent du 29 décembre : publier le contenu actuel de `main`, rhinocéros compris, avant
 d’ouvrir le lot des quatre créations. Le build 70 n’est plus qualifié à part ; ses essais se font sur
-la version candidate.
+la version candidate. La candidate est prête : [bilan et notes de version](archive/BILAN-0.44.0.md).
 
 | #   | Tâche                                                                                                                                                   | Qui | Terminé quand                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----------------------------------------------------- |
-| 1.1 | Préparer la version candidate : numéros, notes, contrôles et mise à jour depuis le build 70 sur téléphone virtuel                                       | A   | Contrôles au vert, camp conservé                      |
 | 1.2 | Essayer la candidate sur Galaxy S24 : mise à jour sans perte de progression, un combat joué avec le Phaser allégé, objectifs visibles (PR #247 et #248) | P   | Résultat noté dans le plan                            |
 | 1.3 | Affichage partiel des boutons sur tablette : non signalé dans le retour du 29 décembre. À rouvrir s’il revient                                          | P A | Sans suite si rien n’est signalé avant la publication |
 | 1.4 | Étiqueter, publier le site et construire l’AAB depuis la même étiquette                                                                                 | P A | Site et AAB servent le même commit                    |
-| 1.5 | Consigner l’empreinte des AAB 67, 70 et 0.44.0 et repasser les champs `review` de [la checklist](publication/configuration.json)                        | P A | Champs alignés sur les preuves de la 0.44.0           |
+| 1.5 | Consigner l’empreinte des AAB 67 et 0.44.0 et repasser les champs `review` de [la checklist](publication/configuration.json)                            | P A | Champs alignés sur les preuves de la 0.44.0           |
 
 ## 2. Cadrer la 0.45.0 : quatre créations
 
@@ -66,10 +65,12 @@ figurines sont prêtes. Rien n’est codé avant 2.3.
 
 ## 6. Technique, sans urgence
 
-| #   | Tâche                                                                                 | Qui | Terminé quand                                                                  |
-| --- | ------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------ |
-| 6.1 | `npm audit` : `plist` 3 via l’outil de ligne de commande de Capacitor, hors jeu livré | A   | Capacitor passe à `plist` 5.0.1 ou plus                                        |
-| 6.2 | Performance : rejouer démarrage, WebKit et traces à graine fixe si un écart apparaît  | A   | Mesure comparée au [bilan](archive/BILAN-0.41.0.md#audit-du-démarrage-android) |
+| #   | Tâche                                                                                                                                   | Qui | Terminé quand                                                                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------ |
+| 6.1 | `npm audit` : `plist` 3 via l’outil de ligne de commande de Capacitor, hors jeu livré                                                   | A   | Capacitor passe à `plist` 5.0.1 ou plus                                        |
+| 6.2 | Performance : rejouer démarrage, WebKit et traces à graine fixe si un écart apparaît                                                    | A   | Mesure comparée au [bilan](archive/BILAN-0.41.0.md#audit-du-démarrage-android) |
+| 6.3 | Au premier affichage du camp sur téléphone, « CRISTAL 100 % » dépasse parfois de sa plaque. Vu sur les builds 70 et 71, se corrige seul | A   | Plaque et texte alignés dès le premier affichage                               |
+| 6.4 | Alerte Pillow (outil d’images hors jeu livré, fonction visée non utilisée)                                                              | A   | Version corrigée publiée et reprise dans `requirements-art.txt`                |
 
 ## 7. Nouveautés décidées le 13 décembre
 
