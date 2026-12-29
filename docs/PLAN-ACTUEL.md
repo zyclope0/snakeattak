@@ -1,4 +1,4 @@
-# Plan actuel — 22 décembre 2026
+# Plan actuel — 29 décembre 2026
 
 Ce document fait foi pour l’état des livraisons et l’ordre des prochains lots.
 La vision du jeu est dans [GAME_DESIGN.md](../GAME_DESIGN.md). Les procédures et les
@@ -7,12 +7,12 @@ preuves se retrouvent depuis [l’index documentaire](README.md). Le récit comp
 
 ## Où en sont les versions
 
-| Cible               | Dernière preuve                                                                                                                                                                                                               | Point ouvert                                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                   | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
-| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                          | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
-| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.        | Aucun                                                                                                                                               |
-| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre et description « Snake Attack TD » publiés le 20 décembre. Bannières et captures FR/EN (PR #236) envoyées à l’examen le même jour. **3 testeurs sur 12** au 20 décembre. | Réponse de Google sur les visuels et sur la classification. [Dossier Play](publication/README.md)                                                   |
+| Cible               | Dernière preuve                                                                                                                                                                                                                                             | Point ouvert                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                                                 | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
+| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                                                        | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
+| Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.                                      | Aucun                                                                                                                                               |
+| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre, description, bannières et captures FR/EN envoyés le 20 décembre (PR #236). Au 27 décembre, la Console n’affiche aucun envoi en attente ; dernière publication le 20. **3 testeurs sur 12**, inchangé. | Réponse de Google sur la classification. [Dossier Play](publication/README.md)                                                                      |
 
 Empreintes SHA-256 des AAB signés : build 69
 `753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91` ; build 68
@@ -29,7 +29,9 @@ restent à consigner.
 | Serpent rhinocéros du créateur (PR #239 à #241, #243, #244) | « On peut pas l’arrêter. » Une charge unique, puis sa place dans les vagues (révision 12, sans-fin v7), les missions, les 36 défis et l’Expédition v9. Le parent a accepté la hausse de difficulté mesurée. | [Mesures dans l’archive](archive/PLAN-ACTUEL-2026-12-16-au-22.md)                                                               |
 | Repérage sur téléphone (PR #245)                            | Le volet « Dangers » tient en paysage avec quatre serpents.                                                                                                                                                 | `npm run test:mobile-menus`                                                                                                     |
 
-Aucune séance d’enfant n’est consignée avec le zombie, les niveaux ou le rhinocéros.
+Le parent rapporte le 29 décembre que le créateur a beaucoup joué à la 0.43.1, sur Android et sur
+le site, et que tout lui va. Le rhinocéros n’est que sur le site. Aucun relevé détaillé (appareil,
+mode, niveau) n’accompagne ce retour.
 
 **Lot d’hygiène (22 décembre, PR #247, fusionné, pas encore publié).**
 Aucune règle, aucun équilibrage et aucun texte affiché ne change.
@@ -46,7 +48,7 @@ Aucune règle, aucun équilibrage et aucun texte affiché ne change.
 - Limite : le nouveau fichier de Phaser n’a pas encore tourné sur un téléphone physique. À
   essayer avant le prochain AAB.
 
-**Lot de suite (22 décembre, branche `lot/suite-decembre`, ni fusionné ni publié).** Aucune règle,
+**Lot de suite (22 décembre, PR #248, fusionné, pas encore publié).** Aucune règle,
 aucun équilibrage et aucune sauvegarde ne change.
 
 - Objectifs visibles (reprend la PR #242) : après une victoire de mission, une phrase dit comment
@@ -54,7 +56,27 @@ aucun équilibrage et aucune sauvegarde ne change.
   nomme la partie et sa vague.
 - Outils de développement : Vite 6.4.6 corrige une faille critique du serveur de `npm run dev`, ouvert
   sur le réseau local. Capacitor CLI 8.7.2 apporte `tar` 8. Capacitor Core et Android restent en 8.6.0.
+- Preuves : [CI complète du commit de fusion](https://github.com/zyclope0/snakeattak/actions/runs/51260127965).
+- Branches : 104 branches distantes et 31 locales, toutes fusionnées, sont supprimées.
 - Limite : aucun essai sur téléphone physique ni avec un enfant.
+
+## Décisions du parent du 29 décembre
+
+| Version    | Contenu                                                                                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0.44.0** | Stabilisation : le contenu actuel de `main`, publié sur le site et sur Android depuis la même étiquette. Aucune règle nouvelle par rapport à `main`. |
+| **0.45.0** | Les quatre créations suivantes, ensemble et rien d’autre : le Diplodocus allié et les serpents poison, hypnotiseur et marcheur.                      |
+| À fixer    | La voix du créateur, puis les vagues à thème du sans-fin.                                                                                            |
+
+- **Pourquoi la 0.44.0 d’abord.** Trois états du jeu portent aujourd’hui le numéro 0.43.1 : Android
+  sans le rhinocéros, le site avec lui, et `main` avec en plus les lots #246 à #248.
+- **Quatre créations dans une même version.** Exception à la règle d’une création par version. Chacune
+  sera mesurée seule, puis avec les autres. Les figurines existent, au repos et en action, essayées
+  dans une scène fixe. Les pouvoirs, les valeurs et les vagues ne sont pas décidés et rien n’est codé.
+- **Vagues à thème du sans-fin.** Quatre versions mesurées au simulateur le 23 décembre. Aucune
+  n’atteint l’objectif « une vague sur deux, de 7 à 12, touche le cristal » : 8 à 13 % pour le joueur
+  simulé « parent », contre 12 % aujourd’hui. Petits échantillons. À mesurer de nouveau après la
+  0.45.0, qui change les vagues ([backlog 7.5](BACKLOG.md#7-nouveautés-décidées-le-13-décembre)).
 
 ## Ce qui est jouable dans le code de référence
 
@@ -77,13 +99,14 @@ Le site et l’application ne sont publiés que pour une mise à jour importante
 étiquette Git (décision du parent du 13 décembre). Les tâches, leur responsable et leur critère
 de fin sont dans [le backlog](BACKLOG.md).
 
-1. **Consigner la qualification du build 70** : mise à jour depuis le 69, Noël hors ligne,
-   essai sur téléphone physique, empreinte de l’AAB. [Recette native](ANDROID.md#recette-native-avant-envoi)
+1. **Publier la 0.44.0 de stabilisation** : essai de la version candidate sur téléphone physique
+   (mise à jour depuis le build 70 sans perte de progression, un combat joué), puis site et AAB
+   depuis la même étiquette. [Recette native](ANDROID.md#recette-native-avant-envoi)
 2. **Compléter le test fermé** : 12 testeurs, réponse de Google sur la classification et les
    visuels. [Procédure Play](publication/PLAY-CONSOLE.md)
-3. **Observer les enfants sur une courte séance** : le Refuge et le premier caprice, puis le
-   zombie, le rhinocéros et les niveaux. Relier chaque gêne à une version et à une manipulation.
-4. **Préparer la prochaine version Android** avec le rhinocéros, quand le parent la décide.
+3. **Cadrer la 0.45.0 avec le créateur** : le pouvoir de chaque création avec ses mots, puis règles,
+   vagues et modes, mesurés et validés avant de coder.
+4. **Reprendre la voix du créateur, puis les vagues à thème**, après la 0.45.0.
 5. **Cadrer Réveil Difficile avec le créateur** : étape, alliés déjà blessés, renforts et
    réessai, puis mesure et validation avant de coder. Les départs plus anciens gardent leurs
    règles. [Proposition d’origine](VOYAGE-LONG-PROPOSITION.md#les-noms-choisis-par-claude-le-20-novembre-provisoires)

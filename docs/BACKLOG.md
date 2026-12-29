@@ -1,4 +1,4 @@
-# Backlog — 22 décembre 2026
+# Backlog — 29 décembre 2026
 
 Liste unique du travail ouvert, triée par priorité. Le [plan actuel](PLAN-ACTUEL.md) garde
 l’état des versions et les preuves ; ce backlog dit quoi faire ensuite. Une ligne terminée
@@ -14,51 +14,55 @@ partent de la même étiquette.
 Légende : **P** parent, **C** créateur, **A** agent. Une ligne marquée P ou C attend une
 action ou une décision de leur part.
 
-## 1. Qualifier le build 70 (0.43.1)
+## 1. Publier la 0.44.0 de stabilisation
 
-| #   | Tâche                                                                                                                    | Qui | Terminé quand                                                   |
-| --- | ------------------------------------------------------------------------------------------------------------------------ | --- | --------------------------------------------------------------- |
-| 1.1 | Essai du build 70 sur Galaxy S24 et sur une tablette                                                                     | P   | Résultat noté par appareil dans le plan                         |
-| 1.2 | Revérifier sur tablette l’affichage partiel des boutons signalé par le fils                                              | P A | Défaut reproduit et rattaché à un écran, ou écarté avec capture |
-| 1.3 | Mise à jour Play 69 → 70 sans perte de progression, Noël affiché hors ligne                                              | P   | Progression intacte constatée après la mise à jour              |
-| 1.4 | Consigner l’empreinte des AAB 67 et 70 et repasser les champs `review` de [la checklist](publication/configuration.json) | P A | Champs alignés sur les preuves du build 70                      |
-| 1.5 | Captures et bannières de la fiche Play envoyées à l’examen le 20 décembre (PR #236)                                      | P   | Réponse de Google notée                                         |
+Décision du parent du 29 décembre : publier le contenu actuel de `main`, rhinocéros compris, avant
+d’ouvrir le lot des quatre créations. Le build 70 n’est plus qualifié à part ; ses essais se font sur
+la version candidate.
 
-## 2. Prochaine version importante
+| #   | Tâche                                                                                                                                                   | Qui | Terminé quand                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----------------------------------------------------- |
+| 1.1 | Préparer la version candidate : numéros, notes, contrôles et mise à jour depuis le build 70 sur téléphone virtuel                                       | A   | Contrôles au vert, camp conservé                      |
+| 1.2 | Essayer la candidate sur Galaxy S24 : mise à jour sans perte de progression, un combat joué avec le Phaser allégé, objectifs visibles (PR #247 et #248) | P   | Résultat noté dans le plan                            |
+| 1.3 | Affichage partiel des boutons sur tablette : non signalé dans le retour du 29 décembre. À rouvrir s’il revient                                          | P A | Sans suite si rien n’est signalé avant la publication |
+| 1.4 | Étiqueter, publier le site et construire l’AAB depuis la même étiquette                                                                                 | P A | Site et AAB servent le même commit                    |
+| 1.5 | Consigner l’empreinte des AAB 67, 70 et 0.44.0 et repasser les champs `review` de [la checklist](publication/configuration.json)                        | P A | Champs alignés sur les preuves de la 0.44.0           |
 
-Le serpent rhinocéros est sur le site et attend le prochain AAB.
+## 2. Cadrer la 0.45.0 : quatre créations
 
-| #   | Tâche                                                                                             | Qui | Terminé quand                      |
-| --- | ------------------------------------------------------------------------------------------------- | --- | ---------------------------------- |
-| 2.1 | Corriger les défauts trouvés en 1.1, 1.2 et pendant la séance des enfants (3.1)                   | A   | Chaque correction a sa recette     |
-| 2.2 | Relire les objectifs visibles (PR #242, repris dans `lot/suite-decembre`) et décider de la fusion | P   | Lot fusionné ou refusé             |
-| 2.3 | Essayer sur téléphone le fichier Phaser allégé du lot d’hygiène                                   | P   | Combat joué sur appareil physique  |
-| 2.4 | Étiqueter la version, publier le site et construire l’AAB depuis la même étiquette                | P A | Site et AAB servent le même commit |
+Le Diplodocus allié et les serpents poison, hypnotiseur et marcheur sortent ensemble. Les
+figurines sont prêtes. Rien n’est codé avant 2.3.
+
+| #   | Tâche                                                                                                                                   | Qui   | Terminé quand                         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------- |
+| 2.1 | Recueillir le pouvoir de chaque création avec les mots du créateur                                                                      | C P   | Une phrase du créateur par création   |
+| 2.2 | Écrire les règles et choisir les vagues et les modes. En Aventure classique, plus aucun serpent simple n’est remplaçable dès la vague 8 | C P A | Fiche de règles validée par le parent |
+| 2.3 | Mesurer chaque création seule, puis les quatre ensemble, sur le vrai moteur                                                             | P A   | Valeurs acceptées par le parent       |
 
 ## 3. Observer et décider avec la famille
 
-| #   | Tâche                                                                                                                                                                       | Qui   | Terminé quand                                                       |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------- |
-| 3.1 | Courte séance des enfants : Refuge, premier caprice, pont fermé, deuxième gardien, serpents vitaminés, zombie, rhinocéros, niveaux, vagues après le premier roi du sans-fin | P     | Chaque gêne rattachée à une version et une manipulation             |
-| 3.2 | Cadrer Réveil Difficile : étape, alliés blessés, renforts, réessai ; mesurer au simulateur                                                                                  | C P A | Le créateur reconnaît son idée et valide règle et valeurs           |
-| 3.3 | Rythme du sans-fin après le premier roi (vagues 7 à 12 du deuxième tour)                                                                                                    | P     | Preuve en partie avant toute retouche ; tanks seulement avec accord |
+| #   | Tâche                                                                                                                                                                          | Qui   | Terminé quand                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | ------------------------------------------------------------------- |
+| 3.1 | Le créateur a beaucoup joué à la 0.43.1 sur Android et sur le site et tout lui va (rapporté par le parent le 29 décembre). Observer les prochaines nouveautés de la même façon | P     | Chaque gêne rattachée à une version et une manipulation             |
+| 3.2 | Cadrer Réveil Difficile : étape, alliés blessés, renforts, réessai ; mesurer au simulateur                                                                                     | C P A | Le créateur reconnaît son idée et valide règle et valeurs           |
+| 3.3 | Rythme du sans-fin après le premier roi (vagues 7 à 12 du deuxième tour)                                                                                                       | P     | Preuve en partie avant toute retouche ; tanks seulement avec accord |
 
 ## 4. Google Play et site
 
 | #   | Tâche                                                                            | Qui | Terminé quand                                                             |
 | --- | -------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------- |
 | 4.1 | Classification : réponse de Google au questionnaire (ESRB bloque la tranche 6–8) | P   | Contrôle de préparation au vert                                           |
-| 4.2 | Testeurs Alpha : 3 inscrits sur 12 au 20 décembre                                | P   | 12 testeurs inscrits                                                      |
+| 4.2 | Testeurs Alpha : 3 inscrits sur 12 au 27 décembre                                | P   | 12 testeurs inscrits                                                      |
 | 4.3 | Fiches DE et IT : brouillons à relire ou à abandonner                            | P   | Décision notée                                                            |
 | 4.4 | Réexamen AdSense, puis recette de l’encart si Google approuve                    | P A | [Décision publicité Web](publication/PUBLICITE-WEB-PROPOSITION.md) suivie |
 | 4.5 | Fréquentation du site : statistiques Infomaniak, ou GA4 à valider séparément     | P   | Option choisie                                                            |
 
 ## 5. Communication
 
-| #   | Tâche                                                                    | Qui | Terminé quand                                                |
-| --- | ------------------------------------------------------------------------ | --- | ------------------------------------------------------------ |
-| 5.1 | Écouter le master de Noël V2 sur téléphone, puis l’importer en brouillon | P   | Short de Noël publié ou abandonné                            |
-| 5.2 | Short anglais en brouillon ; relevé YouTube à 72 h du Short français     | P A | [Plan de communication](publication/COMMUNICATION.md) à jour |
+| #   | Tâche                                                                                                                  | Qui | Terminé quand                                                                      |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | --- | ---------------------------------------------------------------------------------- |
+| 5.1 | Comprendre pourquoi deux vidéos restent à 0 vue : le Short zombie (YouTube, 20 décembre) et Noël (TikTok, 23 décembre) | P A | Cause trouvée, ou vidéos suivantes vues normalement                                |
+| 5.2 | Relevé du 5 janvier, comparé à celui du 22 décembre                                                                    | A   | [Suivi de communication](publication/COMMUNICATION.md#point-du-27-décembre) à jour |
 
 ## 6. Technique, sans urgence
 
@@ -74,16 +78,16 @@ importantes ; chaque règle ou valeur est mesurée sur le vrai moteur, puis vali
 (et par le créateur quand l’idée est la sienne) avant d’être codée dans une nouvelle version de
 mode. Les parties commencées gardent leurs règles.
 
-| #   | Nouveauté                                                                                                                                                                         | Qui   | Version visée   | Terminé quand                                                  |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------- | -------------------------------------------------------------- |
-| 7.1 | **Thèmes saisonniers par date**. Noël est livré sur le site et sur Android. Restent les autres saisons                                                                            | A P   | à fixer         | Le thème suit la date locale au lancement, même hors ligne.    |
-| 7.2 | **Réveil Difficile** : fiche de questions pour le créateur, mesure au simulateur, puis règle validée (voir 3.2)                                                                   | C P A | à fixer         | Défi jouable, reconnu par le créateur                          |
-| 7.4 | **Appel anticipé de la vague** : un bouton pendant la vague fait venir la suivante contre un bonus de pièces mesuré et versionné                                                  | P A   | à fixer         | Bonus validé, bouton lisible à 780×360                         |
-| 7.5 | **Sans-fin, vagues à thème après le premier roi** (ninjas, volants, œufs…), annoncées ; viser l’objectif « vagues 7 à 12 menaçantes » sans toucher aux tanks                      | P A   | 0.44.0          | Objectif atteint au simulateur, puis confirmé en partie        |
-| 7.6 | **Atelier du créateur** : un dessin du fils devient une figurine pâte à modeler (dépense Magnific accordée à chaque fois), mention « Inventé par le créateur » sans prénom        | C P A | une par version | Création jouable, validée par le créateur                      |
-| 7.7 | **Voix du créateur** : le fils enregistre quelques annonces (« KSSS », arrivée de King Snake, caprices), avec un réglage pour les couper                                          | C P A | 0.44.0          | Voix intégrées, coupables, accord du parent sur leur diffusion |
-| 7.8 | **Défis suivants de l’Expédition**, un par version avec le créateur : Les Ensorcelés, La Grande Frousse, Le Tunnel Secret, Écailles d’Acier, Serpents Fantômes (noms provisoires) | C P A | une par version | Chaque défi reconnu par le créateur                            |
-| 7.9 | **Nouveaux dinosaures et pierre-feuille-ciseaux**, par l’atelier du créateur ; le Spinosaure reste la meilleure unité                                                             | C P A | après 7.6       | Une espèce à la fois, rôle mesuré                              |
+| #   | Nouveauté                                                                                                                                                                                                                      | Qui   | Version visée                          | Terminé quand                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | -------------------------------------- | ------------------------------------------------------------------- |
+| 7.1 | **Thèmes saisonniers par date**. Noël est livré sur le site et sur Android. Restent les autres saisons                                                                                                                         | A P   | à fixer                                | Le thème suit la date locale au lancement, même hors ligne.         |
+| 7.2 | **Réveil Difficile** : fiche de questions pour le créateur, mesure au simulateur, puis règle validée (voir 3.2)                                                                                                                | C P A | à fixer                                | Défi jouable, reconnu par le créateur                               |
+| 7.4 | **Appel anticipé de la vague** : un bouton pendant la vague fait venir la suivante contre un bonus de pièces mesuré et versionné                                                                                               | P A   | à fixer                                | Bonus validé, bouton lisible à 780×360                              |
+| 7.5 | **Sans-fin, vagues à thème après le premier roi** (ninjas, volants, œufs…), annoncées ; objectif « vagues 7 à 12 menaçantes » non atteint dans les quatre essais du 23 décembre, à garder ou à sortir du lot ; tanks inchangés | P A   | après la 0.45.0                        | Bandes choisies avec le créateur, mesurées, puis essayées en partie |
+| 7.6 | **Atelier du créateur** : un dessin du fils devient une figurine pâte à modeler (dépense Magnific accordée à chaque fois), mention « Inventé par le créateur » sans prénom                                                     | C P A | quatre en 0.45.0, puis une par version | Création jouable, validée par le créateur                           |
+| 7.7 | **Voix du créateur** : le fils enregistre quelques annonces (« KSSS », arrivée de King Snake, caprices), avec un réglage pour les couper                                                                                       | C P A | après la 0.45.0                        | Voix intégrées, coupables, accord du parent sur leur diffusion      |
+| 7.8 | **Défis suivants de l’Expédition**, un par version avec le créateur : Les Ensorcelés, La Grande Frousse, Le Tunnel Secret, Écailles d’Acier, Serpents Fantômes (noms provisoires)                                              | C P A | une par version                        | Chaque défi reconnu par le créateur                                 |
+| 7.9 | **Nouveaux dinosaures et pierre-feuille-ciseaux**, par l’atelier du créateur ; le Spinosaure reste la meilleure unité                                                                                                          | C P A | Diplodocus en 0.45.0                   | Une espèce à la fois, rôle mesuré                                   |
 
 Livrés et sortis de cette liste : le serpent zombie et les trois niveaux ([plan](PLAN-ACTUEL.md#livré-depuis-le-16-décembre)).
 

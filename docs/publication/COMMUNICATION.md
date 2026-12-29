@@ -1,6 +1,6 @@
 # Communication de Snake Attack TD
 
-État établi le 8 décembre 2026. Le [plan actuel](../PLAN-ACTUEL.md) suit la livraison du jeu. Ce document suit les contenus, leur diffusion et les résultats utiles pour la suite.
+État établi le 8 décembre 2026, mis à jour le 27 décembre : lire d’abord le [point du 27 décembre](#point-du-27-décembre). Le [plan actuel](../PLAN-ACTUEL.md) suit la livraison du jeu. Ce document suit les contenus, leur diffusion et les résultats utiles pour la suite.
 
 ## Ce qu’on veut faire découvrir
 
@@ -46,6 +46,26 @@ Le crédit des versions FR et EN est « Treasure Hunter », Bo Jingles, domaine 
 Pour Noël V2, crédit à reprendre sur chaque plateforme « Dance of the Sugar Plum Fairies », arrangement de Kevin MacLeod (incompetech.com), extrait raccourci et mixé, CC BY 3.0. Référence d’enregistrement `USUAN1100270`. [Source de l’enregistrement](<https://commons.wikimedia.org/wiki/File:Dance_of_the_Sugar_Plum_Fairies_(ISRC_USUAN1100270).mp3>) · [Licence](https://creativecommons.org/licenses/by/3.0/)
 
 Les bruitages de Noël V2 sont en CC0. [Clochettes de se2001](https://freesound.org/people/se2001/sounds/478601/) · [Clochette de Selector](https://freesound.org/people/Selector/sounds/369506/) · [Boîte de newagesoup](https://freesound.org/people/newagesoup/sounds/364740/) · [Tissu de khenshom](https://freesound.org/people/khenshom/sounds/481075/) · [Impacts Kenney](https://kenney.nl/assets/impact-sounds)
+
+## Point du 27 décembre
+
+Relevé en lecture seule dans la nuit du 26 au 27 décembre. Les sections plus bas gardent le plan
+et les états d’origine ; ce point les remplace quand ils diffèrent.
+
+- **Testeurs Android : 3 sur 12**, comme le 22 décembre. Le groupe Google reste à 7 membres.
+- **Pub Meta « Testeurs Android » terminée le 23 décembre.** 247 visites de la page, 2 nouveaux
+  testeurs pendant la campagne, sans lien prouvé. La règle d’arrêt (moins de 3 nouveaux testeurs
+  pour 30 CHF) s’applique : ne pas la relancer telle quelle.
+- **YouTube** : quatre Shorts publics (FR, EN, « Le serpent arrive ! », zombie). Le Short zombie
+  reste à 0 vue.
+- **TikTok** : la vidéo de Noël est partie le 23 décembre et reste à 0 vue.
+- **Facebook** : 1 abonné. Le serpent rhinocéros est publié depuis le 23 décembre.
+- **itch.io** : [page publique](https://zyclope0.itch.io/snake-attack-td) depuis le 22 décembre. C’est
+  une copie à mettre à jour après chaque publication du site.
+- **Instagram** : compte bloqué, mis de côté par le parent.
+
+Encore programmés, à 19 h : le film « Du dessin au jeu » le 27 décembre (YouTube, Facebook) et le
+30 (TikTok), l’appel aux testeurs le 29 et les défis du créateur le 3 janvier (Facebook).
 
 ## Point du 12 décembre
 
