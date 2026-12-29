@@ -36,7 +36,7 @@
   },
   "legal": {
     "privacyPublishedUrl": "https://snakeattacktd.com/confidentialite",
-    "privacyOnlineMatchesBuild": false,
+    "privacyOnlineMatchesBuild": true,
     "dataSafetyCompleted": true,
     "audienceApproved": false,
     "targetAgeGroups": ["9-12"],
@@ -48,7 +48,7 @@
     "assetsApproved": false,
     "mergedManifestAndTrafficReviewed": false,
     "physicalAndroidPassed": false,
-    "signedAabVerified": false,
+    "signedAabVerified": true,
     "closedTestCompleted": false
   }
 }
