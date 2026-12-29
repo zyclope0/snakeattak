@@ -10,14 +10,16 @@ preuves se retrouvent depuis [l’index documentaire](README.md). Le récit comp
 | Cible               | Dernière preuve                                                                                                                                                                                                                                             | Point ouvert                                                                                                                                        |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Site public         | **0.43.1**, commit `00520950` (PR #245), lu le 22 décembre dans la [version servie](https://snakeattacktd.com/build-info.json). Le serpent rhinocéros et la galerie des personnages y sont.                                                                 | Le workflow de publication est noté en échec : son contrôle du sitemap se trompait. Corrigé par la PR #246, à confirmer à la prochaine publication. |
-| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                                                        | Mise à jour 69 → 70 et essai sur téléphone physique non consignés.                                                                                  |
+| Application Android | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Noël est inclus ; le serpent rhinocéros ne l’est pas.                                                                        | Mise à jour 69 → 70 vérifiée le 20 décembre sur téléphone virtuel, camp conservé. Aucun essai consigné sur téléphone physique.                      |
+| Candidate           | **0.44.0 / build 71**, préparée le 29 décembre. Contrôles au vert et mise à jour 70 → 71 vérifiée sur téléphone virtuel, camp conservé. [Bilan et notes de version](archive/BILAN-0.44.0.md)                                                                | Ni étiquetée, ni signée, ni publiée. Essai du parent sur Galaxy S24 et accord de publication.                                                       |
 | Version précédente  | **0.43.0 / build 69**, étiquette `v0.43.0` sur `b7ca3d7c` (PR #232), [CI du commit](https://github.com/zyclope0/snakeattak/actions/runs/50624662059). Mise à jour 68 → 69 vérifiée sur Pixel 5 virtuel, camp conservé.                                      | Aucun                                                                                                                                               |
 | Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre, description, bannières et captures FR/EN envoyés le 20 décembre (PR #236). Au 27 décembre, la Console n’affiche aucun envoi en attente ; dernière publication le 20. **3 testeurs sur 12**, inchangé. | Réponse de Google sur la classification. [Dossier Play](publication/README.md)                                                                      |
 
-Empreintes SHA-256 des AAB signés : build 69
+Empreintes SHA-256 des AAB signés : build 70
+`932f11b60b67f941a0cf52fc19de62daed3426b8399195cf246f046cf3a1bf45` ; build 69
 `753519271eaee05eb5406baf8f4d4b2f382ac56da819b232c9938547894aca91` ; build 68
-`d95d3c7085916fe3d7fb0fda44ec3c93aa257573422040c364c9ad16b1a6ce91`. Celles des builds 67 et 70
-restent à consigner.
+`d95d3c7085916fe3d7fb0fda44ec3c93aa257573422040c364c9ad16b1a6ce91`. Celle du build 67
+reste à consigner.
 
 ## Livré depuis le 16 décembre
 

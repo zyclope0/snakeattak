@@ -296,7 +296,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: `22 décembre 2026 : le ${RHINO_NAME.fr.toLowerCase()}`,
-        text: `« ${RHINO_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Il avance tout doux. Quand il voit un allié, il s’enroule une seconde, puis il fonce une seule fois, même à travers la palissade. Frappe-le pendant qu’il s’enroule : quand il fonce, rien ne l’arrête. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_RHINO_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} », les missions, les défis et « ${EXP_FR.laGrandeExpedition} », avec le serpent zombie. Pour l’instant, il est dans le jeu du site, pas encore dans l’application Android.`,
+        text: `« ${RHINO_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Il avance tout doux. Quand il voit un allié, il s’enroule une seconde, puis il fonce une seule fois, même à travers la palissade. Frappe-le pendant qu’il s’enroule : quand il fonce, rien ne l’arrête. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_RHINO_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} », les missions, les défis et « ${EXP_FR.laGrandeExpedition} », avec le serpent zombie. Il est dans le jeu du site, et dans l’application Android à partir de la version 0.44.0.`,
         link: { href: rhinoCard.fr, label: 'Voir sa fiche' },
         picture: 'rhino-charge',
       },
@@ -358,7 +358,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: `December 22, 2026: the ${RHINO_NAME.en}`,
-        text: `“${RHINO_WORDS}” The child who invented this snake said it in French: you can’t stop it. It moves slowly. When it sees an ally, it coils up for one second, then charges just once, even through the palisade. Hit it while it coils: once it charges, nothing stops it. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_RHINO_WAVE}. It also comes in “${EN.laventureSansFin}”, the missions, the challenges and “${EXP_EN.laGrandeExpedition}”, along with the Zombie Snake. For now it is in the game on this site, not yet in the Android app.`,
+        text: `“${RHINO_WORDS}” The child who invented this snake said it in French: you can’t stop it. It moves slowly. When it sees an ally, it coils up for one second, then charges just once, even through the palisade. Hit it while it coils: once it charges, nothing stops it. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_RHINO_WAVE}. It also comes in “${EN.laventureSansFin}”, the missions, the challenges and “${EXP_EN.laGrandeExpedition}”, along with the Zombie Snake. It is in the game on this site, and in the Android app from version 0.44.0 on.`,
         link: { href: rhinoCard.en, label: 'See its card' },
         picture: 'rhino-charge',
       },
