@@ -25,6 +25,8 @@ import zombieUrl from './assets/illustrated/serpent-zombie.webp';
 import zombieAttackUrl from './assets/illustrated/serpent-zombie-attack.webp';
 import rhinoUrl from './assets/illustrated/serpent-rhinoceros.webp';
 import rhinoAttackUrl from './assets/illustrated/serpent-rhinoceros-attack.webp';
+import fourCreationsUrl from './assets/illustrated/diplodocus-serpents.webp';
+import fourCreationsAttackUrl from './assets/illustrated/diplodocus-serpents-attack.webp';
 import zombies1Url from './assets/illustrated/serpents-zombies-1.webp';
 import zombies1AttackUrl from './assets/illustrated/serpents-zombies-1-attack.webp';
 import zombies2Url from './assets/illustrated/serpents-zombies-2.webp';
@@ -163,6 +165,15 @@ export const ART_SHEETS = [
     frameWidth: 512,
     frameHeight: 512,
     attackUrl: rhinoAttackUrl,
+  },
+  // The Diplodocus, then the poison, hypnotist and walking snakes of the child, drawn on 29
+  // December 2026. No character uses them yet: their powers are still to be decided with him.
+  {
+    key: 'diplodocus-serpents',
+    url: fourCreationsUrl,
+    frameWidth: 512,
+    frameHeight: 512,
+    attackUrl: fourCreationsAttackUrl,
   },
   {
     key: 'serpents-zombies-1',

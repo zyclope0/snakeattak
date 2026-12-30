@@ -12,6 +12,7 @@ datées gardent les preuves et le contexte de chaque lot.
 | Comprendre le moteur, les écrans, les données et les builds          | [Architecture](ARCHITECTURE.md)                                                                        |
 | Relire les noms, annonces et règles des défis                        | [Caprices](CAPRICES.md)                                                                                |
 | Retrouver les règles mesurées et validées de chaque révision         | [Équilibrage](equilibrage/)                                                                            |
+| Préparer les quatre créations de la 0.45.0                           | [Cadrage](CADRAGE-0.45.0.md)                                                                           |
 | Compiler et qualifier Android                                        | [Guide Android](ANDROID.md)                                                                            |
 | Publier le site, vérifier les fichiers publics ou revenir en arrière | [Guide du site](SITE.md)                                                                               |
 | Préparer un passage dans Google Play                                 | [Dossier Play](publication/README.md)                                                                  |
