@@ -23,7 +23,8 @@ aucune valeur et aucune vague ne sont décidés ici. Les phrases du créateur se
 
 ## La place dans les vagues
 
-Aventure classique, révision 12, calculé avec `variantFor`. Une place « simple » est tenue par un
+Aventure classique, révision 12, calculé avec `variantFor` et `flyingVariant`, dans l’ordre du
+moteur (de N à 1). Une place « simple » est tenue par un
 serpent normal, un vif ou une carapace : les nouveaux serpents ont pris ces places-là d’abord.
 
 | Vague | Serpents | Places simples restantes |
@@ -32,11 +33,11 @@ serpent normal, un vif ou une carapace : les nouveaux serpents ont pris ces plac
 |     2 |        6 |                        6 |
 |     3 |        8 |                        8 |
 |     4 |        9 |                        8 |
-|     5 |       10 |                        6 |
-|     6 |       12 |                        5 |
-|     7 |       13 |                        2 |
+|     5 |       10 |                        7 |
+|     6 |       12 |                        4 |
+|     7 |       13 |                        3 |
 |     8 |       14 |                        0 |
-|     9 |       16 |                        2 |
+|     9 |       16 |                        1 |
 |    10 |       17 |                        0 |
 |    11 |       18 |                        0 |
 |    12 |       20 |                        0 |
