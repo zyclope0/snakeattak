@@ -56,10 +56,20 @@ ligne « plus tôt ». Un écart mêle donc le nouveau pouvoir et le serpent ret
 - L’hypnotiseur porte presque toute la difficulté. Le poison et le marcheur n’ont pas d’effet net.
 - Un joueur simulé qui achète deux grands dinosaures gagne 25 % des parties avec le spinosaure, 22 % avec
   le tyrannosaure et 13 % avec le Diplodocus (100 parties en Facile chacun) : le spinosaure reste devant.
-- Non mesuré : sans-fin, missions, Expédition, priorité et demi-force ensemble, intérêt du Diplodocus contre
+- Non mesuré : missions et Expédition (hors du lot), priorité et demi-force ensemble, intérêt du Diplodocus contre
   les volants seuls, téléphone, vrai enfant.
 
 Scripts et parties brutes : `artifacts/0.45.0-preparation/mesures/`, hors Git.
+
+## Les mesures du vrai code
+
+Rejouées le 1er janvier sur la révision 13 codée : 595 parties sur 600 identiques à l’essai des quatre
+créations, quatre autres gardent leur issue et la dernière ne se bloque plus. Écarts avec la révision 12 :
+−5 ± 5 en Facile, −12 ± 12 en Normal, −3 ± 11 en Difficile. Aucune partie bloquée.
+
+Sans-fin, version 8 contre version 7, 100 parties chacune, part des parties qui battent le premier roi :
+« parent » en Facile 41 % puis 29 % (−12 ± 11) ; « fils » en Difficile 41 % puis 27 % (−14 ± 11). Sur
+30 parties, « fils » ne change pas en Facile (93 %) ni en Normal (73 % puis 77 %).
 
 ## Défaut trouvé dans la 0.44.0
 

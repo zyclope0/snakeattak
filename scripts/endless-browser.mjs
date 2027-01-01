@@ -122,7 +122,11 @@ try {
       Object.entries({ [KEYS.LANGUAGE_KEY]: 'fr', ...stored }),
     );
     const errors = [];
-    page.on('pageerror', (error) => errors.push(String(error)));
+    page.on('pageerror', (error) => {
+      // Said at once: a step that times out behind the failure window would lose it.
+      console.error(error.stack);
+      errors.push(String(error));
+    });
     await page.goto(origin);
     // A camp under way opens on its board; otherwise the home shows, and its classic page.
     await page.locator('#home-primary:visible, #start:visible').first().waitFor();
