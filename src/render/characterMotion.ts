@@ -27,6 +27,7 @@ const POSES = 4;
 const HEAVY = new Set<Entity['kind']>([
   'trex',
   'spinosaurus',
+  'diplodocus',
   'triceratops',
   'stegosaurus',
   'mutantRock',
@@ -143,6 +144,7 @@ const BLOWS: Partial<Record<Entity['kind'], Blow>> = {
   dino: STOMP,
   trex: STOMP,
   spinosaurus: STOMP,
+  diplodocus: STOMP,
   triceratops: { reach: 5, lean: 0.045, rise: 0, sx: 0, sy: 0 },
   stegosaurus: { reach: -3, lean: 0.07, rise: 0, sx: 0, sy: 0 },
   mutantStretch: { reach: 3, lean: 0, rise: 0, sx: 0.14, sy: -0.08 },

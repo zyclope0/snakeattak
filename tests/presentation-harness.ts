@@ -7,7 +7,7 @@ import { createPersistence } from '../src/checkpoints.ts';
 import Phaser from 'phaser';
 import { Session } from '../src/session.ts';
 import { Game } from '../src/game.ts';
-import { addEffect } from '../src/engine/state.ts';
+import { addAlly, addEffect } from '../src/engine/state.ts';
 import { BattleScene } from '../src/render/BattleScene.ts';
 import { bindControls } from '../src/ui/controls.ts';
 import { bindBattleNotices } from '../src/ui/battleNotices.ts';
@@ -308,6 +308,55 @@ if (scenario === 'royal-guard') {
     rhino(9202, 560, 324, { coil: 0, path: [{ x: 720, y: 324 }], struck: [] }),
     rhino(9203, 480, 468, { coil: 0.6, path: [{ x: 680, y: 468 }], struck: [] }),
   ];
+  session.advance = () => {};
+} else if (scenario === 'creations') {
+  // The four creations of the thirteenth revision, frozen: a Diplodocus that strikes a flying
+  // snake, a poisoned ally (two bandages, then one), a hypnotised one, and a walking snake.
+  game.wave = 11;
+  game.gold = 20000;
+  game.normalizeCamp();
+  game.units = [];
+  for (const [kind, x, y] of [
+    ['diplodocus', 780, 190],
+    ['diplodocus', 930, 330],
+    ['club', 700, 324],
+    ['shield', 780, 340],
+    ['archer', 700, 468],
+    ['knight', 790, 480],
+  ] as const)
+    addAlly(game, kind, x, y);
+  game.startWave();
+  game.step(1 / 30);
+  const template = game.enemies[0];
+  game.remaining = 0;
+  game.eggs = [];
+  const guest = (id: number, x: number, y: number, variant: Entity['variant']) => ({
+    ...template,
+    id,
+    variant,
+    x,
+    y,
+    hp: 900,
+    maxHp: 900,
+    path: [],
+    nav: 0,
+    facing: 1 as const,
+  });
+  game.enemies = [
+    guest(9301, 700, 180, 'flying'),
+    guest(9302, 630, 324, 'poison'),
+    guest(9303, 610, 468, 'hypnotist'),
+    guest(9304, 420, 250, 'walker'),
+  ];
+  const [neck, , club, shield, archer, knight] = game.units;
+  neck.state = 'attack';
+  club.venom = { heals: 2, cool: 1 };
+  shield.venom = { heals: 1, cool: 1 };
+  shield.bitten = true;
+  archer.hypnotisedBy = 9303;
+  knight.hp *= 0.6;
+  club.hp *= 0.5;
+  shield.hp *= 0.7;
   session.advance = () => {};
 } else if (scenario === 'allies') {
   game.wave = 11;

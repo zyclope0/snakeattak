@@ -4,6 +4,7 @@ import type { CourtState } from '../bossCourt.ts';
 import type { BossState } from '../boss.ts';
 import type { EnemyKind } from '../enemies.ts';
 import type { RhinoRush } from './rhino.ts';
+import type { Venom } from './poison.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
 import type { Point } from '../navigation.ts';
@@ -48,6 +49,14 @@ export type Entity = Point & {
   chainRing?: true;
   /** An ally marked by a zombie snake until it is bandaged or the wave ends. */
   bitten?: true;
+  /** The poison of an ally a poison snake has bitten (`poison.ts`). Absent on the others. */
+  venom?: Venom;
+  /** The hypnotist snake an ally obeys (`hypnosis.ts`), and that snake's wait for another. */
+  hypnotisedBy?: number;
+  gazeWait?: number;
+  /** A walking snake's way across the ground, and seconds to its next look (`walker.ts`). */
+  crossing?: Point[];
+  look?: number;
   /** A snake that was an ally (tenth revision), and its seconds to the next bandage. */
   risen?: true;
   healCool?: number;

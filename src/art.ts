@@ -167,7 +167,7 @@ export const ART_SHEETS = [
     attackUrl: rhinoAttackUrl,
   },
   // The Diplodocus, then the poison, hypnotist and walking snakes of the child, drawn on 29
-  // December 2026. No character uses them yet: their powers are still to be decided with him.
+  // December 2026.
   {
     key: 'diplodocus-serpents',
     url: fourCreationsUrl,
@@ -262,6 +262,7 @@ export const ALLY_ART: Record<Kind, ArtFrame> = {
   stegosaurus: frame('allies-dinosaurs', 2),
   trex: frame('allies-dinosaurs', 3),
   spinosaurus: frame('allies-spinosaure', 0),
+  diplodocus: frame('diplodocus-serpents', 0),
   mutantRock: frame('allies-mutants', 0),
   mutantStretch: frame('allies-mutants', 1),
 };
@@ -285,6 +286,9 @@ export const ENEMY_ART: Record<EnemyKind, ArtFrame> = {
   grasshopper: frame('serpents-nouveaux', 3),
   zombie: frame('serpent-zombie', 0),
   rhino: frame('serpent-rhinoceros', 0),
+  poison: frame('diplodocus-serpents', 1),
+  hypnotist: frame('diplodocus-serpents', 2),
+  walker: frame('diplodocus-serpents', 3),
 };
 /** The rhinoceros snake coiled up before its charge; its attack cell is the charge itself. */
 export const RHINO_COIL_ART = frame('serpent-rhinoceros', 1);

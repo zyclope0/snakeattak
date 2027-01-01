@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Game } from '../src/game.ts';
 import { kinds } from '../src/data.ts';
 import { healAmount, incomingDamage, attackDamage } from '../src/unitRules.ts';
-test('les quatorze alliés du ZIP restent au catalogue, avec la palissade et six nouveaux alliés', () => {
+test('les quatorze alliés du ZIP restent au catalogue, avec la palissade et huit nouveaux alliés', () => {
   for (const kind of [
     'hero',
     'club',
@@ -21,8 +21,8 @@ test('les quatorze alliés du ZIP restent au catalogue, avec la palissade et six
     'tank',
   ])
     assert.ok(Object.hasOwn(kinds, kind), kind);
-  // 22 since the spinosaurus of the seventh revision.
-  assert.equal(Object.keys(kinds).length, 22);
+  // 23 since the Diplodocus of the thirteenth revision.
+  assert.equal(Object.keys(kinds).length, 23);
 });
 test('infirmier et médecin soignent différemment ; le bouclier réduit les dégâts', () => {
   assert.ok(healAmount('nurse') > 0 && healAmount('medic') > healAmount('nurse'));

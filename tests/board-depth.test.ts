@@ -74,6 +74,8 @@ test('les couleurs partagées du plateau gardent leur teinte', async () => {
     {
       parchment: 0xe2c58a,
       confusion: 0xf4dcff,
+      venom: 0xb7e04a,
+      hypnosis: 0xe3b4ff,
       kingWarning: 0xffd58b,
       placement: 0xb2eaf4,
       coin: 0xffd66a,

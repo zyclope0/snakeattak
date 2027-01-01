@@ -47,6 +47,7 @@ const refused = (reason: Refusal['reason']): Refusal => ({ ok: false, reason });
  *   G  the twelfth balance revision, in the great adventure
  *   H  an expedition of the second balance revision with the fourth path rules, where the
  *      rhinoceros and the zombie snakes come (22 December 2026)
+ *   J  the thirteenth balance revision, in the great adventure
  * From the tenth revision on, a great adventure at Normal or Difficile ends with the suffix
  * `L1` or `L2` before its check digits; Facile writes none, as every older code.
  * Setup 0 is the great adventure; 1 to 108 are the eighteen setups of each of the six
@@ -73,6 +74,7 @@ const RULES = [
   'F',
   'G',
   'H',
+  'J',
 ] as const;
 /** The rule of a departure where the rhinoceros and the zombie come. */
 const NEWCOMERS_RULE = 'H';
@@ -90,6 +92,7 @@ const CLASSIC_RULE: Readonly<Record<ClassicRevision, Rule>> = {
   10: 'E',
   11: 'F',
   12: 'G',
+  13: 'J',
 };
 const classicRevisionOf = (rule: string): ClassicRevision | null => {
   const found = Object.entries(CLASSIC_RULE).find(([, written]) => written === rule);
@@ -105,7 +108,7 @@ const TUTORIAL_BIT = 128;
 const seedFactor = (rule: string) => (hasTutorialBit(rule) ? 256 : SETUP_RANGE);
 const NO_CHALLENGE = 'N0';
 /** The rules whose great adventure can name a level (decision of the parent, 18 December). */
-const LEVEL_RULES: readonly string[] = ['E', 'F', 'G'];
+const LEVEL_RULES: readonly string[] = ['E', 'F', 'G', 'J'];
 const LEVEL_SUFFIX = /^L[12]$/;
 
 const words = [

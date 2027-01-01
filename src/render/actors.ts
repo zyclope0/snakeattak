@@ -137,6 +137,7 @@ function emergence(arrivals: readonly Arrival[], id: number): number {
 function bodyTint(unit: Entity, game: Game, hurt: number): number {
   if (hurt > 0.55) return 0xffdfbc;
   if (isCracked(unit)) return 0xf3d6a0;
+  if (unit.hypnotisedBy !== undefined) return BOARD_COLOR.hypnosis;
   if (unit.kind === 'snake' && stickySpeed(unit, game.feast, game.level) < 1) return 0xdcefc1;
   return 0xffffff;
 }
@@ -198,6 +199,38 @@ function drawBite(unit: Entity, size: number, ink: Graphics) {
   ink.fillStyle(0x2b3524, 1);
   ink.fillTriangle(x - 6, y - 5, x - 1, y - 5, x - 3.5, y + 5);
   ink.fillTriangle(x + 1, y - 5, x + 6, y - 5, x + 3.5, y + 5);
+}
+/** A poisoned ally wears one drop for each bandage it still needs, above the tooth marks. */
+function drawVenom(unit: Entity, drops: number, size: number, ink: Graphics) {
+  const x = unit.x - 18,
+    y = unit.y - size * 0.68 - (unit.bitten ? 31 : 10),
+    half = drops > 1 ? 11 : 8;
+  ink.fillStyle(0x2b3524, 0.96);
+  ink.fillRoundedRect(x - half, y - 10, half * 2, 20, 6);
+  ink.fillStyle(BOARD_COLOR.venom, 1);
+  for (let i = 0; i < drops; i++) {
+    const dx = x + (i - (drops - 1) / 2) * 9;
+    ink.fillTriangle(dx, y - 7, dx - 3.4, y + 1, dx + 3.4, y + 1);
+    ink.fillCircle(dx, y + 2.5, 3.8);
+  }
+}
+/** A hypnotised ally wears the spiral of its snake where the question mark of doubt goes. */
+function drawSpiral(unit: Entity, size: number, ink: Graphics) {
+  const x = unit.x + 18,
+    y = unit.y - size * 0.68 - 10;
+  ink.fillStyle(0x3c2c56, 0.96);
+  ink.fillCircle(x, y, 12);
+  ink.lineStyle(2, BOARD_COLOR.hypnosis, 1);
+  ink.beginPath();
+  for (let i = 0; i <= 24; i++) {
+    const angle = (i / 24) * Math.PI * 4.5,
+      reach = 1 + (i / 24) * 8;
+    const px = x + Math.cos(angle) * reach,
+      py = y + Math.sin(angle) * reach;
+    if (i) ink.lineTo(px, py);
+    else ink.moveTo(px, py);
+  }
+  ink.strokePath();
 }
 /** The clay of a fallen ally turns pale green before it gets up; it shakes at the very end. */
 const RISING_TINT = 0xb9d48c;
@@ -335,8 +368,10 @@ export class Actors {
       unit.boss ? 82 : unit.kind === 'tank' ? 50 : 38,
       unit.boss ? 103 : size * 0.7 + (stance.flying ? flightLift : 0),
     );
-    if (!enemy && unit.confusedFor > 0) this.confusion(unit, size, ink);
+    if (unit.hypnotisedBy !== undefined) drawSpiral(unit, size, ink);
+    else if (!enemy && unit.confusedFor > 0) this.confusion(unit, size, ink);
     if (unit.bitten) drawBite(unit, size, ink);
+    if (unit.venom) drawVenom(unit, unit.venom.heals, size, ink);
     if (action) drawBlowMark(unit, action, ink, reduced);
     if (isCracked(unit)) drawLostGear(unit, ink);
   }

@@ -110,10 +110,10 @@ test('the rhino is met in the game and keeps the creator’s words apart', () =>
   // The words and drawing of the child appear on the rhino alone.
   for (const { path, html } of pages)
     if (!path.includes('rhino')) assert.doesNotMatch(html, /creator-words|creator-drawing/, path);
-  // Its announcement leads to its card, at the top of the updates, and says where it comes.
+  // Its announcement leads to its card, below the four creations of January 2027.
   for (const lang of ['fr', 'en'] as const) {
     const updates = DISCOVERY_PAGES.find((p) => p.key === 'updates' && p.lang === lang)!;
-    const first = updates.blocks[0];
+    const first = updates.blocks[1];
     assert.equal(
       first.link?.href,
       lang === 'fr' ? '/fr/personnages/serpent-rhinoceros/' : '/en/characters/rhino-snake/',

@@ -16,7 +16,7 @@ const wave = (w: number, revision: 11 | 12) =>
 const count = (kinds: string[], kind: string) => kinds.filter((k) => k === kind).length;
 
 test('la révision 12 amène un rhinocéros par vague dès la vague 8, deux aux vagues 11 et 12', () => {
-  assert.equal(CURRENT_BALANCE_REVISION, 12);
+  assert.ok(CURRENT_BALANCE_REVISION >= 12);
   for (let w = 1; w <= 12; w++) {
     const expected = w < 8 ? 0 : w < 11 ? 1 : 2;
     assert.equal(count(wave(w, 12), 'rhino'), expected, `vague ${w}`);
@@ -57,7 +57,7 @@ test('code AVENTURE-G, niveaux et sauvegarde de version 23 pour la révision 12'
 });
 
 test('le sans-fin version 7 joue la révision 12, la version 6 garde la 11', () => {
-  assert.equal(CURRENT_ENDLESS_VERSION, 7);
+  assert.ok(CURRENT_ENDLESS_VERSION >= 7);
   assert.equal(ENDLESS_RULES[7].balance, 12);
   assert.equal(ENDLESS_RULES[6].balance, 11);
 });

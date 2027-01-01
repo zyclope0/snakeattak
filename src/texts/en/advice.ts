@@ -100,6 +100,15 @@ export const ilSauteParDessusTesAllies = 'It leaps over your allies once';
 export const ilTransformeLesAlliesMordus = 'It turns bitten allies into snakes: heal them!';
 export const ilFonceUneFoisAvecSaCorne =
   'It charges once with its horn, even through the palisade: hit it while it coils up!';
+export const saMorsureEmpoisonneSoignePlusieursFois =
+  'Its bite is poisonous: heal your ally {0} times!';
+export const ilHypnotiseUnAllieFrappeLe =
+  'It hypnotizes an ally, who attacks its friends: you have to beat this snake!';
+export const tresViteIlCoupeEntreLesChemins =
+  'It walks very fast and cuts across the ground from one path to another';
+export const seulsArchersDragonsTanksEtDiplodocus =
+  'Only Archers, Dragons, Tanks and the Diplodocus can hit it';
+export const batsLeSerpentHypnotiseurPourLeLiberer = 'Beat the Hypnotist Snake to free your ally.';
 export const rapideAuPremierCoupIlReapparait =
   'Fast: on the first hit, it vanishes and comes back behind whoever struck it';
 export const kingSnake = 'King Snake';

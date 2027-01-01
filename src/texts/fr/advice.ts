@@ -101,6 +101,16 @@ export const ilSauteParDessusTesAllies = 'Il saute une fois par-dessus tes alli�
 export const ilTransformeLesAlliesMordus = 'Il transforme les alliés mordus : soigne-les !';
 export const ilFonceUneFoisAvecSaCorne =
   'Il fonce une fois avec sa corne, même à travers la palissade : frappe-le quand il s’enroule !';
+export const saMorsureEmpoisonneSoignePlusieursFois =
+  'Sa morsure empoisonne : soigne ton allié {0} fois !';
+export const ilHypnotiseUnAllieFrappeLe =
+  'Il hypnotise un allié, qui attaque ses amis : il faut battre ce serpent !';
+export const tresViteIlCoupeEntreLesChemins =
+  'Il marche très vite et passe d’un chemin à l’autre à travers le terrain';
+export const seulsArchersDragonsTanksEtDiplodocus =
+  'Seuls archers, dragons, tanks et Diplodocus le touchent';
+export const batsLeSerpentHypnotiseurPourLeLiberer =
+  'Bats le serpent hypnotiseur pour libérer ton allié.';
 export const rapideAuPremierCoupIlReapparait =
   'Rapide : au premier coup, il disparaît et revient derrière celui qui l’a frappé';
 export const kingSnake = 'King Snake';

@@ -9,6 +9,8 @@ import { addEffect } from './state.ts';
 import { normalizeCamp } from './camp.ts';
 import { climbOut } from './swim.ts';
 import { cureBite, fallBitten } from './zombie.ts';
+import { clearVenom } from './poison.ts';
+import { wakeUp } from './hypnosis.ts';
 import type { WaveNumbers } from './enemyTurn.ts';
 import type { Game } from '../game.ts';
 import * as TEXT from '../texts/fr/battle.ts';
@@ -60,6 +62,8 @@ function waveCleared(game: Game): boolean {
 function closeWave(game: Game, reward: number) {
   climbOut(game);
   game.units.forEach(cureBite);
+  game.units.forEach(clearVenom);
+  game.units.forEach(wakeUp);
   game.feast = null;
   game.encouragementRemaining = 0;
   if (!game.mission && game.wave % WAVES_PER_CHAPTER === 0) {

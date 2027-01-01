@@ -16,7 +16,9 @@ import { ENDLESS_RULES } from '../src/endless.ts';
 // left out of the older games' list: a longer list would change what they buy.
 const allies = (revision: BalanceRevision) =>
   (Object.keys(kinds) as Kind[]).filter(
-    (kind) => kind !== 'hero' && (revision >= 7 || allyExists(kind, 6)),
+    (kind) =>
+      kind !== 'hero' &&
+      (revision >= 13 || (revision >= 7 ? allyExists(kind, 12) : allyExists(kind, 6))),
   );
 const spots: [number, number][] = [];
 for (let x = 624; x <= 972; x += 36) for (let y = 120; y <= 528; y += 36) spots.push([x, y]);
@@ -138,6 +140,10 @@ export function games(): Record<string, () => string> {
   out['classique r12'] = () => play(new Game(16838, undefined, undefined, 12), 5);
   out['classique r12 difficile'] = () =>
     play(new Game(16838, undefined, undefined, 12, undefined, undefined, 2), 5);
+  // And under the thirteenth: the four creations of the child.
+  out['classique r13'] = () => play(new Game(16838, undefined, undefined, 13), 5);
+  out['classique r13 difficile'] = () =>
+    play(new Game(16838, undefined, undefined, 13, undefined, undefined, 2), 5);
   // A player who recruits the spinosaurus first: its bite, its sail and its swims.
   out['classique r7 spinosaure'] = () =>
     play(new Game(16838, undefined, undefined, 7), 5, 'spinosaurus');
@@ -185,6 +191,15 @@ export function games(): Record<string, () => string> {
   out['sans fin v7'] = () =>
     play(
       new Game(777, undefined, undefined, ENDLESS_RULES[7].balance, undefined, ENDLESS_RULES[7]),
+      5,
+      undefined,
+      undefined,
+      ENDLESS_STEPS,
+    );
+  // Version 8: the four creations of the thirteenth revision.
+  out['sans fin v8'] = () =>
+    play(
+      new Game(777, undefined, undefined, ENDLESS_RULES[8].balance, undefined, ENDLESS_RULES[8]),
       5,
       undefined,
       undefined,

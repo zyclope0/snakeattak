@@ -11,7 +11,9 @@ import {
   reliefTeams,
 } from '../defenders.ts';
 import { cureBite } from './zombie.ts';
-import { healAmount, attackDamage } from '../unitRules.ts';
+import { easeVenom } from './poison.ts';
+import { HYPNOSIS, strikeFriend } from './hypnosis.ts';
+import { healAmount, attackDamage, neckFactor } from '../unitRules.ts';
 import { kinds } from '../data.ts';
 import type { Kind } from '../data.ts';
 import { nearestCampPoint, notCloserThan } from '../navigation.ts';
@@ -96,6 +98,11 @@ export function updateAllies(game: Game, dt: number) {
     u.cool -= dt;
     u.guardCool = Math.max(0, u.guardCool - dt);
     u.state = 'idle';
+    if (u.hypnotisedBy !== undefined) {
+      const friend = strikeFriend(game, u, dt);
+      if (friend) addEffect(game, u, friend, attackEffect(u.kind));
+      continue;
+    }
     if (u.confusedFor > 0) continue;
     if (healAmount(u.kind as Kind) > 0) tendWounded(game, u, dt);
     else if (kinds[u.kind as Kind].damage) fight(game, u, dt, relief, assignments);
@@ -120,6 +127,7 @@ function tendWounded(game: Game, healer: Entity, dt: number) {
     return;
   injured.hp = Math.min(injured.maxHp, injured.hp + healAmount(healer.kind as Kind));
   cureBite(injured);
+  easeVenom(injured);
   healer.cool = d.rate;
   healer.state = 'heal';
   addEffect(game, healer, injured, 'heal');
@@ -215,7 +223,8 @@ function targetScore(game: Game, u: Entity, e: Entity, assignments: Assignments)
     (defenseRole(u.kind as Kind) === 'mobile'
       ? CROWDED_TARGET_PENALTY * (assignments.get(e.id) ?? 0)
       : 0) -
-    (huntsSpitter(game, u, e) ? SPITTER_HUNT_BONUS : 0)
+    (huntsSpitter(game, u, e) ? SPITTER_HUNT_BONUS : 0) -
+    (e.variant === 'hypnotist' ? HYPNOSIS.urgency : 0)
   );
 }
 function huntsSpitter(game: Game, u: Entity, e: Entity) {
@@ -238,7 +247,8 @@ function strike(game: Game, u: Entity, target: Entity) {
   const damage =
     attackDamage(u.kind as Kind, u.charge, game.tuning.mutantDamageFactor) *
     (u.kind === 'hero' && game.campaign.training === 'force' ? HERO_FORCE_FACTOR : 1) *
-    (1 + game.boonGain('forge'));
+    (1 + game.boonGain('forge')) *
+    neckFactor(u.kind, target);
   // Where the blow is aimed, kept before it lands: a ninja snake that lets it pass leaves
   // from there, and the blow is drawn where it missed, not where the snake came back.
   const aimed = { id: target.id, x: target.x, y: target.y };

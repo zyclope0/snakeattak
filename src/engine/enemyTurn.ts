@@ -21,6 +21,8 @@ import { BRIDGE_END_X, CAMP_FRONT_X, CONTACT_RANGE, CRYSTAL_X } from './field.ts
 import { followRoute } from './movement.ts';
 import { leapOverLine } from './leap.ts';
 import { rhinoTurn } from './rhino.ts';
+import { sufferVenom } from './poison.ts';
+import { updateHypnosis } from './hypnosis.ts';
 import { enemyPace, damageAlly } from './damage.ts';
 import { updateCourt, updateBossShot, shooterRank } from './court.ts';
 import type { Game } from '../game.ts';
@@ -43,7 +45,10 @@ const KING_BITE_FACTOR = 2;
 const CRYSTAL_DAMAGE = 9;
 const KING_CRYSTAL_DAMAGE = 100;
 
+/** What the snakes have done to the allies' heads and blood, before the allies take their turn. */
 export function updateConfusion(game: Game, dt: number) {
+  sufferVenom(game, dt);
+  updateHypnosis(game, dt);
   for (const u of game.units) {
     u.confusedFor = Math.max(0, u.confusedFor - dt);
     u.confusionImmunity = Math.max(0, u.confusionImmunity - dt);
@@ -123,6 +128,8 @@ function biteTarget(game: Game, e: Entity): Entity | undefined {
     game.units,
     (u) =>
       u.hp > 0 &&
+      // A hypnotised ally is on their side.
+      u.hypnotisedBy === undefined &&
       !notCloserThan(u.x - e.x, u.y - e.y, reach) &&
       game.distance(u, e) < reach &&
       (!onlyAhead || u.x >= e.x),

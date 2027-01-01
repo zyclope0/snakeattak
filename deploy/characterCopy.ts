@@ -347,6 +347,60 @@ export const SNAKE_COPY = {
       ],
     ),
   },
+  poison: {
+    with: 'nurse',
+    fr: card(
+      'Sa morsure empoisonne.',
+      ['Des pics tout noirs', 'Ils font peur, mais c’est sa morsure qu’il faut craindre.'],
+      ['Le poison continue', 'Ton allié mordu perd de la vie, encore et encore.'],
+      [
+        'Soigne deux fois',
+        'Il faut deux bandages pour enlever le poison. Il s’arrête aussi à la fin de la vague.',
+      ],
+    ),
+    en: card(
+      'Its bite is poisonous.',
+      ['Pitch-black spikes', 'They look scary, but the bite is the real danger.'],
+      ['The poison keeps going', 'Your bitten ally loses life again and again.'],
+      [
+        'Heal twice',
+        'It takes two bandages to clear the poison. It also stops when the wave ends.',
+      ],
+    ),
+  },
+  hypnotist: {
+    with: 'trex',
+    fr: card(
+      '« Écoute-moi ! »',
+      ['Ses yeux tournent', 'Il hypnotise un allié proche de lui, un seul à la fois.'],
+      ['Ton allié se retourne', 'Il attaque ses amis ! Bats le serpent pour le libérer.'],
+      ['Les dinosaures n’écoutent pas', 'Le tank non plus. Place-les devant lui.'],
+    ),
+    en: card(
+      '“Écoute-moi !” means “Listen to me!”',
+      ['Its eyes spin', 'It hypnotizes an ally close to it, just one at a time.'],
+      ['Your ally turns around', 'It attacks its friends! Beat the snake to free it.'],
+      ['Dinosaurs don’t listen', 'Neither does the Tank. Place them in front of it.'],
+    ),
+  },
+  walker: {
+    with: 'club',
+    fr: card(
+      'Un serpent avec des pattes !',
+      ['Il marche très vite', 'Deux fois plus vite qu’un serpent simple.'],
+      ['Il quitte le chemin', 'Il traverse le terrain pour aller vers le chemin le moins gardé.'],
+      [
+        'Garde tous les chemins',
+        'Il se bat comme un serpent simple : un allié sur sa route l’arrête.',
+      ],
+    ),
+    en: card(
+      'A snake with legs!',
+      ['It walks very fast', 'Twice as fast as a plain snake.'],
+      ['It leaves the path', 'It cuts across the ground to the least guarded path.'],
+      ['Guard every path', 'It fights like a plain snake: an ally in its way stops it.'],
+    ),
+  },
 } as const satisfies Record<string, CopyEntry>;
 
 export const ALLY_COPY = {
@@ -648,6 +702,24 @@ export const ALLY_COPY = {
       ['It bites hard', 'Its sail also hits the snakes around it.'],
       ['It swims', 'From time to time, it dives in to bite a snake on a bridge.'],
       ['Near the river', 'Place it near a bridge.'],
+    ),
+  },
+  diplodocus: {
+    with: 'flying',
+    fr: card(
+      'Un très long cou.',
+      ['Il est lent', 'Place-le bien : il met du temps à arriver.'],
+      [
+        'Il frappe fort',
+        'Sa tête fait de gros dégâts, un peu plus loin que les autres dinosaures.',
+      ],
+      ['Il touche les volants', 'Son long cou les attrape, et il leur fait encore plus mal.'],
+    ),
+    en: card(
+      'A very long neck.',
+      ['It is slow', 'Choose its spot well: it takes time to get there.'],
+      ['It hits hard', 'Its head deals big damage, a little further than the other dinosaurs.'],
+      ['It reaches flying snakes', 'Its long neck catches them, and hurts them even more.'],
     ),
   },
   mutantRock: {

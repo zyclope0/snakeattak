@@ -8,6 +8,9 @@
 export const parchment = 0xe2c58a;
 /** The question mark over a confused ally, and the words of its plaque. */
 export const confusion = 0xf4dcff;
+/** The drops over a poisoned ally; the spiral and the clay of a hypnotised one. */
+export const venom = 0xb7e04a;
+export const hypnosis = 0xe3b4ff;
 /** The king's aim on the ground, and the words that announce it. */
 export const kingWarning = 0xffd58b;
 /** Where an ally may stand: the placement guide and the marks of the defence. */

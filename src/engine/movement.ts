@@ -6,7 +6,8 @@ import { findPath, straightPath, blocked, nearestCampPoint, CELL } from '../navi
 import type { Point } from '../navigation.ts';
 import type { Entity } from './state.ts';
 import { nextRandom, addEffect, forgetPath } from './state.ts';
-import { routeStages } from './field.ts';
+import { routeStages, standable } from './field.ts';
+import { crossGround } from './walker.ts';
 import type { Game } from '../game.ts';
 
 /** Seconds a planned path is kept before it is planned again. */
@@ -142,6 +143,14 @@ export function returnHome(game: Game, u: Entity, speed: number, dt: number) {
   const home = { x: u.homeX, y: u.homeY };
   if (game.distance(u, home) > 20) moveUnit(game, u, home, speed, dt);
 }
+/**
+ * A rhinoceros snake can end its charge against a rock, in a grid cell no path leaves: it stood
+ * there for ever and its wave never ended. It walks out by the nearest free cell.
+ */
+function leaveRock(game: Game, e: Entity, goal: Point) {
+  if (!e.path.length && !standable(e.x, e.y, game.level, game.hypot))
+    e.path = straightPath(e, goal, game.level, game.hypot);
+}
 function walkRoad(
   game: Game,
   e: Entity,
@@ -156,6 +165,7 @@ function walkRoad(
       junctionX === undefined
         ? roadLeg(e, goal.x, e.lane, game.level, trailOffset(e), game.pathRules, game.hypot)
         : junctionLeg(e, goal.y, junctionX, game.level);
+    leaveRock(game, e, goal);
     e.nav = REPLAN_INTERVAL;
   }
   let remaining = speed * dt;
@@ -172,6 +182,7 @@ function walkRoad(
     if (blocked(x, y, game.level, game.hypot)) {
       // Recovery from an old/off-trail position still respects real obstacles.
       e.path = findPath(e, goal, game.level, game.pathRules, game.hypot);
+      leaveRock(game, e, goal);
       e.nav = REPLAN_INTERVAL;
       return;
     }
@@ -186,6 +197,7 @@ function walkRoad(
 /** A snake's walk: along its lane from stage to stage, or across a junction to a new lane. */
 export function followRoute(game: Game, e: Entity, speed: number, dt: number) {
   speed *= stickySpeed(e, game.feast, game.level);
+  if (crossGround(game, e, speed, dt)) return;
   if (e.turnY !== null) crossJunction(game, e, e.turnY, speed, dt);
   else followLane(game, e, speed, dt);
 }

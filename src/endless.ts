@@ -44,6 +44,7 @@ export type EndlessRules = Readonly<
       | (LaterRoundRules & { version: 5; balance: 10 })
       | (LaterRoundRules & { version: 6; balance: 11 })
       | (LaterRoundRules & { version: 7; balance: 12 })
+      | (LaterRoundRules & { version: 8; balance: 13 })
     )
 >;
 
@@ -83,6 +84,8 @@ const VERSION_5 = Object.freeze({ ...VERSION_4, version: 5, balance: 10 } as con
 const VERSION_6 = Object.freeze({ ...VERSION_5, version: 6, balance: 11 } as const);
 /** Version 7 adds the rhinoceros snake of the twelfth revision. */
 const VERSION_7 = Object.freeze({ ...VERSION_6, version: 7, balance: 12 } as const);
+/** Version 8 adds the Diplodocus and the three snakes of the thirteenth revision. */
+const VERSION_8 = Object.freeze({ ...VERSION_7, version: 8, balance: 13 } as const);
 export const ENDLESS_RULES: Readonly<Record<EndlessRules['version'], EndlessRules>> = {
   1: VERSION_1,
   2: VERSION_2,
@@ -91,12 +94,13 @@ export const ENDLESS_RULES: Readonly<Record<EndlessRules['version'], EndlessRule
   5: VERSION_5,
   6: VERSION_6,
   7: VERSION_7,
+  8: VERSION_8,
 };
 
 /**
  * The rules a new endless adventure is played by. A game keeps the version it began with.
  */
-export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 7;
+export const CURRENT_ENDLESS_VERSION: EndlessRules['version'] = 8;
 /** True for a version of the endless adventure this game knows. */
 export const isEndlessVersion = (value: unknown): value is EndlessRules['version'] =>
   typeof value === 'number' && Object.hasOwn(ENDLESS_RULES, value);
@@ -138,7 +142,9 @@ export function readEndlessRules(raw: unknown): EndlessRules | null {
             ? ({ version: 5, balance: VERSION_5.balance } as const)
             : raw.version === 6
               ? ({ version: 6, balance: VERSION_6.balance } as const)
-              : ({ version: 7, balance: VERSION_7.balance } as const);
+              : raw.version === 7
+                ? ({ version: 7, balance: VERSION_7.balance } as const)
+                : ({ version: 8, balance: VERSION_8.balance } as const);
   return Object.freeze({
     ...identity,
     ...steps,

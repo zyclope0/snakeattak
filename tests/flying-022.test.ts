@@ -18,13 +18,13 @@ test('le volant est fragile et le soigneur royal reste incapable de mordre', () 
 });
 
 // Catches melee or a healer acquiring an air target simply because it is nearby.
-test('seuls archers, dragons et tanks peuvent toucher les volants', async () => {
+test('seuls archers, dragons, tanks et Diplodocus peuvent toucher les volants', async () => {
   const { canHitFlying, isFlying } = await import('../src/flying.ts');
   assert.deepEqual(
     Object.keys(kinds)
       .filter((kind) => canHitFlying(kind))
       .sort(),
-    ['archer', 'dragon', 'tank'],
+    ['archer', 'diplodocus', 'dragon', 'tank'],
   );
   assert.equal(canHitFlying('snake'), false);
   assert.equal(isFlying({ kind: 'snake', variant: 'flying', boss: false }), true);

@@ -34,6 +34,7 @@ const SPECIALITIES: Partial<Record<Kind, string>> = {
   stegosaurus: TEXT.protection,
   trex: TEXT.puissance,
   spinosaurus: TEXT.voile,
+  diplodocus: TEXT.longCou,
   mutantRock: TEXT.robuste,
   mutantStretch: TEXT.allonge,
 };

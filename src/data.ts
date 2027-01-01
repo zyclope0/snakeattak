@@ -145,6 +145,19 @@ export const kinds = {
     icon: '🦕',
     description: TEXT.saMorsureEtSaVoileSontTresDangereuses,
   },
+  // The thirteenth revision only: no older game offers it.
+  diplodocus: {
+    name: TEXT.diplodocus,
+    cost: 340,
+    hp: 420,
+    damage: 64,
+    range: 85,
+    speed: 42,
+    rate: 1.6,
+    color: 0x7fa66a,
+    icon: '🦕',
+    description: TEXT.sonLongCouFrappeLoinEtHaut,
+  },
   mutantRock: {
     name: TEXT.mutantRoc,
     cost: 190,
@@ -285,6 +298,7 @@ export const unlockWave: Partial<Record<Kind, number>> = {
   stegosaurus: 6,
   trex: 8,
   spinosaurus: 8,
+  diplodocus: 6,
 };
 export function waveStats(wave: number) {
   return {

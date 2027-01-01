@@ -1,7 +1,8 @@
 # Cadrage de la 0.45.0 : quatre créations
 
 Préparation du 30 décembre 2026 pour les tâches 2.1 à 2.3 du [backlog](BACKLOG.md), complétée le
-1er janvier 2027 avec les fiches remplies. **Aucune règle, valeur ou vague n’est encore validée.**
+1er janvier 2027 avec les fiches remplies. **Le parent a accepté les quatre règles, les places
+d’invités et la correction du rhinocéros le 1er janvier 2027.** Elles sont codées (révision 13, sans-fin version 8).
 
 ## Les réponses des fiches
 
@@ -19,9 +20,10 @@ Expédition ensuite, pas forcément les défis existants ; le spinosaure reste l
 
 ## Les règles essayées
 
-Les valeurs et les précisions ci-dessous sont des **propositions de l’agent**, pas des mots du créateur.
+Les valeurs et les précisions ci-dessous viennent de l’agent, acceptées par le parent ; ce ne sont pas des mots
+du créateur. Deux réponses du créateur manquent : le héros peut-il être hypnotisé, et garde-t-on « Écoute-moi ! » ?
 
-| Création    | Règle essayée                                                                                                           | Précisions à valider                                                                                                                                                                                       |
+| Création    | Règle essayée                                                                                                           | Précisions                                                                                                                                                                                                 |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Diplodocus  | 340 pièces, 420 PV, 64 dégâts toutes les 1,6 s, portée 85, vitesse 42, dès la vague 6. Dégâts ×1,5 contre les volants.  | Mordu par un zombie, il se relève en grands crocs, comme les autres grands dinosaures.                                                                                                                     |
 | Poison      | Morsure normale, puis 4 PV toutes les 2 s jusqu’à deux soins.                                                           | S’arrête à la fin de la vague. La palissade n’est pas empoisonnée.                                                                                                                                         |
@@ -64,7 +66,8 @@ Scripts et parties brutes : `artifacts/0.45.0-preparation/mesures/`, hors Git.
 Après sa charge, le rhinocéros peut s’arrêter collé à un rocher et ne plus repartir. Sans allié dans
 son secteur, la vague ne finit pas. Vu pour deux graines (trois parties sur 8 100) et reproduit sur le moteur du
 jeu sans modification. Cause : `overshoot` (`src/engine/rhino.ts`) vérifie que le point est libre, mais pas que
-le serpent peut en repartir (`standable`). Correction non faite : elle touche les parties déjà commencées.
+le serpent peut en repartir (`standable`). Corrigé dans `src/engine/movement.ts` (`leaveRock`), pour toutes les
+révisions : seul un serpent figé est concerné, et aucune partie de référence ne change.
 
 ## Ce que le jeu fait déjà
 

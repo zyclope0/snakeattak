@@ -15,8 +15,9 @@ import { missionById, missionWave } from '../missions.ts';
 import type { MissionRun } from '../missions.ts';
 import * as TEXT from '../texts/fr/advice.ts';
 import { fill } from '../texts/fill.ts';
-import { CURRENT_BALANCE_REVISION, ninjaTeleport } from '../balanceRevision.ts';
+import { allyExists, CURRENT_BALANCE_REVISION, ninjaTeleport } from '../balanceRevision.ts';
 import type { BalanceRevision } from '../balanceRevision.ts';
+import { POISON } from '../engine/poison.ts';
 
 export type ThreatKind = EnemyKind | 'king';
 /** What a preview reads of a game. A mission looked at before its departure has no stage. */
@@ -101,6 +102,24 @@ export const THREAT_DETAILS: Record<ThreatKind, ThreatDetail> = {
     symbol: 'charge',
     priority: 74,
   },
+  poison: {
+    name: enemies.poison.name,
+    ability: fill(TEXT.saMorsureEmpoisonneSoignePlusieursFois, POISON.heals),
+    symbol: 'poison',
+    priority: 73,
+  },
+  hypnotist: {
+    name: enemies.hypnotist.name,
+    ability: TEXT.ilHypnotiseUnAllieFrappeLe,
+    symbol: 'spiral',
+    priority: 79,
+  },
+  walker: {
+    name: enemies.walker.name,
+    ability: TEXT.tresViteIlCoupeEntreLesChemins,
+    symbol: 'fast',
+    priority: 63,
+  },
   fang: {
     name: enemies.fang.name,
     ability: TEXT.sesGrandsCrocsFontTresMal,
@@ -137,6 +156,8 @@ export const THREAT_DETAILS: Record<ThreatKind, ThreatDetail> = {
  * revision comes back behind the ally that struck it, the one of the fourth only dodges.
  */
 export function abilityOf(kind: ThreatKind, revision: BalanceRevision = CURRENT_BALANCE_REVISION) {
+  if (kind === 'flying' && allyExists('diplodocus', revision))
+    return TEXT.seulsArchersDragonsTanksEtDiplodocus;
   return kind === 'shadow' && ninjaTeleport(revision)
     ? TEXT.rapideAuPremierCoupIlReapparait
     : THREAT_DETAILS[kind].ability;

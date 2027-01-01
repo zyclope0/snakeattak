@@ -2,7 +2,7 @@ import type { EnemyKind } from './enemies.ts';
 
 /** Flight changes targeting, never the three ground-route choices. */
 export function canHitFlying(kind: string): boolean {
-  return kind === 'archer' || kind === 'dragon' || kind === 'tank';
+  return kind === 'archer' || kind === 'dragon' || kind === 'tank' || kind === 'diplodocus';
 }
 
 export function isFlying(entity: { kind: string; variant: string; boss?: boolean }): boolean {
@@ -23,7 +23,11 @@ export function flyingVariant(base: EnemyKind, rank: number, index: number): Ene
     base === 'zombie' ||
     // The grasshopper snake walks and leaps, the rhinoceros snake charges: neither flies.
     base === 'grasshopper' ||
-    base === 'rhino'
+    base === 'rhino' ||
+    // The three snakes of the thirteenth revision keep their powers on the ground.
+    base === 'poison' ||
+    base === 'hypnotist' ||
+    base === 'walker'
   )
     return base;
   return index === 4 || (rank >= 9 && index === 9) ? 'flying' : base;

@@ -31,7 +31,9 @@ export function newSnakeBanner(game: Game, variant: EnemyKind) {
         ? TEXT.ilYAUnNouveauSerpentZombie
         : variant === 'rhino'
           ? TEXT.onPeutPasLArreter
-          : fill(TEXT.nouveauSerpentN, enemies[variant].name),
+          : variant === 'hypnotist'
+            ? TEXT.serpentHypnotiseurEcouteMoi
+            : fill(TEXT.nouveauSerpentN, enemies[variant].name),
     subtitle: abilityOf(variant, game.balanceRevision),
   };
 }

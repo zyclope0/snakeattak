@@ -11,7 +11,8 @@ export const EGG_PLAQUES = 6;
 type TimedLabel = { remaining: number; label: string };
 export type EncounterReadout = {
   eggs: (TimedLabel & { id: number; x: number; y: number })[];
-  confusion: { count: number; label: string } | null;
+  /** Allies that hesitate (rattlesnake), or that obey a hypnotist snake: that one first. */
+  confusion: { count: number; label: string; hypnosis?: true } | null;
   encouragement: (TimedLabel & { ratio: number }) | null;
   shot: (TimedLabel & { x: number; y: number; radius: number }) | null;
 };
@@ -31,8 +32,15 @@ export function encounterReadout(game: Readonly<Game>): EncounterReadout {
     });
     if (result.eggs.length === EGG_PLAQUES) break;
   }
+  const hypnotised = game.units.filter((u) => u.hp > 0 && u.hypnotisedBy !== undefined).length;
   const confused = game.units.filter((u) => u.hp > 0 && u.confusedFor > 0).length;
-  if (confused)
+  if (hypnotised)
+    result.confusion = {
+      count: hypnotised,
+      label: fill(hypnotised === 1 ? TEXT.nAllieHypnotise : TEXT.nAlliesHypnotises, hypnotised),
+      hypnosis: true,
+    };
+  else if (confused)
     result.confusion = {
       count: confused,
       // One sentence with its place for the number: glued from two texts, the English

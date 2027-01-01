@@ -254,8 +254,8 @@ try {
       if (state.status !== 'fighting' || state.edge > 0)
         throw Error('Defenders collapsed into the bridge');
     }
-    // The hero and every ally of a great adventure of the seventh revision, spinosaurus included.
-    if (scenario === 'allies' && (await page.locator('#army-count').innerText()) !== '22')
+    // The hero and every ally of a great adventure of the thirteenth revision, Diplodocus included.
+    if (scenario === 'allies' && (await page.locator('#army-count').innerText()) !== '23')
       throw Error(`Missing illustrated ally: HUD=${await page.locator('#army-count').innerText()}`);
     if (scenario === 'bestiaire') {
       await page.waitForFunction(() =>

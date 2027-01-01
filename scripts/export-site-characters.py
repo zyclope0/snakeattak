@@ -80,6 +80,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 written = []
 for table, prefix in (('ALLY_ART', ''), ('ENEMY_ART', ''), ('RISEN_ART', 'releve-')):
     for kind, sheet_key, frame in cells(table):
+        if kind == 'rhino':
+            continue  # Its card shows the four poses below.
         if kind == 'courtHealer' and table == 'ENEMY_ART':
             continue  # Same figure as the plain snake, with a tint: its card shows the plain one.
         base, attack, width, height = sheets[sheet_key]
