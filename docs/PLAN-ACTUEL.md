@@ -7,13 +7,13 @@ preuves se retrouvent depuis [l’index documentaire](README.md). Le récit comp
 
 ## Où en sont les versions
 
-| Cible               | Dernière preuve                                                                                                                                                                                                                                                            | Point ouvert                                                                                     |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Site public         | **0.44.0**, étiquette `v0.44.0` sur `ca0e91ec` (PR #250), publiée le 29 décembre. [Publication](https://github.com/zyclope0/snakeattak/actions/runs/52577385414) réussie, contrôle en ligne compris, et [version servie](https://snakeattacktd.com/build-info.json) relue. | Aucun                                                                                            |
-| Copie itch.io       | **0.44.0**, même commit, en ligne le 29 décembre. Lancement et reprise d’une partie commencée sur l’ancienne version vérifiés.                                                                                                                                             | Aucun combat joué sur cette copie.                                                               |
-| Application Android | **0.44.0 / build 71**, même étiquette, AAB signé et vérifié. Envoyée en test fermé Alpha le 29 décembre à 21 h 36, statut « En cours d’examen » à 21 h 39 (Console, relevé rapporté). [Bilan](archive/BILAN-0.44.0.md)                                                     | Accord de Google, puis mise à jour par Google Play sur Galaxy S24 avec la progression conservée. |
-| Android précédent   | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Sans le serpent rhinocéros.                                                                                                                 | Remplacé par le build 71 dès l’accord de Google.                                                 |
-| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre, description, bannières et captures FR/EN envoyés le 20 décembre (PR #236). Au 27 décembre, la Console n’affiche aucun envoi en attente ; dernière publication le 20. **3 testeurs sur 12**, inchangé.                | Réponse de Google sur la classification. [Dossier Play](publication/README.md)                   |
+| Cible               | Dernière preuve                                                                                                                                                                                                                                             | Point ouvert                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Site public         | **0.45.0**, étiquette `v0.45.0` sur `ada3295b` (PR #252), publiée le 1er janvier 2027. [Publication et contrôle en ligne](https://github.com/zyclope0/snakeattak/actions/runs/53210575895) réussis. [Bilan](archive/BILAN-0.45.0.md)                        | Essai sur téléphone et avec le créateur.                                                         |
+| Copie itch.io       | **0.45.0**, même commit, en ligne le 1er janvier. Lancement vérifié.                                                                                                                                                                                        | Aucun combat joué sur cette copie.                                                               |
+| Application Android | **0.44.0 / build 71**, même étiquette, AAB signé et vérifié. Envoyée en test fermé Alpha le 29 décembre à 21 h 36, statut « En cours d’examen » à 21 h 39 (Console, relevé rapporté). [Bilan](archive/BILAN-0.44.0.md)                                      | Accord de Google, puis mise à jour par Google Play sur Galaxy S24 avec la progression conservée. |
+| Android précédent   | **0.43.1 / build 70**, étiquette `v0.43.1` sur `02bb4abf`, en test fermé Alpha depuis le 20 décembre dans cinq pays (Console). Sans le serpent rhinocéros.                                                                                                  | Remplacé par le build 71 dès l’accord de Google.                                                 |
+| Fiche Google Play   | Gratuite, hors ligne, sans publicité ni achat. Titre, description, bannières et captures FR/EN envoyés le 20 décembre (PR #236). Au 27 décembre, la Console n’affiche aucun envoi en attente ; dernière publication le 20. **3 testeurs sur 12**, inchangé. | Réponse de Google sur la classification. [Dossier Play](publication/README.md)                   |
 
 Empreintes SHA-256 des AAB signés : build 71
 `95a179fbd45769c2d7c5068991b96670095001ca3d94ad71ead77c3bbdd1ae39` ; build 70
@@ -63,8 +63,7 @@ aucun équilibrage et aucune sauvegarde ne change.
 - Branches : 104 branches distantes et 31 locales, toutes fusionnées, sont supprimées.
 - Limite : aucun essai sur téléphone physique ni avec un enfant.
 
-**Lot 0.45.0, quatre créations (1er janvier 2027, branche `lot/0.45.0-quatre-creations`, ni fusionné ni
-publié).** Diplodocus et serpents poison, hypnotiseur et marcheur, en aventure classique (révision 13)
+**Lot 0.45.0, quatre créations (1er janvier 2027, PR #252, publié avec la 0.45.0).** Diplodocus et serpents poison, hypnotiseur et marcheur, en aventure classique (révision 13)
 et sans-fin (version 8). Règles et places acceptées par le parent. Le rhinocéros ne reste plus bloqué
 contre un rocher, dans tous les modes. [Règles, mesures et limites](CADRAGE-0.45.0.md)
 
@@ -72,8 +71,8 @@ contre un rocher, dans tous les modes. [Règles, mesures et limites](CADRAGE-0.4
 - Recettes navigateur de la CI passées. À surveiller : `test:endless` a montré une fois l’écran de
   panne du jeu, poste très chargé ; cause inconnue, quatre reprises sans panne. La recette écrit
   maintenant l’erreur.
-- Restent : les deux réponses du créateur, un essai sur téléphone physique et avec lui, le numéro de
-  version, puis l’accord du parent pour la fusion et la publication.
+- Restent : les deux réponses du créateur, un essai sur téléphone physique et avec lui, puis le paquet
+  Android 72 quand le parent le demande.
 
 ## Décisions du parent du 29 décembre
 
@@ -118,7 +117,7 @@ de fin sont dans [le backlog](BACKLOG.md).
    [Recette native](ANDROID.md#recette-native-avant-envoi)
 2. **Compléter le test fermé** : 12 testeurs, réponse de Google sur la classification et les
    visuels. [Procédure Play](publication/PLAY-CONSOLE.md)
-3. **Finir la 0.45.0** : réponses du créateur, essai sur téléphone, fusion, puis publication groupée.
+3. **Finir la 0.45.0** : réponses du créateur, essai sur téléphone, puis paquet Android 72 depuis `v0.45.0`, après la réponse de Google sur le build 71.
 4. **Reprendre la voix du créateur, puis les vagues à thème**, après la 0.45.0.
 5. **Cadrer Réveil Difficile avec le créateur** : étape, alliés déjà blessés, renforts et
    réessai, puis mesure et validation avant de coder. Les départs plus anciens gardent leurs
