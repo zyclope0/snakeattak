@@ -1,16 +1,70 @@
 # Cadrage de la 0.45.0 : quatre créations
 
-Préparation du 30 décembre 2026 pour les tâches 2.1 à 2.3 du [backlog](BACKLOG.md). Aucun pouvoir,
-aucune valeur et aucune vague ne sont décidés ici. Les phrases du créateur se recopient mot pour mot.
+Préparation du 30 décembre 2026 pour les tâches 2.1 à 2.3 du [backlog](BACKLOG.md), complétée le
+1er janvier 2027 avec les fiches remplies. **Aucune règle, valeur ou vague n’est encore validée.**
 
-## La fiche à remplir
+## Les réponses des fiches
 
-| Création            | Ce qu’elle fait, avec ses mots | Ce qui permet de la battre ou la limite | Accord du parent |
-| ------------------- | ------------------------------ | --------------------------------------- | ---------------- |
-| Diplodocus (allié)  | À recueillir                   | À recueillir                            | Non              |
-| Serpent poison      | À recueillir                   | À recueillir                            | Non              |
-| Serpent hypnotiseur | À recueillir                   | À recueillir                            | Non              |
-| Serpent marcheur    | À recueillir                   | À recueillir                            | Non              |
+Texte repris des fiches remplies le 1er janvier 2027, après la discussion avec le créateur.
+
+| Création            | Ce qu’elle fait                                                                                                               | Ce qui permet de la battre ou la limite                                                                                 | Ce qu’elle dit                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Diplodocus (allié)  | « Il est lent, mais fait quand même d’assez gros dégâts. Grâce à son long cou, il peut aussi attaquer les serpents volants. » | « Il est lent. »                                                                                                        | Rien                               |
+| Serpent poison      | « Il empoisonne un allié touché. » Le poison « inflige des dégâts à intervalles réguliers ». Ses pics noirs servent au style. | « Après avoir abattu le serpent, il faut soigner plusieurs fois l’allié empoisonné. »                                   | Rien                               |
+| Serpent hypnotiseur | « Il hypnotise un allié : celui-ci se retourne contre son équipe et attaque ses amis. » Un seul allié à la fois.              | Les dinosaures, le tank et les autres machines sont immunisés. « Il faut tuer le serpent ; c’est le seul moyen prévu. » | « Écoute-moi ! » (phrase possible) |
+| Serpent marcheur    | « Il peut quitter le chemin et passer d’un chemin à l’autre en traversant le terrain. » Il marche « très vite ».              | « Comme un serpent normal. »                                                                                            | Rien                               |
+
+Pour le parent : arrivée plutôt tôt, après mesure ; Grande Aventure et sans-fin d’abord, missions et
+Expédition ensuite, pas forcément les défis existants ; le spinosaure reste le meilleur dinosaure.
+
+## Les règles essayées
+
+Les valeurs et les précisions ci-dessous sont des **propositions de l’agent**, pas des mots du créateur.
+
+| Création    | Règle essayée                                                                                                           | Précisions à valider                                                                                                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Diplodocus  | 340 pièces, 420 PV, 64 dégâts toutes les 1,6 s, portée 85, vitesse 42, dès la vague 6. Dégâts ×1,5 contre les volants.  | Mordu par un zombie, il se relève en grands crocs, comme les autres grands dinosaures.                                                                                                                     |
+| Poison      | Morsure normale, puis 4 PV toutes les 2 s jusqu’à deux soins.                                                           | S’arrête à la fin de la vague. La palissade n’est pas empoisonnée.                                                                                                                                         |
+| Hypnotiseur | Regard à 130 de distance, 5 s d’attente avant une nouvelle victime. L’allié frappe l’ami le plus proche à pleine force. | Le héros peut être hypnotisé. Les serpents laissent la victime tranquille. Un soigneur hypnotisé ne soigne plus. Les amis visent l’hypnotiseur en priorité, car le joueur ne peut pas leur donner d’ordre. |
+| Marcheur    | Deux fois la vitesse d’un serpent simple. Il coupe à travers le terrain vers la voie la moins gardée.                   | Le miel le ralentit, les rochers et la rivière l’arrêtent.                                                                                                                                                 |
+
+« Les Ensorcelés » reprend la même idée que l’hypnotiseur : ce défi d’Expédition est à repenser.
+
+## Les mesures du 1er janvier
+
+Vrai moteur, révision 12, avec les règles ci-dessus ajoutées en mémoire. 600 parties par ligne : enfant,
+parent, expert et fils en Facile, fils en Normal et en Difficile, 100 graines chacun. Le témoin redonne
+les parties du jeu actuel. Écarts en points de victoire, avec leur marge. Les nouveaux prennent des [places
+d’invités](CONSEIL-SERPENTS-2026-12-31.md) (retrait de parapluies, de zombies et d’un vif), sauf la
+ligne « plus tôt ». Un écart mêle donc le nouveau pouvoir et le serpent retiré.
+
+| Essai                                                  |  Facile |   Normal | Difficile |
+| ------------------------------------------------------ | ------: | -------: | --------: |
+| Poison                                                 |  −1 ± 5 |  −6 ± 12 |   +9 ± 12 |
+| Poison plus fort (6 PV toutes les 1,5 s, trois soins)  |  −2 ± 5 |  +4 ± 10 |   +5 ± 11 |
+| Marcheur                                               |  −1 ± 5 |  −1 ± 12 |   +5 ± 11 |
+| Marcheur plus rapide (×2,4)                            |  +3 ± 5 |  −6 ± 11 |   +6 ± 12 |
+| Hypnotiseur, sans priorité                             | −12 ± 6 | −13 ± 12 |   −7 ± 10 |
+| Hypnotiseur, visé en priorité                          |  −8 ± 5 | −13 ± 11 |   −1 ± 10 |
+| Hypnotiseur, victime à demi-force                      |  −6 ± 5 |  −6 ± 11 |    0 ± 11 |
+| Les trois serpents, hypnotiseur sans priorité          | −12 ± 6 | −10 ± 12 |   −8 ± 12 |
+| Les trois, plus tôt et sans places d’invités           | −11 ± 5 | −17 ± 12 |   −4 ± 12 |
+| **Les quatre créations, hypnotiseur visé en priorité** |  −5 ± 5 | −12 ± 12 |   −3 ± 11 |
+
+- L’hypnotiseur porte presque toute la difficulté. Le poison et le marcheur n’ont pas d’effet net.
+- Un joueur simulé qui achète deux grands dinosaures gagne 25 % des parties avec le spinosaure, 22 % avec
+  le tyrannosaure et 13 % avec le Diplodocus (100 parties en Facile chacun) : le spinosaure reste devant.
+- Non mesuré : sans-fin, missions, Expédition, priorité et demi-force ensemble, intérêt du Diplodocus contre
+  les volants seuls, téléphone, vrai enfant.
+
+Scripts et parties brutes : `artifacts/0.45.0-preparation/mesures/`, hors Git.
+
+## Défaut trouvé dans la 0.44.0
+
+Après sa charge, le rhinocéros peut s’arrêter collé à un rocher et ne plus repartir. Sans allié dans
+son secteur, la vague ne finit pas. Vu pour deux graines (trois parties sur 8 100) et reproduit sur le moteur du
+jeu sans modification. Cause : `overshoot` (`src/engine/rhino.ts`) vérifie que le point est libre, mais pas que
+le serpent peut en repartir (`standable`). Correction non faite : elle touche les parties déjà commencées.
 
 ## Ce que le jeu fait déjà
 
