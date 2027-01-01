@@ -11,8 +11,8 @@ une décision de l'éditeur, dans les deux langues, avec une nouvelle date
 
 Résumé pour s'y retrouver ; le texte qui fait foi est celui de la page.
 
-- La page publique vérifiée le 8 décembre 2026 sur le commit Web `7c4be3ae`
-  nomme **0.41.1, build 67**, la version du test fermé. Ce
+- La page publique vérifiée le 29 décembre 2026 sur le commit Web `ca0e91ec`
+  nomme **0.44.0, build 71**, la version envoyée au test fermé. Ce
   contrôle ne valide pas les déclarations pour un prochain paquet.
   [Version publiée](https://snakeattacktd.com/confidentialite/)
 - On joue sans compte et sans connexion Internet pour les parties. Jusqu'à quatre profils

@@ -14,18 +14,16 @@ partent de la même étiquette.
 Légende : **P** parent, **C** créateur, **A** agent. Une ligne marquée P ou C attend une
 action ou une décision de leur part.
 
-## 1. Publier la 0.44.0 de stabilisation
+## 1. Finir la 0.44.0 de stabilisation
 
 Décision du parent du 29 décembre : publier le contenu actuel de `main`, rhinocéros compris, avant
-d’ouvrir le lot des quatre créations. Le build 70 n’est plus qualifié à part ; ses essais se font sur
-la version candidate. La candidate est prête : [bilan et notes de version](archive/BILAN-0.44.0.md).
+d’ouvrir le lot des quatre créations. Le site et itch.io la servent depuis le 29 décembre ; le build
+Android 71 est à l’examen chez Google. [Bilan et notes de version](archive/BILAN-0.44.0.md)
 
-| #   | Tâche                                                                                                                                                   | Qui | Terminé quand                                         |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----------------------------------------------------- |
-| 1.2 | Essayer la candidate sur Galaxy S24 : mise à jour sans perte de progression, un combat joué avec le Phaser allégé, objectifs visibles (PR #247 et #248) | P   | Résultat noté dans le plan                            |
-| 1.3 | Affichage partiel des boutons sur tablette : non signalé dans le retour du 29 décembre. À rouvrir s’il revient                                          | P A | Sans suite si rien n’est signalé avant la publication |
-| 1.4 | Étiqueter, publier le site et construire l’AAB depuis la même étiquette                                                                                 | P A | Site et AAB servent le même commit                    |
-| 1.5 | Consigner l’empreinte des AAB 67 et 0.44.0 et repasser les champs `review` de [la checklist](publication/configuration.json)                            | P A | Champs alignés sur les preuves de la 0.44.0           |
+| #   | Tâche                                                                                                                                                                   | Qui | Terminé quand                               |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------- |
+| 1.2 | Après l’accord de Google, mettre à jour le vrai jeu depuis Google Play sur Galaxy S24, sans le désinstaller : progression conservée, un combat joué, objectifs visibles | P   | Résultat noté dans le plan                  |
+| 1.5 | Consigner l’empreinte de l’AAB 67, relever le trafic réseau du build 71 et finir les champs `review` de [la checklist](publication/configuration.json)                  | P A | Champs alignés sur les preuves de la 0.44.0 |
 
 ## 2. Cadrer la 0.45.0 : quatre créations
 
