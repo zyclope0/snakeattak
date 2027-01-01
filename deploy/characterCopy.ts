@@ -351,7 +351,7 @@ export const SNAKE_COPY = {
     with: 'nurse',
     fr: card(
       'Sa morsure empoisonne.',
-      ['Des pics tout noirs', 'Ils font peur, mais c’est sa morsure qu’il faut craindre.'],
+      ['Des pics tout noirs', 'Ils sont là pour faire peur. Méfie-toi plutôt de sa morsure.'],
       ['Le poison continue', 'Ton allié mordu perd de la vie, encore et encore.'],
       [
         'Soigne deux fois',
@@ -360,7 +360,7 @@ export const SNAKE_COPY = {
     ),
     en: card(
       'Its bite is poisonous.',
-      ['Pitch-black spikes', 'They look scary, but the bite is the real danger.'],
+      ['Pitch-black spikes', 'They are just there to scare you. Watch out for its bite.'],
       ['The poison keeps going', 'Your bitten ally loses life again and again.'],
       [
         'Heal twice',

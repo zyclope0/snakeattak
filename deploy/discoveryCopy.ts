@@ -297,7 +297,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: 'Janvier 2027 : trois serpents et un dinosaure',
-        text: `L’enfant qui a inventé le jeu a imaginé quatre personnages. Le ${SNAKE_FR.serpentPoison.toLowerCase()} empoisonne l’allié qu’il mord : soigne-le ${POISON.heals} fois. Le ${SNAKE_FR.serpentHypnotiseur.toLowerCase()} retourne un allié contre ses amis : bats le serpent pour le libérer. Le ${SNAKE_FR.serpentMarcheur.toLowerCase()} a des pattes, marche très vite et coupe à travers le terrain. Et le ${ALLY_FR.diplodocus} rejoint ton camp à la vague ${unlockWave.diplodocus} : il est lent, mais son long cou touche même les serpents volants. Ils viennent dans une nouvelle « ${FR.aventureClassique} » et dans « ${FR.laventureSansFin} », à partir de la version 0.45.0.`,
+        text: `L’enfant qui a inventé le jeu a imaginé quatre personnages. Le ${SNAKE_FR.serpentPoison.toLowerCase()} empoisonne l’allié qu’il mord : soigne-le ${POISON.heals} fois. Le ${SNAKE_FR.serpentHypnotiseur.toLowerCase()} retourne un allié contre ses amis : bats le serpent pour le libérer. Le ${SNAKE_FR.serpentMarcheur.toLowerCase()} a des pattes, marche très vite et coupe à travers le terrain. Et le ${ALLY_FR.diplodocus} rejoint ton camp à la vague ${unlockWave.diplodocus} : il est lent, mais son long cou touche même les serpents volants. Ils viennent dans une nouvelle « ${FR.aventureClassique} » et dans « ${FR.laventureSansFin} ». Ses dessins des trois serpents sont sur leurs fiches. Ils sont tous les quatre dans le jeu du site. L’application Android les aura à partir de la version 0.45.0.`,
         link: { href: '/fr/personnages/', label: 'Voir tous les personnages' },
         picture: 'hypnotist',
       },
@@ -365,7 +365,7 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     blocks: [
       {
         heading: 'January 2027: three snakes and a dinosaur',
-        text: `The child who invented the game came up with four characters. The ${SNAKE_EN.serpentPoison} poisons the ally it bites: heal that ally ${POISON.heals} times. The ${SNAKE_EN.serpentHypnotiseur} turns an ally against its friends: beat the snake to free it. The ${SNAKE_EN.serpentMarcheur} has legs, walks very fast and cuts across the ground. And the ${ALLY_EN.diplodocus} joins your camp at wave ${unlockWave.diplodocus}: it is slow, but its long neck even reaches flying snakes. They come in a new “${EN.aventureClassique}” and in “${EN.laventureSansFin}”, from version 0.45.0 on.`,
+        text: `The child who invented the game came up with four characters. The ${SNAKE_EN.serpentPoison} poisons the ally it bites: heal that ally ${POISON.heals} times. The ${SNAKE_EN.serpentHypnotiseur} turns an ally against its friends: beat the snake to free it. The ${SNAKE_EN.serpentMarcheur} has legs, walks very fast and cuts across the ground. And the ${ALLY_EN.diplodocus} joins your camp at wave ${unlockWave.diplodocus}: it is slow, but its long neck even reaches flying snakes. They come in a new “${EN.aventureClassique}” and in “${EN.laventureSansFin}”. The child’s drawings of the three snakes are on their cards. All four are in the game on this site. The Android app will have them from version 0.45.0 on.`,
         link: { href: '/en/characters/', label: 'See all the characters' },
         picture: 'hypnotist',
       },
