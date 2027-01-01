@@ -63,13 +63,14 @@ Scripts et parties brutes : `artifacts/0.45.0-preparation/mesures/`, hors Git.
 
 ## Les mesures du vrai code
 
-Rejouées le 1er janvier sur la révision 13 codée : 595 parties sur 600 identiques à l’essai des quatre
-créations, quatre autres gardent leur issue et la dernière ne se bloque plus. Écarts avec la révision 12 :
-−5 ± 5 en Facile, −12 ± 12 en Normal, −3 ± 11 en Difficile. Aucune partie bloquée.
+Six cents parties rejouées le 1er janvier sur la révision 13 codée, après la relecture : un allié
+hypnotisé ne subit plus ni la charge du rhinocéros, ni la garde du roi, ni son crachat. Écarts avec la
+révision 12 : −5 ± 5 en Facile, −13 ± 12 en Normal, −2 ± 11 en Difficile. Aucune partie bloquée.
 
 Sans-fin, version 8 contre version 7, 100 parties chacune, part des parties qui battent le premier roi :
-« parent » en Facile 41 % puis 29 % (−12 ± 11) ; « fils » en Difficile 41 % puis 27 % (−14 ± 11). Sur
-30 parties, « fils » ne change pas en Facile (93 %) ni en Normal (73 % puis 77 %).
+« parent » en Facile 41 % puis 30 % (−11 ± 11) ; « fils » en Difficile 41 % puis 26 % (−15 ± 11). Sur
+30 parties, mesurées avant cette correction, « fils » ne change pas en Facile (93 %) ni en Normal
+(73 % puis 77 %).
 
 ## Défaut trouvé dans la 0.44.0
 

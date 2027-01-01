@@ -4,7 +4,8 @@ import { LANES } from '../src/ai.ts';
 import { waveStats } from '../src/data.ts';
 import { updateAllies } from '../src/engine/allies.ts';
 import { damageAlly, enemyPace } from '../src/engine/damage.ts';
-import { updateConfusion } from '../src/engine/enemyTurn.ts';
+import { tickBosses } from '../src/engine/court.ts';
+import { updateConfusion, updateEnemies } from '../src/engine/enemyTurn.ts';
 import { followRoute } from '../src/engine/movement.ts';
 import { spawnSnake } from '../src/engine/spawning.ts';
 import { addAlly } from '../src/engine/state.ts';
@@ -141,6 +142,20 @@ test('l’allié hypnotisé attaque son ami ; le serpent tombé, il est libre et
   assert.equal(next.hypnotisedBy, other.enemies[0].id);
 });
 
+test('une victime qui tombe aussitôt prise fait quand même attendre le regard 5 s', () => {
+  const game = camp();
+  snake(game, 600, 'hypnotist');
+  const victim = addAlly(game, 'club', 650, MIDDLE);
+  const next = addAlly(game, 'club', 700, MIDDLE);
+  updateConfusion(game, DT);
+  assert.ok(victim.hypnotisedBy !== undefined);
+  victim.hp = 0;
+  wait(game, 4.8);
+  assert.equal(next.hypnotisedBy, undefined);
+  wait(game, 0.4);
+  assert.ok(next.hypnotisedBy !== undefined);
+});
+
 test('un soigneur hypnotisé ne soigne plus et ne blesse personne', () => {
   const game = camp();
   snake(game, 600, 'hypnotist').hp = 1e6;
@@ -190,4 +205,36 @@ test('le Diplodocus touche les volants, moitié plus fort que les autres serpent
   };
   assert.equal(blow('normal'), 64);
   assert.equal(blow('flying'), 96);
+});
+
+test('aucun serpent ne blesse un allié hypnotisé : ni morsure, ni charge, ni garde, ni crachat du roi', () => {
+  const attacks: Record<string, (game: Game) => void> = {
+    morsure: (game) => void spawnSnake(game, 830, MIDDLE, 1, 1000, false, 'normal'),
+    charge: (game) => void spawnSnake(game, 750, MIDDLE, 1, 1000, false, 'rhino'),
+    garde: (game) => {
+      const king = spawnSnake(game, 700, MIDDLE, 1, 1000, true);
+      const guard = spawnSnake(game, 830, MIDDLE, 1, 1000, false, 'normal');
+      guard.court = { role: 'guard', bossId: king.id } as NonNullable<Entity['court']>;
+    },
+    crachat: (game) => void spawnSnake(game, 700, MIDDLE, 1, 1000, true),
+  };
+  for (const [name, attack] of Object.entries(attacks)) {
+    const hurt = (hypnotised: boolean) => {
+      const game = camp();
+      const ally = addAlly(game, 'club', 850, MIDDLE);
+      ally.hp = ally.maxHp = 1000;
+      if (hypnotised) {
+        const gaze = snake(game, 300, 'hypnotist');
+        ally.hypnotisedBy = gaze.id;
+      }
+      attack(game);
+      for (let t = 0; t < 4; t += DT) {
+        tickBosses(game, DT);
+        updateEnemies(game, DT, waveStats(9));
+      }
+      return 1000 - ally.hp;
+    };
+    assert.ok(hurt(false) > 0, `${name} : blesse un allié libre`);
+    assert.equal(hurt(true), 0, `${name} : laisse l’allié hypnotisé`);
+  }
 });

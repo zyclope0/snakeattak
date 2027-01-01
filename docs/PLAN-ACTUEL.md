@@ -68,7 +68,7 @@ publié).** Diplodocus et serpents poison, hypnotiseur et marcheur, en aventure 
 et sans-fin (version 8). Règles et places acceptées par le parent. Le rhinocéros ne reste plus bloqué
 contre un rocher, dans tous les modes. [Règles, mesures et limites](CADRAGE-0.45.0.md)
 
-- Jeu un peu plus dur : environ 5 victoires de moins sur 100 en Facile, 12 en Normal (simulateur).
+- Jeu un peu plus dur : environ 5 victoires de moins sur 100 en Facile, 13 en Normal (simulateur).
 - Recettes navigateur de la CI passées. À surveiller : `test:endless` a montré une fois l’écran de
   panne du jeu, poste très chargé ; cause inconnue, quatre reprises sans panne. La recette écrit
   maintenant l’erreur.

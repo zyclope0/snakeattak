@@ -68,6 +68,7 @@ export function updateHypnosis(game: Game, dt: number) {
     );
     if (!victim) continue;
     victim.hypnotisedBy = e.id;
+    e.gazeWait = HYPNOSIS.wait;
     victim.targetId = null;
     forgetPath(victim);
   }

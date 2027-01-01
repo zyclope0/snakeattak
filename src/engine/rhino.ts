@@ -4,6 +4,7 @@ import { blocked, clearLine, straightPath } from '../navigation.ts';
 import type { Point } from '../navigation.ts';
 import type { Game } from '../game.ts';
 import type { Entity } from './state.ts';
+import { snakesAttack } from './state.ts';
 import { damageAlly } from './damage.ts';
 import { landAt } from './landing.ts';
 import { diving } from './swim.ts';
@@ -50,7 +51,7 @@ export const charging = (snake: Entity): boolean => !!snake.rush && snake.rush.c
 
 const laneOf = (p: Point) =>
   LANES.reduce((best, y, i) => (Math.abs(y - p.y) < Math.abs(LANES[best] - p.y) ? i : best), 0);
-const standing = (u: Entity) => u.hp > 0 && u.kind !== 'wall' && !diving(u);
+const standing = (u: Entity) => snakesAttack(u) && u.kind !== 'wall' && !diving(u);
 function length(game: Game, from: Point, path: readonly Point[]): number {
   let total = 0;
   for (const p of path) {

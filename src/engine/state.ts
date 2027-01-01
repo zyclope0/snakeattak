@@ -103,6 +103,8 @@ export type Effect = Point & {
 };
 export const distance = (a: Point, b: Point, hypot: Hypot = Math.hypot) =>
   hypot(a.x - b.x, a.y - b.y);
+/** An ally the snakes attack: standing, and not hypnotised (that one is on their side). */
+export const snakesAttack = (ally: Entity) => ally.hp > 0 && ally.hypnotisedBy === undefined;
 /** Sort order: the nearest to `origin` first, the oldest fighter on a tie. */
 export const closerTo = (origin: Point, a: Entity, b: Entity, hypot: Hypot = Math.hypot) =>
   distance(a, origin, hypot) - distance(b, origin, hypot) || a.id - b.id;

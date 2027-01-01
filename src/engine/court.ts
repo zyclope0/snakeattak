@@ -13,7 +13,7 @@ import type { BossState } from '../boss.ts';
 import { defenseRole } from '../defenders.ts';
 import type { Kind } from '../data.ts';
 import type { Entity } from './state.ts';
-import { nearestTo, addEffect, forgetPath } from './state.ts';
+import { nearestTo, addEffect, forgetPath, snakesAttack } from './state.ts';
 import { BRIDGE_END_X, CAMP_RIGHT, CONTACT_RANGE, routeStages } from './field.ts';
 import { moveUnit } from './movement.ts';
 import { damageAlly } from './damage.ts';
@@ -106,7 +106,9 @@ function guardTarget(game: Game, guard: Entity, king: Entity): Entity | undefine
     guard,
     game.units,
     (u) =>
-      u.hp > 0 && game.distance(u, guard) <= CONTACT_RANGE && game.distance(u, king) <= GUARD_LEASH,
+      snakesAttack(u) &&
+      game.distance(u, guard) <= CONTACT_RANGE &&
+      game.distance(u, king) <= GUARD_LEASH,
     undefined,
     game.hypot,
   );
@@ -137,20 +139,23 @@ function landBossShot(game: Game, king: Entity, state: BossState, dt: number) {
   const point = { x: state.targetX, y: state.targetY };
   const factor = state.shotHead === 'hybrid' ? HYBRID_SHOT_FACTOR : 1;
   for (const target of game.units) {
-    if (target.hp <= 0 || game.distance(target, point) > game.tuning.bossShotRadius) continue;
+    if (!snakesAttack(target) || game.distance(target, point) > game.tuning.bossShotRadius)
+      continue;
     damageAlly(game, king, target, game.tuning.bossShotDamage * factor, true);
   }
   state.shotsFired++;
   cancelBossShot(state);
 }
 function aimBossShot(game: Game, king: Entity, state: BossState) {
-  const contact = game.units.some((u) => u.hp > 0 && game.distance(u, king) <= CONTACT_RANGE);
+  const contact = game.units.some(
+    (u) => snakesAttack(u) && game.distance(u, king) <= CONTACT_RANGE,
+  );
   const attack = state.heads ? bossShotAttack(state, contact) : undefined;
   if ((state.heads ? !attack : state.shotCooldown > 0) || game.tuning.bossShotDamage === 0) return;
   const target = nearestTo(
     king,
     game.units,
-    (u) => u.hp > 0 && game.distance(u, king) <= game.tuning.bossShotRange,
+    (u) => snakesAttack(u) && game.distance(u, king) <= game.tuning.bossShotRange,
     shooterRank,
     game.hypot,
   );

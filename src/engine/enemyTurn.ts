@@ -16,7 +16,7 @@ import { notCloserThan } from '../navigation.ts';
 import { waveStats } from '../data.ts';
 import type { Kind } from '../data.ts';
 import type { Entity } from './state.ts';
-import { nearestTo, nextRandom, faceToward, forgetPath } from './state.ts';
+import { nearestTo, nextRandom, faceToward, forgetPath, snakesAttack } from './state.ts';
 import { BRIDGE_END_X, CAMP_FRONT_X, CONTACT_RANGE, CRYSTAL_X } from './field.ts';
 import { followRoute } from './movement.ts';
 import { leapOverLine } from './leap.ts';
@@ -127,9 +127,7 @@ function biteTarget(game: Game, e: Entity): Entity | undefined {
     e,
     game.units,
     (u) =>
-      u.hp > 0 &&
-      // A hypnotised ally is on their side.
-      u.hypnotisedBy === undefined &&
+      snakesAttack(u) &&
       !notCloserThan(u.x - e.x, u.y - e.y, reach) &&
       game.distance(u, e) < reach &&
       (!onlyAhead || u.x >= e.x),

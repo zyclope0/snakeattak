@@ -32,7 +32,7 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   'classique r12 difficile': 'lost w7 b0 g50 k71 s8045 9162145cc01c11a39a6c8589',
   // Thirteenth revision (1 January 2027): the Diplodocus and the poison, hypnotist and walking
   // snakes of the child.
-  'classique r13': 'lost w11 b0 g98 k154 s11534 68655f1319e6b2c8a855392f',
+  'classique r13': 'lost w10 b0 g18 k139 s9431 d8ca95f6e1de2aaaf2e5b157',
   'classique r13 difficile': 'lost w6 b0 g62 k61 s7418 1b5dfc040fb511caeec3f009',
   'classique r7 spinosaure': 'lost w12 b0 g78 k165 s15996 f6cf23e0cc93e24fb9827f39',
   'classique sans règles tactiques': 'won w12 b100 g567 k200 s13873 3eeda8696186b90a12ead3ce',
@@ -51,7 +51,7 @@ export const expectedTraces: Readonly<Record<string, string>> = Object.freeze({
   // Version 7 (22 December 2026): the rhinoceros snake of the twelfth revision.
   'sans fin v7': 'lost w11 rois0 b0 g32 k156 s13949 c6c2855118da8c4dc9431c77',
   // Version 8 (1 January 2027): the four creations of the thirteenth revision.
-  'sans fin v8': 'lost w11 rois0 b0 g40 k155 s17049 9f642e31d40c6bc831169ee0',
+  'sans fin v8': 'lost w11 rois0 b0 g64 k157 s17076 9075378fa3c102424de280e0',
   'mission refuge': 'won w3 b100 g323 k25 s1838 ba997879695c6fcf0aa1a91d',
   'défi refuge-moyen r2': 'won w3 b100 g401 k44 s2568 bc0c8fb2412a1402f1b8aae1',
   'défi refuge-createur-moyen r1': 'won w3 b100 g313 k25 s3276 27780a3d968e5a7921f42b10',
