@@ -17,7 +17,7 @@ action ou une décision de leur part.
 ## 1. Finir la 0.44.0 de stabilisation
 
 Décision du parent du 29 décembre : publier le contenu actuel de `main`, rhinocéros compris, avant
-d’ouvrir le lot des quatre créations. Le site et itch.io la servent depuis le 29 décembre ; le build
+d’ouvrir le lot des quatre créations. Le site et itch.io l’ont servie du 29 décembre au 1er janvier ; le build
 Android 71 est à l’examen chez Google. [Bilan et notes de version](archive/BILAN-0.44.0.md)
 
 | #   | Tâche                                                                                                                                                                   | Qui | Terminé quand                               |
@@ -28,7 +28,7 @@ Android 71 est à l’examen chez Google. [Bilan et notes de version](archive/BI
 ## 2. Cadrer la 0.45.0 : quatre créations
 
 Le Diplodocus allié et les serpents poison, hypnotiseur et marcheur sortent ensemble. Les
-figurines sont prêtes. Règles acceptées le 1er janvier 2027 et codées ([cadrage](CADRAGE-0.45.0.md)).
+figurines sont prêtes. Règles acceptées le 1er janvier 2027 et codées ([cadrage](CADRAGE-0.45.0.md)), sur le site et itch.io depuis ce jour ([bilan](archive/BILAN-0.45.0.md)).
 
 | #   | Tâche                                                                                                                                   | Qui   | Terminé quand                         |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------- |
