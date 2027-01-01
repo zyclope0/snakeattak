@@ -32,8 +32,10 @@ export type Character = {
   portrait: Picture;
   scenes: readonly [Picture, Picture, Picture];
   with: CharacterId;
-  /** The creator's own words and drawing (the parent, 21 December 2026). */
-  creator?: { words: string; drawing: Picture; figure: Picture };
+  /** The creator's own words (the parent, 21 December 2026), and the pose that goes with them. */
+  creator?: { words: string; figure: Picture };
+  /** The creator's own drawing of this character, and what it shows. */
+  drawing?: { picture: Picture; alt: Both<string> };
   /** A badge on a figure the game shares with another snake. */
   badge?: true;
 };
@@ -94,6 +96,26 @@ function allyMeet(kind: Kind): Both<string> {
       );
 }
 
+/** What each drawing of the child shows; the picture is `<id>-dessin`. */
+const DRAWINGS: Partial<Record<CharacterId, Both<string>>> = {
+  rhino: both(
+    'Dessin au crayon vert : un long serpent avec une corne et une grande gueule pleine de dents',
+    'Green pencil drawing: a long snake with a horn and a big mouth full of teeth',
+  ),
+  poison: both(
+    'Dessin au crayon violet : un long serpent avec des pics noirs sur le dos et la gueule ouverte',
+    'Purple pencil drawing: a long snake with black spikes on its back and an open mouth',
+  ),
+  hypnotist: both(
+    'Dessin au crayon orange : un long serpent avec un œil violet et des dents noires',
+    'Orange pencil drawing: a long snake with a purple eye and black teeth',
+  ),
+  walker: both(
+    'Dessin au crayon vert : un serpent avec des pattes et la gueule ouverte',
+    'Green pencil drawing: a snake with legs and an open mouth',
+  ),
+};
+
 function character(
   id: CharacterId,
   side: Character['side'],
@@ -111,6 +133,7 @@ function character(
     portrait: id,
     scenes: [id, `${id}-attaque`, entry.with],
     with: entry.with as CharacterId,
+    ...(DRAWINGS[id] && { drawing: { picture: `${id}-dessin`, alt: DRAWINGS[id] } }),
   };
   switch (id) {
     case 'rhino':
@@ -118,7 +141,7 @@ function character(
         ...base,
         portrait: 'rhino-avance',
         scenes: ['rhino-avance', 'rhino-preparation', 'rhino-charge'],
-        creator: { words: RHINO_WORDS, drawing: 'rhino-dessin', figure: 'rhino-morsure' },
+        creator: { words: RHINO_WORDS, figure: 'rhino-morsure' },
       };
     case 'zombie':
       return { ...base, scenes: ['zombie-attaque', 'releve-spitter', entry.with] };
@@ -186,8 +209,6 @@ export const GALLERY_WORDS = {
     see: 'Voir la fiche',
     creator: 'Les mots de l’enfant qui l’a inventé',
     drawing: 'Le dessin de l’enfant qui a inventé le jeu',
-    drawingAlt:
-      'Dessin au crayon vert : un long serpent avec une corne et une grande gueule pleine de dents',
     after: 'Après, il mord !',
     risen: 'Ses alliés relevés',
     risenText:
@@ -203,7 +224,6 @@ export const GALLERY_WORDS = {
     see: 'See the card',
     creator: 'The words of the child who invented it',
     drawing: 'A drawing by the child who invented the game',
-    drawingAlt: 'Green pencil drawing: a long snake with a horn and a big mouth full of teeth',
     after: 'Then it bites!',
     risen: 'Its risen allies',
     risenText:
