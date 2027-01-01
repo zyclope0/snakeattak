@@ -28,7 +28,7 @@ Android 71 est à l’examen chez Google. [Bilan et notes de version](archive/BI
 ## 2. Cadrer la 0.45.0 : quatre créations
 
 Le Diplodocus allié et les serpents poison, hypnotiseur et marcheur sortent ensemble. Les
-figurines sont prêtes. Rien n’est codé avant 2.3.
+figurines sont prêtes. Règles acceptées le 1er janvier 2027 et codées ([cadrage](CADRAGE-0.45.0.md)).
 
 | #   | Tâche                                                                                                                                   | Qui   | Terminé quand                         |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------- |

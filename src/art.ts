@@ -25,6 +25,8 @@ import zombieUrl from './assets/illustrated/serpent-zombie.webp';
 import zombieAttackUrl from './assets/illustrated/serpent-zombie-attack.webp';
 import rhinoUrl from './assets/illustrated/serpent-rhinoceros.webp';
 import rhinoAttackUrl from './assets/illustrated/serpent-rhinoceros-attack.webp';
+import fourCreationsUrl from './assets/illustrated/diplodocus-serpents.webp';
+import fourCreationsAttackUrl from './assets/illustrated/diplodocus-serpents-attack.webp';
 import zombies1Url from './assets/illustrated/serpents-zombies-1.webp';
 import zombies1AttackUrl from './assets/illustrated/serpents-zombies-1-attack.webp';
 import zombies2Url from './assets/illustrated/serpents-zombies-2.webp';
@@ -164,6 +166,15 @@ export const ART_SHEETS = [
     frameHeight: 512,
     attackUrl: rhinoAttackUrl,
   },
+  // The Diplodocus, then the poison, hypnotist and walking snakes of the child, drawn on 29
+  // December 2026.
+  {
+    key: 'diplodocus-serpents',
+    url: fourCreationsUrl,
+    frameWidth: 512,
+    frameHeight: 512,
+    attackUrl: fourCreationsAttackUrl,
+  },
   {
     key: 'serpents-zombies-1',
     url: zombies1Url,
@@ -251,6 +262,7 @@ export const ALLY_ART: Record<Kind, ArtFrame> = {
   stegosaurus: frame('allies-dinosaurs', 2),
   trex: frame('allies-dinosaurs', 3),
   spinosaurus: frame('allies-spinosaure', 0),
+  diplodocus: frame('diplodocus-serpents', 0),
   mutantRock: frame('allies-mutants', 0),
   mutantStretch: frame('allies-mutants', 1),
 };
@@ -274,6 +286,9 @@ export const ENEMY_ART: Record<EnemyKind, ArtFrame> = {
   grasshopper: frame('serpents-nouveaux', 3),
   zombie: frame('serpent-zombie', 0),
   rhino: frame('serpent-rhinoceros', 0),
+  poison: frame('diplodocus-serpents', 1),
+  hypnotist: frame('diplodocus-serpents', 2),
+  walker: frame('diplodocus-serpents', 3),
 };
 /** The rhinoceros snake coiled up before its charge; its attack cell is the charge itself. */
 export const RHINO_COIL_ART = frame('serpent-rhinoceros', 1);

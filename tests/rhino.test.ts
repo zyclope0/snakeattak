@@ -6,6 +6,7 @@ import { flyingVariant } from '../src/flying.ts';
 import { CRYSTAL_X } from '../src/boardLandmarks.ts';
 import { hitEnemy, enemyPace, TELEPORT_CRYSTAL_GAP } from '../src/engine/damage.ts';
 import { CHARGE_LIMIT_X, RHINO_CHARGE, rhinoTurn } from '../src/engine/rhino.ts';
+import { followRoute } from '../src/engine/movement.ts';
 import { spawnSnake } from '../src/engine/spawning.ts';
 import { addAlly } from '../src/engine/state.ts';
 import type { Entity } from '../src/engine/state.ts';
@@ -154,4 +155,17 @@ test('la charge n’est pas une morsure : la carapace d’un caprice ne la renfo
   const club = addAlly(game, 'club', 520, MIDDLE);
   runCharge(game, rhino);
   assert.equal(club.hp, 35);
+});
+
+// Found in the 0.44.0: no path left the grid cell where a charge had ended, the wave never did.
+test('arrêté contre un rocher, il repart', () => {
+  const game = new Game(7, undefined, undefined, 12);
+  game.wave = 9;
+  game.status = 'fighting';
+  game.units = [];
+  const rhino = spawnSnake(game, 749.0954300726484, 477.41566281373684, 2, 100, false, 'rhino');
+  rhino.horns = 0;
+  const from = { x: rhino.x, y: rhino.y };
+  for (let i = 0; i < 120; i++) followRoute(game, rhino, PACE, 1 / 30);
+  assert.ok(Math.hypot(rhino.x - from.x, rhino.y - from.y) > 40);
 });

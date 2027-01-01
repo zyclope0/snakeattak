@@ -112,6 +112,24 @@ export const RHINO_PLACES: Readonly<Record<number, readonly number[]>> = Object.
   11: [11, 6],
   12: [11, 6],
 });
+/**
+ * The guests of a wave, by place, from the thirteenth revision (ideas of the child, places
+ * agreed with the parent on 1 January 2027 after 8 400 simulated games): the walking snake, the
+ * poison snake and the hypnotist snake. The waves were full, so a guest takes the place of
+ * whoever stood there: a zombie, an umbrella or a swift snake. No wave is longer.
+ */
+export const GUEST_PLACES: Readonly<Record<number, Readonly<Record<number, EnemyKind>>>> =
+  Object.freeze({
+    4: { 7: 'walker' },
+    5: { 7: 'poison' },
+    6: { 11: 'hypnotist' },
+    7: { 13: 'walker' },
+    8: { 2: 'poison', 5: 'hypnotist' },
+    9: { 2: 'walker', 5: 'poison' },
+    10: { 17: 'hypnotist', 14: 'walker' },
+    11: { 17: 'poison', 15: 'hypnotist' },
+    12: { 17: 'walker', 14: 'poison' },
+  });
 const isPlain = (kind: EnemyKind) => kind === 'normal' || kind === 'runner' || kind === 'armored';
 function newcomer(wave: number, index: number, revision: BalanceRevision): EnemyKind | null {
   const { ninja, fang, rare, grasshopper } = NEWCOMERS;
@@ -128,6 +146,8 @@ function newcomer(wave: number, index: number, revision: BalanceRevision): Enemy
 }
 /** The snake of one place of a wave; before the fourth revision, exactly `historicVariant`. */
 export function variantFor(wave: number, index: number, revision: BalanceRevision = 1): EnemyKind {
+  const guest = revision >= 13 ? GUEST_PLACES[wave]?.[index] : undefined;
+  if (guest) return guest;
   if (revision >= 12 && RHINO_PLACES[wave]?.includes(index)) return 'rhino';
   if (revision >= 10 && ZOMBIE_PLACES[wave]?.includes(index)) return 'zombie';
   const base = historicVariant(wave, index);

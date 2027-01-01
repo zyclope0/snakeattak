@@ -85,6 +85,7 @@ test("une planche d'attaque a les cases de sa planche de repos", () => {
       ['serpents-roi-volant-attack', 'serpents-roi-volant'],
       ['serpent-zombie-attack', 'serpent-zombie'],
       ['serpent-rhinoceros-attack', 'serpent-rhinoceros'],
+      ['diplodocus-serpents-attack', 'diplodocus-serpents'],
       ['serpents-zombies-1-attack', 'serpents-zombies-1'],
       ['serpents-zombies-2-attack', 'serpents-zombies-2'],
     ],

@@ -98,8 +98,8 @@ function cardMain(character: Character, lang: Lang, assets: DiscoveryAssets): st
   const quote = creator
     ? `<figure class="creator-words"><blockquote lang="fr"><p>« ${escape(creator.words)} »</p></blockquote><figcaption>${words.creator}</figcaption></figure>`
     : '';
-  const drawing = creator
-    ? `<figure class="creator-drawing">${img(assets, creator.drawing, 'drawing-picture', words.drawingAlt)}<figcaption>${words.drawing}</figcaption></figure>`
+  const drawing = character.drawing
+    ? `<figure class="creator-drawing">${img(assets, character.drawing.picture, 'drawing-picture', character.drawing.alt[lang])}<figcaption>${words.drawing}</figcaption></figure>`
     : '';
   const figure = creator
     ? `<figure class="card-figure">${img(assets, creator.figure, 'figure-picture', '', true)}<figcaption>${typeset(lang, words.after)}</figcaption></figure>`

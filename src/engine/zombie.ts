@@ -39,6 +39,7 @@ export const ZOMBIE_OF: Readonly<Partial<Record<Kind, EnemyKind>>> = Object.free
   dino: 'fang',
   trex: 'fang',
   spinosaurus: 'fang',
+  diplodocus: 'fang',
   tank: 'clockwork',
   mutantStretch: 'spring',
   medic: 'courtHealer',

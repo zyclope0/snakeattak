@@ -59,8 +59,8 @@
 //                  BOONS : les cadeaux préférés des joueurs, dans l'ordre
 //   ENDLESS_FORMULA=v2  les règles sans fin version 2 telles que le jeu les joue (F1 codée
 //                  le 27 novembre 2026 ; la carte suit la vague du tour)
-//   ENDLESS_FORMULA=v3…v6  les versions 3 à 6 du jeu (4 : nouvelle marche, 5 : zombie, 6 : zombie
-//                  plus solide)
+//   ENDLESS_FORMULA=v3…v8  les versions 3 à 8 du jeu (4 : nouvelle marche, 5 : zombie, 6 : zombie
+//                  plus solide, 7 : rhinocéros)
 //   ENDLESS_FORMULA=v1|F1|F1b  mesure seulement (lot C, rien ne change pour les joueurs) :
 //                  F1 = dès le tour 2, la vague w se joue comme la vague min(11, 6 + ⌈w/2⌉)
 //                  (nombre, vie, morsure, vitesse, prime, spécialistes, nouveaux serpents,
@@ -284,8 +284,8 @@ const BOON_TASTE = (process.env.BOONS ?? 'forge,armure,rente,marche,solide,vue,m
 );
 const ENDLESS_ROUNDS = Number(process.env.ENDLESS_ROUNDS ?? 15);
 const FORMULA = process.env.ENDLESS_FORMULA ?? 'v1';
-if (!['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'F1', 'F1b'].includes(FORMULA))
-  throw new Error('ENDLESS_FORMULA : v1 à v6, F1 ou F1b');
+if (!['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'F1', 'F1b'].includes(FORMULA))
+  throw new Error('ENDLESS_FORMULA : v1 à v8, F1 ou F1b');
 /** The formulas of the council report (lot C): the wave a wave of a later round plays. Only
  * F1 and F1b: the game plays v2 itself, and mapping it again would play the waves twice
  * as far (found on 27 November 2026, after the first measure of v2). */
@@ -532,6 +532,7 @@ function play(g, profile, seed = 0) {
     archer: 2,
     stegosaurus: 1,
     spinosaurus: 1,
+    diplodocus: 2,
     knight: 1,
     shield: 1,
     ninja: 1,

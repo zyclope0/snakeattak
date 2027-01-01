@@ -19,7 +19,7 @@ import { readFamilyBackup, writeFamilyBackup } from '../src/familyBackup.ts';
 import { createCareer } from '../src/progression.ts';
 import { createCapriceAlbums } from '../src/capriceAlbums.ts';
 
-test('un nouveau départ classique prend la révision 12 et les anciens gardent leur code et leur camp', () => {
+test('un nouveau départ classique prend la révision 13 et les anciens gardent leur code et leur camp', () => {
   const seed = 0xffffffff;
   for (const [game, revision, codeRule, campVersion] of [
     [new Game(seed, undefined, undefined, 7), 7, '9', 14],
@@ -27,7 +27,8 @@ test('un nouveau départ classique prend la révision 12 et les anciens gardent 
     [new Game(seed, undefined, undefined, 9), 9, 'C', 19],
     [new Game(seed, undefined, undefined, 10), 10, 'E', 21],
     [new Game(seed, undefined, undefined, 11), 11, 'F', 22],
-    [new Session(seed).game, 12, 'G', 23],
+    [new Game(seed, undefined, undefined, 12), 12, 'G', 23],
+    [new Session(seed).game, 13, 'J', 25],
   ] as const) {
     assert.equal(game.balanceRevision, revision);
     const departure = departureForGame(game)!;
@@ -93,18 +94,19 @@ test('un nouveau caprice du Refuge garde ses voies, ses serpents, son code et so
   }
 });
 
-test('les versions 3 à 7 du sans-fin reprennent après le roi avec les règles et cadeaux de la version 2', () => {
+test('les versions 3 à 8 du sans-fin reprennent après le roi avec les règles et cadeaux de la version 2', () => {
   const session = new Session(7);
   session.restartEndless(7);
   const current = session.game;
-  assert.equal(current.endless?.version, 7);
-  assert.equal(current.balanceRevision, 12);
+  assert.equal(current.endless?.version, 8);
+  assert.equal(current.balanceRevision, 13);
   const two = ENDLESS_RULES[2];
   for (const later of [
     ENDLESS_RULES[3],
     ENDLESS_RULES[4],
     ENDLESS_RULES[5],
     ENDLESS_RULES[6],
+    ENDLESS_RULES[7],
     current.endless!,
   ]) {
     assert.equal(BOON_RULES[later.version], BOON_RULES[two.version]);

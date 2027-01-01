@@ -186,6 +186,38 @@ export const enemies = {
     tint: 0x6fae78,
     scale: 1.05,
   },
+  // The three snakes of the thirteenth balance revision (ideas of the child, 29 December 2026):
+  // `engine/poison.ts`, `engine/hypnosis.ts` and `engine/walker.ts`.
+  poison: {
+    name: TEXT.serpentPoison,
+    hp: 1,
+    speed: 0.9,
+    damage: 1,
+    range: 44,
+    armor: 0,
+    tint: 0x9fc63f,
+    scale: 1,
+  },
+  hypnotist: {
+    name: TEXT.serpentHypnotiseur,
+    hp: 1,
+    speed: 0.8,
+    damage: 1,
+    range: 44,
+    armor: 0,
+    tint: 0xb07fd0,
+    scale: 1,
+  },
+  walker: {
+    name: TEXT.serpentMarcheur,
+    hp: 1,
+    speed: 2,
+    damage: 1,
+    range: 44,
+    armor: 0,
+    tint: 0xd99a5b,
+    scale: 1,
+  },
 } as const;
 export type EnemyKind = keyof typeof enemies;
 

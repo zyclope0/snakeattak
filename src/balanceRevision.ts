@@ -16,10 +16,11 @@ import * as TEXT from './texts/fr/battle.ts';
  *  10  the zombie snake: an ally it has bitten may get up as a snake (17 December 2026)
  *  11  the zombie snake turns every bitten ally that falls and has more life (18 December 2026)
  *  12  the rhinoceros snake, one per wave from the eighth, two in the last two (22 December 2026)
+ *  13  the Diplodocus, and the poison, hypnotist and walking snakes (1 January 2027)
  */
-export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+export const BALANCE_REVISIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
 export type BalanceRevision = (typeof BALANCE_REVISIONS)[number];
-export const CURRENT_BALANCE_REVISION: BalanceRevision = 12;
+export const CURRENT_BALANCE_REVISION: BalanceRevision = 13;
 export const isBalanceRevision = (value: unknown): value is BalanceRevision =>
   (BALANCE_REVISIONS as readonly unknown[]).includes(value);
 /** From the third on, a revision exists in the great adventure only: no expedition has it. */
@@ -103,7 +104,10 @@ export const grasshopperLeap = (revision: BalanceRevision): GrasshopperLeap | nu
  * Allies that exist from a revision on. Before it, and in every expedition, the game has never
  * heard of them: no shop, no save and no starting code offers them.
  */
-const ALLY_FROM: Partial<Record<Kind, ClassicRevision>> = { spinosaurus: 7 };
+const ALLY_FROM: Partial<Record<Kind, ClassicRevision>> = {
+  spinosaurus: 7,
+  diplodocus: 13,
+};
 export const allyExists = (kind: Kind, revision: BalanceRevision): boolean =>
   revision >= (ALLY_FROM[kind] ?? 1);
 

@@ -29,6 +29,9 @@ export const uneMorsureTresPuissanteMaisPlus = 'A very powerful bite that takes 
 export const spinosaure = 'Spinosaurus';
 export const saMorsureEtSaVoileSontTresDangereuses =
   'Its bite and its sail are very dangerous. Sometimes it swims to the bridges.';
+export const diplodocus = 'Diplodocus';
+export const sonLongCouFrappeLoinEtHaut =
+  'Slow, but strong. Its long neck even reaches flying snakes.';
 export const mutantRoc = 'Rock Mutant';
 export const unAllieDePierreCourageuxSaPeau =
   'A brave stone ally. Its skin reduces damage taken by 20%.';
@@ -71,6 +74,8 @@ export const chargeApresEnviron14SecondeDe =
 export const plaquesReduitDe25LesDegatsRecus = 'Plates: takes 25% less damage. Guards its area.';
 export const voileEtNageToucheLesSerpentsAutour =
   'Sail: each bite also hits the snakes around it ({0}%). Swim: at most once every {1} seconds, it dives into the river to bite a snake on a bridge, then comes back.';
+export const longCouToucheLesSerpentsVolants =
+  'Long neck: also hits flying snakes, with {0}% extra damage. It is slow.';
 export const peauDePierreReduitDe20LesDegats =
   'Stone skin: takes 20% less damage. Guards its area.';
 export const brasElastiquesFrappeA90PasDePortee =

@@ -18,6 +18,8 @@ export const gardeDuRoi = 'King’s Guard';
 export const tir = '• Firing';
 export const eclosionNS = 'Hatching · {0} s';
 export const nAllieHesite = '? {0} ally is confused';
+export const nAllieHypnotise = '{0} hypnotized ally';
+export const nAlliesHypnotises = '{0} hypnotized allies';
 export const nAlliesHesitent = '? {0} allies are confused';
 export const courageAttaquesAccelereesNS = 'Encourage · Faster attacks · {0} s';
 export const crachatIciNS = 'Spit here · {0} s';
@@ -86,6 +88,8 @@ export const ilYAUnNouveauSerpentZombie =
   'Il y a un nouveau serpent zombie qui transforme nos alliés. C’est trop fun.';
 /** The words of the child, to announce the rhinoceros snake: kept as they are in every language. */
 export const onPeutPasLArreter = 'On peut pas l’arrêter.';
+/** The words the child gave the hypnotist snake, « Écoute-moi ! », stay in French everywhere. */
+export const serpentHypnotiseurEcouteMoi = 'Hypnotist Snake: “Écoute-moi !”';
 export const nouvelAllieN = 'New ally: {0}!';
 export const nouveauxAlliesNEtN = 'New allies: {0} and {1}!';
 export const nouveauxAlliesNNEtN = 'New allies: {0}, {1} and {2}!';

@@ -98,7 +98,7 @@ test('every ally card says its price and why it waits, in French as before and i
   );
   assert.equal(allyPriceLabel('Massue', 80), 'Massue, 80 pièces');
   const names = Object.values(kinds).map((unit) => unit.name);
-  assert.equal(names.length, 22);
+  assert.equal(names.length, 23);
   await inEnglish(() => {
     for (const name of names) {
       const ally = englishOf(name);

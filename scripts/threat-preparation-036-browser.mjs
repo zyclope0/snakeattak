@@ -148,10 +148,10 @@ try {
     await page.locator('#snake-index-dialog').waitFor({ state: 'visible' });
     assert.equal(
       await page.locator('.snake-entry').count(),
-      20,
-      'nineteen snakes with the rhinoceros, and the egg',
+      23,
+      'twenty-two snakes with the poison, hypnotist and walking ones, and the egg',
     );
-    assert.equal(await page.locator('.snake-entry .enemy-portrait').count(), 20);
+    assert.equal(await page.locator('.snake-entry .enemy-portrait').count(), 23);
     assert.equal(
       await page.locator('.snake-entry [data-threat="king"] strong').innerText(),
       'King Snake',

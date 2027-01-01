@@ -70,6 +70,21 @@ moins de 60 du cristal. Ensuite il marche et mord comme un serpent simple. Depui
 révision 12 (fréquence choisie par le parent, 22 décembre 2026), il vient une fois par
 vague à partir de la vague 8 et deux fois aux vagues 11 et 12.
 
+Les quatre créations suivantes du créateur viennent ensemble avec la révision 13 (règles
+acceptées par le parent le 1er janvier 2027), en aventure classique et sans fin seulement :
+
+- **Diplodocus** : allié lent aux gros dégâts, dès la vague 6. Son long cou touche aussi les
+  serpents volants, moitié plus fort. Le spinosaure reste la meilleure unité.
+- **Serpent poison** : l’allié mordu perd 4 PV toutes les 2 secondes, jusqu’à deux soins ou la
+  fin de la vague. Le cracheur, lui, reste sans poison.
+- **Serpent hypnotiseur** (« Écoute-moi ! ») : il tient un allié à la fois, qui attaque ses amis.
+  Seule la chute du serpent, son arrivée au cristal ou la fin de la vague le libère. Les
+  dinosaures, le tank et la palissade sont insensibles. Les alliés le visent en priorité.
+- **Serpent marcheur** : deux fois plus rapide qu’un serpent simple, il coupe à travers le
+  terrain vers la voie la moins gardée. Il se bat comme un serpent simple.
+
+Ils prennent la place de zombies, de parapluies et d’un vif, sans allonger les vagues.
+
 Dans les nouveaux départs de mission et des 36 défis (choix du parent, 22 décembre 2026),
 le zombie vient dans l’avant-dernière vague et le rhinocéros dans la dernière, chacun à la
 place d’un serpent simple, à défaut d’un vif puis d’une carapace, au plus près du milieu de

@@ -155,7 +155,7 @@ test('chaque allié garde son rôle', () => {
     shadow: ['ninja'],
     runner: ['raptor', 'cavalry'],
     armored: ['shield', 'knight', 'mutantRock', 'triceratops', 'stegosaurus'],
-    fang: ['bat', 'twohead', 'dino', 'trex', 'spinosaurus'],
+    fang: ['bat', 'twohead', 'dino', 'trex', 'spinosaurus', 'diplodocus'],
     clockwork: ['tank'],
     spring: ['mutantStretch'],
     courtHealer: ['medic', 'nurse'],

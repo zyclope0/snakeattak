@@ -16,6 +16,9 @@ export const serpentNinja = 'Serpent ninja';
 export const serpentSauterelle = 'Serpent sauterelle';
 export const serpentZombie = 'Serpent zombie';
 export const serpentRhinoceros = 'Serpent rhinocéros';
+export const serpentPoison = 'Serpent poison';
+export const serpentHypnotiseur = 'Serpent hypnotiseur';
+export const serpentMarcheur = 'Serpent marcheur';
 export const decouvrirLesTroisVoies = 'Découvrir les trois voies';
 export const repartisTesGardiensRetiensLesVifs =
   'Répartis tes gardiens, retiens les vifs en groupes et surveille les premières éclosions.';

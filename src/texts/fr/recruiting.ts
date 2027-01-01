@@ -22,6 +22,7 @@ export const robuste = 'Robuste';
 export const protection = 'Protection';
 export const puissance = 'Puissance';
 export const voile = 'Voile';
+export const longCou = 'Long cou';
 export const armure = 'Armure';
 export const charge = 'Charge';
 export const double = 'Double';

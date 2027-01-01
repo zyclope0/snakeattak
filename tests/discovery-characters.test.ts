@@ -45,7 +45,8 @@ test('every picture exists, and every exported portrait is shown somewhere', () 
   const used = new Set<string>();
   for (const c of characters) {
     for (const picture of [c.portrait, ...c.scenes, c.with]) used.add(picture);
-    if (c.creator) for (const picture of [c.creator.drawing, c.creator.figure]) used.add(picture);
+    if (c.creator) used.add(c.creator.figure);
+    if (c.drawing) used.add(c.drawing.picture);
   }
   for (const { snake } of Object.entries(ZOMBIE_OF).map(([, snake]) => ({ snake })))
     used.add(`releve-${snake}`);
@@ -107,13 +108,16 @@ test('the rhino is met in the game and keeps the creator’s words apart', () =>
     assert.match(html, /<figure class="creator-drawing"><img [^>]*alt="[^"]+"/);
     assert.match(html, /class="oval"/);
   }
-  // The words and drawing of the child appear on the rhino alone.
-  for (const { path, html } of pages)
-    if (!path.includes('rhino')) assert.doesNotMatch(html, /creator-words|creator-drawing/, path);
-  // Its announcement leads to its card, at the top of the updates, and says where it comes.
+  // The words of the child appear on the rhino alone, his drawings on the four snakes he drew.
+  const drawn = /rhino|serpent-(poison|hypnotiseur|marcheur)|(poison|hypnotist|walking)-snake/;
+  for (const { path, html } of pages) {
+    if (!path.includes('rhino')) assert.doesNotMatch(html, /creator-words/, path);
+    assert.equal(/creator-drawing/.test(html), drawn.test(path), path);
+  }
+  // Its announcement leads to its card, below the four creations of January 2027.
   for (const lang of ['fr', 'en'] as const) {
     const updates = DISCOVERY_PAGES.find((p) => p.key === 'updates' && p.lang === lang)!;
-    const first = updates.blocks[0];
+    const first = updates.blocks[1];
     assert.equal(
       first.link?.href,
       lang === 'fr' ? '/fr/personnages/serpent-rhinoceros/' : '/en/characters/rhino-snake/',

@@ -30,6 +30,9 @@ export const uneMorsureTresPuissanteMaisPlus =
 export const spinosaure = 'Spinosaure';
 export const saMorsureEtSaVoileSontTresDangereuses =
   'Sa morsure et sa voile sont très dangereuses. Il nage parfois jusqu’aux ponts.';
+export const diplodocus = 'Diplodocus';
+export const sonLongCouFrappeLoinEtHaut =
+  'Lent, mais costaud. Son long cou atteint même les serpents volants.';
 export const mutantRoc = 'Mutant roc';
 export const unAllieDePierreCourageuxSaPeau =
   'Un allié de pierre courageux. Sa peau réduit les dégâts reçus de 20 %.';
@@ -74,6 +77,8 @@ export const plaquesReduitDe25LesDegatsRecus =
   'Plaques : réduit de 25 % les dégâts reçus. Garde son secteur.';
 export const voileEtNageToucheLesSerpentsAutour =
   'Voile : chaque morsure touche aussi les serpents autour de lui ({0} %). Nage : pas plus d’une fois toutes les {1} secondes, il plonge dans la rivière pour mordre un serpent sur un pont, puis revient.';
+export const longCouToucheLesSerpentsVolants =
+  'Long cou : touche aussi les serpents volants, avec {0} % de dégâts en plus. Il est lent.';
 export const peauDePierreReduitDe20LesDegats =
   'Peau de pierre : réduit de 20 % les dégâts reçus. Garde son secteur.';
 export const brasElastiquesFrappeA90PasDePortee =

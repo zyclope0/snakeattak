@@ -39,6 +39,7 @@ const expectedNames = {
   stegosaurus: 'Stegosaurus',
   trex: 'T. rex',
   spinosaurus: 'Spinosaurus',
+  diplodocus: 'Diplodocus',
   mutantRock: 'Rock Mutant',
   mutantStretch: 'Stretch Mutant',
   shield: 'Shield Guard',
@@ -356,7 +357,7 @@ try {
       const values = await page
         .locator('#guide-select option')
         .evaluateAll((options) => options.map((o) => o.value));
-      check('guide has all 22 canonical unit choices', values.length === 22, values);
+      check('guide has all 23 canonical unit choices', values.length === 23, values);
       for (const value of values) {
         await page.locator('#guide-select').selectOption(value);
         const name = await page.locator('#guide-name').innerText();
@@ -874,8 +875,8 @@ try {
               .locator('#mission-threats [data-threat]')
               .evaluateAll((cards) => cards.map((card) => card.dataset.threat));
             check(
-              `${name}: all 19 threat identities rendered`,
-              threatKinds.length === 19 &&
+              `${name}: all 22 threat identities rendered`,
+              threatKinds.length === 22 &&
                 JSON.stringify(threatKinds) === JSON.stringify(renderedThreatKinds),
               renderedThreatKinds,
             );

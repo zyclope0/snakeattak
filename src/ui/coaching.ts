@@ -164,7 +164,9 @@ function signalGuide(game: Game): BattleGuide | null {
     return {
       title: readout.confusion.label,
       priority: 2,
-      subtitle: TEXT.laSonnetteFaitHesiterLesAllies,
+      subtitle: readout.confusion.hypnosis
+        ? TEXT.batsLeSerpentHypnotiseurPourLeLiberer
+        : TEXT.laSonnetteFaitHesiterLesAllies,
     };
   if (readout.encouragement)
     return {

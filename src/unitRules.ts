@@ -3,6 +3,7 @@ import type { Kind } from './data.ts';
 import { DEFAULT_BALANCE } from './balanceTuning.ts';
 import { medicalRules } from './healing.ts';
 import { SPINOSAURUS } from './balanceRevision.ts';
+import { isFlying } from './flying.ts';
 import * as TEXT from './texts/fr/allies.ts';
 import { fill } from './texts/fill.ts';
 export function healAmount(kind: Kind) {
@@ -29,6 +30,10 @@ export function attackDamage(kind: Kind, charge: number, mutantDamageFactor = 1)
     ((kind === 'cavalry' || kind === 'triceratops') && charge >= 0.95 ? 1.8 : 1)
   );
 }
+/** The long neck of the Diplodocus (thirteenth revision) strikes the flying snakes harder. */
+export const NECK_FACTOR = 1.5;
+export const neckFactor = (kind: string, target: Parameters<typeof isFlying>[0]) =>
+  kind === 'diplodocus' && isFlying(target) ? NECK_FACTOR : 1;
 export function specialAbility(
   kind: Kind,
   secondaryFactor = DEFAULT_BALANCE.splashSecondaryFactor,
@@ -56,6 +61,8 @@ export function specialAbility(
       SPINOSAURUS.swimEvery,
     );
   }
+  if (kind === 'diplodocus')
+    return fill(TEXT.longCouToucheLesSerpentsVolants, Math.round((NECK_FACTOR - 1) * 100));
   if (kind === 'mutantRock') return TEXT.peauDePierreReduitDe20LesDegats;
   if (kind === 'mutantStretch') return TEXT.brasElastiquesFrappeA90PasDePortee;
   if (kind === 'twohead') return TEXT.deuxTetesFrappeJusquADeuxSerpents;

@@ -5,10 +5,11 @@ figure, centres it on a transparent square and writes `resources/site/personnage
 and, when the sheet has an attack twin, `<id>-attaque.webp`. Run again when a sheet changes:
 `tests/discovery-characters.test.ts` fails if a character of the game has no portrait.
 
-    python scripts/export-site-characters.py [dossier-du-rhinoceros]
+    python scripts/export-site-characters.py [dossier-du-rhinoceros [dossier-des-dessins]]
 
 The optional folder holds the four poses of the rhinoceros snake (`hd/avance.png`, ...) and
 the child's drawing (`dessin.png`), published with the parent's consent of 21 December 2026.
+The second one holds the child's drawings of the poison, hypnotist and walking snakes.
 """
 import re
 import sys
@@ -80,6 +81,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 written = []
 for table, prefix in (('ALLY_ART', ''), ('ENEMY_ART', ''), ('RISEN_ART', 'releve-')):
     for kind, sheet_key, frame in cells(table):
+        if kind == 'rhino':
+            continue  # Its card shows the four poses below.
         if kind == 'courtHealer' and table == 'ENEMY_ART':
             continue  # Same figure as the plain snake, with a tint: its card shows the plain one.
         base, attack, width, height = sheets[sheet_key]
@@ -113,5 +116,18 @@ if len(sys.argv) > 1:
     drawing.thumbnail((800, 800))
     # A new image without the metadata of the photo.
     Image.frombytes('RGB', drawing.size, drawing.tobytes()).save(OUT / 'rhino-dessin.webp', 'WEBP', quality=80)
+
+# Cut to the snake alone (what is printed on the back shows through), then laid on its belly.
+DRAWINGS = {
+    'poison': ('04-*', (85, 165, 535, 1440)),
+    'hypnotist': ('05-*', (240, 640, 650, 1600)),
+    'walker': ('06-*', (95, 455, 560, 1590)),
+}
+if len(sys.argv) > 2:
+    for name, (source, box) in DRAWINGS.items():
+        photo = Image.open(next(Path(sys.argv[2]).glob(source))).convert('RGB')
+        drawing = photo.crop(box).transpose(Image.Transpose.ROTATE_90)
+        drawing.thumbnail((800, 800))
+        Image.frombytes('RGB', drawing.size, drawing.tobytes()).save(OUT / f'{name}-dessin.webp', 'WEBP', quality=80)
 
 print(len(list(OUT.glob('*.webp'))), 'portraits in', OUT.relative_to(ROOT))

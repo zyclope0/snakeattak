@@ -25,6 +25,7 @@ import {
   type Story,
 } from './siteFeatures.ts';
 import { unlockWave } from '../src/data.ts';
+import { POISON } from '../src/engine/poison.ts';
 import { RHINO_NAME, RHINO_WORDS, slugify } from './characters.ts';
 import { TOTAL_WAVES } from '../src/gameConstants.ts';
 import { BOON_MAX_LEVEL, BOON_PLACES } from '../src/boons.ts';
@@ -290,10 +291,16 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/fr/nouveautes/',
     title: 'Nouveautés du jeu — Snake Attack TD',
     description:
-      'Les nouveautés de Snake Attack TD : le serpent rhinocéros, le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
+      'Les nouveautés de Snake Attack TD : le Diplodocus, les serpents poison, hypnotiseur et marcheur, le serpent rhinocéros, le serpent zombie, trois niveaux, La Grande Expédition, l’aventure sans fin, le spinosaure, quatre nouveaux serpents, un joueur pour chacun.',
     heading: 'Le camp continue de grandir.',
     lead: 'Voici ce qui vient d’arriver dans le jeu. Beaucoup d’idées viennent de l’enfant qui l’a inventé.',
     blocks: [
+      {
+        heading: 'Janvier 2027 : trois serpents et un dinosaure',
+        text: `L’enfant qui a inventé le jeu a imaginé quatre personnages. Le ${SNAKE_FR.serpentPoison.toLowerCase()} empoisonne l’allié qu’il mord : soigne-le ${POISON.heals} fois. Le ${SNAKE_FR.serpentHypnotiseur.toLowerCase()} retourne un allié contre ses amis : bats le serpent pour le libérer. Le ${SNAKE_FR.serpentMarcheur.toLowerCase()} a des pattes, marche très vite et coupe à travers le terrain. Et le ${ALLY_FR.diplodocus} rejoint ton camp à la vague ${unlockWave.diplodocus} : il est lent, mais son long cou touche même les serpents volants. Ils viennent dans une nouvelle « ${FR.aventureClassique} » et dans « ${FR.laventureSansFin} ». Ses dessins des trois serpents sont sur leurs fiches. Ils sont tous les quatre dans le jeu du site. L’application Android les aura à partir de la version 0.45.0.`,
+        link: { href: '/fr/personnages/', label: 'Voir tous les personnages' },
+        picture: 'hypnotist',
+      },
       {
         heading: `22 décembre 2026 : le ${RHINO_NAME.fr.toLowerCase()}`,
         text: `« ${RHINO_WORDS} » C’est l’enfant qui a inventé ce serpent, et ce sont ses mots. Il avance tout doux. Quand il voit un allié, il s’enroule une seconde, puis il fonce une seule fois, même à travers la palissade. Frappe-le pendant qu’il s’enroule : quand il fonce, rien ne l’arrête. Dans une nouvelle « ${FR.aventureClassique} », il arrive à la vague ${FIRST_RHINO_WAVE}. Il vient aussi dans « ${FR.laventureSansFin} », les missions, les défis et « ${EXP_FR.laGrandeExpedition} », avec le serpent zombie. Il est dans le jeu du site, et dans l’application Android à partir de la version 0.44.0.`,
@@ -352,10 +359,16 @@ const BASE_PAGES: readonly DiscoveryPage[] = [
     path: '/en/updates/',
     title: 'Game updates — Snake Attack TD',
     description:
-      'What is new in Snake Attack TD: the Rhino Snake, the Zombie Snake, three levels, The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, a player for everyone.',
+      'What is new in Snake Attack TD: the Diplodocus, the Poison, Hypnotist and Walking Snakes, the Rhino Snake, the Zombie Snake, three levels, The Great Expedition, the endless adventure, the Spinosaurus, four new snakes, a player for everyone.',
     heading: 'The camp keeps growing.',
     lead: 'Here is what just arrived in the game. Many of the ideas come from the child who invented it.',
     blocks: [
+      {
+        heading: 'January 2027: three snakes and a dinosaur',
+        text: `The child who invented the game came up with four characters. The ${SNAKE_EN.serpentPoison} poisons the ally it bites: heal that ally ${POISON.heals} times. The ${SNAKE_EN.serpentHypnotiseur} turns an ally against its friends: beat the snake to free it. The ${SNAKE_EN.serpentMarcheur} has legs, walks very fast and cuts across the ground. And the ${ALLY_EN.diplodocus} joins your camp at wave ${unlockWave.diplodocus}: it is slow, but its long neck even reaches flying snakes. They come in a new “${EN.aventureClassique}” and in “${EN.laventureSansFin}”. The child’s drawings of the three snakes are on their cards. All four are in the game on this site. The Android app will have them from version 0.45.0 on.`,
+        link: { href: '/en/characters/', label: 'See all the characters' },
+        picture: 'hypnotist',
+      },
       {
         heading: `December 22, 2026: the ${RHINO_NAME.en}`,
         text: `“${RHINO_WORDS}” The child who invented this snake said it in French: you can’t stop it. It moves slowly. When it sees an ally, it coils up for one second, then charges just once, even through the palisade. Hit it while it coils: once it charges, nothing stops it. In a new “${EN.aventureClassique}”, it arrives at wave ${FIRST_RHINO_WAVE}. It also comes in “${EN.laventureSansFin}”, the missions, the challenges and “${EXP_EN.laGrandeExpedition}”, along with the Zombie Snake. It is in the game on this site, and in the Android app from version 0.44.0 on.`,
